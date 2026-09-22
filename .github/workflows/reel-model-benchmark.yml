@@ -19,7 +19,7 @@ permissions:
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,7 +39,57 @@ jobs:
           cache: pip
 
       - name: 安装只读基准依赖
-        run: pip install -q -e .
+        run: pip install -q -e . "yt-dlp[default]>=2026.7.4"
+
+      - name: 缓存 apt 安装包
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: apt-pkgs-${{ runner.os }}-24.04-ffmpeg-fonts-v2-${{ github.run_id }}
+          restore-keys: |
+            apt-pkgs-${{ runner.os }}-24.04-ffmpeg-fonts-v2-
+
+      - name: 安装 ffmpeg（共享缓存与超时）
+        timeout-minutes: 14
+        run: |
+          source tools/ci_apt_install.sh
+          apt_install_cached ffmpeg
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/tennislive-sources
+          key: reel-src-fils-cobolli-cincinnati-2026-sf-visual-benchmark-v2
+          restore-keys: reel-src-fils-cobolli-cincinnati-2026-sf-
+      - name: Restore missing reference contact sheets from original source
+        timeout-minutes: 7
+        env:
+          TENNISLIVE_SOURCE_CACHE: ~/.cache/tennislive-sources
+          YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
+        run: |
+          python - <<'PY'
+          import os,json,sys
+          from pathlib import Path
+          sys.path.insert(0,"tools")
+          from build_match_reel import download,contact_sheet,probe_duration
+          base=Path("output/2026-08-23/reel/fils-cobolli-cincinnati-2026-sf")
+          if not list(base.glob("contact_*.jpg")):
+              cookie=Path(os.environ["RUNNER_TEMP"])/"benchmark-cookies.txt"
+              if os.environ.get("YT_COOKIES_TXT"):
+                  cookie.write_text(os.environ["YT_COOKIES_TXT"])
+                  os.chmod(cookie,0o600)
+                  os.environ["YT_COOKIES"]=str(cookie)
+              try:
+                  probe=json.loads((base/"probe.json").read_text())
+                  source=download(probe["url"],Path(os.environ["RUNNER_TEMP"])/"benchmark-source.mp4")
+                  assert abs(probe_duration(source)-float(probe["duration"])) < .25, "Reference source changed; cannot reuse old timing"
+                  contact_sheet(source,base,every=2)
+              finally:
+                  cookie.unlink(missing_ok=True)
+          assert list(base.glob("contact_*.jpg")), "Reference still has no images"
+          PY
+
 
       - name: DeepSeek + MiniMax 复做已发布样片并对比
         env:
