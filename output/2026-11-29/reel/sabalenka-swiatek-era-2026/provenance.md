@@ -1,0 +1,10 @@
+# 《时代结束，还是第一次当追赶者？》自有制作线成品母带导入说明
+
+- 栏目：网球有故事（story_kind=other，时代/排名题）。片名《时代结束，还是第一次当追赶者？》，台头 topic「萨巴伦卡与斯瓦泰克同年跌出世界前二」，封面副标「霸占前二四年，今年同时丢了」（账号所有者选定）。
+- 母带在自有制作线完成（本地代码渲染，非 tennislive 原生渲染器）：动画段为 HyperFrames 渲染（真比例球场、WTA 官方抠图人像、0.5 秒光扫转场，经所有者三版设计稿验过定版），实拍段为本地官方源窗口；旁白为本地 edge-tts 通道 zh-CN-YunjianNeural +0% 实际合成，全片无背景音乐（只有旁白＋原声＋现场声），响度 −14.31 LUFS / TP −1.21。
+- 事实口径：2026 年初萨巴伦卡第 1（10,870）、斯瓦泰克第 2（8,395）；2026 年终莱巴金娜 8,099、安德列耶娃 7,806、萨巴伦卡 6,685 第 3、斯瓦泰克 4,188 第 9；两人同时跌出前二为 2022 年 3 月巴蒂退役以来首次；交手 13 次斯瓦泰克 8 胜 5 负（红土 5 比 2、硬地 3 比 3）；萨巴伦卡 2026 澳网、美网两场决赛均负莱巴金娜；斯瓦泰克全年唯一冠军多伦多、2019 年以来首次缺席总决赛（FACTS.md 已存档于制作工作区，逐项有源）。
+- v2 修复（2026-11-29，所有者批准路径 1）：v1（166.1 秒，sha256 bab3a722…）首推被 foreground_audio_gate 拦下——两处原声窗有真实英文（美网决赛主裁宣告＋解说、美网郑钦文场解说）而全片无双语字幕，属制作侧漏检。v2 仅在两窗内按逐字转写补烧双语字幕共 5 句（英上中下、生产同款字幕样式与底部字幕带、无分割线），音轨内容逐字节复制、仅尾端补 1.56 秒静音与画面等长（v1 音轨本身短 1.54 秒、尾端原为无声段，landed 检查尾端时序项要求补齐；响度 −14.29 LUFS / TP −1.21，与 v1 实质相同），其余画面/字幕/封面/时长不变：窗外抽帧 SSIM 0.98–0.999（重编码等价）、窗外字幕带 SSIM 0.9996 以上；v2 母带 166.07 秒 / 48,687,885 B / sha256 913cef75…。
+- 双语字幕逐字口径：英文以实际母带双路 ASR（faster-whisper small/small.en）＋medium 复核、再与本地官方源音频逐句互证定版：美网决赛窗「Game, set and match, Rybakina.」「Two sets to one.」「Six, four, five, seven, six, two.」「Rybakina played a terrific final.」；郑钦文场窗「Zheng Qinwen is into the quarterfinals at the U.S. Open once more.」（源音频与母带多模型一致检出 quarterfinals 后的连接词为 at——「set」系前词词尾 /z/ 与 at 的连读误听，语义与语法唯一成立读法为 at）。
+- 未登记项的处置（逐项如实记录，不登记、不配字幕）：①美网决赛窗 99.57–100.39 秒约 0.8 秒解说低语：medium/small/small.en/base 四模型、原速/变速/增益/词表提示/VAD 共十余次转写均无法逐字确定，正常音量下不可辨字句，不构成可登记的前景英文语句；②郑钦文场窗 140.59 秒起的源解说「What a story…」在母带中于 141.10 秒被剪辑切断（仅余「What a st—」残响，其后至 141.70 秒为数字静音），非完整语句；③斯瓦泰克段（105.50–129.12）后半 F7b 源解说被旁白压盖，仅 +6dB 增益转写可勉强辨出大意，正常音量不可辨；④冷开场与 132.00 秒处各有一处单模型检出，经 medium 与源音频复核确认为欢呼声上的幻听。以上均已写入对应段审听包的 reviewer / no_foreground_english_reason 字段。
+- 本地已跑通管线同款检查：check_reel_landed 0 项不合格并签 qc_attestation；foreground_audio_gate 逐段审听证据（双路 ASR 交叉核对）已入 data/audio_reviews/sabalenka-swiatek-era-2026*；配音库存 voice_quality_inventory.json 已捕获（实际冻结 TTS 小包 8 条）。
+- 导入后由 import-approved-sabalenka 工作流（workflow_dispatch 触发）重组母带验 sha、复跑原生 QC、建 Release；随后 voice-review-sabalenka 工作流跑自动听审，合格后手动 dispatch match-reel push。
