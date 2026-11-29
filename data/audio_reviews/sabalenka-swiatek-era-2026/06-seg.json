@@ -1,10 +1,10 @@
 {
   "schema": "tennislive.foreground-audio-packet.v1",
-  "reviewer": "Muse 制作代理（实际母带双路 ASR 交叉核对：faster-whisper small/small.en 分窗转写＋medium 模型对原声窗与全部疑似检出逐点复核；英文原声窗另与本地官方源音频（美网决赛、美网第四轮郑钦文场、澳网决赛）逐句互证）另：99.57–100.39 秒有一处约 0.8 秒的解说低语，多模型（medium/small/small.en/base，含原速、变速、增益、词表提示、VAD 共十余次转写）均无法逐字确定、母带正常增益下不可辨字句，未登记为前景英文语句（处理口径详见 provenance.md）。105.50 秒前 F7a 多伦多画面段无英文。",
+  "reviewer": "Muse 制作代理（实际母带双路 ASR 交叉核对：faster-whisper small/small.en 分窗转写＋medium 模型对原声窗与全部疑似检出逐点复核；英文原声窗另与本地官方源音频（美网决赛、美网第四轮郑钦文场、澳网决赛）逐句互证）另：99.57–100.39 秒有一处约 0.8 秒的解说低语，多模型（medium/small/small.en/base，含原速、变速、增益、词表提示、VAD 共十余次转写）均无法逐字确定、母带正常增益下不可辨字句，未登记为前景英文语句（处理口径详见 provenance.md）。105.50 秒起为 v6 新增段（轨迹线动画＋实拍嵌窗，中文旁白与低混现场声），不在本窗内。",
   "method": "asr_cross_checked",
   "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-sabalenka-swiatek-era-2026/sabalenka-swiatek-era-2026.mp4",
-  "source_sha256": "c73976275a76a10e9c810e03df88bc7490ffb63128b51df7ac1759b2858095af",
-  "reviewed_at": "2026-11-29T23:43:07+08:00",
+  "source_sha256": "9ba053ef53fbe528a6fe57ec7cef4bdb3af608e2df19316f7fdbbbcdd308e947",
+  "reviewed_at": "2026-11-30T02:56:10+08:00",
   "status": "complete",
   "reviewed_from": 83.44,
   "reviewed_to": 105.5,
