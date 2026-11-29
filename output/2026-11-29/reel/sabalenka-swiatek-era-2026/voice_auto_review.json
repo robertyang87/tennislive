@@ -1,0 +1,442 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "3831b30685c2a88bf1613b496c0e67c680604cc0374db1ec5dfbde1ac4cd553f",
+    "render_inputs_sha256": "adc408def3cc5e2cc8260d0394a268ff87cd6641184e6cd9924f2bb20f6a95be",
+    "spec_sha256": "e28f6650a49ee2d44d0b4b333a38d4fb4d7d35b7713686bd8010dbe718ed6078",
+    "film_sha256": "913cef754e0883578e59fe2a068fe9204513de609dcf5a911ba9aa5b844554f1",
+    "inventory_sha256": "6be47def8bbc1b0f56697b98ce853196b06e5d49fc24889ebc58ebdb41cd6ab1"
+  },
+  "asr_model": "faster-whisper small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-11-29T11:11:04+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:1d74f4fe36abc125501e06da60a4ed3a0eeef05443400f39ac4024fafef74ce7",
+      "audio_sha256": "eceb9f86ef643368ad7271d0403c82807e3aa9a56f08e81893a90d1faa54947c",
+      "pass": true,
+      "result_of": "bundle:1d74f4fe36abc125501e06da60a4ed3a0eeef05443400f39ac4024fafef74ce7"
+    },
+    {
+      "id": "bundle:0fa23714c9261407ce7b2b844e72af6e6550a702305a624d31900e75d826734c",
+      "audio_sha256": "0d5f594ff8b4ae85ee8a0c8d0220ac37d1bb54d79539f84b2f50a6724a52951a",
+      "pass": true,
+      "result_of": "bundle:0fa23714c9261407ce7b2b844e72af6e6550a702305a624d31900e75d826734c"
+    },
+    {
+      "id": "bundle:d7742840bd83f1f60161d0567c269dfc15b66f2c134f3ecd633b85cbdf9d263c",
+      "audio_sha256": "a137c6b128b34e8dbbb9c10f7fde7d838cda9bd30ee93d6683cb8869547ddab8",
+      "pass": true,
+      "result_of": "bundle:d7742840bd83f1f60161d0567c269dfc15b66f2c134f3ecd633b85cbdf9d263c"
+    },
+    {
+      "id": "bundle:590cd53c7ccd86fdd3598f8d39f43d1d58d225e8c7ed151128854f4dd4fc783e",
+      "audio_sha256": "b099d94a60e7d5cdf8bda6b485bdfbf1b174e55927a04ad8c56ebdbcc43b5630",
+      "pass": true,
+      "result_of": "bundle:590cd53c7ccd86fdd3598f8d39f43d1d58d225e8c7ed151128854f4dd4fc783e"
+    },
+    {
+      "id": "bundle:64ff70b50b7fd07251e963480bc2830aed54e39a08878bc6e92eec43538d66ca",
+      "audio_sha256": "9787e62a6514d0b37658d41069d69f43311f9a2f9fccf0ed0865fb55eaf47393",
+      "pass": true,
+      "result_of": "bundle:64ff70b50b7fd07251e963480bc2830aed54e39a08878bc6e92eec43538d66ca"
+    },
+    {
+      "id": "bundle:b298b10d816db34b6c644529a4c92ea7a37fa23662d2a2fe97b453a923de4e8d",
+      "audio_sha256": "b6e2bf86163c058936f7d43d4c177b5ccf82903a8c11fd7b62359cf145b1dd8e",
+      "pass": true,
+      "result_of": "bundle:b298b10d816db34b6c644529a4c92ea7a37fa23662d2a2fe97b453a923de4e8d"
+    },
+    {
+      "id": "bundle:4dcd25f0bab9c9e048e789db85def716636ab8f2618c88009700bc3de863b20c",
+      "audio_sha256": "98223e21fc086a16b84597ac565a73aaaf1df36ba40ab37a08e7f7fb6ff2568c",
+      "pass": true,
+      "result_of": "bundle:4dcd25f0bab9c9e048e789db85def716636ab8f2618c88009700bc3de863b20c"
+    },
+    {
+      "id": "bundle:e923eb97b83f429572863a995959ff68f4f358e9acd44ead294cfcde5331c42c",
+      "audio_sha256": "db3c839ed88a93412ef71e16c448ab580beb92bad341a35e0f5ba53c6d5525ea",
+      "pass": true,
+      "result_of": "bundle:e923eb97b83f429572863a995959ff68f4f358e9acd44ead294cfcde5331c42c"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:1d74f4fe36abc125501e06da60a4ed3a0eeef05443400f39ac4024fafef74ce7",
+      "text": "二零二六年，美网决赛。萨巴伦卡又一次站在决赛场上，又一次，输给同一个人。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 31,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2026年 美网决赛,萨巴伦卡又一次站在决赛场上,又一次输给同一个人。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 31,
+        "speech_s": 7.3,
+        "cps": 4.25,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二 ｜ 零 ｜ 二 ｜ 六 ｜ 年 ｜ 美 ｜ 网 ｜ 决 ｜ 赛 ｜ 萨 ｜ 巴 ｜ 伦 ｜ 卡 ｜ 又 ｜ 一 ｜ 次 ｜ 站 ｜ 在 ｜ 决 ｜ 赛 ｜ 场 ｜ 上 ｜ 又 ｜ 一 ｜ 次 ｜ 输 ｜ 给 ｜ 同 ｜ 一 ｜ 个 ｜ 人"
+      }
+    },
+    {
+      "id": "bundle:0fa23714c9261407ce7b2b844e72af6e6550a702305a624d31900e75d826734c",
+      "text": "四年了。不管榜单怎么变，前两名里，总有她们中的一个。今年年终，两个都不在。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 31,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "四年了,不管榜单怎么变,前两名里总有他们中的一个。今年年中,两个都不在。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 31,
+        "speech_s": 7.86,
+        "cps": 3.94,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "四 ｜ 年 ｜ 了 ｜ 不 ｜ 管 ｜ 榜 ｜ 单 ｜ 怎 ｜ 么 ｜ 变 ｜ 前 ｜ 两 ｜ 名 ｜ 里 ｜ 总 ｜ 有 ｜ 她 ｜ 们 ｜ 中 ｜ 的 ｜ 一 ｜ 个 ｜ 今 ｜ 年 ｜ 年 ｜ 终 ｜ 两 ｜ 个 ｜ 都 ｜ 不 ｜ 在"
+      }
+    },
+    {
+      "id": "bundle:d7742840bd83f1f60161d0567c269dfc15b66f2c134f3ecd633b85cbdf9d263c",
+      "text": "年初的时候，她们还是第一和第二。两个人加起来，一万九千多分，看上去，谁也追不上。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 34,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "年初的时候,他们还是第一和第二。两个人加起来,一万九千多分,看上去谁也追不上。"
+      },
+      "polyphones": [
+        {
+          "index": 8,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "unreliable",
+              "score": 0.231,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 34,
+        "speech_s": 7.48,
+        "cps": 4.55,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "年 ｜ 初 ｜ 的 ｜ 时 ｜ 候 ｜ 她 ｜ 们 ｜ 还 ｜ 是 ｜ 第 ｜ 一 ｜ 和 ｜ 第 ｜ 二 ｜ 两 ｜ 个 ｜ 人 ｜ 加 ｜ 起 ｜ 来 ｜ 一 ｜ 万 ｜ 九 ｜ 千 ｜ 多 ｜ 分 ｜ 看 ｜ 上 ｜ 去 ｜ 谁 ｜ 也 ｜ 追 ｜ 不 ｜ 上"
+      }
+    },
+    {
+      "id": "bundle:590cd53c7ccd86fdd3598f8d39f43d1d58d225e8c7ed151128854f4dd4fc783e",
+      "text": "她们一共交手十三次。斯瓦泰克八胜，萨巴伦卡五胜。红土，斯瓦泰克赢了五次；硬地，三比三。她们不是轮流坐庄，是互相把对方，当成唯一的尺子。四年里的大多数决赛周末，都被这两个人包办。从瓜达拉哈拉，到巴黎，十三个决赛、半决赛级别的周末。然后，二零二六年，她们一次都没有再碰上。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 115,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "他们一共交手十三次：斯瓦泰克八胜、萨巴伦卡五胜。红图：斯瓦泰克赢了五次：硬帝：三比三。他们不是轮流左庄：是互相把对方当成唯一的池子。四年里的大多数决赛周末都被这两个人包办。从瓜达拉哈拉到巴黎十三个决赛、半决赛级别的周末。然后,2026年他们一次都没有再碰上。"
+      },
+      "polyphones": [
+        {
+          "index": 59,
+          "char": "当",
+          "word": "当成",
+          "intended": "dang4",
+          "wrong": [
+            "dang1"
+          ],
+          "tier": "A",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "dang1",
+              "verdict": "correct",
+              "score": 0.238,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "档荡凼"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 115,
+        "speech_s": 28.94,
+        "cps": 3.97,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "她 ｜ 们 ｜ 一 ｜ 共 ｜ 交 ｜ 手 ｜ 十 ｜ 三 ｜ 次 ｜ 斯 ｜ 瓦 ｜ 泰 ｜ 克 ｜ 八 ｜ 胜 ｜ 萨 ｜ 巴 ｜ 伦 ｜ 卡 ｜ 五 ｜ 胜 ｜ 红 ｜ 土 ｜ 斯 ｜ 瓦 ｜ 泰 ｜ 克 ｜ 赢 ｜ 了 ｜ 五 ｜ 次 ｜ 硬 ｜ 地 ｜ 三 ｜ 比 ｜ 三 ｜ 她 ｜ 们 ｜ 不 ｜ 是 ｜ 轮 ｜ 流 ｜ 坐 ｜ 庄 ｜ 是 ｜ 互 ｜ 相 ｜ 把 ｜ 对 ｜ 方 ｜ 当 ｜ 成 ｜ 唯 ｜ 一 ｜ 的 ｜ 尺 ｜ 子 ｜ 四 ｜ 年 ｜ 里 ｜ 的 ｜ 大 ｜ 多 ｜ 数 ｜ 决 ｜ 赛 ｜ 周 ｜ 末 ｜ 都 ｜ 被 ｜ 这 ｜ 两 ｜ 个 ｜ 人 ｜ 包 ｜ 办 ｜ 从 ｜ 瓜 ｜ 达 ｜ 拉 ｜ 哈 ｜ 拉 ｜ 到 ｜ 巴 ｜ 黎 ｜ 十 ｜ 三 ｜ 个 ｜ 决 ｜ 赛 ｜ 半 ｜ 决 ｜ 赛 ｜ 级 ｜ 别 ｜ 的 ｜ 周 ｜ 末 ｜ 然 ｜ 后 ｜ 二 ｜ 零 ｜ 二 ｜ 六 ｜ 年 ｜ 她 ｜ 们 ｜ 一 ｜ 次 ｜ 都 ｜ 没 ｜ 有 ｜ 再 ｜ 碰 ｜ 上"
+      }
+    },
+    {
+      "id": "bundle:64ff70b50b7fd07251e963480bc2830aed54e39a08878bc6e92eec43538d66ca",
+      "text": "萨巴伦卡不是没打好。她进了两场大满贯决赛。澳网，美网。只是两次，站在网对面的，都是莱巴金娜。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 39,
+        "deleted": 0,
+        "inserted": 1,
+        "substituted": 1,
+        "sub_ratio": 0.026,
+        "longest_deletion": 0,
+        "transcript": "萨巴伦卡不是没打好,他进了两场大猛冠决赛。傲网没有网,只是两次站在网对面的,都是来扒金娜。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 39,
+        "speech_s": 10.04,
+        "cps": 3.88,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "萨 ｜ 巴 ｜ 伦 ｜ 卡 ｜ 不 ｜ 是 ｜ 没 ｜ 打 ｜ 好 ｜ 她 ｜ 进 ｜ 了 ｜ 两 ｜ 场 ｜ 大 ｜ 满 ｜ 贯 ｜ 决 ｜ 赛 ｜ 澳 ｜ 网 ｜ 美 ｜ 网 ｜ 只 ｜ 是 ｜ 两 ｜ 次 ｜ 站 ｜ 在 ｜ 网 ｜ 对 ｜ 面 ｜ 的 ｜ 都 ｜ 是 ｜ 莱 ｜ 巴 ｜ 金 ｜ 娜"
+      }
+    },
+    {
+      "id": "bundle:b298b10d816db34b6c644529a4c92ea7a37fa23662d2a2fe97b453a923de4e8d",
+      "text": "斯瓦泰克这一年，是安静地往下滑。全年，只在多伦多拿了一个冠军。美网，她输给了郑钦文。武汉伤退之后，赛季提前结束。总决赛的门，也没进去。上一次缺席，还是二零一九年。自二零二一年以来第一次，她整年没有大满贯冠军。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 90,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "斯瓦泰克这一年是安静地往下滑,全年只在多伦多拿了一个冠军,没网,他输给了郑钦文,武汉商退之后赛季提前结束,总决赛的门也没进去。上一次缺席还是2019年,自2021年以来第一次,他整年没有大满冠冠军。"
+      },
+      "polyphones": [
+        {
+          "index": 73,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.534,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 90,
+        "speech_s": 22.76,
+        "cps": 3.95,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "斯 ｜ 瓦 ｜ 泰 ｜ 克 ｜ 这 ｜ 一 ｜ 年 ｜ 是 ｜ 安 ｜ 静 ｜ 地 ｜ 往 ｜ 下 ｜ 滑 ｜ 全 ｜ 年 ｜ 只 ｜ 在 ｜ 多 ｜ 伦 ｜ 多 ｜ 拿 ｜ 了 ｜ 一 ｜ 个 ｜ 冠 ｜ 军 ｜ 美 ｜ 网 ｜ 她 ｜ 输 ｜ 给 ｜ 了 ｜ 郑 ｜ 钦 ｜ 文 ｜ 武 ｜ 汉 ｜ 伤 ｜ 退 ｜ 之 ｜ 后 ｜ 赛 ｜ 季 ｜ 提 ｜ 前 ｜ 结 ｜ 束 ｜ 总 ｜ 决 ｜ 赛 ｜ 的 ｜ 门 ｜ 也 ｜ 没 ｜ 进 ｜ 去 ｜ 上 ｜ 一 ｜ 次 ｜ 缺 ｜ 席 ｜ 还 ｜ 是 ｜ 二 ｜ 零 ｜ 一 ｜ 九 ｜ 年 ｜ 自 ｜ 二 ｜ 零 ｜ 二 ｜ 一 ｜ 年 ｜ 以 ｜ 来 ｜ 第 ｜ 一 ｜ 次 ｜ 她 ｜ 整 ｜ 年 ｜ 没 ｜ 有 ｜ 大 ｜ 满 ｜ 贯 ｜ 冠 ｜ 军"
+      }
+    },
+    {
+      "id": "bundle:4dcd25f0bab9c9e048e789db85def716636ab8f2618c88009700bc3de863b20c",
+      "text": "新的榜单，长这样。第一，莱巴金娜。第二，十九岁的安德列耶娃。她们两个，一个第三，一个第九。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 36,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "新的榜单长这样,第一,莱巴金娜,第二,19岁的安德烈耶瓦。他们两个,一个第三,一个第九。"
+      },
+      "polyphones": [
+        {
+          "index": 5,
+          "char": "长",
+          "word": "长",
+          "intended": "zhang3",
+          "wrong": [
+            "chang2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "chang2",
+              "verdict": "correct",
+              "score": 0.864,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "掌仉涨"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 36,
+        "speech_s": 10.54,
+        "cps": 3.42,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "新 ｜ 的 ｜ 榜 ｜ 单 ｜ 长 ｜ 这 ｜ 样 ｜ 第 ｜ 一 ｜ 莱 ｜ 巴 ｜ 金 ｜ 娜 ｜ 第 ｜ 二 ｜ 十 ｜ 九 ｜ 岁 ｜ 的 ｜ 安 ｜ 德 ｜ 列 ｜ 耶 ｜ 娃 ｜ 她 ｜ 们 ｜ 两 ｜ 个 ｜ 一 ｜ 个 ｜ 第 ｜ 三 ｜ 一 ｜ 个 ｜ 第 ｜ 九"
+      }
+    },
+    {
+      "id": "bundle:e923eb97b83f429572863a995959ff68f4f358e9acd44ead294cfcde5331c42c",
+      "text": "所以，问题留给你们。这是时代结束，还是她们第一次，要从追赶者的位置，往回打？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 32,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "所以,问题留给你们,这是时代结束,还是他们第一次要从追赶者的位置往回答。"
+      },
+      "polyphones": [
+        {
+          "index": 17,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.38,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 32,
+        "speech_s": 7.66,
+        "cps": 4.18,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "所 ｜ 以 ｜ 问 ｜ 题 ｜ 留 ｜ 给 ｜ 你 ｜ 们 ｜ 这 ｜ 是 ｜ 时 ｜ 代 ｜ 结 ｜ 束 ｜ 还 ｜ 是 ｜ 她 ｜ 们 ｜ 第 ｜ 一 ｜ 次 ｜ 要 ｜ 从 ｜ 追 ｜ 赶 ｜ 者 ｜ 的 ｜ 位 ｜ 置 ｜ 往 ｜ 回 ｜ 打"
+      }
+    }
+  ]
+}
