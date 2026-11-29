@@ -26,8 +26,8 @@ import requests
 
 SLUG = 'sabalenka-swiatek-era-2026'
 REPOSITORY = 'robertyang87/tennislive'
-EXPECTED_BYTES = 67206688
-EXPECTED_SHA = '5f7c97e8bd346196c9582151ad95db32b0a0835206efe59c1b3cb7cf00931107'
+EXPECTED_BYTES = 67490532
+EXPECTED_SHA = '6d0f06169d63eecf908441b3c01286bb16d83289dd065b7d471d416f9e88e636'
 
 def run(*args):
     subprocess.run(args, check=True)
