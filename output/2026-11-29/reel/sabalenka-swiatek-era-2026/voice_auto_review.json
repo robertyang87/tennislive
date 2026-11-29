@@ -3,10 +3,10 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "7a7d521b9d844afe1098fcdd6ce325661cfbbdbd0faa5fa3a9ded1187d9b0432",
-    "render_inputs_sha256": "762ae9faed17111c02a9992b9234f2131ba98957b46695a7b8459bf2a52c8a41",
-    "spec_sha256": "e7eeb8b7fdf72ec4448933996165863880a47554b2391481b8599f219feccb1c",
-    "film_sha256": "6d0f06169d63eecf908441b3c01286bb16d83289dd065b7d471d416f9e88e636",
+    "render_sha256": "41d580ff51a88a3e6b14852752aa501a5c47eeff648c3c99280255c339334118",
+    "render_inputs_sha256": "6ac20010b26bb94dc525a75e0879bfd48d467444957160fee8cd0ebf5378278f",
+    "spec_sha256": "4a50a062080054be4e8a08e08fda083da364081dde868124974fa2d5ddbbf98b",
+    "film_sha256": "c73976275a76a10e9c810e03df88bc7490ffb63128b51df7ac1759b2858095af",
     "inventory_sha256": "6be47def8bbc1b0f56697b98ce853196b06e5d49fc24889ebc58ebdb41cd6ab1"
   },
   "asr_model": "faster-whisper small",
@@ -18,7 +18,7 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-11-29T13:58:28+00:00",
+  "reviewed_at": "2026-11-29T15:48:49+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
@@ -90,7 +90,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "2026年,美网决赛。萨巴伦卡又一次站在决赛场上,又一次输给同一个人。"
+        "transcript": "2026年 美网决赛,萨巴伦卡又一次站在决赛场上,又一次输给同一个人。"
       },
       "polyphones": [],
       "pauses": {
@@ -122,7 +122,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "四年了。不管榜单怎么变,前两名里总有他们中的一个。今年年中,两个都不在。"
+        "transcript": "四年了,不管榜单怎么变,前两名里总有他们中的一个。今年年中,两个都不在。"
       },
       "polyphones": [],
       "pauses": {
@@ -208,7 +208,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "他们一共交手十三次,斯瓦泰克八胜、萨巴伦卡五胜。红图,斯瓦泰克赢了五次,硬帝三比三。他们不是轮流左庄,是互相把对方当成唯一的池子。四年里的大多数决赛周末都被这两个人包办。从瓜达拉哈拉到巴黎,十三个决赛,半决赛级别的周末。然后,2026年,他们一次都没有再碰上。"
+        "transcript": "他们一共交手十三次,斯瓦泰克八胜,萨巴伦卡五胜,红图,斯瓦泰克赢了五次,硬帝三比三。他们不是轮流左庄,是互相把对方当成唯一的耻子。四年里的大多数决赛周末都被这两个人包办。从瓜达拉哈拉到巴黎十三个决赛,半决赛级别的周末。然后,2026年他们一次都没有再碰上。"
       },
       "polyphones": [
         {
@@ -294,7 +294,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "斯瓦泰克这一年是安静地往下滑,全年只在多伦多拿了一个冠军,没网,他书给了郑钦文,武汉商退之后赛季提前结束,总决赛的门也没进去。上一次缺席还是2019年,自2021年以来第一次,他整年没有大满冠冠军。"
+        "transcript": "斯瓦泰克这一年是安静地往下滑,全年只在多伦多拿了一个冠军,没网他输给了郑钦文,武汉商退之后赛季提前结束,总决赛的门也没进去。上一次缺席还是2019年,自2021年以来第一次,他整年没有大满冠冠军。"
       },
       "polyphones": [
         {
@@ -348,7 +348,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "新的榜单长这样,第一,莱巴金娜,第二,19岁的安德烈耶娃,他们两个,一个第三,一个第九。"
+        "transcript": "新的榜单长这样,第一,莱巴金娜,第二,19岁的安德烈耶娃。他们两个,一个第三,一个第九。"
       },
       "polyphones": [
         {
@@ -402,7 +402,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "所以,问题留给你们,这是时代结束还是他们第一次要从追赶者的位置往回答。"
+        "transcript": "所以,问题留给你们,这是时代结束,还是他们第一次要从追赶者的位置往回答。"
       },
       "polyphones": [
         {
