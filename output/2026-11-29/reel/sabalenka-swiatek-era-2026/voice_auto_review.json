@@ -3,11 +3,11 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "41d580ff51a88a3e6b14852752aa501a5c47eeff648c3c99280255c339334118",
-    "render_inputs_sha256": "6ac20010b26bb94dc525a75e0879bfd48d467444957160fee8cd0ebf5378278f",
-    "spec_sha256": "4a50a062080054be4e8a08e08fda083da364081dde868124974fa2d5ddbbf98b",
-    "film_sha256": "c73976275a76a10e9c810e03df88bc7490ffb63128b51df7ac1759b2858095af",
-    "inventory_sha256": "6be47def8bbc1b0f56697b98ce853196b06e5d49fc24889ebc58ebdb41cd6ab1"
+    "render_sha256": "20f7b52dfd416b9222e0f3ea8a4df4afe7face514fa5206d8ab5f234df767f52",
+    "render_inputs_sha256": "43a8749be8566b051ed8eecb8c7dd23d7a4810f7ef34a42337a6e3b5221d88bf",
+    "spec_sha256": "c552538eb60b54bb81a3ed50829b897f28089fb7601afc067d6cab6265bb3a69",
+    "film_sha256": "9ba053ef53fbe528a6fe57ec7cef4bdb3af608e2df19316f7fdbbbcdd308e947",
+    "inventory_sha256": "fc472ee5b9c1f66075088d0b40514d20c21d0102784b86658a9bca262ff1edd1"
   },
   "asr_model": "faster-whisper small",
   "thresholds": {
@@ -18,7 +18,7 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-11-29T15:48:49+00:00",
+  "reviewed_at": "2026-11-29T20:56:06+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
@@ -53,10 +53,22 @@
       "result_of": "bundle:64ff70b50b7fd07251e963480bc2830aed54e39a08878bc6e92eec43538d66ca"
     },
     {
-      "id": "bundle:b298b10d816db34b6c644529a4c92ea7a37fa23662d2a2fe97b453a923de4e8d",
-      "audio_sha256": "b6e2bf86163c058936f7d43d4c177b5ccf82903a8c11fd7b62359cf145b1dd8e",
+      "id": "bundle:95bf7b86986f894e8bb464f882940f2b5cd5b7b8bb98525131ce5449115068bc",
+      "audio_sha256": "acc4b80d3dfd248c8d1fdfb263aa5e5f188cb8f26cc3e86ebd1bad741110df40",
       "pass": true,
-      "result_of": "bundle:b298b10d816db34b6c644529a4c92ea7a37fa23662d2a2fe97b453a923de4e8d"
+      "result_of": "bundle:95bf7b86986f894e8bb464f882940f2b5cd5b7b8bb98525131ce5449115068bc"
+    },
+    {
+      "id": "bundle:517389393021435d01d3d765c113ce6028b2c0a9c4de407fcbb626324ef755e1",
+      "audio_sha256": "f12c5eb32b731c74d27bc3134da31e3406f6f156a5269a315f84357d90885f77",
+      "pass": true,
+      "result_of": "bundle:517389393021435d01d3d765c113ce6028b2c0a9c4de407fcbb626324ef755e1"
+    },
+    {
+      "id": "bundle:b9e145fbd1f4005d702028f580195c801150eb7772b68ca9a11ca06e5a6c841e",
+      "audio_sha256": "662f963cbd7711ce4b54f422056cf6cd4be5ec59148f55b1ab61259aa90083dd",
+      "pass": true,
+      "result_of": "bundle:b9e145fbd1f4005d702028f580195c801150eb7772b68ca9a11ca06e5a6c841e"
     },
     {
       "id": "bundle:4dcd25f0bab9c9e048e789db85def716636ab8f2618c88009700bc3de863b20c",
@@ -87,10 +99,10 @@
         "ref_syllables": 31,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
+        "substituted": 1,
+        "sub_ratio": 0.032,
         "longest_deletion": 0,
-        "transcript": "2026年 美网决赛,萨巴伦卡又一次站在决赛场上,又一次输给同一个人。"
+        "transcript": "2016年,美网决赛。萨巴伦卡又一次站在决赛场上,又一次输给同一个人。"
       },
       "polyphones": [],
       "pauses": {
@@ -208,7 +220,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "他们一共交手十三次,斯瓦泰克八胜,萨巴伦卡五胜,红图,斯瓦泰克赢了五次,硬帝三比三。他们不是轮流左庄,是互相把对方当成唯一的耻子。四年里的大多数决赛周末都被这两个人包办。从瓜达拉哈拉到巴黎十三个决赛,半决赛级别的周末。然后,2026年他们一次都没有再碰上。"
+        "transcript": "他们一共交手十三次,斯瓦泰克八胜,萨巴伦卡五胜,红图,斯瓦泰克赢了五次,硬帝三比三。他们不是轮流左庄,是互相把对方当成唯一的耻子。四年里的大多数决赛周末都被这两个人包办。从瓜达拉哈拉到巴黎,十三个决赛,半决赛级别的周末。然后,2026年,他们一次都没有再碰上。"
       },
       "polyphones": [
         {
@@ -225,7 +237,7 @@
             {
               "wrong": "dang1",
               "verdict": "correct",
-              "score": 0.238,
+              "score": 0.273,
               "confidence": "low",
               "near": null
             }
@@ -262,23 +274,23 @@
         "substituted": 2,
         "sub_ratio": 0.051,
         "longest_deletion": 0,
-        "transcript": "萨巴伦卡不是没打好,他进了两场大猛冠决赛。傲网没有网,只是两次站在网对面的都是来扒金的。"
+        "transcript": "萨巴伦卡不是没打好﹐他进了两场大猛冠决赛﹐傲网没有网﹐只是两次站在网对面的都是来扒金的。"
       },
       "polyphones": [],
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
         "chars": 39,
-        "speech_s": 10.04,
-        "cps": 3.88,
+        "speech_s": 9.68,
+        "cps": 4.03,
         "pause_ok": true,
         "speed_ok": true,
         "tokens": "萨 ｜ 巴 ｜ 伦 ｜ 卡 ｜ 不 ｜ 是 ｜ 没 ｜ 打 ｜ 好 ｜ 她 ｜ 进 ｜ 了 ｜ 两 ｜ 场 ｜ 大 ｜ 满 ｜ 贯 ｜ 决 ｜ 赛 ｜ 澳 ｜ 网 ｜ 美 ｜ 网 ｜ 只 ｜ 是 ｜ 两 ｜ 次 ｜ 站 ｜ 在 ｜ 网 ｜ 对 ｜ 面 ｜ 的 ｜ 都 ｜ 是 ｜ 莱 ｜ 巴 ｜ 金 ｜ 娜"
       }
     },
     {
-      "id": "bundle:b298b10d816db34b6c644529a4c92ea7a37fa23662d2a2fe97b453a923de4e8d",
-      "text": "斯瓦泰克这一年，是安静地往下滑。全年，只在多伦多拿了一个冠军。美网，她输给了郑钦文。武汉伤退之后，赛季提前结束。总决赛的门，也没进去。上一次缺席，还是二零一九年。自二零二一年以来第一次，她整年没有大满贯冠军。",
+      "id": "bundle:95bf7b86986f894e8bb464f882940f2b5cd5b7b8bb98525131ce5449115068bc",
+      "text": "但把这一年倒回去看，她上半年根本不像要掉队的人。开年前三个月，她连拿三站冠军。布里斯班、印第安维尔斯、迈阿密，二十四场只输一场，就是澳网决赛。夏天开始转折。法网八强，她领先一盘，又四比一领先，然后被翻盘，决胜盘一局没拿。温网第四轮输给大坂直美，四年来第一次没进大满贯八强。九月美网打完，连续九十九周的世界第一，丢了。总决赛小组出局，安德列耶娃升到第二，她掉到第三。积分从一万零八百七十，掉到六千六百八十五。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -288,17 +300,103 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 90,
+        "ref_syllables": 178,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
+        "substituted": 1,
+        "sub_ratio": 0.006,
         "longest_deletion": 0,
-        "transcript": "斯瓦泰克这一年是安静地往下滑,全年只在多伦多拿了一个冠军,没网他输给了郑钦文,武汉商退之后赛季提前结束,总决赛的门也没进去。上一次缺席还是2019年,自2021年以来第一次,他整年没有大满冠冠军。"
+        "transcript": "但把这一年倒回去看,他上半年根本不想要掉队的人。开年前三个月,他连拿三战冠军。布里斯班、印第安威尔斯、麦阿密,二十四场只输一场,就是傲网决赛。夏天开始转折。罚网八强,他领先一盘,又四比一领先,然后被翻盘,决胜盘一局没拿。文網第四輪輸給大阪之美,四年來第一次沒進大阪冠八強。九月眉王打完,連續九十九州的世界第一,丟了。總決賽小組出局,安德烈耶瓦升到第二,他調到第三。積分從一萬零八百七十,調到六千六百八十五。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 178,
+        "speech_s": 48.32,
+        "cps": 3.68,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "但 ｜ 把 ｜ 这 ｜ 一 ｜ 年 ｜ 倒 ｜ 回 ｜ 去 ｜ 看 ｜ 她 ｜ 上 ｜ 半 ｜ 年 ｜ 根 ｜ 本 ｜ 不 ｜ 像 ｜ 要 ｜ 掉 ｜ 队 ｜ 的 ｜ 人 ｜ 开 ｜ 年 ｜ 前 ｜ 三 ｜ 个 ｜ 月 ｜ 她 ｜ 连 ｜ 拿 ｜ 三 ｜ 站 ｜ 冠 ｜ 军 ｜ 布 ｜ 里 ｜ 斯 ｜ 班 ｜ 印 ｜ 第 ｜ 安 ｜ 维 ｜ 尔 ｜ 斯 ｜ 迈 ｜ 阿 ｜ 密 ｜ 二 ｜ 十 ｜ 四 ｜ 场 ｜ 只 ｜ 输 ｜ 一 ｜ 场 ｜ 就 ｜ 是 ｜ 澳 ｜ 网 ｜ 决 ｜ 赛 ｜ 夏 ｜ 天 ｜ 开 ｜ 始 ｜ 转 ｜ 折 ｜ 法 ｜ 网 ｜ 八 ｜ 强 ｜ 她 ｜ 领 ｜ 先 ｜ 一 ｜ 盘 ｜ 又 ｜ 四 ｜ 比 ｜ 一 ｜ 领 ｜ 先 ｜ 然 ｜ 后 ｜ 被 ｜ 翻 ｜ 盘 ｜ 决 ｜ 胜 ｜ 盘 ｜ 一 ｜ 局 ｜ 没 ｜ 拿 ｜ 温 ｜ 网 ｜ 第 ｜ 四 ｜ 轮 ｜ 输 ｜ 给 ｜ 大 ｜ 坂 ｜ 直 ｜ 美 ｜ 四 ｜ 年 ｜ 来 ｜ 第 ｜ 一 ｜ 次 ｜ 没 ｜ 进 ｜ 大 ｜ 满 ｜ 贯 ｜ 八 ｜ 强 ｜ 九 ｜ 月 ｜ 美 ｜ 网 ｜ 打 ｜ 完 ｜ 连 ｜ 续 ｜ 九 ｜ 十 ｜ 九 ｜ 周 ｜ 的 ｜ 世 ｜ 界 ｜ 第 ｜ 一 ｜ 丢 ｜ 了 ｜ 总 ｜ 决 ｜ 赛 ｜ 小 ｜ 组 ｜ 出 ｜ 局 ｜ 安 ｜ 德 ｜ 列 ｜ 耶 ｜ 娃 ｜ 升 ｜ 到 ｜ 第 ｜ 二 ｜ 她 ｜ 掉 ｜ 到 ｜ 第 ｜ 三 ｜ 积 ｜ 分 ｜ 从 ｜ 一 ｜ 万 ｜ 零 ｜ 八 ｜ 百 ｜ 七 ｜ 十 ｜ 掉 ｜ 到 ｜ 六 ｜ 千 ｜ 六 ｜ 百 ｜ 八 ｜ 十 ｜ 五"
+      }
+    },
+    {
+      "id": "bundle:517389393021435d01d3d765c113ce6028b2c0a9c4de407fcbb626324ef755e1",
+      "text": "斯瓦泰克是另一种掉法，一级一级往下踩空。澳网八强，她输给莱巴金娜。今年最好的大满贯成绩，就停在八强。法网是她的后院，她第四轮输给科斯秋克。温网她是卫冕冠军，第三轮输给埃拉，一场丢掉一千八百七十分。排名从第三掉到第八，跌出前五。年初八千三百九十五分，年终只剩四千一百八十八，少了一半。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 125,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 2,
+        "sub_ratio": 0.016,
+        "longest_deletion": 0,
+        "transcript": "斯瓦泰克是另一种调法,一级一级往下踩空。凹网巴强,他输给莱巴金娜。今年最好的大网冠成绩,就停在巴强。罚网是他的后院,他第四轮输给克斯丘克。文网他是未免冠军,第三轮输给埃拉,一场丢掉1870分。台名从第三调到第八,跌出前五。年出8395分,年中只剩4188,少了一半。"
       },
       "polyphones": [
         {
-          "index": 73,
+          "index": 7,
+          "char": "种",
+          "word": "一种",
+          "intended": "zhong3",
+          "wrong": [
+            "zhong4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "zhong4",
+              "verdict": "correct",
+              "score": 0.528,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "肿冢"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 125,
+        "speech_s": 33.516,
+        "cps": 3.73,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "斯 ｜ 瓦 ｜ 泰 ｜ 克 ｜ 是 ｜ 另 ｜ 一 ｜ 种 ｜ 掉 ｜ 法 ｜ 一 ｜ 级 ｜ 一 ｜ 级 ｜ 往 ｜ 下 ｜ 踩 ｜ 空 ｜ 澳 ｜ 网 ｜ 八 ｜ 强 ｜ 她 ｜ 输 ｜ 给 ｜ 莱 ｜ 巴 ｜ 金 ｜ 娜 ｜ 今 ｜ 年 ｜ 最 ｜ 好 ｜ 的 ｜ 大 ｜ 满 ｜ 贯 ｜ 成 ｜ 绩 ｜ 就 ｜ 停 ｜ 在 ｜ 八 ｜ 强 ｜ 法 ｜ 网 ｜ 是 ｜ 她 ｜ 的 ｜ 后 ｜ 院 ｜ 她 ｜ 第 ｜ 四 ｜ 轮 ｜ 输 ｜ 给 ｜ 科 ｜ 斯 ｜ 秋 ｜ 克 ｜ 温 ｜ 网 ｜ 她 ｜ 是 ｜ 卫 ｜ 冕 ｜ 冠 ｜ 军 ｜ 第 ｜ 三 ｜ 轮 ｜ 输 ｜ 给 ｜ 埃 ｜ 拉 ｜ 一 ｜ 场 ｜ 丢 ｜ 掉 ｜ 一 ｜ 千 ｜ 八 ｜ 百 ｜ 七 ｜ 十 ｜ 分 ｜ 排 ｜ 名 ｜ 从 ｜ 第 ｜ 三 ｜ 掉 ｜ 到 ｜ 第 ｜ 八 ｜ 跌 ｜ 出 ｜ 前 ｜ 五 ｜ 年 ｜ 初 ｜ 八 ｜ 千 ｜ 三 ｜ 百 ｜ 九 ｜ 十 ｜ 五 ｜ 分 ｜ 年 ｜ 终 ｜ 只 ｜ 剩 ｜ 四 ｜ 千 ｜ 一 ｜ 百 ｜ 八 ｜ 十 ｜ 八 ｜ 少 ｜ 了 ｜ 一 ｜ 半"
+      }
+    },
+    {
+      "id": "bundle:b9e145fbd1f4005d702028f580195c801150eb7772b68ca9a11ca06e5a6c841e",
+      "text": "掉到第八之后，她只亮了一次。多伦多，全年唯一的冠军。美网，她输给了郑钦文。武汉伤退之后，赛季提前结束。总决赛的门，也没进去。上一次缺席，还是二零一九年。自二零二一年以来第一次，她整年没有大满贯冠军。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 85,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.012,
+        "longest_deletion": 0,
+        "transcript": "调到第八之后,他质量了一次。多伦多全年唯一的冠军。为网,他输给了郑钦文。武汉商退之后,赛季提前结束。总决赛的门,也没进去。上一次缺席,还是2019年。自2021年以来第一次,他整年没有大满冠冠军。"
+      },
+      "polyphones": [
+        {
+          "index": 68,
           "char": "还",
           "word": "还是",
           "intended": "hai2",
@@ -311,7 +409,7 @@
             {
               "wrong": "huan2",
               "verdict": "correct",
-              "score": 0.534,
+              "score": 0.404,
               "confidence": "medium",
               "near": null
             }
@@ -322,12 +420,12 @@
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 90,
-        "speech_s": 22.76,
-        "cps": 3.95,
+        "chars": 85,
+        "speech_s": 22.72,
+        "cps": 3.74,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "斯 ｜ 瓦 ｜ 泰 ｜ 克 ｜ 这 ｜ 一 ｜ 年 ｜ 是 ｜ 安 ｜ 静 ｜ 地 ｜ 往 ｜ 下 ｜ 滑 ｜ 全 ｜ 年 ｜ 只 ｜ 在 ｜ 多 ｜ 伦 ｜ 多 ｜ 拿 ｜ 了 ｜ 一 ｜ 个 ｜ 冠 ｜ 军 ｜ 美 ｜ 网 ｜ 她 ｜ 输 ｜ 给 ｜ 了 ｜ 郑 ｜ 钦 ｜ 文 ｜ 武 ｜ 汉 ｜ 伤 ｜ 退 ｜ 之 ｜ 后 ｜ 赛 ｜ 季 ｜ 提 ｜ 前 ｜ 结 ｜ 束 ｜ 总 ｜ 决 ｜ 赛 ｜ 的 ｜ 门 ｜ 也 ｜ 没 ｜ 进 ｜ 去 ｜ 上 ｜ 一 ｜ 次 ｜ 缺 ｜ 席 ｜ 还 ｜ 是 ｜ 二 ｜ 零 ｜ 一 ｜ 九 ｜ 年 ｜ 自 ｜ 二 ｜ 零 ｜ 二 ｜ 一 ｜ 年 ｜ 以 ｜ 来 ｜ 第 ｜ 一 ｜ 次 ｜ 她 ｜ 整 ｜ 年 ｜ 没 ｜ 有 ｜ 大 ｜ 满 ｜ 贯 ｜ 冠 ｜ 军"
+        "tokens": "掉 ｜ 到 ｜ 第 ｜ 八 ｜ 之 ｜ 后 ｜ 她 ｜ 只 ｜ 亮 ｜ 了 ｜ 一 ｜ 次 ｜ 多 ｜ 伦 ｜ 多 ｜ 全 ｜ 年 ｜ 唯 ｜ 一 ｜ 的 ｜ 冠 ｜ 军 ｜ 美 ｜ 网 ｜ 她 ｜ 输 ｜ 给 ｜ 了 ｜ 郑 ｜ 钦 ｜ 文 ｜ 武 ｜ 汉 ｜ 伤 ｜ 退 ｜ 之 ｜ 后 ｜ 赛 ｜ 季 ｜ 提 ｜ 前 ｜ 结 ｜ 束 ｜ 总 ｜ 决 ｜ 赛 ｜ 的 ｜ 门 ｜ 也 ｜ 没 ｜ 进 ｜ 去 ｜ 上 ｜ 一 ｜ 次 ｜ 缺 ｜ 席 ｜ 还 ｜ 是 ｜ 二 ｜ 零 ｜ 一 ｜ 九 ｜ 年 ｜ 自 ｜ 二 ｜ 零 ｜ 二 ｜ 一 ｜ 年 ｜ 以 ｜ 来 ｜ 第 ｜ 一 ｜ 次 ｜ 她 ｜ 整 ｜ 年 ｜ 没 ｜ 有 ｜ 大 ｜ 满 ｜ 贯 ｜ 冠 ｜ 军"
       }
     },
     {
@@ -419,7 +517,7 @@
             {
               "wrong": "huan2",
               "verdict": "correct",
-              "score": 0.38,
+              "score": 0.547,
               "confidence": "medium",
               "near": null
             }
