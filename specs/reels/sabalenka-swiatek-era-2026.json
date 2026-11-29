@@ -1,0 +1,155 @@
+{
+  "slug": "sabalenka-swiatek-era-2026",
+  "date": "2026-11-29",
+  "_column": "网球有故事",
+  "title": "时代结束，还是第一次当追赶者？",
+  "cx": 0.5,
+  "track": false,
+  "tts_backend": "edge",
+  "_tts_backend_why": "本片在自有制作线以本地 edge-tts 通道合成（zh-CN-YunjianNeural，+0%），成片已定版；此字段只记录事实，不经原生渲染器重渲。",
+  "_import": {
+    "kind": "finished_master_inspection",
+    "renderer": "sabalenka-swiatek-era-2026 自有制作线（HyperFrames 动画段＋实拍窗组装，已批准格式体系），非原生渲染器",
+    "master_file": "film_v2.mp4",
+    "master_sha256": "913cef754e0883578e59fe2a068fe9204513de609dcf5a911ba9aa5b844554f1",
+    "master_bytes": 48687885,
+    "_why": "segments 的 source 一律记 approved_master，start/end 是母带自身时间轴的窗口（同 tennis-money-story-2026 / no1-vs-top10-story-2026 导入先例）：spec 描述的是这份已定版成片本身，审听证据也对母带本体做。v1（2026-11-29 11:05 定版，sha bab3a722…）首推被 foreground_audio_gate 拦下：两处原声窗（美网决赛冠军点窗、美网郑钦文场赛点窗）有真实英文解说/主裁宣告而全片无双语字幕。v2 为所有者批准的修复版（路径 1）：仅在两处原声窗内按逐字转写补烧双语字幕（英上中下、同生产字幕样式与底部字幕带），其余画面、音轨、时长、字幕、封面与 v1 一致（音轨内容逐字节复制，仅在尾端补 1.56 秒静音使音轨与画面等长——v1 音轨本身短 1.54 秒、尾端原为无声段，landed 检查的尾端时序项要求补齐；实测响度 −14.29 LUFS、TP −1.21 与 v1 实质相同；窗外帧差为重编码等价、窗外字幕带 SSIM 0.9996+）。"
+  },
+  "_production_status": "finished_master_pending_pipeline_landing",
+  "cover": {
+    "eyebrow": "网球有故事",
+    "layout": "solo",
+    "story_kind": "other",
+    "hook": "时代结束，还是\n第一次当追赶者？",
+    "sub": "霸占前二四年，今年同时丢了",
+    "topic": "萨巴伦卡与斯瓦泰克同年跌出世界前二",
+    "approved_image": "data/approved_reel_imports/sabalenka-swiatek-era-2026/poster.jpg",
+    "_approved_image_why": "定版封面原件：WTA 官方抠图双人像＋问句钩子版式（两人无同框官方照，设计封面经账号所有者验过批准）。成片不经原生渲染器重渲，这张图只让 spec 认得出封面在哪。"
+  },
+  "push": {
+    "auto": true,
+    "summary": "第一次当追赶者",
+    "lead": "时代结束，还是第一次当追赶者？四年里，WTA 的前两名总有她们一个；今年年终，两个都不在。"
+  },
+  "editorial": {
+    "mode": "story",
+    "question": "萨巴伦卡与斯瓦泰克同时跌出世界前二，是一个时代的结束，还是她们第一次要当追赶者？",
+    "thesis": "2022 年 3 月巴蒂退役以来，WTA 的前两名第一次同时没有萨巴伦卡和斯瓦泰克：不是谁突然变弱，而是莱巴金娜与安德列耶娃把榜单接了过去——四年里互相为尺的两个人，2026 年一次都没碰上，各自输给了新上来的人。",
+    "beats": [
+      "冷开场：2026 美网决赛冠军点原声，萨巴伦卡又一次输给莱巴金娜",
+      "数据钩子：四年里前两名总有她们一个，今年年终两个都不在",
+      "年初对照：年初还是第一与第二，两人合计一万九千多分",
+      "编年：13 次交手全表（斯瓦泰克 8 胜 5 负，红土 5 比 2、硬地 3 比 3），2026 年零交手",
+      "萨巴伦卡线：两进大满贯决赛（澳网、美网），都输给莱巴金娜（原声窗含主裁宣告与英文解说双语字幕）",
+      "斯瓦泰克线：全年仅多伦多一冠，美网输给郑钦文（原声窗含英文解说双语字幕），武汉伤退后缺席总决赛",
+      "新榜单：莱巴金娜第一、安德列耶娃第二，萨巴伦卡第三、斯瓦泰克第九",
+      "结尾站队题：时代结束，还是第一次当追赶者"
+    ],
+    "human_context": {
+      "angle": "主角是「前二」这个位置本身，不是任何一人的传记：两条下滑线（萨巴伦卡输决赛、斯瓦泰克安静下滑）交汇到同一张年终榜单，落点是追赶者身份的反转。",
+      "facts": [
+        "2026 年初：萨巴伦卡第 1（10,870 分）、斯瓦泰克第 2（8,395 分）；2026 年终：莱巴金娜 8,099、安德列耶娃 7,806、萨巴伦卡 6,685 第 3、斯瓦泰克 4,188 第 9（FACTS.md 已核）",
+        "交手 13 次斯瓦泰克 8 胜 5 负（红土 5 比 2、硬地 3 比 3），最近两次为萨巴伦卡胜；2026 年两人零交手",
+        "萨巴伦卡 2026 年澳网、美网两场决赛均负莱巴金娜；斯瓦泰克全年唯一冠军为多伦多，美网第四轮负郑钦文，2019 年以来首次缺席 WTA 总决赛",
+        "两人同时跌出前二为 2022 年 3 月巴蒂退役以来首次"
+      ]
+    }
+  },
+  "sources": {
+    "approved_master": "https://github.com/robertyang87/tennislive/releases/download/reel-sabalenka-swiatek-era-2026/sabalenka-swiatek-era-2026.mp4"
+  },
+  "segments": [
+    {
+      "source": "approved_master",
+      "start": 0.0,
+      "end": 8.0
+    },
+    {
+      "source": "approved_master",
+      "start": 8.0,
+      "end": 18.0,
+      "narration": "二零二六年，美网决赛。萨巴伦卡又一次站在决赛场上，又一次，输给同一个人。"
+    },
+    {
+      "source": "approved_master",
+      "start": 18.0,
+      "end": 29.0,
+      "narration": "四年了。不管榜单怎么变，前两名里，总有她们中的一个。今年年终，两个都不在。"
+    },
+    {
+      "source": "approved_master",
+      "start": 29.0,
+      "end": 39.0,
+      "narration": "年初的时候，她们还是第一和第二。两个人加起来，一万九千多分，看上去，谁也追不上。"
+    },
+    {
+      "source": "approved_master",
+      "start": 39.0,
+      "end": 72.0,
+      "narration": "她们一共交手十三次。斯瓦泰克八胜，萨巴伦卡五胜。红土，斯瓦泰克赢了五次；硬地，三比三。她们不是轮流坐庄，是互相把对方，当成唯一的尺子。四年里的大多数决赛周末，都被这两个人包办。从瓜达拉哈拉，到巴黎，十三个决赛、半决赛级别的周末。然后，二零二六年，她们一次都没有再碰上。"
+    },
+    {
+      "source": "approved_master",
+      "start": 72.0,
+      "end": 83.44,
+      "narration": "萨巴伦卡不是没打好。她进了两场大满贯决赛。澳网，美网。只是两次，站在网对面的，都是莱巴金娜。"
+    },
+    {
+      "source": "approved_master",
+      "start": 83.44,
+      "end": 105.5,
+      "quote": [
+        {
+          "at": 8.86,
+          "end": 11.46,
+          "text": "Game, set and match, Rybakina.\n比赛结束，莱巴金娜胜。"
+        },
+        {
+          "at": 12.39,
+          "end": 13.79,
+          "text": "Two sets to one.\n盘分二比一。"
+        },
+        {
+          "at": 13.85,
+          "end": 15.89,
+          "text": "Six, four, five, seven, six, two.\n六比四，五比七，六比二。"
+        },
+        {
+          "at": 17.39,
+          "end": 19.71,
+          "text": "Rybakina played a terrific final.\n莱巴金娜打出了一场精彩的决赛。"
+        }
+      ]
+    },
+    {
+      "source": "approved_master",
+      "start": 105.5,
+      "end": 129.12,
+      "narration": "斯瓦泰克这一年，是安静地往下滑。全年，只在多伦多拿了一个冠军。美网，她输给了郑钦文。武汉伤退之后，赛季提前结束。总决赛的门，也没进去。上一次缺席，还是二零一九年。自二零二一年以来第一次，她整年没有大满贯冠军。"
+    },
+    {
+      "source": "approved_master",
+      "start": 129.12,
+      "end": 141.6,
+      "quote": [
+        {
+          "at": 5.62,
+          "end": 10.76,
+          "text": "Zheng Qinwen is into the quarterfinals at the U.S. Open once more.\n郑钦文又一次打进美网八强。"
+        }
+      ]
+    },
+    {
+      "source": "approved_master",
+      "start": 141.6,
+      "end": 154.53,
+      "narration": "新的榜单，长这样。第一，莱巴金娜。第二，十九岁的安德列耶娃。她们两个，一个第三，一个第九。"
+    },
+    {
+      "source": "approved_master",
+      "start": 154.53,
+      "end": 166.03,
+      "narration": "所以，问题留给你们。这是时代结束，还是她们第一次，要从追赶者的位置，往回打？"
+    }
+  ]
+}

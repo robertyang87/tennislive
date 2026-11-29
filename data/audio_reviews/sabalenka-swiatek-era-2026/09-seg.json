@@ -1,0 +1,13 @@
+{
+  "schema": "tennislive.foreground-audio-packet.v1",
+  "reviewer": "Muse 制作代理（实际母带双路 ASR 交叉核对：faster-whisper small/small.en 分窗转写＋medium 模型对原声窗与全部疑似检出逐点复核；英文原声窗另与本地官方源音频（美网决赛、美网第四轮郑钦文场、澳网决赛）逐句互证）",
+  "method": "asr_cross_checked",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-sabalenka-swiatek-era-2026/sabalenka-swiatek-era-2026.mp4",
+  "source_sha256": "913cef754e0883578e59fe2a068fe9204513de609dcf5a911ba9aa5b844554f1",
+  "reviewed_at": "2026-11-29T18:55:38+08:00",
+  "status": "complete",
+  "reviewed_from": 141.6,
+  "reviewed_to": 154.53,
+  "foreground_english": [],
+  "no_foreground_english_reason": "本窗只有中文 TTS 旁白（云健 zh-CN-YunjianNeural）与画面现场声，全片无背景音乐；对实际母带的中英双路 ASR 交叉核对在本窗未检出任何前景英文，前景英文只存在于两处实拍原声窗（83.44–105.50 与 129.12–141.60）。"
+}

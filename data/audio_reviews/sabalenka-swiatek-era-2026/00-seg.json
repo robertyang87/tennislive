@@ -1,0 +1,13 @@
+{
+  "schema": "tennislive.foreground-audio-packet.v1",
+  "reviewer": "Muse 制作代理（实际母带双路 ASR 交叉核对：faster-whisper small/small.en 分窗转写＋medium 模型对原声窗与全部疑似检出逐点复核；英文原声窗另与本地官方源音频（美网决赛、美网第四轮郑钦文场、澳网决赛）逐句互证）",
+  "method": "asr_cross_checked",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-sabalenka-swiatek-era-2026/sabalenka-swiatek-era-2026.mp4",
+  "source_sha256": "913cef754e0883578e59fe2a068fe9204513de609dcf5a911ba9aa5b844554f1",
+  "reviewed_at": "2026-11-29T18:55:38+08:00",
+  "status": "complete",
+  "reviewed_from": 0.0,
+  "reviewed_to": 8.0,
+  "foreground_english": [],
+  "no_foreground_english_reason": "本窗为美网决赛冠军点实拍原声（旁白入声前），只有现场欢呼与球场环境声；对实际母带以 faster-whisper medium 与 small.en 双路转写交叉核对，未检出任何可辨英文语句（small.en 在欢呼声上的一处通用短语检出经 medium 复核确认为幻听），无前景英文。源音频中该点之后的主裁宣告在母带混音中已被旁白覆盖、不在本窗内。"
+}
