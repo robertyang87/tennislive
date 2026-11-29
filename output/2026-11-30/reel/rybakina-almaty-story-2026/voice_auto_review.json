@@ -1,0 +1,771 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "ec2fbae1e9ae04d8dedfd38ac628f01b50aa65e0fd4558ea7875c4f66b6c29ed",
+    "render_inputs_sha256": "50528426168d40bef274f78ce862cd46783a42b7b35a0cdc508e51eaf3195486",
+    "spec_sha256": "bf373a2ad85ce349a0fa63caba4621726efa8158533397e0750d6e7aabc0d77d",
+    "film_sha256": "a09b60be64aadd4dacafa17928cac183f3143d4dc5b0d04498f2eb606474021e",
+    "inventory_sha256": "39bb031758440e4ebf4a53edd6395d33bebb9cdb15a97a4070daddbf31f13188"
+  },
+  "asr_model": "faster-whisper small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-11-29T21:34:19+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:09d0f355470b9249d94ba04bc3b0b4020c2180bb340c8e9c2ebb79c38e5562f6",
+      "audio_sha256": "05b5abfaa25a658443b07e24c047958f1778ead059b304c9243cb40558c191e0",
+      "pass": true,
+      "result_of": "bundle:09d0f355470b9249d94ba04bc3b0b4020c2180bb340c8e9c2ebb79c38e5562f6"
+    },
+    {
+      "id": "bundle:7d839e21b3b7f6ff4f541608039a852c0d7e4eadb144e787be16c2b65afa9835",
+      "audio_sha256": "216799601ea483fa10b3fb54ca60b69a3ee53e605d06a6533a010b02a382fea8",
+      "pass": true,
+      "result_of": "bundle:7d839e21b3b7f6ff4f541608039a852c0d7e4eadb144e787be16c2b65afa9835"
+    },
+    {
+      "id": "bundle:8b8bef8ac428275c4cab6b67f332618110fc944245c2af8685c6b70d97a31910",
+      "audio_sha256": "fe16fef3c5720d728349ea643b503ac9447c9872e0fd51642e9746c969c57aa1",
+      "pass": true,
+      "result_of": "bundle:8b8bef8ac428275c4cab6b67f332618110fc944245c2af8685c6b70d97a31910"
+    },
+    {
+      "id": "bundle:0946c38da7f1a8f90ba0c3064182cba30b959264c81d9558530566d386165f9a",
+      "audio_sha256": "f67a37f5f7f42d0f8b52ebdbac321d30317fc86dd23d1e453811d9b64caccb0c",
+      "pass": true,
+      "result_of": "bundle:0946c38da7f1a8f90ba0c3064182cba30b959264c81d9558530566d386165f9a"
+    },
+    {
+      "id": "bundle:fd3f2f174d2a4cee56a643336a300d61865705f0bf1dceed98630e998acfd8d3",
+      "audio_sha256": "dd51fa3189fd6a749d68b6ebc5017ee4fc9deb20f96a1237c5bdf7fe276d5487",
+      "pass": true,
+      "result_of": "bundle:fd3f2f174d2a4cee56a643336a300d61865705f0bf1dceed98630e998acfd8d3"
+    },
+    {
+      "id": "bundle:0100b73b96a92af94c0828ca05f94ab0affb1b1cbeab4cc9198699c18b634ee7",
+      "audio_sha256": "841a0de826002af6095c1a3c60fadd8301c5631a18f921aef3fc93614591665c",
+      "pass": true,
+      "result_of": "bundle:0100b73b96a92af94c0828ca05f94ab0affb1b1cbeab4cc9198699c18b634ee7"
+    },
+    {
+      "id": "bundle:927b59ca76b170b242cdf47eb7e1f10eb23f03d4848e9bda473b659971970bc8",
+      "audio_sha256": "98dcd29b1ceb154300f321413639bed1e577e99c7f286680f3ed059217d25f91",
+      "pass": true,
+      "result_of": "bundle:927b59ca76b170b242cdf47eb7e1f10eb23f03d4848e9bda473b659971970bc8"
+    },
+    {
+      "id": "bundle:6afb7f382ca5a0cffcb870e12595b75c89b2bc52f72efa052b0e7737176d8192",
+      "audio_sha256": "624bc51a7fb0559cc79f7c3e1cde7d4b74621a44ad7943a57f5103ffd973a57d",
+      "pass": true,
+      "result_of": "bundle:6afb7f382ca5a0cffcb870e12595b75c89b2bc52f72efa052b0e7737176d8192"
+    },
+    {
+      "id": "bundle:af2a4b486516930000baef8788ac7180b3833ffff17b19c876957f7125c56829",
+      "audio_sha256": "2e85534af5c93421d062db900967dc6b2e00168162cb2d1eb961db10e05062de",
+      "pass": true,
+      "result_of": "bundle:af2a4b486516930000baef8788ac7180b3833ffff17b19c876957f7125c56829"
+    },
+    {
+      "id": "bundle:fa853738d5e406ad3a4217e0271df60ec123569f2111a17b9440e97a62e9007b",
+      "audio_sha256": "7cbd16ba8be3426443d1acdb0886810fddad898f5cbc2109c94e9b32d0ea0c49",
+      "pass": true,
+      "result_of": "bundle:fa853738d5e406ad3a4217e0271df60ec123569f2111a17b9440e97a62e9007b"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:09d0f355470b9249d94ba04bc3b0b4020c2180bb340c8e9c2ebb79c38e5562f6",
+      "text": "世界第一回家的第一件事，不是休息，是给孩子们上课。她刚打完职业生涯最好的一个赛季，澳网、美网两座冠军，年终排名第一。可坐下来聊了三十五分钟，她说得最多的，是明年那件还没做到的事。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 79,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "世界第一回家的第一件事,不是休息,是给孩子们上课。她刚打完职业生涯最好的一个赛季,澳网,没往两座冠军年中排名第一。可坐下来聊了35分钟,她说的最多的,是明年那件还没做到的事。"
+      },
+      "polyphones": [
+        {
+          "index": 72,
+          "char": "得",
+          "word": "得",
+          "intended": "de5",
+          "wrong": [
+            "de2",
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "de2",
+              "verdict": "correct",
+              "score": 0.604,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "的"
+        },
+        {
+          "index": 82,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.47,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 79,
+        "speech_s": 17.54,
+        "cps": 4.5,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "世 ｜ 界 ｜ 第 ｜ 一 ｜ 回 ｜ 家 ｜ 的 ｜ 第 ｜ 一 ｜ 件 ｜ 事 ｜ 不 ｜ 是 ｜ 休 ｜ 息 ｜ 是 ｜ 给 ｜ 孩 ｜ 子 ｜ 们 ｜ 上 ｜ 课 ｜ 她 ｜ 刚 ｜ 打 ｜ 完 ｜ 职 ｜ 业 ｜ 生 ｜ 涯 ｜ 最 ｜ 好 ｜ 的 ｜ 一 ｜ 个 ｜ 赛 ｜ 季 ｜ 澳 ｜ 网 ｜ 美 ｜ 网 ｜ 两 ｜ 座 ｜ 冠 ｜ 军 ｜ 年 ｜ 终 ｜ 排 ｜ 名 ｜ 第 ｜ 一 ｜ 可 ｜ 坐 ｜ 下 ｜ 来 ｜ 聊 ｜ 了 ｜ 三 ｜ 十 ｜ 五 ｜ 分 ｜ 钟 ｜ 她 ｜ 说 ｜ 得 ｜ 最 ｜ 多 ｜ 的 ｜ 是 ｜ 明 ｜ 年 ｜ 那 ｜ 件 ｜ 还 ｜ 没 ｜ 做 ｜ 到 ｜ 的 ｜ 事"
+      }
+    },
+    {
+      "id": "bundle:7d839e21b3b7f6ff4f541608039a852c0d7e4eadb144e787be16c2b65afa9835",
+      "text": "她说，和几年前来的时候比，孩子们打得好多了，练球的孩子也多多了。她给孩子的建议只有一句，享受它，从网球里得到快乐。世界第一弯下腰陪小球员对打，这个画面，比奖杯更接近她回家的理由。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 79,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "她说,和几年前来的时候比,孩子们打得好多了,练球的孩子也多多了。她给孩子的建议只有一句,享受她从网球里得到快乐。世界第一湾夏邀赔小球员对打,这个画面比奖杯更接近她回家的理由。"
+      },
+      "polyphones": [
+        {
+          "index": 17,
+          "char": "得",
+          "word": "得",
+          "intended": "de5",
+          "wrong": [
+            "de2",
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "de2",
+              "verdict": "unreliable",
+              "score": 0.426,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "的"
+        },
+        {
+          "index": 52,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 79,
+        "speech_s": 17.32,
+        "cps": 4.56,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "她 ｜ 说 ｜ 和 ｜ 几 ｜ 年 ｜ 前 ｜ 来 ｜ 的 ｜ 时 ｜ 候 ｜ 比 ｜ 孩 ｜ 子 ｜ 们 ｜ 打 ｜ 得 ｜ 好 ｜ 多 ｜ 了 ｜ 练 ｜ 球 ｜ 的 ｜ 孩 ｜ 子 ｜ 也 ｜ 多 ｜ 多 ｜ 了 ｜ 她 ｜ 给 ｜ 孩 ｜ 子 ｜ 的 ｜ 建 ｜ 议 ｜ 只 ｜ 有 ｜ 一 ｜ 句 ｜ 享 ｜ 受 ｜ 它 ｜ 从 ｜ 网 ｜ 球 ｜ 里 ｜ 得 ｜ 到 ｜ 快 ｜ 乐 ｜ 世 ｜ 界 ｜ 第 ｜ 一 ｜ 弯 ｜ 下 ｜ 腰 ｜ 陪 ｜ 小 ｜ 球 ｜ 员 ｜ 对 ｜ 打 ｜ 这 ｜ 个 ｜ 画 ｜ 面 ｜ 比 ｜ 奖 ｜ 杯 ｜ 更 ｜ 接 ｜ 近 ｜ 她 ｜ 回 ｜ 家 ｜ 的 ｜ 理 ｜ 由"
+      }
+    },
+    {
+      "id": "bundle:8b8bef8ac428275c4cab6b67f332618110fc944245c2af8685c6b70d97a31910",
+      "text": "这个年终第一，不是赛季末捡来的。她和团队在赛季开始前就相信能登顶，澳网夺冠开局，中间有伤病也有状态波动，硬是撑到美国赛季，把机会重新抓回手里。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 64,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.016,
+        "longest_deletion": 0,
+        "transcript": "这个年中第一,不是赛季末捡来的。他和团队在赛季开始前就相信能登顶,澳网读冠开局,中间有伤病也有状态波动,硬是称道美国赛季把机会重新抓回手里。"
+      },
+      "polyphones": [
+        {
+          "index": 64,
+          "char": "重",
+          "word": "重新",
+          "intended": "chong2",
+          "wrong": [
+            "zhong4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "zhong4",
+              "verdict": "unreliable",
+              "score": 0.245,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "崇虫"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 64,
+        "speech_s": 14.06,
+        "cps": 4.55,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 个 ｜ 年 ｜ 终 ｜ 第 ｜ 一 ｜ 不 ｜ 是 ｜ 赛 ｜ 季 ｜ 末 ｜ 捡 ｜ 来 ｜ 的 ｜ 她 ｜ 和 ｜ 团 ｜ 队 ｜ 在 ｜ 赛 ｜ 季 ｜ 开 ｜ 始 ｜ 前 ｜ 就 ｜ 相 ｜ 信 ｜ 能 ｜ 登 ｜ 顶 ｜ 澳 ｜ 网 ｜ 夺 ｜ 冠 ｜ 开 ｜ 局 ｜ 中 ｜ 间 ｜ 有 ｜ 伤 ｜ 病 ｜ 也 ｜ 有 ｜ 状 ｜ 态 ｜ 波 ｜ 动 ｜ 硬 ｜ 是 ｜ 撑 ｜ 到 ｜ 美 ｜ 国 ｜ 赛 ｜ 季 ｜ 把 ｜ 机 ｜ 会 ｜ 重 ｜ 新 ｜ 抓 ｜ 回 ｜ 手 ｜ 里"
+      }
+    },
+    {
+      "id": "bundle:0946c38da7f1a8f90ba0c3064182cba30b959264c81d9558530566d386165f9a",
+      "text": "她说最难熬的时刻，不是输掉哪场球。美网开赛前她刚从伤病里恢复，两周比赛把身体和精神都掏空了。夺冠、登顶，喜悦过后是双重的低谷，亚洲赛季备战举步维艰，最后总决赛因病退赛收场。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 77,
+        "deleted": 0,
+        "inserted": 1,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "她说最难熬的时刻不是输掉哪一场球。没往开赛前,她刚从伤病里恢复两周比赛把身体和精神都掏空了。夺冠、登顶、喜悦过后是双重的低谷、亚洲赛季备战举步为奸,最后总决赛因并退赛收场。"
+      },
+      "polyphones": [
+        {
+          "index": 58,
+          "char": "重",
+          "word": "双重",
+          "intended": "chong2",
+          "wrong": [
+            "zhong4"
+          ],
+          "tier": "A",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "zhong4",
+              "verdict": "correct",
+              "score": 0.311,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "崇虫"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 77,
+        "speech_s": 17.48,
+        "cps": 4.41,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "她 ｜ 说 ｜ 最 ｜ 难 ｜ 熬 ｜ 的 ｜ 时 ｜ 刻 ｜ 不 ｜ 是 ｜ 输 ｜ 掉 ｜ 哪 ｜ 场 ｜ 球 ｜ 美 ｜ 网 ｜ 开 ｜ 赛 ｜ 前 ｜ 她 ｜ 刚 ｜ 从 ｜ 伤 ｜ 病 ｜ 里 ｜ 恢 ｜ 复 ｜ 两 ｜ 周 ｜ 比 ｜ 赛 ｜ 把 ｜ 身 ｜ 体 ｜ 和 ｜ 精 ｜ 神 ｜ 都 ｜ 掏 ｜ 空 ｜ 了 ｜ 夺 ｜ 冠 ｜ 登 ｜ 顶 ｜ 喜 ｜ 悦 ｜ 过 ｜ 后 ｜ 是 ｜ 双 ｜ 重 ｜ 的 ｜ 低 ｜ 谷 ｜ 亚 ｜ 洲 ｜ 赛 ｜ 季 ｜ 备 ｜ 战 ｜ 举 ｜ 步 ｜ 维 ｜ 艰 ｜ 最 ｜ 后 ｜ 总 ｜ 决 ｜ 赛 ｜ 因 ｜ 病 ｜ 退 ｜ 赛 ｜ 收 ｜ 场"
+      }
+    },
+    {
+      "id": "bundle:fd3f2f174d2a4cee56a643336a300d61865705f0bf1dceed98630e998acfd8d3",
+      "text": "温网、澳网、美网，她都有了。生涯全满贯，只差一座法网。偏偏法网是她最不顺的地方：八次参赛，从没进过四强，今年更是第二轮就出局。红土不吃她的发球和抢攻，这正是这件事难的地方。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 74,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.014,
+        "longest_deletion": 0,
+        "transcript": "温网、澳网、梅网他都有了,生涯全满冠,只差一座罚网。偏偏罚网是他最不顺的地方,巴斯参赛从没进过四墙,今年更是第二轮就出局。红土不吃他的发球和抢攻,这正是这件事难的地方。"
+      },
+      "polyphones": [
+        {
+          "index": 69,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.509,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 74,
+        "speech_s": 18.08,
+        "cps": 4.09,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "温 ｜ 网 ｜ 澳 ｜ 网 ｜ 美 ｜ 网 ｜ 她 ｜ 都 ｜ 有 ｜ 了 ｜ 生 ｜ 涯 ｜ 全 ｜ 满 ｜ 贯 ｜ 只 ｜ 差 ｜ 一 ｜ 座 ｜ 法 ｜ 网 ｜ 偏 ｜ 偏 ｜ 法 ｜ 网 ｜ 是 ｜ 她 ｜ 最 ｜ 不 ｜ 顺 ｜ 的 ｜ 地 ｜ 方 ｜ 八 ｜ 次 ｜ 参 ｜ 赛 ｜ 从 ｜ 没 ｜ 进 ｜ 过 ｜ 四 ｜ 强 ｜ 今 ｜ 年 ｜ 更 ｜ 是 ｜ 第 ｜ 二 ｜ 轮 ｜ 就 ｜ 出 ｜ 局 ｜ 红 ｜ 土 ｜ 不 ｜ 吃 ｜ 她 ｜ 的 ｜ 发 ｜ 球 ｜ 和 ｜ 抢 ｜ 攻 ｜ 这 ｜ 正 ｜ 是 ｜ 这 ｜ 件 ｜ 事 ｜ 难 ｜ 的 ｜ 地 ｜ 方"
+      }
+    },
+    {
+      "id": "bundle:0100b73b96a92af94c0828ca05f94ab0affb1b1cbeab4cc9198699c18b634ee7",
+      "text": "她点名的对手，排在最前面的还是萨巴伦卡。两个人每次交手都咬得很紧，胜负就在几分之间，团队会回看这些年的交手录像，找她那些不变的习惯。安德烈耶娃被她看作未来几年的另一个主角，最年轻，留在顶尖行列的时间也会最长。斯维托丽娜最近状态正好，也被她算了进来。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 113,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "她点名的对手排在最前面的还是萨巴伦卡。两个人每次交手都咬得很紧,胜负就在几分之间,团队会回看这些年的交手录像,找她那些不便的习惯。安德烈耶瓦被她看作未来几年的另一个主角,最年轻,留在顶尖行列的时间也会最长。斯维托丽娜最近状态正好,也被她算了进来。"
+      },
+      "polyphones": [
+        {
+          "index": 94,
+          "char": "行",
+          "word": "行列",
+          "intended": "hang2",
+          "wrong": [
+            "xing2"
+          ],
+          "tier": "A",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "xing2",
+              "verdict": "correct",
+              "score": 0.783,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "航绗颃"
+        },
+        {
+          "index": 13,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "unreliable",
+              "score": 0.1,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        },
+        {
+          "index": 29,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        },
+        {
+          "index": 102,
+          "char": "长",
+          "word": "长",
+          "intended": "chang2",
+          "wrong": [
+            "zhang3"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "zhang3",
+              "verdict": "correct",
+              "score": 0.496,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "偿尝常"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 113,
+        "speech_s": 24.84,
+        "cps": 4.55,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "她 ｜ 点 ｜ 名 ｜ 的 ｜ 对 ｜ 手 ｜ 排 ｜ 在 ｜ 最 ｜ 前 ｜ 面 ｜ 的 ｜ 还 ｜ 是 ｜ 萨 ｜ 巴 ｜ 伦 ｜ 卡 ｜ 两 ｜ 个 ｜ 人 ｜ 每 ｜ 次 ｜ 交 ｜ 手 ｜ 都 ｜ 咬 ｜ 得 ｜ 很 ｜ 紧 ｜ 胜 ｜ 负 ｜ 就 ｜ 在 ｜ 几 ｜ 分 ｜ 之 ｜ 间 ｜ 团 ｜ 队 ｜ 会 ｜ 回 ｜ 看 ｜ 这 ｜ 些 ｜ 年 ｜ 的 ｜ 交 ｜ 手 ｜ 录 ｜ 像 ｜ 找 ｜ 她 ｜ 那 ｜ 些 ｜ 不 ｜ 变 ｜ 的 ｜ 习 ｜ 惯 ｜ 安 ｜ 德 ｜ 烈 ｜ 耶 ｜ 娃 ｜ 被 ｜ 她 ｜ 看 ｜ 作 ｜ 未 ｜ 来 ｜ 几 ｜ 年 ｜ 的 ｜ 另 ｜ 一 ｜ 个 ｜ 主 ｜ 角 ｜ 最 ｜ 年 ｜ 轻 ｜ 留 ｜ 在 ｜ 顶 ｜ 尖 ｜ 行 ｜ 列 ｜ 的 ｜ 时 ｜ 间 ｜ 也 ｜ 会 ｜ 最 ｜ 长 ｜ 斯 ｜ 维 ｜ 托 ｜ 丽 ｜ 娜 ｜ 最 ｜ 近 ｜ 状 ｜ 态 ｜ 正 ｜ 好 ｜ 也 ｜ 被 ｜ 她 ｜ 算 ｜ 了 ｜ 进 ｜ 来"
+      }
+    },
+    {
+      "id": "bundle:927b59ca76b170b242cdf47eb7e1f10eb23f03d4848e9bda473b659971970bc8",
+      "text": "年终第一的归属，最后落在她和同胞普汀塞娃的那场球上。赢下那一场，排名锁死。哈萨克斯坦的第一位年终世界第一，就这样在一个再普通不过的比赛日里定了下来。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 68,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "年中第一的归属,最后落在他和同胞普汀塞娃的那场球上。赢下那一场,排名所死。哈萨克斯坦的第一位年中世界第一,就这样,再一个在普通不过的比赛日里定了下来。"
+      },
+      "polyphones": [
+        {
+          "index": 10,
+          "char": "落",
+          "word": "落",
+          "intended": "luo4",
+          "wrong": [
+            "la4",
+            "lao4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "la4",
+              "verdict": "correct",
+              "score": 0.52,
+              "confidence": "medium",
+              "near": null
+            },
+            {
+              "wrong": "lao4",
+              "verdict": "correct",
+              "score": 0.647,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "洛骆摞"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 68,
+        "speech_s": 14.28,
+        "cps": 4.76,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "年 ｜ 终 ｜ 第 ｜ 一 ｜ 的 ｜ 归 ｜ 属 ｜ 最 ｜ 后 ｜ 落 ｜ 在 ｜ 她 ｜ 和 ｜ 同 ｜ 胞 ｜ 普 ｜ 汀 ｜ 塞 ｜ 娃 ｜ 的 ｜ 那 ｜ 场 ｜ 球 ｜ 上 ｜ 赢 ｜ 下 ｜ 那 ｜ 一 ｜ 场 ｜ 排 ｜ 名 ｜ 锁 ｜ 死 ｜ 哈 ｜ 萨 ｜ 克 ｜ 斯 ｜ 坦 ｜ 的 ｜ 第 ｜ 一 ｜ 位 ｜ 年 ｜ 终 ｜ 世 ｜ 界 ｜ 第 ｜ 一 ｜ 就 ｜ 这 ｜ 样 ｜ 在 ｜ 一 ｜ 个 ｜ 再 ｜ 普 ｜ 通 ｜ 不 ｜ 过 ｜ 的 ｜ 比 ｜ 赛 ｜ 日 ｜ 里 ｜ 定 ｜ 了 ｜ 下 ｜ 来"
+      }
+    },
+    {
+      "id": "bundle:6afb7f382ca5a0cffcb870e12595b75c89b2bc52f72efa052b0e7737176d8192",
+      "text": "被问到给年轻球员的父母什么建议，她搬出了父母当年教她的道理。保持对网球的热爱，不要因为一次失败就丢了兴趣，低谷是这条路上躲不掉的一段。这话她先说给父母听，再说给场上的孩子听。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 80,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "被问到给年轻球员的父母什么建议,他搬出了父母当年教他的道理。保持对网球的热爱,不要因为一次失败,就丢了兴趣,低谷是这条路上躲不掉的一段。这话他先说给父母听,再说给场上的孩子听。"
+      },
+      "polyphones": [
+        {
+          "index": 50,
+          "char": "兴",
+          "word": "兴趣",
+          "intended": "xing4",
+          "wrong": [
+            "xing1"
+          ],
+          "tier": "A",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "xing1",
+              "verdict": "correct",
+              "score": 0.382,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "性杏悻"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 80,
+        "speech_s": 16.52,
+        "cps": 4.84,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "被 ｜ 问 ｜ 到 ｜ 给 ｜ 年 ｜ 轻 ｜ 球 ｜ 员 ｜ 的 ｜ 父 ｜ 母 ｜ 什 ｜ 么 ｜ 建 ｜ 议 ｜ 她 ｜ 搬 ｜ 出 ｜ 了 ｜ 父 ｜ 母 ｜ 当 ｜ 年 ｜ 教 ｜ 她 ｜ 的 ｜ 道 ｜ 理 ｜ 保 ｜ 持 ｜ 对 ｜ 网 ｜ 球 ｜ 的 ｜ 热 ｜ 爱 ｜ 不 ｜ 要 ｜ 因 ｜ 为 ｜ 一 ｜ 次 ｜ 失 ｜ 败 ｜ 就 ｜ 丢 ｜ 了 ｜ 兴 ｜ 趣 ｜ 低 ｜ 谷 ｜ 是 ｜ 这 ｜ 条 ｜ 路 ｜ 上 ｜ 躲 ｜ 不 ｜ 掉 ｜ 的 ｜ 一 ｜ 段 ｜ 这 ｜ 话 ｜ 她 ｜ 先 ｜ 说 ｜ 给 ｜ 父 ｜ 母 ｜ 听 ｜ 再 ｜ 说 ｜ 给 ｜ 场 ｜ 上 ｜ 的 ｜ 孩 ｜ 子 ｜ 听"
+      }
+    },
+    {
+      "id": "bundle:af2a4b486516930000baef8788ac7180b3833ffff17b19c876957f7125c56829",
+      "text": "洛杉矶奥运会，她已经在考虑了。国家队团体赛打不打，还要看赛程和身体。教练说得很直白，明年她可能打得更少，健康排在所有目标前面。对一个刚被身体掏空过的世界第一来说，这不是保守，是教训。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 81,
+        "deleted": 1,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 1,
+        "transcript": "洛杉矶奥运会,他已经在考虑了。国家队团体赛打不打,还要看赛程和身体。教练说得很直白,明年他可能打得更少,健康排在所有目标前面。对一个刚被身体掏空过的世界低来说,这不是保守,是教训。"
+      },
+      "polyphones": [
+        {
+          "index": 25,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "uncertain",
+              "score": -0.036,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        },
+        {
+          "index": 37,
+          "char": "得",
+          "word": "得",
+          "intended": "de5",
+          "wrong": [
+            "de2",
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "de2",
+              "verdict": "unreliable",
+              "score": 0.01,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "的"
+        },
+        {
+          "index": 48,
+          "char": "得",
+          "word": "得",
+          "intended": "de5",
+          "wrong": [
+            "de2",
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "de2",
+              "verdict": "unreliable",
+              "score": 0.45,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "的"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 81,
+        "speech_s": 18.28,
+        "cps": 4.43,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "洛 ｜ 杉 ｜ 矶 ｜ 奥 ｜ 运 ｜ 会 ｜ 她 ｜ 已 ｜ 经 ｜ 在 ｜ 考 ｜ 虑 ｜ 了 ｜ 国 ｜ 家 ｜ 队 ｜ 团 ｜ 体 ｜ 赛 ｜ 打 ｜ 不 ｜ 打 ｜ 还 ｜ 要 ｜ 看 ｜ 赛 ｜ 程 ｜ 和 ｜ 身 ｜ 体 ｜ 教 ｜ 练 ｜ 说 ｜ 得 ｜ 很 ｜ 直 ｜ 白 ｜ 明 ｜ 年 ｜ 她 ｜ 可 ｜ 能 ｜ 打 ｜ 得 ｜ 更 ｜ 少 ｜ 健 ｜ 康 ｜ 排 ｜ 在 ｜ 所 ｜ 有 ｜ 目 ｜ 标 ｜ 前 ｜ 面 ｜ 对 ｜ 一 ｜ 个 ｜ 刚 ｜ 被 ｜ 身 ｜ 体 ｜ 掏 ｜ 空 ｜ 过 ｜ 的 ｜ 世 ｜ 界 ｜ 第 ｜ 一 ｜ 来 ｜ 说 ｜ 这 ｜ 不 ｜ 是 ｜ 保 ｜ 守 ｜ 是 ｜ 教 ｜ 训"
+      }
+    },
+    {
+      "id": "bundle:fa853738d5e406ad3a4217e0271df60ec123569f2111a17b9440e97a62e9007b",
+      "text": "这一年，她在两场大满贯决赛里都赢了萨巴伦卡，把能拿的都拿了。只剩巴黎。只剩那片最不适合她的红土。世界第一她已经做到了，全满贯还差最后一步。明年五月，答案揭晓。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 70,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这一年,他在两场大满冠决赛里,都赢了萨巴伦卡,把能拿的都拿了。只剩巴黎,只剩那片最不适合他的红图。世界第一他已经做到了,全满冠还差最后一步。明年5月,答案揭晓。"
+      },
+      "polyphones": [
+        {
+          "index": 62,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.409,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 70,
+        "speech_s": 16.92,
+        "cps": 4.14,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 一 ｜ 年 ｜ 她 ｜ 在 ｜ 两 ｜ 场 ｜ 大 ｜ 满 ｜ 贯 ｜ 决 ｜ 赛 ｜ 里 ｜ 都 ｜ 赢 ｜ 了 ｜ 萨 ｜ 巴 ｜ 伦 ｜ 卡 ｜ 把 ｜ 能 ｜ 拿 ｜ 的 ｜ 都 ｜ 拿 ｜ 了 ｜ 只 ｜ 剩 ｜ 巴 ｜ 黎 ｜ 只 ｜ 剩 ｜ 那 ｜ 片 ｜ 最 ｜ 不 ｜ 适 ｜ 合 ｜ 她 ｜ 的 ｜ 红 ｜ 土 ｜ 世 ｜ 界 ｜ 第 ｜ 一 ｜ 她 ｜ 已 ｜ 经 ｜ 做 ｜ 到 ｜ 了 ｜ 全 ｜ 满 ｜ 贯 ｜ 还 ｜ 差 ｜ 最 ｜ 后 ｜ 一 ｜ 步 ｜ 明 ｜ 年 ｜ 五 ｜ 月 ｜ 答 ｜ 案 ｜ 揭 ｜ 晓"
+      }
+    }
+  ]
+}
