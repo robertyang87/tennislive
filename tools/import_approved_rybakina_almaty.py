@@ -26,8 +26,8 @@ import requests
 
 SLUG = 'rybakina-almaty-story-2026'
 REPOSITORY = 'robertyang87/tennislive'
-EXPECTED_BYTES = 86309074
-EXPECTED_SHA = '2c767581c41393424862450afc150ba691dd754da797cef45761cbc90fd889bd'
+EXPECTED_BYTES = 89297896
+EXPECTED_SHA = 'a09b60be64aadd4dacafa17928cac183f3143d4dc5b0d04498f2eb606474021e'
 
 def run(*args):
     subprocess.run(args, check=True)
