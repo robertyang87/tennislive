@@ -1,0 +1,945 @@
+{
+  "version": 1,
+  "comment": "One row per approved-master episode. Consumed by tools/import_approved.py and .github/workflows/import-approved.yml. Pins are the fail-closed identities formerly hard-coded as EXPECTED_* constants in per-episode tools.",
+  "episodes": [
+    {
+      "slug": "china-open-story",
+      "profile": "simple",
+      "column": "reel",
+      "qc": "native-rerun",
+      "old_tool": "tools/import_approved_china.py",
+      "identity": {
+        "bytes": 73833049,
+        "sha256": "6dd4dee29e75fe2573a4051e14bab5ef6984377ea61bfb2cb0bc9627fe3c5a1f"
+      },
+      "required_files": [
+        "spec.json",
+        "render.json",
+        "subtitles.ass",
+        "poster.jpg",
+        "copy.txt"
+      ],
+      "copy_files": [
+        "render.json",
+        "subtitles.ass",
+        "poster.jpg"
+      ],
+      "optional_files": [
+        "import-provenance.json",
+        "research.md",
+        "storyboard.md",
+        "manual-qc.json",
+        "subtitle_provenance.json",
+        "silence_repair.json",
+        "repair_review.json",
+        "qc_landed.txt",
+        "qc_before_repair.txt",
+        "silence_detection.txt",
+        "qc_contact.jpg"
+      ],
+      "release": {
+        "title": "网球有故事 · 中网为何有两个级别",
+        "notes": "已审定竖版成片；按原生质检与微信发布门禁导入。",
+        "create": true,
+        "verify": "streaming-get",
+        "write_verification": false
+      },
+      "publish": {
+        "gate": {
+          "tool": "auto_push_gate",
+          "mode": "changed"
+        },
+        "dispatch": "match-reel"
+      },
+      "dir": "china-open-story",
+      "request": "data/approved_reel_imports/china-open-story/request.json"
+    },
+    {
+      "slug": "laver-cup-history-2026",
+      "profile": "simple",
+      "column": "reel",
+      "qc": "native-rerun",
+      "old_tool": "tools/import_approved_laver.py",
+      "identity": {
+        "bytes": 218276856,
+        "sha256": "84dbd0edc75a11a3940911405245b57f81cb54ecdbf6ff0566f0839af33d6bcd"
+      },
+      "required_files": [
+        "spec.json",
+        "render.json",
+        "subtitles.ass",
+        "poster.jpg",
+        "copy.txt"
+      ],
+      "copy_files": [
+        "render.json",
+        "subtitles.ass",
+        "poster.jpg"
+      ],
+      "optional_files": [
+        "import-provenance.json",
+        "research.md",
+        "storyboard.md",
+        "manual-qc.json",
+        "subtitle_provenance.json",
+        "silence_repair.json",
+        "repair_review.json",
+        "qc_landed.txt",
+        "qc_before_repair.txt",
+        "silence_detection.txt",
+        "qc_contact.jpg"
+      ],
+      "release": {
+        "title": "网球有故事 · 拉沃尔杯宿敌同队",
+        "notes": "已审定竖版成片；按原生质检与微信发布门禁导入。",
+        "create": true,
+        "verify": "streaming-get",
+        "write_verification": false
+      },
+      "publish": {
+        "gate": {
+          "tool": "auto_push_gate",
+          "mode": "changed"
+        },
+        "dispatch": "match-reel"
+      },
+      "dir": "laver-cup-history-2026",
+      "request": "data/approved_reel_imports/laver-cup-history-2026/request.json"
+    },
+    {
+      "slug": "nadal-academy-10th-2026",
+      "profile": "evidence",
+      "column": "reel",
+      "qc": "preserve-original",
+      "old_tool": "tools/import_approved_rna10.py",
+      "identity": {
+        "bytes": 168316502,
+        "sha256": "3ee4e3323c804da75bce49e11616742a53ac1b490273220575e387f7f9d3e2a3"
+      },
+      "required_files": [
+        "spec.json",
+        "render.json",
+        "qc_attestation.json",
+        "render_inputs.json",
+        "audio_review_binding.json",
+        "subtitles.ass",
+        "topbar.ass",
+        "poster.jpg",
+        "stat_card.jpg",
+        "team-results.json",
+        "copy.txt"
+      ],
+      "copy_files": [
+        "render.json",
+        "qc_attestation.json",
+        "render_inputs.json",
+        "audio_review_binding.json",
+        "subtitles.ass",
+        "topbar.ass",
+        "poster.jpg",
+        "stat_card.jpg",
+        "team-results.json"
+      ],
+      "release": {
+        "title": "赛场之上 · 纳达尔学院十周年",
+        "notes": "已审定竖版成片；按原生质检与微信发布门禁导入。",
+        "create": true,
+        "verify": "streaming-get",
+        "write_verification": true
+      },
+      "publish": {
+        "gate": {
+          "tool": "auto_push_gate",
+          "mode": "forced"
+        },
+        "dispatch": "gate-internal?"
+      },
+      "dir": "nadal-academy-10th-2026",
+      "request": "data/approved_reel_imports/nadal-academy-10th-2026/request.json"
+    },
+    {
+      "slug": "nadal-academy-10th-2026-championship-speech",
+      "profile": "interview-evidence",
+      "column": "interview",
+      "qc": "preserve-original",
+      "old_tool": "tools/import_approved_speech.py",
+      "identity": {
+        "bytes": 69347277,
+        "sha256": "4d182944319b68b4bd79f5bdb7195b0c966e7c71c8768a771f40d03517dc933f"
+      },
+      "pins": {
+        "evidence_manifest": "73c7929b486a2507836dec2dc9506f5121ab634df69316af3b8a7a33a58002e1"
+      },
+      "release": {
+        "title": "赛后开麦 · 纳达尔学院十周年冠军致辞",
+        "notes": "用户授权；已验收竖版母版及原生QC原字节导入。",
+        "create": true,
+        "verify": "streaming-get",
+        "write_verification": false
+      },
+      "publish": {
+        "gate": {
+          "tool": "auto_push_interview_gate",
+          "mode": "forced-slug"
+        },
+        "dispatch": "none-manual"
+      },
+      "dir": "nadal-academy-10th-2026-championship-speech",
+      "request": "data/approved_interview_imports/nadal-academy-10th-2026-championship-speech/request.json"
+    },
+    {
+      "slug": "zheng-andreeva-beijing-2026-final",
+      "profile": "pinned",
+      "column": "reel",
+      "qc": "preserve-original",
+      "old_tool": "tools/import_approved_zheng_andreeva_beijing.py",
+      "assets": [
+        {
+          "name": "zheng-andreeva-beijing-2026-final.mp4",
+          "bytes": 89428917,
+          "sha256": "a077bf723fb8cde97c48ecea3a7e600ec46bcd05dc1321e4511445ad264bc4ad"
+        },
+        {
+          "name": "zheng-andreeva-beijing-2026-final-review.mp4",
+          "bytes": 27764184,
+          "sha256": "ce4428af7a3e2d8cbcdcc83fcf7568507e30da9517cb0b99f668df5de6b05b3b"
+        }
+      ],
+      "identity": {
+        "bytes": 89428917,
+        "sha256": "a077bf723fb8cde97c48ecea3a7e600ec46bcd05dc1321e4511445ad264bc4ad"
+      },
+      "pins": {
+        "spec": "7e5cefa57c88aaee949a6958690a9d4fd227b07e6e3e1d406d206c4bcebe70b1",
+        "qc": "01174e2911434c6ea01743d945d39ab80d88802646c54a40978be2a9933e1121",
+        "manifest": "760d2012708e9c21742cc639f29e0b1ce0d0f70e83f0866bc5f912c6e0b5ea78",
+        "render": "b806ea43b5d8fffdbbc8c50a1defa29eec8f0cdd35bd788af2cb603e0e4839c0",
+        "audio": "76607c7f7ca7a20941f5935776be924e008d5b2c84ed5c2d83d7ee5def99188e"
+      },
+      "date": "2026-10-11",
+      "authorization": {
+        "path": "data/evidence/zheng-andreeva-beijing-2026-final/full-frame-v2/owner-publication-instruction.json",
+        "unresolved": 43,
+        "pronunciation_status": "no_confident_misreads_detected_with_calibration_limits"
+      },
+      "revision": "full-frame-v2",
+      "validators": [
+        "previous-publication",
+        "full-frame-spec"
+      ],
+      "previous_publication": {
+        "path": "data/evidence/zheng-andreeva-beijing-2026-final/full-frame-v2/previous-publication.json",
+        "sha256": "e573f7ef7c23c5433578cf40e96e2edcce1c35a5ff4b48fe507014f2ef73b087",
+        "film": "2431d8edc4b527e6bde115f9308e7ee193f189b775d9ee30260340842368dc13",
+        "receipt": "3a9d637d82d7429bb0f911fdb8617672",
+        "user_request": "要都用铺满画布的竖屏画面，重新做"
+      },
+      "spec_checks": {
+        "source_plan": [
+          [
+            0,
+            "main",
+            270,
+            276.1
+          ],
+          [
+            2,
+            "main",
+            0,
+            10
+          ],
+          [
+            3,
+            "main",
+            10,
+            26.6
+          ],
+          [
+            4,
+            "main",
+            132.4,
+            144.7
+          ],
+          [
+            5,
+            "main",
+            144.7,
+            149.2
+          ],
+          [
+            6,
+            "main",
+            149.2,
+            156.2
+          ],
+          [
+            7,
+            "main",
+            156.2,
+            172.12
+          ],
+          [
+            8,
+            "main",
+            172.12,
+            173.36
+          ],
+          [
+            9,
+            "main",
+            173.36,
+            185.28
+          ],
+          [
+            10,
+            "main",
+            185.28,
+            189.8
+          ],
+          [
+            11,
+            "main",
+            189.8,
+            193.0
+          ],
+          [
+            12,
+            "main",
+            193.0,
+            201.3
+          ],
+          [
+            13,
+            "main",
+            201.3,
+            207.8
+          ],
+          [
+            14,
+            "main",
+            207.8,
+            228.2
+          ],
+          [
+            15,
+            "main",
+            228.2,
+            233.08
+          ],
+          [
+            16,
+            "main",
+            248.12,
+            263.44
+          ],
+          [
+            18,
+            "main",
+            263.44,
+            276.1
+          ],
+          [
+            19,
+            "main",
+            276.1,
+            292.64
+          ],
+          [
+            20,
+            "main",
+            292.64,
+            299.4
+          ]
+        ],
+        "cards": [
+          [
+            1,
+            5.5
+          ],
+          [
+            17,
+            12.0
+          ]
+        ],
+        "sources": {
+          "main": "https://www.youtube.com/watch?v=Vq_UC0n5DKQ"
+        }
+      },
+      "release": {
+        "title": "赛场之上 · 郑钦文 vs 安德烈耶娃",
+        "notes": "本场原生成片与审片版。原生质检及实际语音证据逐字节保留。",
+        "create": true,
+        "verify": "streaming-get",
+        "write_verification": false
+      },
+      "publish": {
+        "gate": {
+          "tool": "auto_push_gate",
+          "mode": "forced"
+        },
+        "dispatch": "gate-internal?"
+      },
+      "dir": "zheng-andreeva-beijing-2026-final",
+      "request": "data/approved_reel_imports/zheng-andreeva-beijing-2026-final/request.json"
+    },
+    {
+      "slug": "zheng-mertens-beijing-2026-sf",
+      "profile": "pinned",
+      "column": "reel",
+      "qc": "preserve-original",
+      "old_tool": "tools/import_approved_zheng_mertens_beijing.py",
+      "assets": [
+        {
+          "name": "zheng-mertens-beijing-2026-sf.mp4",
+          "bytes": 94109333,
+          "sha256": "8616ad0c3f8bf968067934924b4f3b2f28c973b76e71e401b749368c99a2bf29"
+        },
+        {
+          "name": "zheng-mertens-beijing-2026-sf-review.mp4",
+          "bytes": 26936487,
+          "sha256": "c51385ef2e98615d8f22d0d043b22c066aabfaa80a3a90a50b2f616987a88d9c"
+        }
+      ],
+      "identity": {
+        "bytes": 94109333,
+        "sha256": "8616ad0c3f8bf968067934924b4f3b2f28c973b76e71e401b749368c99a2bf29"
+      },
+      "pins": {
+        "spec": "8a1b964a3b8a05420d33c53d37646fa5e4b0efa7eafe83ac15307e358a355786",
+        "qc": "9902e9338f0d4d1966d1f963a25b40479a62b7652449357afadea2f22f5aee36",
+        "manifest": "b9511d3d96ebdabacb43ab240c62f60b932b4f3e8ba289d6579653d99b21b113",
+        "render": "6d86c083db7e0affddd56db5461a5e3c756df83de98c466751f883efb3e464d7",
+        "audio": "648c68aced2ee826e625a45104e0fb80590480b95e7f2b7b927bc6ef2e6d5cf6"
+      },
+      "date": "2026-10-11",
+      "authorization": {
+        "path": "data/evidence/zheng-mertens-beijing-2026-sf/owner-publication-instruction.json",
+        "unresolved": 31,
+        "pronunciation_status": "incomplete_uncertainty_preserved"
+      },
+      "release": {
+        "title": "赛场之上 · 郑钦文 vs 梅尔滕斯",
+        "notes": "本场原生成片与审片版。原生质检及实际语音证据逐字节保留。",
+        "create": true,
+        "verify": "streaming-get",
+        "write_verification": false
+      },
+      "publish": {
+        "gate": {
+          "tool": "auto_push_gate",
+          "mode": "forced"
+        },
+        "dispatch": "gate-internal?"
+      },
+      "dir": "zheng-mertens-beijing-2026-sf",
+      "request": "data/approved_reel_imports/zheng-mertens-beijing-2026-sf/request.json"
+    },
+    {
+      "slug": "zhou-musetti",
+      "profile": "pinned",
+      "column": "reel",
+      "qc": "preserve-original",
+      "old_tool": "tools/import_approved_zhou_musetti.py",
+      "assets": [
+        {
+          "name": "zhou-musetti.mp4",
+          "bytes": 64463858,
+          "sha256": "83a62d6a3573ab8e568a38b855ff687d8261eee0215c361cbd42c6092186cb52"
+        },
+        {
+          "name": "zhou-musetti-review.mp4",
+          "bytes": 27156871,
+          "sha256": "3e6c0d0196deeeefe7042e59679aed8dff2214aaf7bbc7aedcaaf013aeda651f"
+        },
+        {
+          "name": "zhou-musetti-pronunciation.mp3",
+          "bytes": 162044,
+          "sha256": "37e31884e60282174c6d9174648aea729c3a0b574362ee99383f0694fa30ad03"
+        }
+      ],
+      "identity": {
+        "bytes": 64463858,
+        "sha256": "83a62d6a3573ab8e568a38b855ff687d8261eee0215c361cbd42c6092186cb52"
+      },
+      "pins": {
+        "spec": "f3226b67ff78ead32bca91fe9fcd42418bc1012ccb79d749e8d66e1c6b838e6f",
+        "qc": "698904cc87362078f7148cefceabb43b0b18c84614ee57e7b481fca05e1eb605",
+        "manifest": "bc390a605fe57bc65ad1e3868f68ade80478becb808d5f4e472c5a25335361f7",
+        "render": "160881153396918bce1734ea031a7c8adf2e35b9ce5b66b9cf49bddb59fa9cff",
+        "audio": "df4a264725247c81b3f16a32a1833a63a461ba9b396626f2ac87692a02eee9db"
+      },
+      "date": "2026-10-10",
+      "authorization": {
+        "path": "data/evidence/zhou-musetti/owner-publication-instruction.json",
+        "unresolved": 7,
+        "pronunciation_status": "incomplete_uncertain_not_release_pass"
+      },
+      "release": {
+        "title": "赛场之上 · 周意 vs 穆塞蒂",
+        "notes": "原生成片与审片、读音片段。保留原生质检；七处读音待确认，按用户明确指令发布。",
+        "create": true,
+        "verify": "streaming-get",
+        "write_verification": false
+      },
+      "publish": {
+        "gate": {
+          "tool": "auto_push_gate",
+          "mode": "forced"
+        },
+        "dispatch": "gate-internal?"
+      },
+      "dir": "zhou-musetti",
+      "request": "data/approved_reel_imports/zhou-musetti/request.json"
+    },
+    {
+      "slug": "djokovic-china-open-unbeaten-34",
+      "profile": "release-only",
+      "column": "reel",
+      "qc": "none",
+      "old_tool": "tools/import_djokovic34_release.py",
+      "identity": {
+        "bytes": 363736064,
+        "sha256": "84eab146ff3724cf9c1ddfbd45220169a12787b0bcf3be80a3858f066b71f7e6"
+      },
+      "probe": {
+        "width": 1080,
+        "height": 1440,
+        "fps": "25/1",
+        "duration": 469.12
+      },
+      "release": {
+        "create": false,
+        "verify": "streaming-get"
+      },
+      "dir": "djokovic-china-open-unbeaten-34",
+      "request": "data/approved_reel_imports/djokovic-china-open-unbeaten-34/request.json"
+    },
+    {
+      "slug": "nishikori-career-farewell",
+      "profile": "release-only",
+      "column": "reel",
+      "qc": "none",
+      "old_tool": "tools/import_nishikori_release.py",
+      "identity": {
+        "bytes": 168982327,
+        "sha256": "39349036a6976639a43fd6d0245b75662ab88cedd8b33827e46683a870e3eabf"
+      },
+      "probe": {
+        "width": 1080,
+        "height": 1440,
+        "fps": "25/1",
+        "duration": 323.48
+      },
+      "release": {
+        "create": false,
+        "verify": "streaming-get"
+      },
+      "dir": "nishikori-career-farewell",
+      "request": "data/approved_reel_imports/nishikori-career-farewell/request.json"
+    },
+    {
+      "slug": "tennis-money-story-2026",
+      "profile": "simple",
+      "column": "reel",
+      "qc": "native-rerun",
+      "old_tool": "tools/import_approved_money.py",
+      "identity": {
+        "bytes": 220212799,
+        "sha256": "a269948e3a1f1d21fb022e583aa835b249394b2a400e84d06166ec5b1afa708e"
+      },
+      "required_files": [
+        "spec.json",
+        "render.json",
+        "subtitles.ass",
+        "poster.jpg",
+        "copy.txt"
+      ],
+      "copy_files": [
+        "render.json",
+        "subtitles.ass",
+        "poster.jpg"
+      ],
+      "optional_files": [
+        "import-provenance.json",
+        "research.md",
+        "storyboard.md",
+        "manual-qc.json",
+        "subtitle_provenance.json",
+        "silence_repair.json",
+        "repair_review.json",
+        "qc_landed.txt",
+        "qc_before_repair.txt",
+        "silence_detection.txt",
+        "qc_contact.jpg"
+      ],
+      "release": {
+        "title": "网球有故事 · 职业网球真的赚钱么？",
+        "notes": "已审定竖版成片；按原生质检与微信发布门禁导入。",
+        "create": true,
+        "verify": "streaming-get",
+        "write_verification": false
+      },
+      "publish": {
+        "gate": {
+          "tool": "auto_push_gate",
+          "mode": "changed"
+        },
+        "dispatch": "match-reel"
+      },
+      "dir": "tennis-money-story-2026",
+      "request": "data/approved_reel_imports/tennis-money-story-2026/request.json"
+    },
+    {
+      "slug": "no1-vs-top10-story-2026",
+      "profile": "simple",
+      "column": "reel",
+      "qc": "native-rerun",
+      "old_tool": "tools/import_approved_no1.py",
+      "identity": {
+        "bytes": 113325806,
+        "sha256": "e61e9d03a2b4f7ec0f38d917d57100e93843f1eac1e130ba3b1dfad61f632ba4"
+      },
+      "required_files": [
+        "spec.json",
+        "render.json",
+        "subtitles.ass",
+        "poster.jpg",
+        "copy.txt"
+      ],
+      "copy_files": [
+        "render.json",
+        "subtitles.ass",
+        "poster.jpg"
+      ],
+      "optional_files": [
+        "import-provenance.json",
+        "research.md",
+        "storyboard.md",
+        "manual-qc.json",
+        "subtitle_provenance.json",
+        "silence_repair.json",
+        "repair_review.json",
+        "qc_landed.txt",
+        "qc_before_repair.txt",
+        "silence_detection.txt",
+        "qc_contact.jpg"
+      ],
+      "release": {
+        "title": "网球有故事 · 世界第一的及格线？",
+        "notes": "已审定竖版成片；按原生质检与微信发布门禁导入。",
+        "create": true,
+        "verify": "streaming-get",
+        "write_verification": false
+      },
+      "publish": {
+        "gate": {
+          "tool": "auto_push_gate",
+          "mode": "changed"
+        },
+        "dispatch": "match-reel"
+      },
+      "dir": "no1-vs-top10-story-2026",
+      "request": "data/approved_reel_imports/no1-vs-top10-story-2026/request.json"
+    },
+    {
+      "slug": "rybakina-almaty-story-2026",
+      "profile": "simple",
+      "column": "reel",
+      "qc": "native-rerun",
+      "old_tool": "tools/import_approved_rybakina_almaty.py",
+      "identity": {
+        "bytes": 89297896,
+        "sha256": "a09b60be64aadd4dacafa17928cac183f3143d4dc5b0d04498f2eb606474021e"
+      },
+      "required_files": [
+        "spec.json",
+        "render.json",
+        "subtitles.ass",
+        "poster.jpg",
+        "copy.txt"
+      ],
+      "copy_files": [
+        "render.json",
+        "subtitles.ass",
+        "poster.jpg"
+      ],
+      "optional_files": [
+        "import-provenance.json",
+        "research.md",
+        "storyboard.md",
+        "manual-qc.json",
+        "subtitle_provenance.json",
+        "silence_repair.json",
+        "repair_review.json",
+        "qc_landed.txt",
+        "qc_before_repair.txt",
+        "silence_detection.txt",
+        "qc_contact.jpg"
+      ],
+      "release": {
+        "title": "网球有故事 · 世界第一，只差巴黎？",
+        "notes": "已审定竖版成片；按原生质检与微信发布门禁导入。",
+        "create": true,
+        "verify": "streaming-get",
+        "write_verification": false
+      },
+      "publish": {
+        "gate": {
+          "tool": "auto_push_gate",
+          "mode": "changed"
+        },
+        "dispatch": "match-reel"
+      },
+      "dir": "rybakina-almaty-story-2026",
+      "request": "data/approved_reel_imports/rybakina-almaty-story-2026/request.json"
+    },
+    {
+      "slug": "sabalenka-swiatek-era-2026",
+      "profile": "simple",
+      "column": "reel",
+      "qc": "native-rerun",
+      "old_tool": "tools/import_approved_sabalenka.py",
+      "identity": {
+        "bytes": 87646461,
+        "sha256": "9ba053ef53fbe528a6fe57ec7cef4bdb3af608e2df19316f7fdbbbcdd308e947"
+      },
+      "required_files": [
+        "spec.json",
+        "render.json",
+        "subtitles.ass",
+        "poster.jpg",
+        "copy.txt"
+      ],
+      "copy_files": [
+        "render.json",
+        "subtitles.ass",
+        "poster.jpg"
+      ],
+      "optional_files": [
+        "import-provenance.json",
+        "research.md",
+        "storyboard.md",
+        "manual-qc.json",
+        "subtitle_provenance.json",
+        "silence_repair.json",
+        "repair_review.json",
+        "qc_landed.txt",
+        "qc_before_repair.txt",
+        "silence_detection.txt",
+        "qc_contact.jpg"
+      ],
+      "release": {
+        "title": "网球有故事 · 时代结束，还是第一次当追赶者？",
+        "notes": "已审定竖版成片；按原生质检与微信发布门禁导入。",
+        "create": true,
+        "verify": "streaming-get",
+        "write_verification": false
+      },
+      "publish": {
+        "gate": {
+          "tool": "auto_push_gate",
+          "mode": "changed"
+        },
+        "dispatch": "match-reel"
+      },
+      "dir": "sabalenka-swiatek-era-2026",
+      "request": "data/approved_reel_imports/sabalenka-swiatek-era-2026/request.json"
+    },
+    {
+      "slug": "bergs-alcaraz-shanghai-2026-r3",
+      "profile": "pinned",
+      "column": "reel",
+      "qc": "preserve-original",
+      "old_tool": "tools/import_approved_bergs_alcaraz_shanghai.py",
+      "assets": [
+        {
+          "name": "bergs-alcaraz-shanghai-2026-r3.mp4",
+          "bytes": 101759360,
+          "sha256": "9b5432c12c2906d0843cfa379fdf88d70795425aff402e862e06366fb31e212f"
+        },
+        {
+          "name": "bergs-alcaraz-shanghai-2026-r3-review.mp4",
+          "bytes": 28187911,
+          "sha256": "d98486e78fab3449a755e88fcf46ccbfba71717bf9f98fc7f35597cee04d0a83"
+        },
+        {
+          "name": "bergs-alcaraz-shanghai-2026-r3-voice-evidence.zip",
+          "bytes": 39225547,
+          "sha256": "418febcf9dbc98075006f554221cdb4008ed8e01d581f364dee6d775e8373f68"
+        }
+      ],
+      "identity": {
+        "bytes": 101759360,
+        "sha256": "9b5432c12c2906d0843cfa379fdf88d70795425aff402e862e06366fb31e212f"
+      },
+      "pins": {
+        "spec": "1c7b76f2fc5142de95907e41d197e888b644de012e1cb0d5a96e87c11158f08f",
+        "qc": "42de8c00a4aa407fc2aa3646c4fa9e7bc570ab53ea8219c2aaa719982751d196",
+        "manifest": "ddc2fe7d134aab0c261862a22cb86bafb2ac141e64faf72986d8d6d0e0012ca7",
+        "render": "2404bc3a08ef68762d9914b8b8af85e20a6fb1675df589438d52c4c13cd26399",
+        "audio": "c1540c714a7deb8905d985687d4134c2631db2633881fb330b8e6d7769e6ccee"
+      },
+      "date": "2026-10-12",
+      "authorization": {
+        "path": "data/evidence/bergs-alcaraz-shanghai-2026-r3/owner-publication-instruction.json",
+        "unresolved": 130,
+        "pronunciation_status": "no_confident_misread_detected_with_calibration_limits"
+      },
+      "release": {
+        "title": "赛场之上 · 阿尔卡拉斯上海出局",
+        "notes": "本场原生成片与审片版。原生质检及实际语音证据逐字节保留。",
+        "create": true,
+        "verify": "streaming-get",
+        "write_verification": false
+      },
+      "publish": {
+        "gate": {
+          "tool": "auto_push_gate",
+          "mode": "forced"
+        },
+        "dispatch": "gate-internal?"
+      },
+      "dir": "bergs-alcaraz-shanghai-2026-r3",
+      "request": "data/approved_reel_imports/bergs-alcaraz-shanghai-2026-r3/request.json"
+    },
+    {
+      "slug": "eala-shi",
+      "profile": "pinned",
+      "column": "reel",
+      "qc": "preserve-original",
+      "old_tool": "tools/import_approved_eala_shi.py",
+      "assets": [
+        {
+          "name": "eala-shi.mp4",
+          "bytes": 122233077,
+          "sha256": "dd60eef0078ca720037d4a9ce9543d157598d8d335503363d9f19e69c48b5b35"
+        },
+        {
+          "name": "eala-shi-review.mp4",
+          "bytes": 26777335,
+          "sha256": "551e3ced09f79c5aa1754d2bf6f2568d123417464adb8cfbb271fe6e6663e797"
+        },
+        {
+          "name": "eala-shi-voice-evidence.zip",
+          "bytes": 56866657,
+          "sha256": "b0e16409c3e7bf2cf1d8b27e64dd6136ae472be81b26e420f9df4343513b4c66"
+        }
+      ],
+      "identity": {
+        "bytes": 122233077,
+        "sha256": "dd60eef0078ca720037d4a9ce9543d157598d8d335503363d9f19e69c48b5b35"
+      },
+      "pins": {
+        "spec": "a23fd7cfa977415db1b227d06dbf2814e72dfbf05e326a06762e41e3baab4b09",
+        "qc": "ab6f90eeba9c2f7fe34c78599b7c775e6b584adc2b7a13a2f5765418e0595adf",
+        "manifest": "81f4c89b64aa38d51e99b2f678023809919695b54304410d35875d97c1bfff2d",
+        "render": "8ed4189887735e54dd97e8786ae8cbf49f4ac39ff3cb25850e7c2d7a846b3fc4",
+        "audio": "794425083ec4e3f5f7f7c295553d4a7122aa9e57840dc595f6d99da1bc76b18c"
+      },
+      "date": "2026-10-12",
+      "authorization": {
+        "path": "data/evidence/eala-shi/owner-publication-instruction.json",
+        "unresolved": 142,
+        "pronunciation_status": "no_confident_misread_detected_with_calibration_limits"
+      },
+      "release": {
+        "title": "赛场之上 · 伊埃拉武汉首轮出局",
+        "notes": "本场原生成片与审片版。原生质检及实际语音证据逐字节保留。",
+        "create": true,
+        "verify": "streaming-get",
+        "write_verification": false
+      },
+      "publish": {
+        "gate": {
+          "tool": "auto_push_gate",
+          "mode": "forced"
+        },
+        "dispatch": "gate-internal?"
+      },
+      "dir": "eala-shi",
+      "request": "data/approved_reel_imports/eala-shi/request.json"
+    },
+    {
+      "slug": "medvedev-rublev-hangzhou-2026-final",
+      "profile": "generic",
+      "column": "reel",
+      "qc": "native-rerun",
+      "old_tool": "tools/import_hangzhou_master.py",
+      "dir": "hangzhou-final-2026",
+      "request": "data/approved_reel_imports/hangzhou-final-2026/requests/reel.json",
+      "identity": {
+        "bytes": 62241504,
+        "sha256": "4f7a4bdf997403ef074f0eee9a3182cc2ff485eb044609989e36028cd8ee0517"
+      },
+      "release": {
+        "title": "赛场之上 · 梅德韦杰夫杭州夺冠",
+        "notes": "杭州决赛原生质检通过母版；MP4 不进入 Git tree。",
+        "create": true,
+        "verify": "metadata+range-get",
+        "write_verification": false,
+        "legacy_url_suffix": "?v={sha256[:16]}",
+        "legacy_delete_film_after_release": true
+      },
+      "publish": {
+        "gate": {
+          "tool": "auto_push_gate",
+          "mode": "changed"
+        },
+        "dispatch": "match-reel"
+      }
+    },
+    {
+      "slug": "medvedev-rublev-hangzhou-2026-final-oncourt",
+      "profile": "generic",
+      "column": "interview",
+      "qc": "native-rerun",
+      "old_tool": "tools/import_hangzhou_master.py",
+      "dir": "hangzhou-final-2026",
+      "request": "data/approved_reel_imports/hangzhou-final-2026/requests/interview.json",
+      "identity": {
+        "bytes": 35404347,
+        "sha256": "c26d6b03ca6c88e53f1795f9c16fa245cfa7d8831786a36de801756770acd20d"
+      },
+      "release": {
+        "title": "赛后开麦｜两盘拿下老朋友 梅德韦杰夫杭州夺冠",
+        "notes": "杭州决赛原生质检通过母版；MP4 不进入 Git tree。",
+        "create": true,
+        "verify": "metadata+range-get",
+        "write_verification": false,
+        "legacy_url_suffix": "?v={sha256[:16]}",
+        "legacy_delete_film_after_release": true
+      },
+      "publish": {
+        "gate": {
+          "tool": "auto_push_interview_gate",
+          "mode": "changed"
+        },
+        "dispatch": "auto-push-interview"
+      }
+    },
+    {
+      "slug": "vacherot-shanghai-one-year",
+      "profile": "release-only",
+      "column": "reel",
+      "qc": "none",
+      "old_tool": null,
+      "dir": "vacherot-shanghai-one-year",
+      "request": "data/approved_reel_imports/vacherot-shanghai-one-year/request.json",
+      "identity": {
+        "bytes": 56213759,
+        "sha256": "4f32db30d1e6896ac33e18d300e3289bccb022eda5f59e365f8b9137346b861f"
+      },
+      "probe": {
+        "width": 1080,
+        "height": 1440,
+        "fps": "25/1",
+        "duration": null
+      },
+      "probe_pending": true,
+      "release": {
+        "create": false,
+        "verify": "streaming-get"
+      }
+    }
+  ]
+}

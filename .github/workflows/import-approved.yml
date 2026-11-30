@@ -1,0 +1,341 @@
+# Parameterized approved-master import (replaces the import-approved-* /
+# import-*-release / import-hangzhou-masters / land-*-approved one-offs).
+#
+# One workflow, three modes, all episode facts in
+# data/approved_reel_imports/registry.json (one row per episode):
+#
+#   import   push to main touching data/approved_*_imports/**/request.json,
+#            or workflow_dispatch with a slug. Runs tools/import_approved.py
+#            assemble -> release -> commit -> native gate -> dispatch.
+#   release-only
+#            registry profile "release-only": single verify-release stage,
+#            commits only the proof file, never publishes.
+#   land     workflow_dispatch mode=land: the package is already in the tree
+#            (the old land-*-approved semantics); no importer runs, only
+#            native check -> commit -> gate -> dispatch.
+#
+# The discover job generalizes the precedent set by import-hangzhou-masters.yml
+# (discover + matrix) from one event directory to the whole registry.
+name: Import approved master (parameterized)
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/approved_reel_imports/*/request.json
+      - data/approved_reel_imports/*/requests/*.json
+      - data/approved_interview_imports/*/request.json
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Registry slug (import / release-only modes)'
+        required: false
+        type: string
+      mode:
+        description: 'import | land'
+        required: true
+        default: import
+        type: choice
+        options: [import, land]
+      land_outdir:
+        description: 'land mode: output/<date>/reel/<slug> already in tree'
+        required: false
+        type: string
+      land_slug:
+        description: 'land mode: episode slug'
+        required: false
+        type: string
+permissions:
+  contents: write
+  actions: write
+jobs:
+  discover:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.rows.outputs.matrix }}
+      count: ${{ steps.rows.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 2
+      - name: Resolve registry rows for this trigger
+        id: rows
+        env:
+          DISPATCH_SLUG: ${{ inputs.slug }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python - <<'PYDISCOVER'
+          import json, os, subprocess
+          from pathlib import Path
+          registry = json.loads(Path('data/approved_reel_imports/registry.json').read_text())
+          rows_by_request = {r['request']: r for r in registry['episodes']}
+          wanted = []
+          if os.environ['EVENT'] == 'workflow_dispatch':
+              slug = os.environ['DISPATCH_SLUG']
+              row = next((r for r in registry['episodes'] if r['slug'] == slug), None)
+              if row is None:
+                  raise SystemExit(f'No registry row for slug {slug}')
+              wanted = [row]
+          else:
+              changed = subprocess.check_output(
+                  ['git', 'diff', '--name-only', 'HEAD^', 'HEAD'], text=True).splitlines()
+              for path in changed:
+                  row = rows_by_request.get(path)
+                  if row is not None and row not in wanted:
+                      wanted.append(row)
+          include = []
+          for row in wanted:
+              column = row['column']
+              ledger = Path(f"data/{column}_publish_ledger/{row['slug']}.json")
+              if ledger.exists():
+                  print(f"Skip {row['slug']}: existing publication ledger; inspect, never re-import")
+                  continue
+              include.append({'slug': row['slug'], 'profile': row['profile'],
+                              'column': column, 'request': row['request']})
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('matrix=' + json.dumps({'include': include}) + '\n')
+              f.write('count=' + str(len(include)) + '\n')
+          PYDISCOVER
+
+  import:
+    needs: discover
+    if: needs.discover.outputs.count != '0' && (github.event_name == 'push' || inputs.mode == 'import')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    concurrency:
+      group: import-approved-${{ matrix.slug }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      REQUEST: ${{ matrix.request }}
+      SLUG: ${{ matrix.slug }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            data/approved_reel_imports
+            data/approved_interview_imports
+            data/evidence
+            data/reel_publish_ledger
+            data/interview_publish_ledger
+            specs
+            tools
+            src
+            assets
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Cache apt packages for native validation
+        id: apt_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: apt-pkgs-${{ runner.os }}-24.04-import-approved-${{ github.run_id }}
+          restore-keys: |
+            apt-pkgs-${{ runner.os }}-24.04-import-approved-
+            apt-pkgs-${{ runner.os }}-24.04-ci-v2-
+      - name: Install native validation dependencies
+        timeout-minutes: 15
+        run: |
+          pip install -q -e . numpy
+          source tools/ci_apt_install.sh
+          ensure_ffmpeg
+      - name: 回写 apt 缓存（这趟真下了新包才存）
+        if: env.APT_CACHE_DIRTY == '1' && steps.apt_cache.outputs.cache-primary-key != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: ${{ steps.apt_cache.outputs.cache-primary-key }}
+      - name: Restore verified transfer chunks
+        if: matrix.profile != 'release-only'
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/approved-${{ matrix.slug }}-chunks
+          key: approved-${{ matrix.slug }}-${{ hashFiles(matrix.request) }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            approved-${{ matrix.slug }}-${{ hashFiles(matrix.request) }}-
+      - name: Reconstruct exact master and run native QC
+        if: matrix.profile != 'release-only'
+        id: master
+        run: python tools/import_approved.py assemble --slug "$SLUG" --request "$REQUEST"
+      - name: Save verified chunks even after a failed import
+        if: always() && matrix.profile != 'release-only'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/approved-${{ matrix.slug }}-chunks
+          key: approved-${{ matrix.slug }}-${{ hashFiles(matrix.request) }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload movie to Release and generate native pages
+        if: matrix.profile != 'release-only'
+        run: python tools/import_approved.py release --slug "$SLUG" --request "$REQUEST"
+      - name: Verify pre-existing Release asset byte-for-byte (release-only profiles)
+        if: matrix.profile == 'release-only'
+        run: >-
+          python tools/import_approved.py verify-release --slug "$SLUG"
+          --request "$REQUEST"
+          --proof "${REQUEST%/request.json}/release-proof.json"
+      - name: Commit metadata, cover, copy and QC evidence
+        if: matrix.profile != 'release-only'
+        env:
+          OUTDIR: ${{ steps.master.outputs.outdir }}
+          SPEC: ${{ steps.master.outputs.spec }}
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          # Explicit file list: movie bytes must never become Git tree entries.
+          git add --sparse "$SPEC" "${SPEC%.json}.xhs.txt"
+          git add --sparse "$OUTDIR/render.json" "$OUTDIR/poster.jpg" "$OUTDIR/push.html"
+          for name in qc_attestation.json render_inputs.json subtitles.ass topbar.ass \
+                      stat_card.jpg team-results.json import-provenance.json \
+                      release-verification.json research.md storyboard.md manual-qc.json \
+                      subtitle_provenance.json silence_repair.json repair_review.json \
+                      qc_landed.txt qc_before_repair.txt silence_detection.txt qc_contact.jpg \
+                      cover_visual_attestation.json; do
+            if [ -f "$OUTDIR/$name" ]; then git add --sparse "$OUTDIR/$name"; fi
+          done
+          if [ -d "$OUTDIR/subtitle_sources" ]; then git add --sparse "$OUTDIR/subtitle_sources"; fi
+          if git diff --cached --name-only | grep -E '\.(mp4|mov|mkv)$'; then
+            echo '::error::Movie accidentally staged; refusing publication'
+            exit 1
+          fi
+          python tools/check_staged_file_sizes.py
+          if ! git diff --cached --quiet; then
+            git commit -m "import: approved $SLUG master and native QC evidence"
+          fi
+          source tools/git_push_retry.sh
+          push_with_rebase_retry main
+      - name: Commit only the Release proof (release-only profiles)
+        if: matrix.profile == 'release-only'
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add --sparse "${REQUEST%/request.json}/release-proof.json"
+          if git diff --cached --name-only | grep -E '\.(mp4|mov|mkv)$'; then
+            echo '::error::Movie bytes must never enter the Git tree'; exit 1
+          fi
+          python tools/check_staged_file_sizes.py
+          if ! git diff --cached --quiet; then
+            git commit -m "import: verify $SLUG on Release without publishing"
+            source tools/git_push_retry.sh
+            push_with_rebase_retry main
+          fi
+      - name: Run complete native publication gate
+        if: matrix.profile != 'release-only'
+        id: publish_gate
+        env:
+          OUTDIR: ${{ steps.master.outputs.outdir }}
+        run: |
+          python - <<'PYGATE'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          registry = json.loads(Path('data/approved_reel_imports/registry.json').read_text())
+          row = next(r for r in registry['episodes'] if r['slug'] == os.environ['SLUG'])
+          pub = row['publish']; gate = pub['gate']
+          cmd = [sys.executable, f"tools/{gate['tool']}.py"]
+          if gate['mode'] == 'changed':
+              cmd += ['--changed', f"{os.environ['OUTDIR']}/render.json"]
+          elif gate['mode'] == 'forced':
+              cmd += ['--forced', '--changed', f"{os.environ['OUTDIR']}/render.json"]
+          elif gate['mode'] == 'forced-slug':
+              cmd += ['--forced', '--slug', row['slug']]
+          subprocess.run(cmd, check=True)
+          PYGATE
+      - name: Dispatch existing publisher after gates pass
+        if: matrix.profile != 'release-only' && steps.publish_gate.outputs.found == 'true'
+        run: |
+          python - <<'PYDISPATCH'
+          import json, os, subprocess
+          from pathlib import Path
+          registry = json.loads(Path('data/approved_reel_imports/registry.json').read_text())
+          row = next(r for r in registry['episodes'] if r['slug'] == os.environ['SLUG'])
+          dispatch = row['publish']['dispatch']
+          if dispatch == 'match-reel':
+              subprocess.run(['gh', 'workflow', 'run', 'match-reel.yml', '--ref', 'main',
+                              '-f', 'mode=push', '-f', f"slug={row['slug']}", '-f', 'push=true'],
+                             check=True)
+          elif dispatch == 'auto-push-interview':
+              subprocess.run(['gh', 'workflow', 'run', 'auto-push-interview.yml', '--ref', 'main',
+                              '-f', f"slug={row['slug']}"], check=True)
+          else:
+              print(f"No automatic dispatch for {row['slug']} (dispatch={dispatch}); "
+                    'gate result stands, publisher dispatch is an operator action.')
+          PYDISPATCH
+          echo 'Publisher dispatch state recorded; completion requires its PushPlus receipt and publication ledger.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: import-approved-${{ matrix.slug }}-diagnostics
+          path: |
+            output/**/import-provenance.json
+            output/**/qc_attestation.json
+          if-no-files-found: ignore
+
+  land:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'land' && inputs.land_slug != '' && inputs.land_outdir != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    concurrency:
+      group: import-approved-land-${{ inputs.land_slug }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      OUTDIR: ${{ inputs.land_outdir }}
+      SLUG: ${{ inputs.land_slug }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            data
+            specs
+            tools
+            src
+            tests
+            assets
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install native checker dependencies
+        timeout-minutes: 15
+        run: |
+          pip install -q -e '.[dev]'
+          source tools/ci_apt_install.sh
+          ensure_ffmpeg
+      - name: Run native check on the landed package
+        run: |
+          SPEC="specs/reels/$SLUG.json"
+          python tools/push_reel.py --stage check --outdir "$OUTDIR" --copy "${SPEC%.json}.xhs.txt"
+      - name: Commit, gate and dispatch
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add --sparse "$OUTDIR" "specs/reels/$SLUG.json" "specs/reels/$SLUG.xhs.txt"
+          if git diff --cached --name-only | grep -E '\.(mp4|mov|mkv)$'; then
+            echo '::error::Movie accidentally staged'; exit 1
+          fi
+          python tools/check_staged_file_sizes.py
+          if ! git diff --cached --quiet; then
+            git commit -m "land: approved $SLUG package"
+            source tools/git_push_retry.sh
+            push_with_rebase_retry main
+          fi
+      - name: Run complete native publication gate
+        id: publish_gate
+        run: python tools/auto_push_gate.py --changed "$OUTDIR/render.json"
+      - name: Dispatch existing WeChat publisher after gates pass
+        if: steps.publish_gate.outputs.found == 'true'
+        run: gh workflow run match-reel.yml --ref main -f mode=push -f slug="$SLUG" -f push=true
