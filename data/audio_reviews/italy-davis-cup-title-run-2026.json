@@ -1,56 +1,101 @@
 {
-  "schema": "tennislive.foreground-audio-review.v1",
-  "plan_sha256": "db6232aaf28e408d9cf4ec858bdcf9f215a9c6db2b2c79f0854a52a9e6774570",
-  "segments": [
-    {
-      "index": 0,
-      "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-00.json",
-      "transcript_sha256": "3e6051501d83fea72f8113b65ed911dc3fe84338d62ed6ab3051180e175bbd75"
-    },
-    {
-      "index": 3,
-      "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-03.json",
-      "transcript_sha256": "5f6212d60f675750cf6fbae4feda6a548cd9eb2e2d13d738eb3059a2097d86c8"
-    },
-    {
-      "index": 6,
-      "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-06.json",
-      "transcript_sha256": "d51cc0679e6bd0698e769539600fb1b341212325199d8385b3801e67378799d5"
-    },
-    {
-      "index": 8,
-      "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-08.json",
-      "transcript_sha256": "dd9556df92ae4dc656861df6497071668469bf4bd21cd1f80a5b39e70f47ccb2"
-    },
-    {
-      "index": 10,
-      "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-10.json",
-      "transcript_sha256": "fc6b411e1222ced265db0dec13f1cdff2dcd45f0d868cfb24b9914f02ea586f2"
-    },
-    {
-      "index": 12,
-      "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-12.json",
-      "transcript_sha256": "7850b7111921e4f371f373a6c6b174e5c37b6feecbbdfc4342e0f76ec65decd4"
-    },
-    {
-      "index": 14,
-      "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-14.json",
-      "transcript_sha256": "840f5a5bc2e94fba9fc7d230b321866653d1e1b448e0cffe29010f9a4ca3e148"
-    },
-    {
-      "index": 16,
-      "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-16.json",
-      "transcript_sha256": "5d8584eba93257eaf916e3474d713a3056b8af8f48a456f6b54d5987c357aae1"
-    },
-    {
-      "index": 18,
-      "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-18.json",
-      "transcript_sha256": "3f4e9ac40f5be89645dab756cd72e3e8b8523f63935b1a6c05832f1aaac4bf69"
-    },
-    {
-      "index": 20,
-      "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-20.json",
-      "transcript_sha256": "0a2295b070d525da3a7776f4fc2b9a44afc7fc583dfead08f815b3d2324354a3"
-    }
-  ]
+ "schema": "tennislive.foreground-audio-review.v1",
+ "plan_sha256": "ba48869e4c159a4a8fcd3c90d9b733b02bfa979eaacc45f439796e65c81179e9",
+ "segments": [
+  {
+   "index": 0,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-00.json",
+   "transcript_sha256": "d26f2e7949c33e9ecbe5b28f28cb9b51c9f547f1b9f353d6fd766e9335c45671"
+  },
+  {
+   "index": 1,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-01.json",
+   "transcript_sha256": "0fdd712f4e0bd05871aff0c4d4c42553407484058fe7a409788c989c0de27a5a"
+  },
+  {
+   "index": 2,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-02.json",
+   "transcript_sha256": "c244d2012860b4ef4228dee636c94ec437eb307bcfcc2cd388acf61f92beea59"
+  },
+  {
+   "index": 3,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-03.json",
+   "transcript_sha256": "d8038306f0fe18b2bd6a11dcc399a41a19cd53aa0e6a7160bd52e899f7d93caa"
+  },
+  {
+   "index": 4,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-04.json",
+   "transcript_sha256": "fe2bbf006d95328f5da04a6c860a58e03fb74a365d97bb17562d79c58b809c59"
+  },
+  {
+   "index": 5,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-05.json",
+   "transcript_sha256": "1ba4c9cf669d401e3498ea3abc9d368c8baabb6fc81136d44029d084bc62e5c8"
+  },
+  {
+   "index": 6,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-06.json",
+   "transcript_sha256": "0e395c733c3af1084a2040f8e65d8f980087769eb26601ec483ea10c34ed075a"
+  },
+  {
+   "index": 7,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-07.json",
+   "transcript_sha256": "fa1afda7dfd6a5c805ade2b46711a892538c7c0ebd00cbc31fbbd936426422a6"
+  },
+  {
+   "index": 8,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-08.json",
+   "transcript_sha256": "468d62454ca3108644972dd38c35c2c7ed0f4db6d92acb3d3e61edc4216405c2"
+  },
+  {
+   "index": 9,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-09.json",
+   "transcript_sha256": "9e1847bef17b089d2ea3f6c46382c1e2d47598b15d77629f79e34acdbf5edf7e"
+  },
+  {
+   "index": 10,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-10.json",
+   "transcript_sha256": "3c534ca4a39119365a3635784f765fa930766ff5c88bc3ce6854d17c0849e24f"
+  },
+  {
+   "index": 11,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-11.json",
+   "transcript_sha256": "ce5a1f6a56596b48e9f763c5885a8b7e8efb87df75cbc9faf9b10e7e0dc48626"
+  },
+  {
+   "index": 12,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-12.json",
+   "transcript_sha256": "d3c8de4d6ff48161327bbbd5b4c8e85e93edcca7db5c48f63ba90f42857584ea"
+  },
+  {
+   "index": 14,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-14.json",
+   "transcript_sha256": "3ce2cf1042a413b2cff706a8c8c3954dc441414bb251a66a36254e259ba97b63"
+  },
+  {
+   "index": 15,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-15.json",
+   "transcript_sha256": "8278a71d28c6a94e8c0a048cef79cecf7ad417b0839b2fc71a12bf2859d80553"
+  },
+  {
+   "index": 16,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-16.json",
+   "transcript_sha256": "21bfc10ec87b9e7d510acb470fc5a9193720d5f475171ec0620e8a0578784eb7"
+  },
+  {
+   "index": 18,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-18.json",
+   "transcript_sha256": "a2e419d091444d6ef2b445d3742c0cf1579ae97bca51c6761adb3a9fc09213cf"
+  },
+  {
+   "index": 19,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-19.json",
+   "transcript_sha256": "17138143bb24f529264228a4567a65d82e0a77ee37af2184cc8e9211abc1eb45"
+  },
+  {
+   "index": 20,
+   "transcript_path": "requests/reels/italy-davis-cup-title-run-2026/audio-window-20.json",
+   "transcript_sha256": "91a4c6733d5c09f489bd615bb75b3001cc466e72c29b237be6ca1b98a53b3f22"
+  }
+ ]
 }

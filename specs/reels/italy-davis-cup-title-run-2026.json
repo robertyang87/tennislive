@@ -175,18 +175,18 @@
   },
   {
    "source": "final_d",
-   "start": 440.0,
-   "end": 453.2,
+   "start": 150.5,
+   "end": 162.2,
    "cx": 0.5,
    "track": false,
    "fit": "crop",
    "frame": "court",
    "audio_tail": "silence",
    "narration": "北京时间十一月三十日凌晨，戴维斯杯决赛，意大利二比一击败西班牙，完成四连冠。但这一路，三轮都得靠最后一场双打过关。",
-   "score_inset": false,
+   "score_inset": true,
    "point_end_ok": true,
    "crosses_cut": false,
-   "_frame_why": "二期定窗440.0-453.2：全队庆祝走动＋终场比分图＋领奖台全景（452起），赛后无分（本地probe实测）",
+   "_frame_why": "二期v2（音频闸改窗）：原440-453.2颁奖区全程有解说，旁白段不得叠前景英文；改决赛双打首盘比赛带150.5-162.2（双路ASR确认无解说：small 149.54止/medium 150.20止），含完整一分、头尾在分间。",
    "_id": "opening",
    "inset": {
     "image": "assets/reel/italy-davis-cup-title-run-2026/labels/seg01.png",
@@ -205,14 +205,14 @@
      "event": "总比分2比1"
     }
    },
-   "visual_end": 453.16,
+   "visual_end": 162.16,
    "_visual_end_why": "同一真实末帧保持至溶解结束，不让下一分或下一句从段尾侵入。",
-   "_score_inset_why": "真实赛后庆祝或颁奖，无进行中比赛比分板。"
+   "_score_inset_why": "本届Final8绿底双行国家队比分板逐帧检测轮廓，比分像素来自原始源片；退场后不补造比分。"
   },
   {
    "source": "qf_d",
-   "start": 1069.5,
-   "end": 1084.7,
+   "start": 567.5,
+   "end": 586.2,
    "cx": 0.5,
    "track": false,
    "fit": "crop",
@@ -222,7 +222,7 @@
    "score_inset": true,
    "point_end_ok": true,
    "crosses_cut": false,
-   "_frame_why": "二期定窗1069.5-1084.7：赛点前走位/双人商量/替补席鼓掌/瓦瓦索里发球准备，全程分与分之间，尾仍在准备（发球约1085.3）",
+   "_frame_why": "二期v2（音频闸改窗）：原1069.5-1084.7无转写覆盖且抢七带解说密集；改QF双打第二盘567.5-586.2（贝雷蒂尼特写＋发球仪式＋完整一分，双路ASR无解说），头尾在分间。",
    "_id": "quarterfinal-single",
    "inset": {
     "image": "assets/reel/italy-davis-cup-title-run-2026/labels/seg02.png",
@@ -246,7 +246,7 @@
      }
     }
    },
-   "visual_end": 1084.66,
+   "visual_end": 586.16,
    "_visual_end_why": "同一真实末帧保持至溶解结束，不让下一分或下一句从段尾侵入。",
    "_score_inset_why": "本届Final8绿底双行国家队比分板逐帧检测轮廓，比分像素来自原始源片；退场后不补造比分。"
   },
@@ -304,8 +304,8 @@
   },
   {
    "source": "qf_d",
-   "start": 920.4,
-   "end": 929.0,
+   "start": 963.6,
+   "end": 970.8,
    "cx": 0.5,
    "track": false,
    "fit": "crop",
@@ -315,7 +315,7 @@
    "score_inset": true,
    "point_end_ok": true,
    "crosses_cut": false,
-   "_frame_why": "二期定窗920.4-929.0：抢七10-10时贝雷蒂尼/瓦瓦索里特写（回望式用镜）；原方案『1131之后续窗』不存在（源全长1131.25、赛点约1111已完、握手尾已在段3窗内）",
+   "_frame_why": "二期v2（音频闸改窗）：抢七回合带解说；改963.6-970.8局间双人商量＋盘点背景特写（small『That's pressure』963.30止、medium 961.06止，其后无解说），旁白回望式复述抢七13-11。",
    "_id": "quarterfinal-doubles",
    "inset": {
     "image": "assets/reel/italy-davis-cup-title-run-2026/labels/seg04.png",
@@ -339,24 +339,24 @@
      }
     }
    },
-   "visual_end": 928.96,
+   "visual_end": 970.76,
    "_visual_end_why": "同一真实末帧保持至溶解结束，不让下一分或下一句从段尾侵入。",
    "_score_inset_why": "本届Final8绿底双行国家队比分板逐帧检测轮廓，比分像素来自原始源片；退场后不补造比分。"
   },
   {
    "source": "sf_d",
-   "start": 480.5,
-   "end": 494.7,
+   "start": 30.2,
+   "end": 45.6,
    "cx": 0.5,
    "track": false,
    "fit": "crop",
    "frame": "court",
    "audio_tail": "silence",
    "narration": "半决赛对捷克，又是穆塞蒂先赢、科博利落败。这次，穆塞蒂搭档瓦瓦索里。先丢一盘后，他们六比一扳平，再打到决胜盘抢七。",
-   "score_inset": false,
+   "score_inset": true,
    "point_end_ok": true,
    "crosses_cut": false,
-   "_frame_why": "二期定窗480.5-494.7：赛后网前握手＋走向替补席；459.2之前无≥14.2s死球段（最长约9.7s），全场回顾旁白的结果先行用镜",
+   "_frame_why": "二期v2（音频闸改窗）：原480.5-494.7握手带全程解说；改半决赛双打首盘30.2-45.6（双路ASR无解说：29.62止/46.80起），含完整回合、头尾在分间。",
    "_id": "semifinal",
    "inset": {
     "image": "assets/reel/italy-davis-cup-title-run-2026/labels/seg05.png",
@@ -380,9 +380,9 @@
      }
     }
    },
-   "visual_end": 494.66,
+   "visual_end": 45.56,
    "_visual_end_why": "同一真实末帧保持至溶解结束，不让下一分或下一句从段尾侵入。",
-   "_score_inset_why": "真实赛后庆祝或颁奖，无进行中比赛比分板。"
+   "_score_inset_why": "本届Final8绿底双行国家队比分板逐帧检测轮廓，比分像素来自原始源片；退场后不补造比分。"
   },
   {
    "_id": "semifinal-full-match-point",
@@ -423,8 +423,8 @@
   },
   {
    "source": "final_s1",
-   "start": 545.3,
-   "end": 562.8,
+   "start": 424.2,
+   "end": 440.8,
    "cx": 0.5,
    "track": false,
    "fit": "crop",
@@ -434,7 +434,7 @@
    "score_inset": true,
    "point_end_ok": true,
    "crosses_cut": false,
-   "_frame_why": "二期定窗545.3-562.8：第二盘盘间休息（比分图6-7 6-2与旁白scoreline对应）＋第三盘首分完整（约562.6完），头尾均在分间",
+   "_frame_why": "二期v2（音频闸改窗）：原545.3-562.8换边带解说；改第二盘424.2-440.8穆塞蒂反扑比赛带（双路ASR无解说，medium该区0句），完整回合、头尾在分间。",
    "_id": "final-single-comeback",
    "inset": {
     "image": "assets/reel/italy-davis-cup-title-run-2026/labels/seg07.png",
@@ -458,7 +458,7 @@
      }
     }
    },
-   "visual_end": 562.76,
+   "visual_end": 440.76,
    "_visual_end_why": "同一真实末帧保持至溶解结束，不让下一分或下一句从段尾侵入。",
    "_score_inset_why": "本届Final8绿底双行国家队比分板逐帧检测轮廓，比分像素来自原始源片；退场后不补造比分。"
   },
@@ -526,18 +526,18 @@
   },
   {
    "source": "final_s2",
-   "start": 456.5,
-   "end": 466.7,
+   "start": 391.2,
+   "end": 401.4,
    "cx": 0.5,
    "track": false,
    "fit": "crop",
    "frame": "court",
    "audio_tail": "silence",
    "narration": "阿尔卡拉斯随后六比二、七比六击败科博利。一比一，意大利第三次走进决定胜负的双打。",
-   "score_inset": false,
+   "score_inset": true,
    "point_end_ok": true,
    "crosses_cut": false,
-   "_frame_why": "二期定窗456.5-466.7：赛后阿卡与西班牙替补席庆祝＋终场比分图（2-6 6-7），赛后无分",
+   "_frame_why": "二期v2（音频闸改窗）：原456.5-466.7赛后带解说；改第二盘末391.2-401.4（双路ASR无解说：380.96止/401.70起），含完整一分、尾在局间。",
    "_id": "alcaraz-levels",
    "inset": {
     "image": "assets/reel/italy-davis-cup-title-run-2026/labels/seg09.png",
@@ -561,9 +561,9 @@
      }
     }
    },
-   "visual_end": 466.66,
+   "visual_end": 401.36,
    "_visual_end_why": "同一真实末帧保持至溶解结束，不让下一分或下一句从段尾侵入。",
-   "_score_inset_why": "真实赛后庆祝或颁奖，无进行中比赛比分板。"
+   "_score_inset_why": "本届Final8绿底双行国家队比分板逐帧检测轮廓，比分像素来自原始源片；退场后不补造比分。"
   },
   {
    "_id": "alcaraz-full-match-point",
@@ -609,8 +609,8 @@
   },
   {
    "source": "final_d",
-   "start": 200.5,
-   "end": 215.2,
+   "start": 86.2,
+   "end": 98.9,
    "cx": 0.5,
    "track": false,
    "fit": "crop",
@@ -620,7 +620,7 @@
    "score_inset": true,
    "point_end_ok": true,
    "crosses_cut": false,
-   "_frame_why": "二期定窗200.5-215.2：瓦瓦索里特写准备→首盘最后一分完整（204.5-209.5）→盘间走向替补席，头为镜头切点（分间）、尾215.2仍为下分准备（4fps细探定界）",
+   "_frame_why": "二期v2（音频闸改窗）：原200.5-215.2与180-200两候选均有解说（medium 181.36『It's 5-2』）；改首盘86.2-98.9（双路ASR无解说：85.88止/104.64起），含完整一分、头尾在分间。",
    "_id": "final-doubles-hold-under-pressure",
    "inset": {
     "image": "assets/reel/italy-davis-cup-title-run-2026/labels/seg11.png",
@@ -644,7 +644,7 @@
      }
     }
    },
-   "visual_end": 215.16,
+   "visual_end": 98.86,
    "_visual_end_why": "同一真实末帧保持至溶解结束，不让下一分或下一句从段尾侵入。",
    "_score_inset_why": "本届Final8绿底双行国家队比分板逐帧检测轮廓，比分像素来自原始源片；退场后不补造比分。"
   },
@@ -681,40 +681,18 @@
    "_quote_kind": "broadcast"
   },
   {
-   "source": "final_d",
-   "start": 326.9,
-   "end": 341.1,
-   "cx": 0.5,
-   "track": false,
-   "fit": "crop",
-   "frame": "court",
-   "audio_tail": "silence",
-   "narration": "格拉诺列尔斯追到平分。意大利随后救回一个盘点，艰难保发。五比五，双方又回到同一起跑线。下一局，轮到意大利拿到破发点。",
-   "score_inset": true,
-   "point_end_ok": true,
-   "crosses_cut": false,
-   "_frame_why": "二期定窗326.9-341.1：保发后队长鼓掌→5-5局头两分完整（第二分约339.2完，339-341.5为分间走动，4fps细探确认）；救盘点本体集锦未收录，角标event行明示『救盘点未收录·据赛报』，不拿其他回合冒充",
    "_id": "final-break",
-   "inset": {
-    "image": "assets/reel/italy-davis-cup-title-run-2026/labels/seg13.png",
-    "kind": "story_text",
-    "corner": "tr",
-    "width": 0.56,
-    "pad": 0.048,
-    "motion": "editorial",
-    "show_after": 1.0,
-    "show_for": 7.0,
-    "label": {
-     "topic": "艰难保发追到5比5",
-     "date": "2026.11.29",
-     "place": "决赛双打",
-     "people": "穆塞蒂/瓦瓦索里 vs 阿尔卡拉斯/格拉诺列尔斯",
-     "event": "救盘点未收录·据赛报"
-    }
+   "title_card": "艰难保发追到5比5\n下一局争关键破发",
+   "seconds": 13.2,
+   "narration": "格拉诺列尔斯追到平分。意大利随后救回一个盘点，艰难保发。五比五，双方又回到同一起跑线。下一局，轮到意大利拿到破发点。",
+   "title_card_story_label": {
+    "topic": "艰难保发追到5比5",
+    "date": "2026.11.29",
+    "place": "决赛双打",
+    "people": "穆塞蒂/瓦瓦索里 vs 阿尔卡拉斯/格拉诺列尔斯",
+    "event": "救盘点未收录·据赛报"
    },
-   "visual_end": 341.06,
-   "_visual_end_why": "同一真实末帧保持至溶解结束，不让下一分或下一句从段尾侵入。",
-   "_score_inset_why": "本届Final8绿底双行国家队比分板逐帧检测轮廓，比分像素来自原始源片；退场后不补造比分。"
+   "_card_why_phase2": "音频闸 forced fallback：该局（310-341）全程有解说（medium 331.20-333.64等），无≥13.1s无解说同局窗口；救盘点回合不存在无解说载体，保留字卡＋明示角标（救盘点未收录·据赛报），不拿别的回合冒充。"
   },
   {
    "_id": "final-break-for-six-five",
@@ -750,8 +728,8 @@
   },
   {
    "source": "final_d",
-   "start": 360.0,
-   "end": 372.8,
+   "start": 359.0,
+   "end": 369.9,
    "cx": 0.5,
    "track": false,
    "fit": "crop",
@@ -761,7 +739,7 @@
    "score_inset": true,
    "point_end_ok": true,
    "crosses_cut": false,
-   "_frame_why": "二期定窗360.0-372.8：瓦瓦索里发球准备（360-361.5）＋发球胜赛局第一分完整（约369.5完，即旁白『第一个救回了』本体）＋网前庆祝走动；段16起点同步后移至372.8",
+   "_frame_why": "二期v2（音频闸改窗）：原360-372.8尾含解说惊呼370.36；改359.0-369.9只取发球胜赛局第一分完整回合（解说起于370.36），头在破发庆祝后局间、尾在分结束后0.4s。",
    "_id": "final-two-break-points",
    "inset": {
     "image": "assets/reel/italy-davis-cup-title-run-2026/labels/seg15.png",
@@ -780,7 +758,7 @@
      "event": "15比40救回第一个"
     }
    },
-   "visual_end": 372.76,
+   "visual_end": 369.86,
    "_visual_end_why": "同一真实末帧保持至溶解结束，不让下一分或下一句从段尾侵入。",
    "_score_inset_why": "本届Final8绿底双行国家队比分板逐帧检测轮廓，比分像素来自原始源片；退场后不补造比分。"
   },
@@ -847,40 +825,18 @@
    "_quote_kind": "broadcast"
   },
   {
-   "source": "final_d",
-   "start": 418.2,
-   "end": 429.0,
-   "cx": 0.5,
-   "track": false,
-   "fit": "crop",
-   "frame": "court",
-   "audio_tail": "silence",
-   "narration": "两人抢向同一拍，穆塞蒂在网前把球顶了回去。这一分保住了。随后，格拉诺列尔斯截击失误，第一个冠军点来了。",
-   "score_inset": false,
-   "point_end_ok": true,
-   "crosses_cut": false,
-   "_frame_why": "二期定窗418.2-429.0：人堆庆祝特写→阿卡落寞特写收尾，赛后无分（方案§1指定418-453.2未用区间）",
    "_id": "championship-point-context",
-   "inset": {
-    "image": "assets/reel/italy-davis-cup-title-run-2026/labels/seg17.png",
-    "kind": "story_text",
-    "corner": "tr",
-    "width": 0.56,
-    "pad": 0.048,
-    "motion": "editorial",
-    "show_after": 0.8,
-    "show_for": 5.5,
-    "label": {
-     "topic": "这一分保住了",
-     "date": "2026.11.29",
-     "place": "决赛双打",
-     "people": "穆塞蒂/瓦瓦索里 vs 阿尔卡拉斯/格拉诺列尔斯",
-     "event": "第一个冠军点来了"
-    }
+   "title_card": "球拍撞在一起\n这一分保住了",
+   "seconds": 10.9,
+   "narration": "两人抢向同一拍，穆塞蒂在网前把球顶了回去。这一分保住了。随后，格拉诺列尔斯截击失误，第一个冠军点来了。",
+   "title_card_story_label": {
+    "topic": "这一分保住了",
+    "date": "2026.11.29",
+    "place": "决赛双打",
+    "people": "穆塞蒂/瓦瓦索里 vs 阿尔卡拉斯/格拉诺列尔斯",
+    "event": "第一个冠军点来了"
    },
-   "visual_end": 428.96,
-   "_visual_end_why": "同一真实末帧保持至溶解结束，不让下一分或下一句从段尾侵入。",
-   "_score_inset_why": "真实赛后庆祝或颁奖，无进行中比赛比分板。"
+   "_card_why_phase2": "音频闸 forced fallback：冠军点前情的可用画面（383-395碰撞段、418-450庆祝带）全程有解说，无≥10.8s无解说同题窗口，保留字卡。"
   },
   {
    "_id": "full-championship-point-and-reaction",
@@ -912,8 +868,8 @@
   {
    "_id": "real-trophy-lift",
    "source": "final_d",
-   "start": 453.2,
-   "end": 477.8,
+   "start": 452.7,
+   "end": 468.2,
    "cx": 0.5,
    "track": false,
    "fit": "crop",
@@ -921,11 +877,11 @@
    "audio_tail": "silence",
    "narration": "外角发球直接得分，瓦瓦索里结束比赛，全队冲进球场。三轮都是二比一。穆塞蒂五场全胜，瓦瓦索里三次赢下决胜双打。意大利的第四座连冠奖杯，留在了博洛尼亚。",
    "score_inset": false,
-   "visual_end": 477.76,
+   "visual_end": 468.16,
    "_visual_end_why": "同一真实末帧保持至溶解结束，不让下一分或下一句从段尾侵入。",
    "point_end_ok": "本届官方同场完整分与实际反应，入点和发球完整性在 point-entry-review.json 逐帧复核。",
    "crosses_cut": "同场官方机位或真实得分后的反应／重播，保持原始先后，不用其他回合补造。",
-   "_frame_why": "采用既有1080×960图片区，9:8固定球场中心等比裁切，cx0.5、track=false；完整填满图片区，四人双打不裁成窄横幅，无模糊底或拼贴。｜二期：挂原段19（team-payoff）落点旁白（旁白文本一字不动）；原广播quote 2条删除（旁白与quote同段共存为渲染器硬错误）；渲染器无旁白延时字段，旁白自段首起、『先画后句2s』未实现，偏差点名见RE-REVIEW",
+   "_frame_why": "二期v2（音频闸改窗）：原453.2-477.8含468.56-475.04解说；改452.7-468.2无解说带（450.40止/468.58起）：围台→456s捧杯特写→烟花领奖台，落点句压捧杯画面。",
    "_score_inset_why": "真实赛后庆祝或颁奖，无进行中比赛比分板。",
    "_quote_kind": "broadcast"
   },
@@ -1146,5 +1102,5 @@
  },
  "hook_formula": "F3",
  "closing_form": "留白",
- "_reedit_phase2": "2026-12-01 试点集二期重剪（REEDIT-PLAN）：11张旁白卡全换同场镜头底图＋右上字卡；统计卡段删除（stat_card在渲染器归一为image段且强制narration，无空闲文本可挂，保结尾留白型优先，偏差点名见RE-REVIEW）；同镜复用例外二处：段0前扩段397.4-401为段18窗口子段（引子）、回环404.8-414.3与段0同庆祝序列不同裁切；段16起点后移至372.8（第一分划归段15）；push.auto=false，本版不推送，交所有者决定是否替换发布。"
+ "_reedit_phase2": "二期重剪v2：11张旁白卡中9张换同场无解说镜头带＋右上字卡（前景音频闸：自配TTS窗口不得叠前景英文解说，窗口均经small.en＋medium.en双路ASR交叉核对无解说、头尾在分间）；2张（final-break/championship-point-context）因同题画面全程有解说保留字卡并挂明示角标；统计卡段删除（无旁白图卡不可渲，数据走companion图）；落点句移捧杯段452.7-468.2；提问压回环407.2-416.7；段0合窗397.4-410冠军点引子（§3.6例外）；push.auto=false不推送。"
 }

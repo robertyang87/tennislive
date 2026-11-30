@@ -1,0 +1,25 @@
+{
+ "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-DDzuMN2u5b8/DDzuMN2u5b8.mp4",
+ "source_sha256": "ff533104c898cefa398e3e9bae79d1c52fca51ec3082269697add3d11b3af6b4",
+ "method": "asr_cross_checked",
+ "reviewer": "current assistant: small.en and medium.en actual-source transcripts, word-timed boundary and visible match identity review; no human listening claimed",
+ "status": "complete",
+ "reviewed_at": "2026-11-30T19:57:29.845287+00:00",
+ "reviewed_from": 424.2,
+ "reviewed_to": 440.8,
+ "foreground_english": [],
+ "no_foreground_english_reason": "双路ASR（small.en＋medium.en）交叉核对，本窗仅球场环境声、欢呼与主裁常规报分，无实质英文解说；本段为中文旁白段，窗口按前景音频闸选定。",
+ "uncertain_spans": [],
+ "evidence_paths": [
+  "requests/reels/italy-davis-cup-title-run-2026/source-transcripts/final_s1-x300-480-small.en.json",
+  "requests/reels/italy-davis-cup-title-run-2026/source-transcripts/final_s1-x418-447-medium.en.json"
+ ],
+ "review_basis": "Compared two independent actual-source English ASR passes (small.en and medium.en) over this exact window; both record no substantive English commentary. Routine chair scores and nonlexical shouts excluded, not invented as dialogue. No human hearing claimed.",
+ "routine_score_call_exclusions": [
+  {
+   "start": 424.2,
+   "end": 440.8,
+   "reason": "Routine chair scores and nonlexical crowd/player shouts only; both ASR passes record no substantive English commentary in this window."
+  }
+ ]
+}
