@@ -434,6 +434,13 @@ def scoreboard_evidence_expected(spec: dict) -> bool:
     """
     if _us_open_band(spec):
         return True
+    if spec.get("layout") == "band":
+        from reel_facts import broadcast_profile, spec_tour
+        profile = broadcast_profile(
+            str((spec.get("topbar") or {}).get("line1", "")),
+            str((spec.get("_production") or {}).get("event") or ""), spec_tour(spec))
+        if profile == "itf-davis-finals":
+            return any(seg.get("score_inset") for seg in spec.get("segments") or [])
     return spec.get("layout") != "band" and any(
         seg.get("score_inset") for seg in spec.get("segments") or [])
 

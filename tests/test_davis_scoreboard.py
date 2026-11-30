@@ -51,6 +51,20 @@ def test_final8_profile_does_not_claim_qualifier_graphics():
         scoreboard_profile(spec)
 
 
+def test_davis_band_requires_native_mask_evidence_but_legacy_band_does_not(tmp_path):
+    from check_reel_landed import scoreboard_evidence_expected, scoreboard_geometry_problem
+    spec = {"layout": "band", "topbar": {"line1": "2026 戴维斯杯总决赛 决赛"},
+            "segments": [{"score_inset": True}]}
+    assert scoreboard_evidence_expected(spec)
+    # An absent native audit must block, even for the band layout.
+    assert scoreboard_geometry_problem(tmp_path / 'film.mp4', tmp_path / 'spec.json', spec)
+    spec['segments'][0]['score_inset'] = False
+    assert not scoreboard_evidence_expected(spec)
+    spec['segments'][0]['score_inset'] = True
+    spec['topbar']['line1'] = 'Legacy unknown broadcast'
+    assert not scoreboard_evidence_expected(spec)
+
+
 def test_masks_preserve_live_rows_and_disappear(tmp_path, monkeypatch):
     band = np.asarray(Image.open(FIXTURES / "final_d-370.png"))
     mask = D.frame_mask(band)
