@@ -108,6 +108,29 @@ _APPROVED_MATCH_IDENTITIES[SUN_CVETKOVIC_OMISSION["slug"]] = {
     "matchup": [["孙心然", "Xinran Sun"], ["茨维特科维奇", "Anastasija Cvetkovic"]],
 }
 
+# 2026-11-30 owner explicitly answered: 允许省去这两项，继续出片.
+# This approval follows disclosure of the unavailable final-doubles W/UE and
+# is restricted to this film, date, pair identities and winner-perspective score.
+ITALY_DAVIS_2026_OMISSION = {
+    "slug": "italy-davis-cup-title-run-2026",
+    "source_id": "G8ZGl6HF",
+    "match_date": "2026-11-29",
+    "winner_result": "6-2 7-5",
+    "fields": ["winners", "ue"],
+    "decision": "omit_both_rows_for_this_film_only",
+    "authorization": "owner-approved-single-film-omission-2026-11-30",
+}
+APPROVED_WUE_OMISSIONS[ITALY_DAVIS_2026_OMISSION["slug"]] = ITALY_DAVIS_2026_OMISSION
+_APPROVED_MATCH_IDENTITIES[ITALY_DAVIS_2026_OMISSION["slug"]] = {
+    "source": "flashscore_points", "source_id": "G8ZGl6HF",
+    "winner": "穆塞蒂 / 瓦瓦索里", "loser": "阿尔卡拉斯 / 格拉诺列尔斯",
+    "participants": ["穆塞蒂 / 瓦瓦索里", "阿尔卡拉斯 / 格拉诺列尔斯"],
+    "sets": [[6, 2], [7, 5]], "result": "6-2 7-5",
+    "matchup": [["穆塞蒂 / 瓦瓦索里", "L. Musetti / A. Vavassori"],
+                ["阿尔卡拉斯 / 格拉诺列尔斯", "C. Alcaraz / M. Granollers"]],
+}
+
+
 def _omission_problem(spec: dict) -> str | None:
     """Only explicitly approved films may omit rows; unknown values stay unknown."""
     slug = spec.get("slug")

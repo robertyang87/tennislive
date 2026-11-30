@@ -7487,6 +7487,12 @@ def source_quality_exceptions(spec: dict) -> dict[str, dict]:
     urls = set(spec_sources(spec).values()) if declared else set()
     for url, claim in declared.items():
         floor = APPROVED_LOW_RES_SOURCES.get(url)
+        if url == "https://github.com/robertyang87/tennislive/releases/download/source-Jua1-8bq_KU/Jua1-8bq_KU.mp4":
+            # 2026-11-30 owner: 画质可以接受, after the exact QF source
+            # and its native 1280x720 resolution were disclosed.
+            if spec.get("slug") != "italy-davis-cup-title-run-2026":
+                raise ReelError("source_quality_exceptions 此720p授权仅限意大利2026戴杯夺冠之路")
+            floor = 720
         if url in SVITOLINA_MUCHOVA_FINALS_2026_LOW_RES_SOURCES:
             if spec.get("slug") != "svitolina-muchova-finals-2026-group2":
                 raise ReelError("source_quality_exceptions 此720p授权仅限斯维托丽娜–穆霍娃2026年终小组赛")

@@ -1,5 +1,5 @@
 {
-  "status": "draft_waiting_owner_exceptions",
+  "status": "authorized_for_render",
   "slug": "italy-davis-cup-title-run-2026",
   "ready": {
     "official_same_2026_sources": 5,
@@ -11,10 +11,6 @@
     "frozen_narration_precheck": true,
     "scoreboard_regression_tests": "87 passed"
   },
-  "pending_owner_exceptions": [
-    "Exact QF source Jua1-8bq_KU is native 1280x720; all other selected sources are native1920x1080. User approval pending.",
-    "Final-doubles Winners and UE absent from checked accessible providers; omission authorization pending."
-  ],
   "not_completed": [
     "final_video_render",
     "actual_video_QC",
@@ -22,7 +18,7 @@
     "publication",
     "PushPlus delivery"
   ],
-  "source_quality_approval_registered": false,
-  "statistics_omission_approval_registered": false,
+  "source_quality_approval_registered": true,
+  "statistics_omission_approval_registered": true,
   "frozen_tts_bundle_sha256": "593811c8d1d9d71434680cf68e041075f7451511d5e6762599cbe784b947b222"
 }

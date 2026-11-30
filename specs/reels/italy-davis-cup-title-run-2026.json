@@ -103,7 +103,19 @@
     },
     "tour": "atp",
     "_source": "TNNS 77320480, actual full-match Match statistics response captured from the public match page. Internally reconciled service-point denominators 58+65=123, first+second service points won 44/58 and 38/65, total points 71+52=123. Flashscore agrees on aces/DF/BP/total points but has a conflicting service split; do not mix its split into this card.",
-    "_winners_ue_why": "已核同场Flashscore G8ZGl6HF只提供发球/接发等统计；TNNS77320480实际响应hasExtendedStats=false（source packet保留），官方决赛赛报及完整集锦无W/UE，MCP当前索引未收录本场。缺项未充零；待用户确认本期是否允许省略两项再进入正式渲染/发布。"
+    "_winners_ue_why": "已查Flashscore、TNNS完整公开Match响应、官方赛报与集锦及MCP当前索引，缺可核实W/UE。用户2026-11-30明确回复“允许省去这两项，继续出片”；本期仅省去这两行，缺失不充零，保留其余已核实全场统计。",
+    "_winners_ue_omission": {
+      "slug": "italy-davis-cup-title-run-2026",
+      "source_id": "G8ZGl6HF",
+      "match_date": "2026-11-29",
+      "winner_result": "6-2 7-5",
+      "fields": [
+        "winners",
+        "ue"
+      ],
+      "decision": "omit_both_rows_for_this_film_only",
+      "authorization": "owner-approved-single-film-omission-2026-11-30"
+    }
   },
   "segments": [
     {
@@ -723,17 +735,14 @@
   },
   "_production": {
     "kind": "manual_reel",
-    "status": "draft_waiting_owner_exceptions",
+    "status": "visual_and_original_audio_verified",
     "tour": "atp",
     "event": "Davis Cup Finals",
     "authoring_method": "current_assistant_manual",
     "external_model_pass_claimed": false,
     "human_listening_claimed": false,
     "observed_work_at": "2026-11-30T02:41:53.204135+00:00",
-    "pending_owner_decisions": [
-      "Exact QF source Jua1-8bq_KU is native 1280x720; all other selected sources are native1920x1080. User approval pending.",
-      "Final-doubles Winners and UE absent from checked accessible providers; omission authorization pending."
-    ]
+    "owner_exceptions": "requests/reels/italy-davis-cup-title-run-2026/owner-authorizations.json"
   },
   "_no_probe_why": {
     "final_d": {
@@ -770,7 +779,7 @@
   "_tts_backend_why": "沿用此前阿卡夺冠之路的Edge云见、+6%自然解说；本片不用Azure专属情绪参数。实际逐段测长，冻结声音字节后正式渲染复用，并通过自动五项配音验收。",
   "_topic_format_why": "本期是意大利队三轮夺冠之路，封面主题明确球队和全程，不把一场双打的四个人名塞成长副标题；封面比分板单独标明决赛双打四人和6-2 7-5，正片按各源挂对应轮次与对手。",
   "conform": {
-    "qf_d": "本届官方QF长集锦原生1280x720，裁切与记分板几何按主源1920x1080统一；原始画质和720p授权待确认，未将展示放大声称为原生高清。"
+    "qf_d": "用户2026-11-30明确接受本期该官方1280×720源；统一到主源1920×1080以保持裁切和比分板坐标，展示放大不增加原生细节。"
   },
   "layout": "band",
   "_layout_why": "本期以双打为主，实测3:4全画布窄窗会切掉边线外准备发球的球员。采用栏目既有1080×960完整图片区，固定9:8球场中心等比裁切、无追球、无模糊或自制上下拼贴；未缩短图片区。完整比分板仍按本届真实轮廓逐帧回贴。",
@@ -782,5 +791,12 @@
   },
   "_hit_data": [
     "正文采用经官方逐轮赛报核实的三轮2比1、穆塞蒂五场全胜、瓦瓦索里三次赢下决胜双打，以及对韩国第二盘抢七救回四个盘点。决赛双打统计卡采用TNNS完整同场数据：意大利破发3/6，西班牙0/5；五个破发点全部挽救。Flashscore同场交叉核实以上破发点与总得分，发球拆分有冲突，未混用。见stats-reconciliation.json、tnns-final-doubles-statistics.json和match-stat-hooks.txt。"
-  ]
+  ],
+  "source_quality_exceptions": {
+    "https://github.com/robertyang87/tennislive/releases/download/source-Jua1-8bq_KU/Jua1-8bq_KU.mp4": {
+      "min_height": 720,
+      "approved_by": "user",
+      "reason": "2026-11-30用户明确回复“画质可以接受”；仅本集该官方QF完整赛点源原生1280×720，其他选用源1920×1080。展示缩放不冒充原生高清。"
+    }
+  }
 }
