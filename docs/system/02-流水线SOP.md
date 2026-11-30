@@ -40,7 +40,7 @@
 | ⑨ | 合并+推送 | 合 main → `auto-push-*.yml` + `tools/auto_push_*_gate.py` → `push_reel.py`（两段式 page→push）→ `publish/pushplus.py` | 已落库成片链接、.xhs.txt | 微信推送 + Pages 复制页/看板更新；账记 `data/*_publish_ledger/` | G-推送：闸全绿才执行推送动作 |
 | ⑩ | 发布后 | `reel-cover-upgrade.yml`（每 20 min）→ `tools/cover_upgrade.py` | 48h 内已发片 + 官方图渠道 | 官方图到且机器闸全过 → 换封面重渲重推（默认重推） | 同 ⑦ 产物闸 |
 
-旁路（不进主链）：图文线（flash-card/knowledge → render/webcards 等）
+旁路（不进主链）：图文线（knowledge 等；晨报 deck 与快讯卡已于 2026-12-01 整层删除，见 sunset-registry SUN-2026-114～117，共用底座在 render/web_assets）
 与授权中文化线（`video-localize.yml`，权利清单前置、无下载器）；
 两条旁路的存续状态（现役/冻结/退役）由 Robert 裁定后回写本册。
 

@@ -30,7 +30,7 @@ import pypdfium2 as pdfium
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from tennislive.render.cards import _find_font  # noqa: E402
+from tennislive.render.web_assets import _find_font  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DRAWS = ROOT / "assets/reel/chengdu-ng-kouame/draws"

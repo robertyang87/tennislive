@@ -10,7 +10,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from tennislive.render.webcards import _chromium_executable
+from tennislive.render.web_assets import _chromium_executable
 from tennislive.video import column_outro, outro_page
 
 

@@ -182,7 +182,7 @@ def _render_stat_overlay(kind: str, data: dict, outdir: Path,
 
     from playwright.sync_api import sync_playwright  # noqa: PLC0415
 
-    from tennislive.render.webcards import _font_css  # noqa: PLC0415
+    from tennislive.render.web_assets import _font_css  # noqa: PLC0415
 
     who = _name_html(str(data["name"]).strip(), data, "overlay.player_card")
     doc = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{_font_css()}

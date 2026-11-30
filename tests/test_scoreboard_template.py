@@ -443,7 +443,7 @@ def test_比分板底下那层要是一条长坡不许陡到看得出边(tmp_pat
         **_cover(), "eyebrow": "赛场之上", "layout": "solo", "hook": "赢了",
         "portrait": {"image": str(white)},
     })
-    from tennislive.render.webcards import _font_css  # noqa: PLC0415
+    from tennislive.render.web_assets import _font_css  # noqa: PLC0415
     shot = versus_poster._render_html(
         f"<!doctype html><meta charset=utf-8>"
         f"<style>{_font_css()}{css}</style>{body}", tmp_path / "probe.jpg")
@@ -538,7 +538,7 @@ def test_五盘也放得下(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         "eyebrow": "赛场之上", "layout": "solo", "hook": "五盘四小时",
         "portrait": {"image": str(white)},
     })
-    from tennislive.render.webcards import _font_css  # noqa: PLC0415
+    from tennislive.render.web_assets import _font_css  # noqa: PLC0415
     shot = vp._render_html(
         f"<!doctype html><meta charset=utf-8>"
         f"<style>{_font_css()}{css}</style>{body}", tmp_path / "five.jpg")
@@ -588,7 +588,7 @@ def _render_board(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, **over) -> Pa
     cover = {**_cover(), "eyebrow": "赛场之上", "layout": "solo", "hook": "赢了",
              "portrait": {"image": str(white)}, **over}
     body, css = versus_poster._solo_body(cover)
-    from tennislive.render.webcards import _font_css  # noqa: PLC0415
+    from tennislive.render.web_assets import _font_css  # noqa: PLC0415
     return versus_poster._render_html(
         f"<!doctype html><meta charset=utf-8>"
         f"<style>{_font_css()}{css}</style>{body}",

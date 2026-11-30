@@ -66,7 +66,7 @@ def test_mixed_and_cross_line_move_select_both_sides(catalog):
     ('assets/fonts/Inter-SemiBold.ttf', 'M'), ('assets/new-unclaimed.jpg', 'A'),
     ('assets/old-cover.jpg', 'D'), ('tools/unknown-new-module.py', 'A'),
     ('tools/build_match_reel.py', 'D'), ('src/tennislive/design_tokens.py', 'M'),
-    ('src/tennislive/render/webcards.py', 'M'), ('src/tennislive/video/__init__.py', 'M'),
+    ('src/tennislive/render/web_assets.py', 'M'), ('src/tennislive/video/__init__.py', 'M'),
     ('data/unclaimed-evidence.txt', 'M'), ('pyproject.toml', 'M'),
     ('tests/test_match_reel.py', 'M'), (S.CATALOG, 'M'),
     ('tools/production_test_scopes.py', 'M'), ('.github/workflows/ci.yml', 'M'),

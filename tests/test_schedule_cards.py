@@ -16,14 +16,6 @@ from tennislive.render.schedule_time import (
     round_rank,
     schedule_time_display,
 )
-from tennislive.render.webcards import (
-    SCHEDULE_PER_PAGE,
-    TOUR_LEVELS,
-    _balanced_chunks,
-    _schedule_selection,
-    schedule_body,
-    schedule_pages,
-)
 
 from conftest import make_match
 
@@ -154,181 +146,49 @@ def test_round_rank_puts_earlier_rounds_higher():
 # ---------- 取材优先级 ----------
 
 
-def test_chinese_singles_come_first():
-    """优先中国单打。"""
-    plain = sched(match_id="p")
-    cn = sched(match_id="cn", home="Zhizhen Zhang", home_country="CHN")
-    selected = _schedule_selection([plain, cn])
-    assert selected[0].match_id == "cn"
 
 
-def test_a_chinese_doubles_never_outranks_a_singles_match():
-    """「优先中国球员」限定在单打上。
-
-    一场中国组合的双打排在大坂直美那种单打前面，不是读者要的——所以中国
-    这一维只在单打内部生效，不越过"单打先于双打"这条线。
-    """
-    singles = sched(match_id="s")
-    cn_doubles = sched(
-        match_id="cn", discipline="Men's Doubles", doubles=True,
-        home="Zhizhen Zhang", home_country="CHN",
-    )
-    selected = _schedule_selection([cn_doubles, singles])
-    assert [m.match_id for m in selected] == ["s", "cn"]
 
 
-def test_singles_outrank_doubles_after_chinese_players():
-    doubles = sched(match_id="d", discipline="Men's Doubles", doubles=True)
-    singles = sched(match_id="s")
-    selected = _schedule_selection([doubles, singles])
-    assert [m.match_id for m in selected] == ["s", "d"]
 
 
-def test_doubles_only_fill_the_space_singles_leave_behind():
-    """双打是填空位的，不许把单打挤到多出来的一页上。"""
-    singles = [sched(match_id=f"s{i}") for i in range(SCHEDULE_PER_PAGE)]
-    doubles = [
-        sched(match_id=f"d{i}", discipline="Men's Doubles", doubles=True) for i in range(4)
-    ]
-    selected = _schedule_selection(singles + doubles)
-    assert len(selected) == SCHEDULE_PER_PAGE
-    assert all(m.is_singles for m in selected)
 
 
-def test_doubles_do_get_added_when_the_page_has_room():
-    singles = [sched(match_id=f"s{i}") for i in range(3)]
-    doubles = [
-        sched(match_id=f"d{i}", discipline="Men's Doubles", doubles=True) for i in range(5)
-    ]
-    selected = _schedule_selection(singles + doubles)
-    assert len(selected) == SCHEDULE_PER_PAGE
-    assert sum(1 for m in selected if m.is_doubles) == SCHEDULE_PER_PAGE - 3
 
 
 # ---------- 分页 ----------
 
 
-def test_balanced_chunks_do_not_leave_an_orphan_page():
-    """7 场按 6 硬切会留下一张孤卡；均分成 4+3。"""
-    assert [len(c) for c in _balanced_chunks(list(range(7)), 6)] == [4, 3]
-    assert [len(c) for c in _balanced_chunks(list(range(13)), 6)] == [5, 4, 4]
-    assert [len(c) for c in _balanced_chunks(list(range(4)), 6)] == [4]
 
 
-def test_no_page_exceeds_the_per_page_limit():
-    for total in range(1, 40):
-        for chunk in _balanced_chunks(list(range(total)), SCHEDULE_PER_PAGE):
-            assert 0 < len(chunk) <= SCHEDULE_PER_PAGE
 
 
 # ---------- 分组与级别 ----------
 
 
-def test_atp_and_wta_of_the_same_event_are_separate_pages():
-    """同名赛事的两个巡回赛必须各自成页——今晚焦点页那边是合并的，这里不要。"""
-    atp = sched(match_id="a", tour=Tour.ATP, discipline="Men's Singles")
-    wta = sched(match_id="w", tour=Tour.WTA, discipline="Women's Singles")
-    pages = schedule_pages([atp, wta], "7.28")
-    assert len(pages) == 2
-    bodies = "".join(body for _kind, body in pages)
-    assert bodies.count("Today's Schedule · 今日赛程") == 2
 
 
-def test_below_tour_level_events_are_dropped():
-    """WTA 125 / 挑战赛不进今日赛程。"""
-    tour_level = sched(match_id="t")
-    minor = sched(
-        match_id="m", tournament="Axeria Open 2026 powered by Intaro Sport",
-        tour=Tour.WTA, discipline="Women's Singles",
-    )
-    pages = schedule_pages([tour_level, minor], "7.28")
-    assert len(pages) == 1
-    assert "Axeria" not in pages[0][1]
-    # 关掉开关就应该两个都在
-    assert len(schedule_pages([tour_level, minor], "7.28", tour_level_only=False)) == 2
 
 
-def test_tour_levels_cover_every_badge_the_grouping_can_produce():
-    """级别白名单和 compact_level 的取值必须对得上，否则会静默丢掉整个赛事。"""
-    from tennislive.render.common import LEVEL_COMPACT_BADGE
-
-    for level in LEVEL_COMPACT_BADGE:
-        assert level in TOUR_LEVELS, f"{level} 不在 TOUR_LEVELS 里，会被整站挡掉"
 
 
 # ---------- 页面本身 ----------
 
 
-def test_schedule_page_has_no_viewing_angle_line():
-    """赛程卡不带看点——那是今晚焦点页的东西。"""
-    body = schedule_body([sched(match_id="a")], "7.28")
-    assert 'class="reason"' not in body
-    assert "看点" not in body
 
 
-def test_schedule_page_keeps_the_glass_panel_of_the_tonight_card():
-    """去掉看点不等于退回素卡：压在地标照片上仍要那层玻璃面板。"""
-    body = schedule_body([sched(match_id="a")], "7.28")
-    assert "card pick" in body
 
 
-def test_schedule_page_centres_its_fixtures():
-    """赛程居中：卡片前后各一个弹性 spacer。今晚焦点只有前面一个（卡片沉底）。"""
-    body = schedule_body([sched(match_id="a")], "7.28")
-    assert body.count('<div class="event-spacer') == 2
-    assert "event-spacer-tail" in body
 
 
-def test_schedule_page_shows_the_estimated_time_not_the_placeholder():
-    known = sched(match_id="k", start=datetime(2026, 7, 28, 15, 0, tzinfo=UTC),
-                  status_text="single-source")
-    blank = sched(match_id="b", round_name="Round 2", status_text="unpublished")
-    body = schedule_body([known, blank], "7.28")
-    assert "23:00 后*" in body
-    assert "待官方排期" not in body
 
 
-def test_the_header_carries_no_legend_line():
-    """顶栏不再印时间口径的图例，口径贴着每一场的时刻走。
-
-    原来那一条是「北京时间 · 不早于＝需等前一场结束 · *为预计时间 · +1 为次日」。
-    账号所有者看渲出来的卡之后定的：那行小字挤在顶栏右侧，自己要占两行，还把
-    左边的级别、场地、地点一起压扁——「美国」「硬地」都被从中间断成两行过。
-
-    信息没有丢，只是换了地方：「不早于」「预计」写在每一场的时刻前面，
-    `*` 和 `+1` 也都贴着时刻。读者看的是那一行，不是顶栏的小字。
-    """
-    blank = sched(match_id="b", status_text="unpublished")
-    known = sched(match_id="k", start=datetime(2026, 7, 28, 15, 0, tzinfo=UTC),
-                  status_text="single-source")
-    body = schedule_body([known, blank], "7.28")
-    for legend in ("*为预计时间", "+1 为次日", "不早于＝需等前一场结束", "北京时间"):
-        assert legend not in body, f"顶栏又把图例印回来了：{legend}"
-    # 口径本身必须还在——星号是「预计」的唯一标记，丢了就成了确切时刻
-    assert "*" in body
 
 
-def test_every_match_shows_its_court_when_the_feed_gives_one():
-    """有场地就标，没有就空着——赛程最实用的就是「几点、在哪块场」。"""
-    a = sched(match_id="a")
-    b = sched(match_id="b")
-    a.court = b.court = "Stadium"
-    assert schedule_body([a, b], "7.28").count("Stadium") == 2
-    b.court = "Court 4"
-    body = schedule_body([a, b], "7.28")
-    assert "Stadium" in body and "Court 4" in body
 
 
-def test_a_match_without_a_court_just_omits_it():
-    body = schedule_body([sched(match_id="a")], "7.28")
-    assert "·  ·" not in body and "· </span>" not in body
 
 
-def test_page_number_appears_only_when_there_is_more_than_one_page():
-    single = schedule_body([sched(match_id="a")], "7.28", page=1, total=1)
-    assert "· 1/1" not in single
-    paged = schedule_body([sched(match_id="a")], "7.28", page=1, total=2)
-    assert "· 1/2" in paged
 
 
 # ---------- 推送文案 ----------
@@ -441,38 +301,10 @@ def test_the_push_always_carries_a_copyable_title_and_body():
 # ---------- 全局收口 ----------
 
 
-def test_the_day_is_capped_so_the_caption_still_fits():
-    """跨日窗口打开后单日能到 40 多场，正文两千多字——小红书放不下。"""
-    from tennislive.render.webcards import SCHEDULE_MAX_MATCHES, schedule_selection
-
-    many = [sched(match_id=f"m{i}") for i in range(40)]
-    picked = [m for _g, ms in schedule_selection(many) for m in ms]
-    assert len(picked) <= SCHEDULE_MAX_MATCHES
 
 
-def test_every_event_keeps_a_seat_when_the_day_is_capped():
-    """收口时按赛事轮流取，否则大站会把名额吃光、小站整站消失。"""
-    from tennislive.render.webcards import schedule_selection
-
-    big = [sched(match_id=f"b{i}") for i in range(30)]
-    small = [
-        sched(match_id=f"s{i}", tournament="The Memphis Classic", tour=Tour.WTA,
-              discipline="Women's Singles")
-        for i in range(3)
-    ]
-    picked = schedule_selection(big + small)
-    assert len(picked) == 2, "小站被整个挤掉了"
-    assert all(ms for _g, ms in picked)
 
 
-def test_chinese_singles_survive_the_cap():
-    """中国单打一场都不能被收口砍掉——读者就是冲这个来的。"""
-    from tennislive.render.webcards import schedule_selection
-
-    filler = [sched(match_id=f"f{i}") for i in range(40)]
-    cn = sched(match_id="cn", home="Zhizhen Zhang", home_country="CHN")
-    picked = [m for _g, ms in schedule_selection(filler + [cn]) for m in ms]
-    assert any(m.match_id == "cn" for m in picked)
 
 
 # ---------- 跨天标识 ----------
@@ -514,23 +346,6 @@ def test_no_day_marker_without_a_reference_date():
     assert "+1" not in schedule_time_display([m])[match_key(m)]
 
 
-def test_next_day_matches_carry_the_marker_on_the_time_itself():
-    """跨天标识贴着时刻走，不靠顶栏那行图例解释。
-
-    图例已经拿掉（见 test_the_header_carries_no_legend_line），所以 `+1`
-    必须**印在时刻那一行**——它是这条信息唯一的载体了。
-    """
-    from datetime import date
-
-    from tennislive.render.schedule_time import has_next_day_times
-
-    m = sched(match_id="a", start=datetime(2026, 7, 28, 17, 0, tzinfo=UTC),
-              status_text="single-source")
-    display = schedule_time_display([m], today=date(2026, 7, 28))
-    assert has_next_day_times(display.values())
-    body = schedule_body([m], "7.28", time_display=display)
-    assert "+1" in body
-    assert "+1 为次日" not in body
 
 
 # ---------- 正文的字数预算 ----------
@@ -584,46 +399,8 @@ def test_caption_drops_round_robin_so_no_event_vanishes():
     assert "华盛顿" in body and "孟菲斯" in body, body
 
 
-def test_caption_matches_are_a_subset_of_the_cards():
-    """正文只列卡片上有的场次——正文和图对不上，读者第一眼就发现。"""
-    from datetime import date
-
-    from tennislive.render.schedule_post import _match_line, post_body
-    from tennislive.render.webcards import schedule_selection
-
-    # 每场给不同的名字：夹具都一样时 _match_line 会生成重复的行，
-    # 子串检查就会匹到别人的那一行，测试等于什么也没验到
-    many = [
-        sched(match_id=f"m{i}", home=f"Home{i} Player", away=f"Away{i} Player")
-        for i in range(40)
-    ]
-    on_card = [m for _g, ms in schedule_selection(many) for m in ms]
-    display = schedule_time_display(many, today=date(2026, 7, 28))
-    body = post_body(on_card, display, limit=800)
-
-    card_keys = {match_key(m) for m in on_card}
-    appeared = [m for m in many if _match_line(m, display) in body]
-    assert appeared, "正文是空的"
-    for m in appeared:
-        assert match_key(m) in card_keys
 
 
-def test_caption_omits_the_court_but_the_card_keeps_it():
-    """球场名留在卡片上，正文里不写。
-
-    正文受一千字硬约束，而球场名最占字又最不影响读者的决定——挑哪场看的是
-    人和时间。这些名字大多还是长英文（`Estadio Alejandro Burillo` 一个 25 字），
-    一行能顶掉半场别的比赛。去掉之后同样一千字从 22 场装到 29 场。
-    """
-    from tennislive.render.schedule_post import _match_line
-
-    m = sched(match_id="a", start=datetime(2026, 7, 28, 15, 0, tzinfo=UTC),
-              status_text="single-source")
-    m.court = "Estadio Alejandro Burillo"
-    display = schedule_time_display([m])
-
-    assert "Estadio" not in _match_line(m, display)
-    assert "Estadio" in schedule_body([m], "7.28"), "卡片上不该少了球场"
 
 
 # ---------- 开赛时间的多方校验 ----------
@@ -676,21 +453,6 @@ def test_not_before_keeps_the_next_day_marker():
             == "不早于 +1 01:00")
 
 
-def test_not_before_is_written_on_the_match_not_in_a_legend():
-    """「不早于」印在那一场的时刻前面，而不是顶栏的一句解释。
-
-    顶栏图例已经拿掉，所以这三个字必须**贴着时刻**——它是下界不是开赛时刻，
-    省掉就变成一个看着确切的时间，熬夜的人会照着它定闹钟。
-    确切开赛的那一场则不该出现这三个字。
-    """
-    floor = sched(match_id="a", start=datetime(2026, 7, 28, 17, 0, tzinfo=UTC),
-                  status_text="official-not-before")
-    firm = sched(match_id="b", start=datetime(2026, 7, 28, 15, 0, tzinfo=UTC),
-                 status_text="official-exact")
-
-    assert "不早于" in schedule_body([floor], "7.28")
-    assert "不早于" not in schedule_body([firm], "7.28")
-    assert "不早于＝需等前一场结束" not in schedule_body([floor], "7.28")
 
 
 def test_caption_keeps_not_before_instead_of_shortening_it_away():

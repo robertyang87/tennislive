@@ -130,7 +130,7 @@ def run(spec_path: Path, venv: Path | None) -> int:
         "assert shutil.which('ffmpeg'), '没有 ffmpeg'\n"
         "print('Chromium:', _chromium())\n"
         "print(f\"字宽 en={_en_width('respect'):.1f} zh={_zh_width('网球'):.1f}\")\n"
-        "from tennislive.render.webcards import _font_css\n"
+        "from tennislive.render.web_assets import _font_css\n"
         "assert 'TL Display SC' in _font_css(), '得意黑没内嵌进来'\n"
         "print('字体 CSS 就绪')\n", encoding="utf-8")
     try:

@@ -6,7 +6,7 @@
 裸渲的 HTML 没有那层 CSS，Chromium 回退到系统默认字体，于是预览比成品丑得多。
 
 「解释一遍」不管用，第二次照样发了裸渲的。所以收成这个工具：
-它把 `webcards._font_css()` 和 `.poster` 的字体栈一起挂上，预览即所见。
+它把 `web_assets._font_css()` 和 `.poster` 的字体栈一起挂上，预览即所见。
 
 ⚠️ **`<meta charset="utf-8">` 不能省。** 字体 CSS 是 12 MB 的 base64，
 把 Chromium 的编码嗅探窗口（前 1024 字节）整个占满，没有显式 charset 时
@@ -24,8 +24,9 @@ import importlib
 import os
 from pathlib import Path
 
-# 卡片 `.poster` 上那一行（`render/webcards.py`）。写两处必分叉，但这里只能
-# 抄一份——它在 CSS 字符串里，没有可 import 的常量。判据是渲出来和真卡片比。
+# 卡片 `.poster` 上那一行（原 `render/webcards.py`，已于 2026-12-01 随晨报
+# deck 删除，见 SUN-2026-114）。写两处必分叉，但这里只能抄一份——它在 CSS
+# 字符串里，没有可 import 的常量。判据是渲出来和真卡片比。
 POSTER_FONT_STACK = (
     "'TL Sans SC','Noto Sans CJK SC','Noto Sans SC','WenQuanYi Zen Hei',sans-serif"
 )
@@ -48,11 +49,11 @@ def render(target: str, out: Path, width: int = 920, height: int = 614) -> None:
 
     from playwright.sync_api import sync_playwright  # noqa: PLC0415
 
-    from tennislive.render import webcards  # noqa: PLC0415
+    from tennislive.render import web_assets  # noqa: PLC0415
 
     html = (
         '<!doctype html><meta charset="utf-8"><style>'
-        + webcards._font_css()
+        + web_assets._font_css()
         + "body{margin:0;background:#0d2b1e;font-family:"
         + POSTER_FONT_STACK
         + "}svg text{font-family:inherit}</style>"

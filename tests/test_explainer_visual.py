@@ -35,7 +35,7 @@ def _deck(slug: str):
 
 def _style(markup: str) -> str:
     """幻灯片页面里**卡片自己**那段 CSS（去掉内联的字体）。"""
-    from tennislive.render.webcards import _font_css
+    from tennislive.render.web_assets import _font_css
 
     return markup.split("<style>", 1)[1].split("</style>", 1)[0].replace(_font_css(), "")
 
@@ -199,7 +199,7 @@ def chromium_page():
     from playwright.sync_api import sync_playwright
 
     from tennislive.chromium import launch_chromium
-    from tennislive.render.webcards import _font_css
+    from tennislive.render.web_assets import _font_css
 
     with sync_playwright() as p:
         browser = launch_chromium(p)

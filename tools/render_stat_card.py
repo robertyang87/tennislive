@@ -221,7 +221,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 import versus_poster as vp  # noqa: E402
 from tennislive.design_tokens import BRAND_BAR_CSS, CARD_BACKGROUND_CSS, DARK, SCORE, rgb  # noqa: E402
-from tennislive.render.webcards import _font_css  # noqa: E402
+from tennislive.render.web_assets import _font_css  # noqa: E402
 from tennislive.video.explainer import _data_uri  # noqa: E402
 from tennislive.video import watermark  # noqa: E402
 

@@ -4186,7 +4186,7 @@ def _slide_html(
     column: str = DEFAULT_COLUMN, height: int = H,
 ) -> str:
     """Image-first 3:4 brand card: real photo (or schematic) hero + short caption."""
-    from ..render.webcards import _font_css
+    from ..render.web_assets import _font_css
     from . import explainer_card_palette as P
 
     if segment.visual and segment.visual.get("layout") == "transition":
@@ -4746,7 +4746,7 @@ def _render_intro_badge(topic: str, column: str, outdir: Path) -> Path | None:
     """
     from playwright.sync_api import sync_playwright  # noqa: PLC0415
 
-    from ..render.webcards import _font_css  # noqa: PLC0415
+    from ..render.web_assets import _font_css  # noqa: PLC0415
     from . import explainer_card_palette as P  # noqa: PLC0415
 
     icon_path = _REPO / "assets" / "logo" / "brand" / "icon.png"
@@ -6836,7 +6836,7 @@ def _build_outro_clip(
     一页和正常出片长得一模一样**，所以两条路都打日志——这个仓库里「兜底出事
     的时候不吭声」已经栽过太多次。
     """
-    from ..render.webcards import _chromium_executable  # noqa: PLC0415
+    from ..render.web_assets import _chromium_executable  # noqa: PLC0415
     from . import outro_page  # noqa: PLC0415  （避免和本模块成环）
 
     try:

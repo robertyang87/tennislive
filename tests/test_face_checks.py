@@ -622,7 +622,7 @@ def test_海报窗口的几何和Chromium真渲的一致(tmp_path):
     from PIL import Image  # noqa: PLC0415
 
     import versus_poster  # noqa: PLC0415
-    from tennislive.render.webcards import _font_css  # noqa: PLC0415
+    from tennislive.render.web_assets import _font_css  # noqa: PLC0415
 
     iw, ih = 1920, 1080
     for art in ({"focus": 0.66, "focus_y": 1.0, "zoom": 1.2},          # medvedev-royer 原样

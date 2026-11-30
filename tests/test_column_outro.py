@@ -80,11 +80,11 @@ def test_reel_native_builder_uses_passed_column(tmp_path,monkeypatch):
 
 
 def test_interview_and_explainer_native_builders_pass_their_column(tmp_path,monkeypatch):
-    from tennislive.render import webcards
+    from tennislive.render import web_assets
     from tennislive.video import explainer
     from tools import build_interview_clip as interview
     calls=[]
-    monkeypatch.setattr(webcards,'_chromium_executable',lambda:'')
+    monkeypatch.setattr(web_assets,'_chromium_executable',lambda:'')
     monkeypatch.setattr(outro_page,'build_with_voice',lambda *a,**kw:calls.append(kw) or kw['dest'])
     monkeypatch.setattr(explainer,'_audio_seconds',lambda *a:4.12)
     assert interview._build_outro(tmp_path) is not None

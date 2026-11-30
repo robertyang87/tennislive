@@ -29,7 +29,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from tennislive.design_tokens import BRAND_BAR_CSS, CARD_BACKGROUND_CSS, DARK, rgb
-from tennislive.render.webcards import _font_css
+from tennislive.render.web_assets import _font_css
 from tennislive.video.explainer import _data_uri
 
 # design-tokens: enforced

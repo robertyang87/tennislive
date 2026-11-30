@@ -31,8 +31,7 @@ FULL_PATHS = {
     '.github/workflows/ci.yml', 'tools/production_test_scopes.py', CATALOG,
     'pyproject.toml', 'pytest.ini', 'tox.ini', 'setup.cfg', 'setup.py',
     'uv.lock', 'poetry.lock', 'requirements.txt',
-    'src/tennislive/design_tokens.py', 'src/tennislive/render/webcards.py',
-    'src/tennislive/render/cards.py',
+    'src/tennislive/design_tokens.py', 'src/tennislive/render/web_assets.py',
 }
 
 

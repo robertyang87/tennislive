@@ -123,7 +123,7 @@ window.setTransitionTime(0);gsap.ticker.sleep();
 
 def entry_process(document_spec: dict, *, text: str, size, seconds: float, header: dict | None) -> str:
     """A spatial, seekable rule demonstration, consumed by the native card encoder."""
-    from ..render.webcards import _font_css
+    from ..render.web_assets import _font_css
     from .explainer import _data_uri
     from .outro_page import ICON
     from ..design_tokens import BRAND_BAR_CSS, CARD_BACKGROUND_CSS
