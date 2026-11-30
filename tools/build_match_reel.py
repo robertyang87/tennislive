@@ -9184,7 +9184,7 @@ _LEGACY_QUOTE_OVERFLOW = frozenset({
 
 def versus_width() -> int:
     """标题可用宽度，报错信息里要用。放在这儿是为了不在模块顶层 import
-    `versus_poster`——它会拖进 webcards / explainer 那一串，而 dry-run 用不上。
+    `versus_poster`——它会拖进 web_assets / explainer 那一串，而 dry-run 用不上。
     """
     from versus_poster import TITLE_WIDTH_PX  # noqa: PLC0415
     return TITLE_WIDTH_PX

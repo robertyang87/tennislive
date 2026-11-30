@@ -103,7 +103,7 @@ def _rel(path: Path) -> str:
 def _fonts():
     from PIL import ImageFont  # noqa: PLC0415
 
-    from tennislive.render.cards import _find_font  # noqa: PLC0415
+    from tennislive.render.web_assets import _find_font  # noqa: PLC0415
 
     reg, r_idx = _find_font(False)
     bold, b_idx = _find_font(True)

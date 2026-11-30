@@ -16,7 +16,7 @@ import textwrap
 
 import pytest
 
-from tennislive.render.webcards import _SHED_STAT_ROWS_JS, _stat_rank, card_stat_rows
+from tennislive.render.web_assets import _SHED_STAT_ROWS_JS
 
 
 ROW_HEIGHT = 59
@@ -111,23 +111,3 @@ def test_shedding_stops_at_two_rows_then_drops_the_whole_block():
     assert impossible["head_removed"] is True  # 表头不能孤零零留着
 
 
-def test_card_stat_rows_and_rank_agree_on_what_matters():
-    """Python 侧的取舍顺序和 JS 侧的丢弃顺序必须是同一套优先级。"""
-    rows = [
-        ("一发成功率", "60%", "70%"),
-        ("总得分", "43", "63"),
-        ("破发兑现", "1/3", "6/12"),
-        ("二发得分率", "40%", "55%"),
-        ("ACE / 双误", "3 / 1", "0 / 2"),
-        ("一发得分率", "50%", "77%"),
-    ]
-    picked = card_stat_rows(rows, limit=4)
-    assert len(picked) == 4
-    labels = [label for label, _, _ in picked]
-    assert "总得分" in labels and "破发兑现" in labels
-    assert "二发得分率" not in labels  # 优先级最低的先出局
-    # 入选行保持原表顺序，读起来不跳
-    assert labels == [label for label, _, _ in rows if label in labels]
-    # 排名越小越重要，未知项排到最后
-    assert _stat_rank("总得分") < _stat_rank("破发兑现") < _stat_rank("一发成功率")
-    assert _stat_rank("某个新指标") == _stat_rank("一发成功率") + 1

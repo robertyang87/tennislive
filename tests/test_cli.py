@@ -7,72 +7,13 @@ from PIL import Image, ImageDraw, ImageFont
 
 from tennislive import cli, timeutil
 from tennislive.models import DailyData, MatchStatus, Tour
-from tennislive.render.cards import MARGIN, W, _find_font, _flash_headline_lines, _Fonts
+from tennislive.render.web_assets import _find_font
 
 from conftest import make_match
 
 
-def test_flash_card_cli_blocks_sensitive_topic_without_rendering(tmp_path, monkeypatch):
-    """A sensitive headline is routed to human review — nothing is rendered."""
-    calls: list[str] = []
-    monkeypatch.setattr(
-        "tennislive.render.flashcard.generate_flash_card",
-        lambda *a, **k: calls.append("render") or Path("x"),
-    )
-    outdir = tmp_path / "fc"
-    result = cli.main(
-        [
-            "flash-card",
-            "--headline",
-            "WTA gender testing 新规引发争议",
-            "--event",
-            "多名球员公开质疑",
-            "--outdir",
-            str(outdir),
-        ]
-    )
-    assert result == 3
-    assert calls == []
-    assert not (outdir / "flash_copy.txt").exists()
 
 
-def test_flash_card_cli_generates_card_and_copy_for_light_news(tmp_path, monkeypatch):
-    """Light sporting news renders a card and writes a copy file."""
-    rendered: dict = {}
-
-    def fake_render(headline, *, event, when, where, who, punch, source_label,
-                    date_label, out_path, theme):
-        rendered.update(headline=headline, event=event, where=where)
-        Path(out_path).parent.mkdir(parents=True, exist_ok=True)
-        Path(out_path).write_bytes(b"jpg")
-        return Path(out_path)
-
-    monkeypatch.setattr(
-        "tennislive.render.flashcard.generate_flash_card", fake_render
-    )
-    outdir = tmp_path / "fc"
-    result = cli.main(
-        [
-            "flash-card",
-            "--headline",
-            "18岁小将爆冷淘汰头号种子",
-            "--event",
-            "决胜盘 10-8，救回 3 个赛点完成逆转。",
-            "--where",
-            "辛辛那提",
-            "--who",
-            "小将 vs 头号种子",
-            "--outdir",
-            str(outdir),
-        ]
-    )
-    assert result == 0
-    assert rendered["headline"] == "18岁小将爆冷淘汰头号种子"
-    assert rendered["where"] == "辛辛那提"
-    copy = (outdir / "flash_copy.txt").read_text("utf-8")
-    assert copy.startswith("18岁小将爆冷淘汰头号种子")
-    assert "📍 辛辛那提" in copy  # meta line assembled from structured fields
-    assert "💬" in copy and "#网球" in copy
 
 
 def test_flash_radar_queues_only_offcourt_nonsensitive_news(tmp_path, monkeypatch):
@@ -120,7 +61,7 @@ def test_flash_radar_queues_only_offcourt_nonsensitive_news(tmp_path, monkeypatc
     monkeypatch.setattr(timeutil, "beijing_today", lambda: date(2026, 7, 24))
 
     result = cli.main(
-        ["flash-radar", "--outdir", str(tmp_path), "--no-cards"]
+        ["flash-radar", "--outdir", str(tmp_path)]  # --no-cards 已随快讯卡删除退场（2026-12-01，SUN-2026-117）：flash-radar 现在只出队列
     )
     assert result == 0
 
@@ -132,33 +73,8 @@ def test_flash_radar_queues_only_offcourt_nonsensitive_news(tmp_path, monkeypatc
     assert "Sinner beats" not in push  # match news never enters the flash queue
 
 
-def test_flash_headline_wrap_balances_long_chinese_title(monkeypatch):
-    regular_font = Path("assets/fonts/NotoSansSC-Regular-sub.ttf").resolve()
-    bold_font = Path("assets/fonts/NotoSansSC-Bold-sub.ttf").resolve()
-    monkeypatch.setenv("TENNISLIVE_FONT", str(regular_font))
-    monkeypatch.setenv("TENNISLIVE_FONT_BOLD", str(bold_font))
-    draw = ImageDraw.Draw(Image.new("RGB", (W, 300)))
-
-    lines = _flash_headline_lines(
-        draw,
-        "西西帕斯爆冷淘汰科利尼翁",
-        _Fonts().title,
-        W - 2 * MARGIN,
-    )
-
-    assert len(lines) == 2
-    assert min(len(line) for line in lines) >= 3
-    assert abs(len(lines[0]) - len(lines[1])) <= 1
 
 
-def test_flash_uses_bundled_editorial_display_fonts(monkeypatch):
-    monkeypatch.delenv("TENNISLIVE_FONT_DISPLAY", raising=False)
-    monkeypatch.delenv("TENNISLIVE_FONT_LATIN", raising=False)
-
-    fonts = _Fonts()
-
-    assert "Smiley Sans" in fonts.display_title.getname()[0]
-    assert "Barlow Condensed" in fonts.latin.getname()[0]
 
 
 def test_default_fonts_render_cjk_without_env(monkeypatch):
@@ -194,116 +110,6 @@ def test_default_fonts_render_cjk_without_env(monkeypatch):
         assert render("网") != render("时")
 
 
-def test_publish_flash_pins_committed_card_revision(tmp_path, monkeypatch):
-    import json
-
-    manifest = tmp_path / "review.json"
-    manifest.write_text(
-        json.dumps(
-            {
-                "items": [
-                    {
-                        "title": "郑钦文赢下关键战",
-                        "title_candidates": ["郑钦文赢下关键战", "郑钦文三盘过关"],
-                        "text": "郑钦文赢下关键战\n\n比分与判断",
-                        "card": "output/2026-07-19/flash/card.png",
-                    }
-                ]
-            },
-            ensure_ascii=False,
-        ),
-        encoding="utf-8",
-    )
-    sent = []
-    monkeypatch.setenv("GITHUB_REPOSITORY", "robertyang87/tennislive")
-    monkeypatch.setenv(
-        "TENNISLIVE_ASSET_REV", "d5a809e19988db7a69cac573842367bd07c900ad"
-    )
-    monkeypatch.setattr(
-        "tennislive.publish.pushplus.push",
-        lambda title, content, **kwargs: sent.append((title, content)),
-    )
-
-    args = SimpleNamespace(manifest=str(manifest))
-    assert cli.cmd_publish_flash(args) == 0
-
-    assert len(sent) == 1
-    # 钉的是 sha 的**前缀**（见 `cdn.pin_ref`：整整 40 位会把图多的推送顶过
-    # PushPlus 的 2 万字上限）。这条守的是「卡片图钉在已提交的 revision 上，
-    # 不是 @main」——位数是实现细节，跟着常量走。
-    from tennislive.cdn import ASSET_REVISION_PIN_LEN
-
-    rev = "d5a809e19988db7a69cac573842367bd07c900ad"
-    assert f"@{rev[:ASSET_REVISION_PIN_LEN]}/output/" in sent[0][1]
-    assert "@main/" not in sent[0][1], "卡片图没被钉住版本"
-    assert "备选标题" in sent[0][1]
-
-
-def test_content_command_generates_complete_preview_package(tmp_path, monkeypatch):
-    import json
-
-    today = date(2026, 7, 19)
-    now = datetime(2026, 7, 19, 20, tzinfo=timezone(timedelta(hours=8)))
-    match = make_match(
-        home_name="Qinwen Zheng",
-        home_country="CHN",
-        tournament="Prague Open",
-        tour=Tour.WTA,
-        status=MatchStatus.SCHEDULED,
-        winner=None,
-        sets=(),
-        tiebreaks=(),
-        start_utc=now.astimezone(timezone.utc) + timedelta(hours=2),
-        match_id="preview-cn",
-        round_name="Round of 16",
-    )
-    match.tournament.level = "WTA250"
-    monkeypatch.setattr(timeutil, "beijing_today", lambda: today)
-    monkeypatch.setattr(timeutil, "now_beijing", lambda: now)
-    monkeypatch.setattr(
-        cli,
-        "fetch_day",
-        lambda requested, prefer=None: DailyData(
-            date_beijing=requested.isoformat(), matches=[match], source="test"
-        ),
-    )
-    monkeypatch.setattr(
-        "tennislive.render.webcards.generate_match_deck",
-        lambda *args, **kwargs: [
-            ("cover", Image.new("RGB", (1080, 1440), "#062019")),
-            ("match", Image.new("RGB", (1080, 1440), "#0b3b2c")),
-            ("insight", Image.new("RGB", (1080, 1440), "#0b3b2c")),
-            ("discussion", Image.new("RGB", (1080, 1440), "#0b3b2c")),
-        ],
-    )
-    monkeypatch.chdir(tmp_path)
-
-    manifest = tmp_path / "review.json"
-    args = SimpleNamespace(
-        outdir=str(tmp_path / "output"),
-        source=None,
-        manifest=str(manifest),
-    )
-
-    assert cli.cmd_content(args) == 0
-
-    payload = json.loads(manifest.read_text(encoding="utf-8"))
-    assert len(payload["items"]) == 1
-    item = payload["items"][0]
-    assert item["kind"] == "preview"
-    assert item["match_id"] == "preview-cn"
-    assert item["title"].startswith("7.19今日球局|")
-    assert len(item["title"]) <= 20 and not any(c.isspace() for c in item["title"])
-    assert len(item["cards"]) == 4
-    assert all(Path(card).exists() for card in item["cards"])
-    package = Path(item["package_dir"])
-    assert (package / "xiaohongshu.txt").exists()
-    assert (package / "pinned_comment.txt").exists()
-    assert (package / "facts.json").exists()
-    assert (package / "qa.txt").read_text(encoding="utf-8") == "OK"
-    facts = json.loads((package / "facts.json").read_text(encoding="utf-8"))
-    assert facts["cover"]["evidence"]["match_id"] == "preview-cn"
-    assert facts["cover"]["main"] == item["cover_headline"]
 
 
 
@@ -311,42 +117,8 @@ def test_content_command_generates_complete_preview_package(tmp_path, monkeypatc
 
 
 
-def test_publish_content_includes_all_cards_and_review_fields(tmp_path, monkeypatch):
-    import json
 
-    manifest = tmp_path / "content.json"
-    manifest.write_text(
-        json.dumps(
-            {
-                "items": [
-                    {
-                        "kind": "preview",
-                        "title": "郑钦文20:00出战",
-                        "title_candidates": ["郑钦文20:00出战", "今晚这场值得看"],
-                        "text": "郑钦文20:00出战\n\n赛前看点",
-                        "pinned_comment": "你认为最关键的变量是什么？",
-                        "cards": ["output/a.png", "output/b.png"],
-                    }
-                ]
-            },
-            ensure_ascii=False,
-        ),
-        encoding="utf-8",
-    )
-    sent = []
-    monkeypatch.setenv("GITHUB_REPOSITORY", "robertyang87/tennislive")
-    monkeypatch.setenv("TENNISLIVE_ASSET_REV", "abc123")
-    monkeypatch.setattr(
-        "tennislive.publish.pushplus.push",
-        lambda title, content, **kwargs: sent.append((title, content)),
-    )
 
-    assert cli.cmd_publish_flash(SimpleNamespace(manifest=str(manifest))) == 0
-
-    assert sent[0][0].startswith("⏰")
-    assert sent[0][1].count("<img ") == 2
-    assert "置顶评论" in sent[0][1]
-    assert "最关键的变量" in sent[0][1]
 
 
 def test_publish_pushplus_uses_xiaohongshu_title(tmp_path, monkeypatch, capsys):

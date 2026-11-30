@@ -46,47 +46,6 @@ def test_group_by_tournament_orders_gs_first():
     assert "大满贯" in groups[0].title
 
 
-def test_scoreboard_tournament_level_is_compact_and_precedes_name():
-    from tennislive.render.webcards import _result_card
-
-    atp = make_match(tournament="Swiss Open", match_id="atp250")
-    atp.tournament.level = "ATP250"
-    atp_card = _result_card(
-        atp, hero=False, show_tournament=True, tag_upset=False
-    )
-
-    wta = make_match(tournament="Miami Open", match_id="wta1000")
-    wta.tour = wta.tournament.tour = Tour.WTA
-    wta.tournament.level = "W1000"
-    wta_card = _result_card(
-        wta, hero=False, show_tournament=True, tag_upset=False
-    )
-
-    slam = make_match(tournament="Wimbledon", match_id="slam")
-    slam.tournament.level = "GS"
-    slam_card = _result_card(
-        slam, hero=False, show_tournament=True, tag_upset=False
-    )
-
-    wta500 = make_match(tournament="Berlin Open", match_id="wta500")
-    wta500.tour = wta500.tournament.tour = Tour.WTA
-    wta500.tournament.level = "WTA500"
-    wta500_card = _result_card(
-        wta500, hero=False, show_tournament=True, tag_upset=False
-    )
-
-    # 巡回赛部分现在是官方 logo（内联 SVG、无底色），级别留成文字。
-    # 见 test_tour_badge_uses_the_official_logo_without_a_background。
-    for card in (atp_card, wta_card, wta500_card, slam_card):
-        assert '<b class="tour-level has-logo">' in card
-        assert "<svg" in card
-    assert "<i>250</i>" in atp_card
-    assert "<i>1000</i>" in wta_card
-    assert "<i>500</i>" in wta500_card
-    assert "<i>大满贯</i>" in slam_card
-    assert "ATP 250" not in atp_card
-    # 级别数字不能连着巡回赛名一起印，那是旧的纯文字药丸
-    assert "ATP250" not in atp_card and "WTA1000" not in wta_card
 
 
 def test_xhs_post(sample_digest):
@@ -419,19 +378,6 @@ def test_pin_asset_revision_only_rewrites_valid_jsdelivr_main_urls():
     assert pin_asset_revision(html, "not-a-commit") == html
 
 
-def test_cards_generation(tmp_path, sample_digest):
-    from tennislive.render.cards import generate_cards
-
-    paths = generate_cards(sample_digest, tmp_path / "cards")
-    # 头条那一页（insight_body）已经撤掉，这份 fixture 剩封面 + 赛果页
-    assert len(paths) >= 2
-    for p in paths:
-        assert Path(p).stat().st_size > 10_000  # 是实际渲染的图片而非空文件
-    names = [p.name for p in paths]
-    # 有爆点时大字报钩子卡是第一张（card_00_hook），设计版封面顺延
-    assert any("_cover.jpg" in n for n in names)
-    assert not any("focus" in name for name in names)
-    assert not any("upset" in name or "end" in name for name in names)
 
 
 def test_social_card_output_uses_high_quality_compact_jpeg(tmp_path):
@@ -454,51 +400,8 @@ def test_social_card_output_uses_high_quality_compact_jpeg(tmp_path):
         assert not rendered.info.get("progressive")
 
 
-def test_inner_deck_pages_reuse_cover_visual_language(sample_digest):
-    from tennislive.design_tokens import DARK, rgb
-    from tennislive.render.webcards import _shell, scoreboard_body
-
-    page = _shell(
-        scoreboard_body(sample_digest.results, "7.16 · 周四"),
-        theme="dark",
-    )
-
-    panel_rgb = ",".join(str(c) for c in rgb(DARK["card"]))
-    assert f"--panel:rgba({panel_rgb},.82)" in page
-    assert "background:var(--panel)" in page
-    assert "font-family:'TL Display SC'" in page
-    assert ".poster:not(.cover)::before" in page
 
 
-def test_cards_fallback_matches_deck_policy(tmp_path, sample_digest, monkeypatch):
-    """Pillow 兜底与正式卡组同规：不复活已移除的 focus/upset/end 页。
-
-    ci 曾只在无 playwright 环境跑到兜底路径才暴露此问题；
-    这里显式模拟渲染器不可用，让兜底路径在任何环境下都有覆盖。
-    """
-    from tennislive.render import cards, webcards
-
-    def unavailable(*args, **kwargs):
-        raise RuntimeError("simulated: playwright unavailable")
-
-    monkeypatch.setattr(webcards, "generate_deck", unavailable)
-    sample_digest.schedule.append(
-        make_match(
-            status=MatchStatus.SCHEDULED,
-            winner=None,
-            sets=(),
-            tiebreaks=(),
-            match_id="fallback-second-scheduled",
-        )
-    )
-
-    paths = cards.generate_cards(sample_digest, tmp_path / "cards")
-    assert len(paths) >= 3
-    names = [p.name for p in paths]
-    assert "card_00_cover.jpg" in names
-    assert not any(
-        kind in name for name in names for kind in ("focus", "upset", "end")
-    )
 
 def test_umag_story_has_precise_champion_timeline(tmp_path, monkeypatch):
     from tennislive.render import tournament_story
@@ -638,72 +541,8 @@ def test_trend_radar_exposes_full_signal_pool_including_unmatched_news():
     ]
 
 
-def test_all_story_fact_roles_are_valid_marker_roles():
-    """Every story's declared fact role must resolve to a real marker.
-
-    A typo like ``fact_roles=("record", ...)`` where ``record`` isn't a known
-    role would raise ``ValueError`` the moment that page renders. This guards
-    the whole STORIES table so a bad role can never ship again.
-    """
-    from tennislive.render.tournament_story import STORIES
-    from tennislive.render.webcards import _semantic_marker_for_text
-
-    for story in STORIES:
-        for index, role in enumerate(story.fact_roles):
-            if not role:
-                continue
-            # Must not raise for any real story beat text.
-            _semantic_marker_for_text(
-                "示例事实文本", index, story_kind=story.kind, role=role
-            )
 
 
-def test_knowledge_card_facts_never_hard_truncate_mid_clause():
-    """Card copy must break on a clause boundary, never slice a clause in half.
-
-    A mid-clause slice silently drops the fact's tail — often the punch-line
-    number — and fakes a full stop that evades the copy validator. This guards
-    every STORY so an over-budget fact can't quietly ship a chopped card; the
-    fix for a failure is to tighten the fact, not to widen the card.
-    """
-    from tennislive.render import webcards
-    from tennislive.render.tournament_story import STORIES
-
-    marks = webcards._CLAUSE_MARKS
-
-    def hard_cut(text: str, limit: int) -> bool:
-        clean = " ".join(text.split())
-        if len(clean) <= limit:
-            return False
-        window = clean[: limit + 1]
-        cut = max(window.rfind(mark) for mark in marks)
-        if cut >= max(16, limit // 2):
-            return False
-        return not [
-            pos
-            for mark in marks
-            if 0 <= (pos := clean.find(mark, limit)) <= limit + 16
-        ]
-
-    # Per-page card limits (see webcards._knowledge_* body builders).
-    fact_limit = {"player": 38, "tournament": 42, "trivia": 40}
-    offenders: list[str] = []
-    for story in STORIES:
-        # golden-slam swaps in its own explainer facts, so its raw facts
-        # never reach a card — exclude them from the fact check.
-        if story.slug != "golden-slam":
-            limit = fact_limit.get(story.kind, 40)
-            for index, fact in enumerate(story.facts):
-                if hard_cut(fact, limit):
-                    offenders.append(f"{story.slug} fact[{index}]@{limit}")
-        if hard_cut(story.hero_fact, 62):
-            offenders.append(f"{story.slug} hero_fact@62")
-        for index, moment in enumerate(story.moments):
-            if index < 2 and hard_cut(moment.detail, 50):
-                offenders.append(f"{story.slug} moment[{index}].detail@50")
-            if index == len(story.moments) - 1 and hard_cut(moment.detail, 48):
-                offenders.append(f"{story.slug} moment[{index}].detail@48")
-    assert offenders == [], f"card copy hard-truncates mid-clause: {offenders}"
 
 
 def test_adhoc_knowledge_marker_gates_daily_but_never_adhoc(tmp_path, monkeypatch):
@@ -888,92 +727,10 @@ def test_dramatic_loser_is_a_headliner(tmp_path, monkeypatch):
     assert "伤退惜败" in wishlist["stan wawrinka"]["evidence"][0]["note"]
 
 
-def test_single_cover_no_hook_page(tmp_path, sample_digest):
-    """V1 唯一封面：卡组不再输出钩子页，封面有且只有一张（P0 规则测试）."""
-    from tennislive.render.cards import generate_cards
-
-    names = [p.name for p in generate_cards(sample_digest, tmp_path / "cards")]
-    assert sum("_cover.jpg" in n for n in names) == 1
-    assert not any("hook" in n for n in names)
-    assert names[0] == "card_00_cover.jpg"
 
 
-def test_daily_deck_keeps_result_pages_before_optional_pages(sample_digest, monkeypatch):
-    from copy import deepcopy
-
-    from tennislive.render import webcards
-    from tennislive.render.titles import daily_lead_match
-    from tennislive.sources.rankings import Rankings
-
-    digest = deepcopy(sample_digest)
-    digest.today = date(2026, 7, 20)  # 周一，同时触发排名页
-    digest.schedule.append(
-        make_match(
-            status=MatchStatus.SCHEDULED,
-            winner=None,
-            sets=(),
-            tiebreaks=(),
-            match_id="second-scheduled",
-        )
-    )
-    digest.results.extend(
-        make_match(
-            home_name=f"Player {index}",
-            away_name=f"Opponent {index}",
-            match_id=f"extra-{index}",
-        )
-        for index in range(6)
-    )
-    lead = daily_lead_match(digest)
-    assert lead is not None
-    lead.stats = MatchStats(
-        source="licensed-test",
-        total_points_won=StatPair(80, 70),
-    )
-    digest.rankings = Rankings()
-    monkeypatch.setattr(
-        webcards, "_screenshot_pages", lambda pages, _theme: pages
-    )
-
-    pages = webcards.generate_deck(digest, "07.20 · 周一")
-    kinds = [kind for kind, _body in pages]
-    assert len(kinds) == 6
-    assert kinds.count("cover") == 1
-    # 头条那一页撤掉之后，封面之后直接进焦点复盘
-    assert "lead" not in kinds
-    assert kinds[1] == "focus"
-    assert "scoreboard" in kinds and "results2" in kinds
 
 
-def test_daily_deck_skips_unrelated_story_and_excludes_lead_from_scoreboard(
-    sample_digest, monkeypatch
-):
-    from tennislive.render import webcards
-    from tennislive.render.titles import daily_lead_match
-
-    scoreboard_match_ids: list[str] = []
-    original_scoreboard = webcards.scoreboard_body
-
-    def capture_scoreboard(matches, *args, **kwargs):
-        scoreboard_match_ids.extend(match.match_id for match in matches)
-        return original_scoreboard(matches, *args, **kwargs)
-
-    monkeypatch.setattr(webcards, "scoreboard_body", capture_scoreboard)
-    monkeypatch.setattr(
-        webcards, "_screenshot_pages", lambda pages, _theme: pages
-    )
-
-    pages = webcards.generate_deck(sample_digest, "07.16 · 周四")
-    kinds = [kind for kind, _body in pages]
-    assert "lead" not in kinds, "头条那一页已经撤掉了"
-    assert "story" not in kinds
-
-    # 撤页之后，头条比赛必须落回赛果速递——否则整份日报除了封面就再也看不到
-    # 这场（speedy 页原本是刻意把它排除在外的）
-    lead = daily_lead_match(sample_digest)
-    assert lead is not None
-    assert "focus" not in kinds
-    assert lead.match_id in scoreboard_match_ids
 
 
 def test_historical_context_turns_profile_facts_into_human_background():
@@ -1194,108 +951,16 @@ def test_china_weight_is_fixed_35_no_bypass():
     assert match_score(slam_final) > match_score(routine_cn)
 
 
-def test_cover_title_and_post_share_one_headliner():
-    """封面、候选标题和小红书正文必须使用同一个 V1 头条选择器。"""
-    import re
-
-    from tennislive.render.titles import daily_lead_match, title_candidates
-    from tennislive.render.webcards import cover_body
-    from tennislive.render.xiaohongshu import build_post_plan, post_title
-
-    slam_final = make_match(
-        tournament="Wimbledon", round_name="Final",
-        home_name="Jannik Sinner", away_name="Novak Djokovic", match_id="slam",
-    )
-    slam_final.tournament.level = "GS"
-    routine_cn = make_match(
-        tournament="Swiss Open", round_name="Round of 32",
-        home_name="Qinwen Zheng", home_country="CHN",
-        away_name="Player Two", match_id="routine-cn",
-    )
-    routine_cn.tournament.level = "WTA250"
-    digest = Digest(
-        today=date(2026, 7, 20), results=[slam_final, routine_cn]
-    )
-
-    assert daily_lead_match(digest) is slam_final
-    assert build_post_plan(digest).lead_match_id == slam_final.match_id
-    assert "辛纳" in title_candidates(digest)[0]
-    assert "辛纳" in post_title(digest)
-    body = cover_body(digest, *title_candidates(digest)[:2], "07.20")
-    assert "辛纳" in re.search(r'class="focus">(.*?)</div>', body).group(1)
 
 
-def test_cover_headline_breaks_after_balanced_punctuation_and_keeps_last_two_glyphs():
-    from tennislive.render.webcards import _cover_headline_html
-
-    rendered = _cover_headline_html("时隔16个月，西西帕斯再夺冠")
-
-    assert rendered.count('class="headline-line"') == 2
-    assert re.sub(r"<[^>]+>", "", rendered) == "时隔16个月，西西帕斯再夺冠"
-    assert "，</span></span><span class=\"headline-line\">西西帕斯" in rendered
-    assert '<span class="headline-keep headline-tail">夺冠</span>' in rendered
 
 
-def test_cover_headline_without_punctuation_still_prevents_a_one_character_tail():
-    from tennislive.render.webcards import _cover_headline_html
-
-    rendered = _cover_headline_html("这一场胜利让所有人重新记住郑钦文")
-
-    assert rendered.count('class="headline-line"') == 1
-    assert '<span class="headline-keep headline-tail">钦文</span>' in rendered
 
 
-def test_cover_headline_keeps_brackets_and_closing_punctuation_with_text_and_escapes_html():
-    from tennislive.render.webcards import _cover_headline_html
-
-    rendered = _cover_headline_html("这一场（决赛）谁能赢？<")
-
-    assert '<span class="headline-keep">（决</span>' in rendered
-    assert '<span class="headline-keep">赛）</span>' in rendered
-    assert "&lt;" in rendered
-    assert "<script" not in rendered
 
 
-def test_cover_applies_china_weight_instead_of_input_order():
-    import re
-
-    from tennislive.render.titles import cover_highlights, daily_lead_match
-    from tennislive.render.webcards import cover_body
-
-    global_match = make_match(
-        home_name="Jannik Sinner", away_name="Novak Djokovic", match_id="global"
-    )
-    chinese_match = make_match(
-        home_name="Qinwen Zheng", home_country="CHN",
-        away_name="Aryna Sabalenka", away_country="BLR", match_id="china",
-    )
-    digest = Digest(
-        today=date(2026, 7, 20), results=[global_match, chinese_match]
-    )
-
-    assert daily_lead_match(digest) is chinese_match
-    body = cover_body(digest, *cover_highlights(digest), "07.20")
-    assert "郑钦文" in re.search(r'class="focus">(.*?)</div>', body).group(1)
 
 
-def test_cover_china_focus_uses_chinese_outcome_instead_of_full_score():
-    from tennislive.render.webcards import cover_body
-
-    lead = make_match(match_id="lead")
-    chinese_final = make_match(
-        home_name="Player One",
-        away_name="Qinwen Zheng",
-        away_country="CHN",
-        winner=0,
-        round_name="Final",
-        match_id="china-final",
-    )
-    digest = Digest(today=date(2026, 7, 20), results=[lead, chinese_final])
-
-    body = cover_body(digest, "今日头条", "可靠副标题", "7.20 · 周一")
-
-    assert "郑钦文 止步男单决赛" in body
-    assert "郑钦文 6-4" not in body
 
 def test_player_story_newsworthiness_ranking(tmp_path, monkeypatch):
     from dataclasses import replace
@@ -1410,91 +1075,12 @@ def test_story_pick_is_idempotent_within_same_day(tmp_path, monkeypatch):
     assert again is not None and again.slug == first.slug
 
 
-def test_player_story_card_uses_spotlight_branding(tmp_path):
-    from dataclasses import replace
-
-    from tennislive.render import webcards
-    from tennislive.render.tournament_story import STORIES
-
-    story = next(s for s in STORIES if s.kind == "player")
-    fake_img = tmp_path / "player.jpg"
-    fake_img.write_bytes(b"\xff\xd8fake")
-    body = webcards.tournament_story_body(replace(story, image=fake_img), "07.18 星期六")
-
-    assert "球员特写" in body and "赛事档案" not in body
-    assert story.source_label not in body
-    assert story.source_url.startswith("https://")
-
-
-def test_story_card_uses_spacious_single_flow(tmp_path):
-    from dataclasses import replace
-
-    from tennislive.render import webcards
-    from tennislive.render.tournament_story import STORIES
-
-    story = next(s for s in STORIES if s.slug == "yellow-ball")
-    fake_img = tmp_path / "story.jpg"
-    fake_img.write_bytes(b"\xff\xd8fake")
-    body = webcards.tournament_story_body(
-        replace(story, image=fake_img), "07.20 · 周一"
-    )
-
-    assert "story-meta" not in body
-    assert "story-timeline" not in body
-    assert body.count('class="story-copy"') == 3
-    assert body.count("<li>") == 3
-    assert "1972" in body and "1986" in body
-    assert "为什么会改变" in body
-    assert body.count("网球有故事") == 2
-    assert "网球冷知识" not in body
 
 
 
 
-def test_public_cards_hide_source_credits(sample_digest):
-    """公开产物里一律不许露出图源署名。
 
-    ⚠️ 原名叫 `..._but_evidence_keeps_urls`，后半截盯的是知识帖生成器的
-    `_knowledge_evidence`——2026-09-15 图文知识帖停产，那个函数连同
-    `knowledge_copy` 一起删了，所以这条只剩「不许露署名」这一半。
-    ⚠️ 2026-09-15 又摘掉一项：知识帖卡的渲染器（`knowledge_deck_bodies`）
-    也随线删了。主语仍然在——封面卡 ＋ 日报三种文本，不是空壳测试。
-    """
-    from tennislive.render.tournament_story import STORIES
-    from tennislive.render.webcards import cover_body
 
-    story = next(item for item in STORIES if item.slug == "golden-slam")
-    cover = cover_body(
-        sample_digest,
-        "时隔16个月，西西帕斯再夺冠",
-        "把这一夜留在记忆里",
-        "07.16 · 周四",
-        cover_visual={
-            "path": story.image,
-            "credit": "Example Photographer",
-            "license": "非商业资料引用",
-            "source_url": "https://example.com/photo",
-        },
-    )
-    public_outputs = [
-        cover,
-        to_post(sample_digest),
-    ]
-    forbidden = (
-        "摄影/图源",
-        "图源：",
-        "来源：",
-        "资料｜",
-        "资料：",
-        "资料核对",
-        "非商业资料引用",
-        "官方资料 ↗",
-        "赛事官方历史",
-    )
-
-    assert all(
-        marker not in output for output in public_outputs for marker in forbidden
-    )
 
 
 
@@ -1618,14 +1204,6 @@ def test_knowledge_titles_are_specific_and_fit_xiaohongshu(sample_digest):
 
 
 
-def test_semantic_year_marker_keeps_full_year_next_to_chinese_text():
-    from tennislive.render.webcards import _semantic_marker_for_text
-
-    marker = _semantic_marker_for_text("1988年的格拉芙夺得奥运金牌", 0)
-
-    assert 'data-marker-kind="year"' in marker
-    assert "<small>1988</small>" in marker
-    assert "<small>88</small>" not in marker
 
 
 
@@ -1647,112 +1225,12 @@ def test_golden_slam_weak_scoreboard_cover_is_rejected_in_strict_mode(monkeypatc
 
 
 
-def test_cover_promotes_overnight_lead_and_multiple_highlights(sample_digest):
-    from tennislive.render import webcards
-
-    body = webcards.cover_body(
-        sample_digest,
-        "fallback headline",
-        "fallback secondary",
-        "07.16 · 周四",
-    )
-
-    assert "MATCH POINT · 今日头条" in body
-    assert "郑钦文" in body  # 同级比赛由固定 +35 中国相关性决定头条
-    assert "China Focus · 中国焦点" in body
-    assert "Tonight · 今晚必看" in body
-    assert body.count('class="cover-highlight"') == 2
 
 
-def test_cover_uses_verified_athlete_photo_as_full_bleed_background(
-    sample_digest, tmp_path
-):
-    from PIL import Image
-
-    from tennislive.render.webcards import cover_body
-
-    photo = tmp_path / "athlete.jpg"
-    Image.new("RGB", (1600, 1200), "white").save(photo)
-    body = cover_body(
-        sample_digest,
-        "辛纳逆转晋级",
-        "把比赛拖进自己的节奏",
-        "7.16 · 周四",
-        cover_visual={
-            "path": photo,
-            "source_url": "https://example.com/athlete",
-            "credit": "Verified Photographer",
-            "license": "CC BY 4.0",
-            "focus": "62% 24%",
-        },
-    )
-
-    assert 'class="cover-bg"' in body
-    assert "--cover-focus:62% 24%" in body
-    assert 'data-photo-source="https://example.com/athlete"' not in body
-    assert "Verified Photographer" not in body
-    assert "CC BY 4.0" not in body
-    assert "cover-subject" not in body
 
 
-def test_cover_moves_compact_copy_opposite_the_detected_face(
-    sample_digest, tmp_path
-):
-    from PIL import Image
-
-    from tennislive.render.webcards import cover_body
-
-    photo = tmp_path / "athlete.jpg"
-    Image.new("RGB", (1600, 1200), "white").save(photo)
-
-    person_right = cover_body(
-        sample_digest,
-        "这场逆转为什么值得记住",
-        "副标题不再堆在人物脸部附近",
-        "7.16 · 周四",
-        cover_visual={"path": photo, "focus": "68% 24%"},
-    )
-    person_left = cover_body(
-        sample_digest,
-        "这场逆转为什么值得记住",
-        "副标题不再堆在人物脸部附近",
-        "7.16 · 周四",
-        cover_visual={"path": photo, "focus": "31% 60%"},
-    )
-
-    assert "cover-text-left" in person_right
-    assert 'data-cover-text-side="left"' in person_right
-    assert 'data-cover-focus-x="68.0"' in person_right
-    assert "cover-text-right" in person_left
-    assert 'data-cover-text-side="right"' in person_left
-    assert person_right.index('class="cover-secondary"') > person_right.index(
-        'class="cover-lower"'
-    )
-    assert 'class="cover-date"' not in person_right
-    assert 'class="focus-label"' not in person_right
-    assert "MATCH POINT · 今日头条" in person_right
 
 
-def test_cover_focus_fallback_still_uses_a_deterministic_safe_layout(
-    sample_digest, tmp_path
-):
-    from PIL import Image
-
-    from tennislive.render.webcards import cover_body
-
-    photo = tmp_path / "athlete.jpg"
-    Image.new("RGB", (1600, 1200), "white").save(photo)
-    body = cover_body(
-        sample_digest,
-        "今日头条",
-        "",
-        "7.16 · 周四",
-        cover_visual={"path": photo, "focus": "center"},
-    )
-
-    assert "cover-text-left" in body
-    assert 'data-cover-focus-x="50.0"' in body
-    assert 'data-cover-focus-y="28.0"' in body
 
 
 def test_daily_cover_visual_requires_exact_player_match(monkeypatch, tmp_path):
@@ -1827,235 +1305,20 @@ def test_daily_cover_visual_requires_exact_player_match(monkeypatch, tmp_path):
     assert report["quality_score"] >= 72
 
 
-def test_tonight_reason_uses_editorial_label(sample_digest):
-    from tennislive.render import webcards
-
-    sample_digest.schedule[0].editorial_source = "WTA 官方报道"
-    sample_digest.schedule[0].editorial_url = "https://example.test/wta-preview"
-    body = webcards.tonight_body(sample_digest.schedule, "07.16 · 周四")
-
-    assert "<span>看点</span>" in body
-    assert "<span>媒体</span>" not in body
-    assert "WTA 官方报道" not in body
-    assert "数据" not in body
-    assert "icons/" not in body  # icons are embedded so CI rendering is self-contained
-    assert "data:image/svg+xml;base64" in body
 
 
-def test_tonight_page_uses_event_landmark_and_chinese_marker():
-    from tennislive.render import webcards
-
-    match = make_match(
-        home_name="Qinwen Zheng",
-        away_name="Maria Sakkari",
-        home_country="CHN",
-        away_country="GRE",
-        status=MatchStatus.SCHEDULED,
-        winner=None,
-        sets=(),
-        tiebreaks=(),
-        tournament="Athens Open",
-        match_id="athens-focus",
-    )
-    match.tournament.level = "WTA250"
-    match.court = "Center Court"
-
-    body = webcards.tonight_body([match], "07.20 · 周一")
-
-    assert "雅典 · 希腊" in body
-    assert "--page-bg:url('data:image/jpeg;base64," in body
-    assert "中国选手" in body
-    assert body.count('class="card pick"') == 1
 
 
-def test_tonight_page_does_not_invent_tbd_from_same_event_anchor():
-    from datetime import datetime, timezone
-
-    from tennislive.render import webcards
-
-    anchor = make_match(
-        status=MatchStatus.SCHEDULED,
-        winner=None,
-        sets=(),
-        tiebreaks=(),
-        tournament="Prague Open",
-        start_utc=datetime(2026, 7, 20, 12, 30, tzinfo=timezone.utc),
-        match_id="athens-anchor",
-    )
-    focus = make_match(
-        status=MatchStatus.SCHEDULED,
-        winner=None,
-        sets=(),
-        tiebreaks=(),
-        tournament="Athens Open",
-        start_utc=None,
-        match_id="athens-tbd",
-    )
-
-    body = webcards.tonight_body([anchor, focus], "07.20 · 周一")
-
-    assert "待定" in body
-    assert "预计 22:15*" not in body
 
 
-def test_tonight_page_keeps_tbd_without_event_anchor():
-    from tennislive.render import webcards
-
-    focus = make_match(
-        status=MatchStatus.SCHEDULED,
-        winner=None,
-        sets=(),
-        tiebreaks=(),
-        tournament="Example Open",
-        start_utc=None,
-        match_id="unanchored-tbd",
-    )
-
-    body = webcards.tonight_body([focus], "07.20 · 周一")
-
-    assert "待定" in body
-    assert "*为预计时间" not in body
 
 
-def test_tonight_page_marks_official_unlisted_as_waiting_for_oop():
-    from tennislive.render import webcards
-
-    focus = make_match(
-        status=MatchStatus.SCHEDULED,
-        winner=None,
-        sets=(),
-        tiebreaks=(),
-        tournament="Example Open",
-        start_utc=None,
-        match_id="official-unlisted",
-    )
-    focus.schedule_time_status = "official-unlisted"
-
-    body = webcards.tonight_body([focus], "07.20 · 周一")
-
-    assert "待官方排期" in body
 
 
-def test_five_match_tonight_page_hides_court_headers_to_protect_footer():
-    from tennislive.render import webcards
-
-    matches = []
-    for index in range(5):
-        match = make_match(
-            status=MatchStatus.SCHEDULED,
-            winner=None,
-            sets=(),
-            tiebreaks=(),
-            tournament="Generali Open",
-            match_id=f"kitzbuhel-{index}",
-        )
-        match.court = "Center Court" if index < 3 else "Grandstand"
-        matches.append(match)
-
-    body = webcards.tonight_body(matches, "07.20 · 周一")
-
-    assert 'class="court-label"' not in body
 
 
-def test_deck_splits_tonight_focus_by_event_and_has_no_china_page(
-    sample_digest, monkeypatch
-):
-    from copy import deepcopy
-
-    from tennislive.render import webcards
-
-    digest = deepcopy(sample_digest)
-    prague = make_match(
-        home_name="Qinwen Zheng",
-        away_name="Maria Sakkari",
-        home_country="CHN",
-        away_country="GRE",
-        status=MatchStatus.SCHEDULED,
-        winner=None,
-        sets=(),
-        tiebreaks=(),
-        tournament="Prague Open",
-        tour=Tour.WTA,
-        match_id="prague-focus",
-    )
-    digest.schedule.append(prague)
-    digest.schedule.extend(
-        [
-            make_match(
-                home_name="Linda Noskova",
-                away_name="Marketa Vondrousova",
-                home_country="CZE",
-                away_country="CZE",
-                status=MatchStatus.SCHEDULED,
-                winner=None,
-                sets=(),
-                tiebreaks=(),
-                tournament="Prague Open",
-                tour=Tour.WTA,
-                match_id="prague-second",
-            ),
-            make_match(
-                home_name="Jannik Sinner",
-                away_name="Novak Djokovic",
-                status=MatchStatus.SCHEDULED,
-                winner=None,
-                sets=(),
-                tiebreaks=(),
-                tournament="Wimbledon",
-                match_id="wimbledon-second",
-            ),
-        ]
-    )
-    monkeypatch.setattr(
-        webcards, "editorial_tonight_focus", lambda _matches: digest.schedule
-    )
-    monkeypatch.setattr(webcards, "_screenshot_pages", lambda pages, _theme: pages)
-
-    pages = webcards.generate_deck(digest, "07.20 · 周一")
-    kinds = [kind for kind, _body in pages]
-    tonight_pages = [body for kind, body in pages if kind.startswith("tonight")]
-
-    assert "china" not in kinds
-    assert len(tonight_pages) == 2
-    assert all(
-        not ("Prague Open" in body and "温布尔登" in body)
-        for body in tonight_pages
-    )
 
 
-def test_deck_keeps_atp_and_wta_draws_of_same_event_on_one_page(
-    sample_digest, monkeypatch
-):
-    from copy import deepcopy
-
-    from tennislive.render import webcards
-
-    digest = deepcopy(sample_digest)
-    wta = make_match(
-        home_name="Qinwen Zheng",
-        away_name="Iga Swiatek",
-        home_country="CHN",
-        away_country="POL",
-        status=MatchStatus.SCHEDULED,
-        winner=None,
-        sets=(),
-        tiebreaks=(),
-        tournament="Wimbledon",
-        tour=Tour.WTA,
-        match_id="wta-wimbledon",
-    )
-    digest.schedule.append(wta)
-    monkeypatch.setattr(
-        webcards, "editorial_tonight_focus", lambda _matches: digest.schedule
-    )
-    monkeypatch.setattr(webcards, "_screenshot_pages", lambda pages, _theme: pages)
-
-    pages = webcards.generate_deck(digest, "07.20 · 周一")
-    tonight_pages = [body for kind, body in pages if kind.startswith("tonight")]
-
-    assert len(tonight_pages) == 1
-    assert "Carlos Alcaraz" in tonight_pages[0]
-    assert "Qinwen Zheng" in tonight_pages[0]
 
 
 def test_cover_uses_sourced_wait_for_historical_comeback():
@@ -2081,17 +1344,6 @@ def test_cover_uses_sourced_wait_for_historical_comeback():
     assert "世界第85" not in headline + secondary
 
 
-def test_tonight_card_separates_bilingual_player_lines(sample_digest):
-    from tennislive.render import webcards
-
-    body = webcards.tonight_body(sample_digest.schedule, "07.16 · 周四")
-
-    assert '<span class="en">Carlos Alcaraz</span>' in body
-    assert "class=\"names\"" in body
-    # 今晚页的巡回赛标记同样换成官方 logo；场地仍是实心小药丸
-    assert '<b class="tour-level has-logo">' in body and "<i>大满贯</i>" in body
-    assert '<b class="event-surface">草地</b>' in body
-    assert body.index("温布尔登") < body.index('class="tour-level has-logo"')
 
 
 def test_coverage_report_lists_tour_level(sample_digest):
@@ -2254,83 +1506,10 @@ def test_trajectory_arc_differentiates_cruise_comeback_and_seesaw():
     assert trajectory_arc(seesaw) == "比赛几度易手，胜负直到最后关键分才见分晓"
 
 
-def test_insight_body_result_page_has_no_stats_falls_back_to_arc_and_verdict():
-    """没有官方技术统计时，第二页只展示走势+编辑锐评，不能伪造一张
-    盘数/局数/抢七的"技术对比表"充数——那本质只是比分的换算，不是
-    真正的技战术数据（发球/破发/制胜分等），伪装成数据对比会误导读者。"""
-    from datetime import date
-
-    from tennislive.render.webcards import insight_body
-
-    match = make_match(sets=((6, 4), (4, 6), (7, 6)), tiebreaks=(None, None, (10, 8)))
-    assert match.stats is None
-    html_out = insight_body(match, "7.23", "result", date(2026, 7, 23))
-
-    assert "编辑锐评" in html_out
-    assert "比赛走势" in html_out  # 走势句块已渲染
-    assert "compare-grid" not in html_out and "compare-row" not in html_out
-    assert "草地" in html_out  # Wimbledon 场地信息，卡片上此前不曾出现
-    assert "完整盘分" not in html_out and "比赛轮次" not in html_out  # 旧的凑数标签已移除
 
 
-def test_stats_table_lives_on_the_focus_page_with_real_licensed_data():
-    """"专业技术统计"表只在有官方/授权真实数据时出现，且只出现在焦点复盘页。
-
-    原来头条页和焦点页各带一份，两张卡会印出一模一样的表；2026-07-25 那次
-    还被"比赛走势"那句文字概括挤到把表格第四行从中间切开。现在分工固定：
-    数字归焦点页，文字概括归头条页，两页不再抢同一块版面。
-    """
-    from datetime import date
-
-    from tennislive.models import MatchStats, StatPair
-    from tennislive.render.webcards import focus_body, insight_body
-
-    match = make_match(sets=((6, 4), (4, 6), (7, 6)), tiebreaks=(None, None, (10, 8)))
-    match.stats = MatchStats(
-        source="ESPN",
-        first_serve_won_pct=StatPair(home=72, away=64),
-        aces=StatPair(home=12, away=6),
-        break_points_won=StatPair(home=4, away=2),
-    )
-    focus = focus_body(match, "7.23")
-    assert "compare-grid" in focus and "compare-row" in focus
-    assert "专业技术统计" in focus
-    assert "一发得分率" in focus and "ACE" in focus
-
-    lead = insight_body(match, "7.23", "result", date(2026, 7, 23))
-    assert "compare-grid" not in lead
-    assert "编辑锐评" in lead
 
 
-def test_lead_page_keeps_the_prose_arc_now_that_the_table_moved_out():
-    """表格搬走之后，"比赛走势"这句概括就能一直留在头条页了。
-
-    它以前只在没有统计数据时才出现——那是为了不和表格抢版面。现在两者不在
-    同一页，条件可以去掉，有无统计都印。
-    """
-    from datetime import date
-
-    from tennislive.models import MatchStats, StatPair
-    from tennislive.render.webcards import insight_body
-
-    def render(with_stats: bool) -> str:
-        match = make_match(
-            sets=((6, 4), (4, 6), (7, 6)), tiebreaks=(None, None, (10, 8))
-        )
-        if with_stats:
-            match.stats = MatchStats(
-                source="WTA",
-                first_serve_won_pct=StatPair(home=72, away=64),
-                aces=StatPair(home=12, away=6),
-                break_points_won=StatPair(home=4, away=2),
-            )
-        return insight_body(match, "7.23", "result", date(2026, 7, 23))
-
-    for with_stats in (True, False):
-        html_out = render(with_stats)
-        assert "比赛走势" in html_out
-        assert "compare-grid" not in html_out
-        assert "编辑锐评" in html_out  # 无论哪条路径，锐评都必须留在卡上
 
 
 def test_editor_takeaway_fallback_names_the_actual_players_not_boilerplate():
@@ -2347,49 +1526,8 @@ def test_editor_takeaway_fallback_names_the_actual_players_not_boilerplate():
     assert takeaway.strip()
 
 
-def test_only_the_final_is_described_as_lifting_the_trophy():
-    """封面"昨夜亮点"把四分之一决赛写成了"捧杯"（2026-07-25 生产事故）.
-
-    卡片渲染层原来的判据是 round_name.endswith("决赛") and "半" not in round_name，
-    只排除了"半决赛"，但"四分之一决赛""八分之一决赛"同样以"决赛"结尾且不含"半"，
-    于是范阿舍赢下四分之一决赛被写成"范阿舍 捧杯｜ATP250·男单·四分之一决赛"。
-    小红书那一侧一直用的是精确相等比较，这里对齐过来。
-    """
-    from tennislive.render.webcards import _trophy_or_advance
-
-    assert _trophy_or_advance("决赛") == "捧杯"
-    for not_a_final in ("半决赛", "四分之一决赛", "八分之一决赛", "第一轮", "本轮"):
-        assert _trophy_or_advance(not_a_final) == "过关", not_a_final
 
 
-def test_lead_card_stats_table_fits_without_clipping():
-    """头条页技术表被卡片底部截断（2026-07-25 成品）.
-
-    当天官方统计给出 6 行，卡片只放得下 4 行，第四行被裁在一半、"编辑锐评"
-    也被顶出画面。取舍按"最能说明胜负"排序，但保持原有阅读顺序；完整数据仍
-    保留在 digest.json 与公众号版里。
-    """
-    from tennislive.render.webcards import _CARD_STAT_LIMIT, card_stat_rows
-
-    full = [
-        ("总得分", "43", "63"),
-        ("一发成功率", "57%", "62%"),
-        ("一发得分率", "50%", "77%"),
-        ("二发得分率", "39%", "43%"),
-        ("ACE / 双误", "2 / 3", "4 / 1"),
-        ("破发兑现", "1/5", "4/8"),
-    ]
-
-    picked = card_stat_rows(full)
-
-    assert len(picked) == _CARD_STAT_LIMIT
-    assert [row[0] for row in picked] == ["总得分", "一发得分率", "ACE / 双误", "破发兑现"]
-    # 入选行必须保持原表的先后顺序，不能被优先级打乱读起来跳跃。
-    assert [row[0] for row in picked] == [
-        row[0] for row in full if row in picked
-    ]
-    # 行数本来就不超上限时原样呈现，不做任何删减。
-    assert card_stat_rows(full[:3]) == full[:3]
 
 
 def test_final_preview_keeps_its_numbers_instead_of_falling_back_to_boilerplate():
@@ -2538,80 +1676,12 @@ def test_focus_falls_back_rather_than_leaving_the_page_empty(tmp_path, monkeypat
     assert picked is not None and picked.match_id == "focus-only"
 
 
-def test_tour_badge_uses_the_official_logo_without_a_background():
-    """巡回赛标记改用官方 logo，且不要底色。
-
-    原来是"WTA1000"整个塞进一个实心色块。logo 只表示巡回赛，级别数字必须
-    留成文字——否则 1000/500/250 这条信息就没了。
-    """
-    from tennislive.render.common import group_by_tournament
-    from tennislive.render.webcards import _tour_badge
-
-    wta = group_by_tournament([
-        make_match(tour=Tour.WTA, discipline="Women's Singles", tournament="Montreal")
-    ])[0]
-    wta.level = "1000"
-    badge = _tour_badge(wta)
-
-    assert "<svg" in badge and "currentColor" in badge, "没有内联官方 logo"
-    assert "has-logo" in badge
-    assert "<i>1000</i>" in badge, "级别数字丢了"
-    assert "WTA1000" not in badge, "还在印纯文字标记"
 
 
-def test_tour_badge_keeps_non_numeric_levels_readable():
-    """大满贯/年终总决赛这类级别不是数字，也得跟在 logo 后面。"""
-    from tennislive.render.common import group_by_tournament
-    from tennislive.render.webcards import _tour_badge
-
-    group = group_by_tournament([make_match(tour=Tour.ATP)])[0]
-    group.level = "GS"
-    badge = _tour_badge(group)
-    assert "<svg" in badge and "<i>大满贯</i>" in badge
 
 
-def test_tour_badge_falls_back_to_text_when_the_logo_file_is_missing(
-    tmp_path, monkeypatch
-):
-    """logo 文件缺失时退回纯文字，不能开天窗。
-
-    这两个 svg 是 tools/fetch_tour_logos.py 从 Commons 抓下来的，属于外部
-    资产；一旦没跟着仓库走，卡片上不能出现一块空白。
-    """
-    from tennislive.render import webcards
-    from tennislive.render.common import group_by_tournament
-
-    monkeypatch.setattr(webcards, "ASSETS", tmp_path)
-    webcards._tour_logo_svg.cache_clear()
-    try:
-        group = group_by_tournament([make_match(tour=Tour.ATP)])[0]
-        group.level = "250"
-        badge = webcards._tour_badge(group)
-        assert "<svg" not in badge
-        assert "ATP250" in badge
-        assert "has-logo" not in badge
-    finally:
-        webcards._tour_logo_svg.cache_clear()
 
 
-def test_tour_logo_assets_carry_their_provenance():
-    """外部资产一律记出处：许可名、作者、来源 URL 缺一不可。"""
-    import json
-    from pathlib import Path
-
-    from tennislive.render.webcards import ASSETS
-
-    tours = Path(ASSETS) / "logo" / "tours"
-    credits = json.loads((tours / "credits.json").read_text(encoding="utf-8"))
-    for slug in ("atp.svg", "wta.svg"):
-        assert (tours / slug).is_file(), f"缺少 {slug}"
-        row = credits[slug]
-        for field in ("title", "license", "artist", "page"):
-            assert row.get(field), f"{slug} 的 {field} 没记"
-        # 品牌色必须已换成 currentColor，否则深绿底上是看不见的深蓝/深紫
-        svg = (tours / slug).read_text(encoding="utf-8")
-        assert "currentColor" in svg
-        assert "#04014f" not in svg.lower() and "#2d0046" not in svg.lower()
 
 
 def test_trajectory_arc_stays_silent_on_a_retirement():
@@ -2642,41 +1712,8 @@ def test_trajectory_arc_stays_silent_on_a_retirement():
     assert "直落2盘" in trajectory_arc(normal)
 
 
-def test_lead_page_heading_follows_the_context_source():
-    """第二页的标题必须跟着 context 的来源走，不能一句写死套五种材料。
-
-    原来固定印"把今天放回生涯里"/"CAREER CONTEXT · 人物背景"。那句是为球员
-    生涯档案写的（那条 summary 里字面就有"把今天放回整段生涯里看"），套到
-    "我们三天前写过他"的账号续写上就是硬吹——2026-07-26 线上那张正是如此。
-    """
-    from tennislive.render.webcards import _CONTEXT_HEADINGS
-
-    assert _CONTEXT_HEADINGS["profile"][1] == "把今天放回生涯里"
-    # 其余四种来源都不许再自称"生涯"
-    for source in ("player_story", "event_story", "memory", "media"):
-        kicker, title = _CONTEXT_HEADINGS[source]
-        assert "生涯" not in title, f"{source} 仍在说生涯：{title}"
-        assert "Career" not in kicker, f"{source} 的 kicker 仍是 Career：{kicker}"
-    # 五种来源两两不同，翻下来不会重名
-    assert len({t for _k, t in _CONTEXT_HEADINGS.values()}) == len(_CONTEXT_HEADINGS)
 
 
-def test_lead_page_does_not_repeat_the_focus_page_stats_table():
-    """技术统计表归"焦点复盘"页独占，头条页不再重复一份。
-
-    以前两页各带一份；7.26 那天只是碰巧被渲染后的溢出收行逻辑整块撤掉才
-    没露馅，版面宽裕的那天两张卡会印出一模一样的表。
-    """
-    from datetime import date
-
-    from tennislive.render.webcards import focus_body, insight_body
-
-    m = make_match(sets=((6, 1), (6, 2)), tiebreaks=(None, None))
-    lead = insight_body(m, "7.26 · 周日", "result", date(2026, 7, 26))
-    focus = focus_body(m, "7.26 · 周日")
-
-    assert "compare-grid" not in lead
-    assert "compare-grid" in focus
 
 
 def test_duration_is_not_written_as_zero_hours():
@@ -2754,35 +1791,6 @@ def test_stats_verdict_does_not_repeat_the_winner_name():
     assert verdict.count(name) == 1, verdict
 
 
-def test_tonight_reason_is_trimmed_server_side_not_by_css():
-    """今晚焦点卡的"看点"要在服务端裁成完整句。
-
-    交给 CSS 的 line-clamp / text-overflow 去截，会从词中间切开并留下半个
-    引号（"…后来她把'让萨巴伦卡这个姓被记…"）。
-    """
-    from tennislive.render.webcards import (
-        REASON_LIMIT_ONE_LINE,
-        REASON_LIMIT_TWO_LINES,
-        _sched_card,
-    )
-
-    match = make_match(
-        status=MatchStatus.SCHEDULED, winner=None, sets=(), tiebreaks=(),
-        home_name="Aryna Sabalenka", away_name="Coco Gauff",
-        home_country="BLR", away_country="USA",
-        discipline="Women's Singles", round_name="Quarterfinals",
-    )
-    body = _sched_card(match, with_reason=True)
-    reason = re.search(r"<span>看点</span></b>([^<]*)</div>", body).group(1)
-
-    assert reason and len(reason) <= REASON_LIMIT_ONE_LINE
-    assert "…" not in reason and "..." not in reason
-    # 三场及以上放开成两行，预算跟着放宽
-    assert REASON_LIMIT_TWO_LINES > REASON_LIMIT_ONE_LINE
-    wide = _sched_card(match, with_reason=True, reason_limit=REASON_LIMIT_TWO_LINES)
-    wide_reason = re.search(r"<span>看点</span></b>([^<]*)</div>", wide).group(1)
-    assert len(wide_reason) <= REASON_LIMIT_TWO_LINES
-    assert len(wide_reason) >= len(reason)
 
 
 def test_result_insight_does_not_call_a_retirement_a_straight_sets_win():
@@ -2816,64 +1824,8 @@ def test_result_insight_does_not_call_a_retirement_a_straight_sets_win():
     assert result_insight(normal) == "直落两盘拿下，关键分处理更加稳定"
 
 
-def test_tonight_page_anchors_cards_to_the_bottom_at_every_match_count():
-    """今晚焦点页不留空档：卡片沉底，地标照片稳定占住中段。
-
-    原来 .event-spacer 按场次数写死高度，两场时卡片停在中上部、下面 500 多
-    px 全是照片（照片不是构图的一部分，只是"剩下的地方"）；五场时反过来，
-    最后一张卡被裁掉半截。改成弹性 spacer 之后两头都不该再出现。
-    """
-    from tennislive.render.webcards import _CSS
-
-    daily = _CSS.split("html.daily {", 1)[1]
-    # 只看 daily 覆盖段自己的规则：基础样式里那几条按 count 写死的高度还在，
-    # 但被 html.daily 前缀的选择器盖掉了（多一个类型选择器，优先级更高）。
-    spacer_rules = [
-        line.strip() for line in daily.splitlines()
-        if ".event-spacer" in line and line.lstrip().startswith("html.daily")
-    ]
-    assert spacer_rules, "找不到 .event-spacer 的 daily 规则"
-    # 这几条串成一条选择器列表，弹性声明写在最后一行
-    assert "flex:1 1 0" in "\n".join(spacer_rules), (
-        "spacer 还在按 count 写死高度：\n" + "\n".join(spacer_rules)
-    )
-    assert not [r for r in spacer_rules if re.search(r"height:\d+px", r)], (
-        "daily 段里还有写死的 spacer 高度：\n" + "\n".join(spacer_rules)
-    )
-    # 页脚是 absolute 的，不占流内高度；卡片沉底后必须给它让出一条带子
-    assert "html.daily .poster.tonight-page { padding-bottom:" in daily
 
 
-def test_tonight_page_never_repeats_the_same_reason_line():
-    """一页上的看点必须逐场不同。
-
-    赛事故事那一档是赛事级的，同一站每场都会拿到同一句；五场页上曾一字不差
-    地重复三遍。tonight_body 现在跨卡片累积 used_angles。
-    """
-    import re
-
-    from tennislive.render.webcards import tonight_body
-
-    matches = [
-        make_match(
-            match_id=f"tn-{i}", tournament="Toronto",
-            home_name=home, away_name=away,
-            home_country="FRA", away_country="BEL",
-            status=MatchStatus.SCHEDULED, winner=None, sets=(), tiebreaks=(),
-            round_name="Quarterfinals",
-        )
-        for i, (home, away) in enumerate([
-            ("Constant Lestienne", "Zizou Bergs"),
-            ("Alexei Popyrin", "Marton Fucsovics"),
-            ("Arthur Fils", "Ugo Humbert"),
-            ("Alexander Bublik", "Tallon Griekspoor"),
-        ])
-    ]
-    html_out = tonight_body(matches, "7.26 · 周日")
-    reasons = re.findall(r'<div class="reason">.*?</span></b>(.*?)</div>', html_out)
-
-    assert len(reasons) == len(matches), reasons
-    assert len(set(reasons)) == len(reasons), f"看点重复了：{reasons}"
 
 
 def test_short_complete_rejects_a_fragment_ending_in_a_closed_parenthetical():
@@ -2966,178 +1918,16 @@ def test_grounded_takeaway_says_the_winner_took_the_stake_not_deferred_it():
     assert "拿下决赛门票" in _grounded_takeaway(semi)
 
 
-def test_cover_headline_never_breaks_a_player_name_across_lines():
-    """长译名不许被换行劈成两截。
-
-    中文没有词间空格，浏览器可以在任意两个汉字之间断开。原来的均衡换行只认
-    标点："爆冷：塔格尔掀翻克雷吉茨科娃"整句只有一个"："可断，左边才 3 个字、
-    过不了均衡门槛，于是整句交给 CSS——7.26 的封面就印成了
-    "爆冷：塔格尔掀翻克雷 / 吉茨科娃"，姓氏断成两截。
-    """
-    from tennislive.render.webcards import (
-        _balanced_headline_lines,
-        _cover_headline_html,
-    )
-
-    names = ("塔格尔", "克雷吉茨科娃")
-    headline = "爆冷：塔格尔掀翻克雷吉茨科娃"
-
-    assert _balanced_headline_lines(headline, names) == ["爆冷：塔格尔掀翻", "克雷吉茨科娃"]
-    # 没有名字可依据时行为不变（仍然只认标点）
-    assert _balanced_headline_lines(headline) == [headline]
-
-    # 万一某一行仍然过宽，名字本身也要是一个 nowrap 单元
-    html_out = _cover_headline_html("塔格尔掀翻克雷吉茨科娃夺冠", names)
-    assert '<span class="headline-keep">克雷吉茨科娃</span>' in html_out
 
 
-def test_headline_name_protection_prefers_the_longest_match():
-    """"克雷"不能抢在"克雷吉茨科娃"前面命中，否则名字照样断开。"""
-    from tennislive.render.webcards import _headline_line_html
-
-    out = _headline_line_html("掀翻克雷吉茨科娃", ("克雷", "克雷吉茨科娃"))
-
-    assert "克雷吉茨科娃" in out
-    assert '>克雷<' not in out
 
 
-def test_every_cover_headline_line_fits_the_measured_one_line_width():
-    """拆出来的每一行都必须真的放得下，否则浏览器接手、在汉字之间乱断。
-
-    阈值原来写死 12，是按老页边距（64px）调的；改版把 daily 的页边距放宽到
-    72px，框窄成 550px，一行只放得下 10.0。于是 11.55 的
-    "爆冷：阿利斯掀翻布勃利克"被判为"放得下"、直接交给 CSS，裂成了
-    "爆冷：阿利斯掀 / 翻布勃利克"（7.26 封面）。
-    """
-    from tennislive.render.webcards import (
-        _HEADLINE_ONE_LINE_WIDTH,
-        _balanced_headline_lines,
-        _headline_display_width,
-    )
-
-    cases = [
-        ("爆冷：阿利斯掀翻布勃利克", ("阿利斯", "布勃利克")),
-        ("爆冷：塔格尔掀翻克雷吉茨科娃", ("塔格尔", "克雷吉茨科娃")),
-        ("谢里夫退赛，科尔帕奇晋级女单决赛", ("谢里夫", "科尔帕奇")),
-        ("郑钦文力克斯瓦泰克闯进八强", ("郑钦文", "斯瓦泰克")),
-    ]
-    too_wide = []
-    for headline, names in cases:
-        for line in _balanced_headline_lines(headline, names):
-            width = _headline_display_width(line)
-            if width > _HEADLINE_ONE_LINE_WIDTH:
-                too_wide.append(f"{headline} -> {line!r} 宽 {width:.2f}")
-    assert not too_wide, "这些行放不下，会被浏览器乱断：\n" + "\n".join(too_wide)
-
-    # 放得下的短标题不该被拆
-    assert _balanced_headline_lines("阿利斯掀翻布勃利克", ("阿利斯", "布勃利克")) == [
-        "阿利斯掀翻布勃利克"
-    ]
 
 
-def test_score_row_marks_the_side_that_retired():
-    """退赛的比分要在**退出那一方**的行上标出来。
-
-    6-1 2-0 就这么摆着，看起来像一串没打完的比分，读者无从知道那个 2-0 是
-    被中断的一盘（7.26 赛果卡上的科尔帕奇/谢里夫）。按网球记分惯例，标记
-    跟着退赛的人走、贴在比分行上——它限定的是这串比分。
-    """
-    from tennislive.render.webcards import _side_html
-
-    retired = make_match(
-        sets=((6, 1), (2, 0)), tiebreaks=(None, None),
-        status=MatchStatus.RETIRED, winner=0,
-    )
-    winner_row = _side_html(retired, 0, 2)
-    loser_row = _side_html(retired, 1, 2)
-
-    assert "退赛" in loser_row
-    assert "退赛" not in winner_row, "标记跑到赢家那一行了"
-
-    # 不战而胜连比分都没有，两行光秃秃更需要这个标记
-    walkover = make_match(
-        sets=(), tiebreaks=(), status=MatchStatus.WALKOVER, winner=0,
-    )
-    assert "退出" in _side_html(walkover, 1, 0)
-    assert "退出" not in _side_html(walkover, 0, 0)
-
-    # 正常完赛不加任何标记
-    normal = make_match(
-        sets=((6, 4), (6, 3)), tiebreaks=(None, None),
-        status=MatchStatus.FINISHED, winner=0,
-    )
-    assert "退赛" not in _side_html(normal, 1, 2)
-    assert "退出" not in _side_html(normal, 1, 2)
-
-    # 赛程卡不带比分，也就不该出现比分限定语
-    assert "退赛" not in _side_html(retired, 1, 0, with_sets=False)
 
 
-def test_pillow_fallback_uses_the_same_retirement_rule():
-    """Pillow 兜底和 HTML 渲染器不能各说各话。
-
-    generate_cards() 优先走 webcards，cards.py 只在 Chromium 挂掉时顶上；
-    两边对"谁退的"判断不一致的话，同一场比赛会因为渲染路径不同而标在不同行。
-    """
-    from tennislive.render.cards import _retirement_label
-    from tennislive.render.webcards import _retirement_note
-
-    for status, expected in (
-        (MatchStatus.RETIRED, "退赛"),
-        (MatchStatus.WALKOVER, "退出"),
-        (MatchStatus.FINISHED, ""),
-    ):
-        match = make_match(
-            sets=((6, 1), (2, 0)), tiebreaks=(None, None),
-            status=status, winner=0,
-        )
-        for side in (0, 1):
-            label = _retirement_label(match, side)
-            in_html = expected and expected in _retirement_note(match, side)
-            assert bool(label) == bool(in_html), (
-                f"{status} side={side}: Pillow={label!r} 与 HTML 不一致"
-            )
-            if side == 1:
-                assert label == expected
-            else:
-                assert label == ""
 
 
-def test_headline_match_still_appears_when_the_focus_page_carries_it(
-    sample_digest, monkeypatch
-):
-    """有焦点复盘那天，头条比赛不该在赛果速递里再出现一遍。
-
-    撤掉头条页之后，头条比赛要落回赛果速递，否则整份日报除了封面就再也看不
-    到这场。但焦点复盘已经把它讲完整了的那天，速递里再排一次就是重复。
-    """
-    from copy import deepcopy
-
-    from tennislive.render import webcards
-    from tennislive.render.titles import daily_lead_match
-
-    digest = deepcopy(sample_digest)
-    lead = daily_lead_match(digest)
-    assert lead is not None
-    lead.stats = MatchStats(
-        source="licensed-test",
-        total_points_won=StatPair(80, 70),
-    )
-
-    seen: list[str] = []
-    original = webcards.scoreboard_body
-
-    def capture(matches, *args, **kwargs):
-        seen.extend(m.match_id for m in matches)
-        return original(matches, *args, **kwargs)
-
-    monkeypatch.setattr(webcards, "scoreboard_body", capture)
-    monkeypatch.setattr(webcards, "_screenshot_pages", lambda pages, _t: pages)
-
-    kinds = [kind for kind, _body in webcards.generate_deck(digest, "07.16 · 周四")]
-
-    assert "focus" in kinds
-    assert lead.match_id not in seen, "焦点复盘讲过了，速递里不该重复"
 
 
 # ---- R1/R2：知识帖选题的参选与诊断（见 docs/column-operations.md）----

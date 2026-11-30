@@ -4933,6 +4933,11 @@ def test_图文知识帖那条线停产了():
 
     ⚠️ 划掉的那段**原话不删**（仓库惯例）：来路留着，口径以划线后面这段为准。
 
+    ⚠️ 补记（2026-12-01）：上表 `render/cards.py` ✅留 的口径已被新裁决
+    覆盖——cards.py 已随晨报 deck 整层删除（SUN-2026-115）。当时它的存活
+    消费方只剩 content_package（同批删）与 `_find_font` 的两个 tools
+    消费方（已迁 `render/web_assets.py`），「三条线共用」的前提不再成立。
+
     要恢复，从 git 历史里把 `knowledge-adhoc.yml` 取回来，**并且改掉这条测试**
     ——和 `daily.yml` 那次一样，让它是一次看得见的决定。
     """
@@ -4951,48 +4956,46 @@ def test_图文知识帖那条线停产了():
         "视频线不再用知识帖的推送模板了——那 render/knowledge.py 的保留理由要重写")
 
 
-def test_查赛果的命令留着卡片和推送不留():
-    """**2026-07-31：「可以用命令查赛果，但没必要做卡片图然后推送微信了」。**
+def test_图文卡线整体退场_查询命令留着():
+    """**2026-12-01 账号所有者裁决：晨报 deck 是纯文字卡，「不要了」。**
 
-    这条把边界划在**产物**上，不是划在功能上：
+    本条的前身（2026-07-31）划的边界是「查赛果的命令留、赛果卡与推送删」，
+    并特意保下场外快讯卡：~~`flash-card` 不是赛果卡，别删错。它渲的是
+    **场外快讯卡**（`render/flashcard.py`，带敏感话题闸门），配的是
+    `flash-radar` 那条线——那条线是「其他的可以保留」里的。~~ 以及
+    ~~`cmd_publish_flash` 这个**函数**留着——`publish content`（内容雷达的
+    赛前焦点）还在用它~~。**这两段口径 2026-12-01 一并作废**：所有者看过
+    deck 与快讯卡的实渲样本后定了新规——独立纯文字卡整类不要，值得留的
+    信息组织方式转 01 §3A 贴图层（叠背景视频/底图），不保留独立卡片代码。
 
-    | 命令 | 干什么 | 处置 |
-    |---|---|---|
-    | `today` / `schedule` / `results` / `live` | 终端里列出来给人看 | ✅ 留 |
-    | `flash`（即时战报） | 检测热点 → 渲赛果卡 → 推微信 | ❌ 删 |
-    | `schedule-cards`（今日赛程卡） | 渲赛程卡 → 写 push.html → 推微信 | ❌ 删 |
-    | `publish flash` | 发已提交的热点包 | ❌ 删别名 |
+    本批处置（SUN-2026-114～117 改记「已删除」）：
+    - `render/webcards.py` / `render/cards.py` / `render/content_package.py`
+      / `render/flashcard.py` 四个模块整层删除；共用底座（`_font_css` /
+      `_chromium_executable` / `_screenshot_pages` / `_find_font` 等）先迁
+      `render/web_assets.py` 并回归全部引用线（06 §84）。
+    - cli 的 `content` / `flash-card` 命令与 `publish content` 通道删除；
+      `flash-radar` 只摘草稿卡渲染，候选队列本体保留。
+    - content-brief.yml 的 radar mode 与 content job 删除，brief 不动。
 
-    ⚠️ **`flash-card` 不是赛果卡，别删错。** 它渲的是**场外快讯卡**
-    （`render/flashcard.py`，带敏感话题闸门），配的是 `flash-radar` 那条线——
-    那条线是「其他的可以保留」里的。我差一点按名字把它一起删了：
-    名字里都有 flash，一个是即时战报（赛果），一个是场外快讯（新闻）。
-
-    `cmd_publish_flash` 这个**函数**留着——`publish content`（内容雷达的
-    赛前焦点）还在用它，删掉的只是 `flash` 那个 channel 别名。
+    **没删的**：`today` / `schedule` / `results` / `live` 查询命令——
+    2026-07-31 那句「可以用命令查赛果」仍然成立。
     """
     from tennislive import cli  # noqa: PLC0415
 
-    for gone in ("cmd_flash", "cmd_schedule_cards"):
-        assert not hasattr(cli, gone), (
-            f"{gone} 又回来了——它渲卡片并推微信，2026-07-31 停掉了")
-    # 查询那几条必须还在
     for keep in ("cmd_today", "cmd_day"):
         assert hasattr(cli, keep), f"{keep} 不见了——「可以用命令查赛果」这半边丢了"
-    # 场外快讯那条线一个零件都不许少
-    assert hasattr(cli, "cmd_flash_card"), (
-        "cmd_flash_card 被删了——它是场外快讯卡，不是赛果卡，属于要保留的那条线")
-    from tennislive.render import flashcard  # noqa: PLC0415
+    for gone in ("cmd_content", "cmd_flash_card", "cmd_publish_flash"):
+        assert not hasattr(cli, gone), (
+            f"{gone} 又回来了——图文卡线 2026-12-01 已整层退场（SUN-2026-114～117）")
+    import importlib.util  # noqa: PLC0415
 
-    assert hasattr(flashcard, "generate_flash_card")
-    # 赛果卡的渲染器该没有了
-    from tennislive.render import cards  # noqa: PLC0415
+    for mod in ("webcards", "cards", "content_package", "flashcard"):
+        assert importlib.util.find_spec(f"tennislive.render.{mod}") is None, (
+            f"render/{mod}.py 又回来了——晨报 deck/快讯卡 2026-12-01 已删，"
+            "要复活走 01 §3A 贴图层形态并改这条测试")
+    # 共用底座在新家活着
+    from tennislive.render.web_assets import _chromium_executable, _font_css  # noqa: F401
 
-    assert not hasattr(cards, "generate_flash_card"), (
-        "赛果卡渲染器又回来了（render.cards.generate_flash_card）")
-    # publish content 还得能用
-    assert hasattr(cli, "cmd_publish_flash"), (
-        "cmd_publish_flash 被连坐删了——publish content（赛前焦点）还在用它")
 
 
 def test_日报生成器换成了只出覆盖率的命令():
@@ -5689,7 +5692,7 @@ def test_装Chromium不许没有超时和重试():
                 f"{path.name} 装 Chromium 有超时但没有重试——"
                 "卡住的正确处置是换一次重试，不是整趟失败")
             checked[path.name] = True
-    assert len(checked) >= 6, (
+    assert len(checked) >= 5, (  # 2026-12-01：content-brief 的 content job（装 Chromium 渲 deck）已随 SUN-2026-116 删除，主语 6→5
         f"只扫到 {len(checked)} 条工作流装 Chromium，判据的主语像是没了")
 
 
@@ -5728,7 +5731,7 @@ def test_装Chromium重试之前要等dpkg锁():
         after = loop[1].split("done", 1)[0]
         assert "pw_wait_apt" in after, (
             f"{path.name} 重试之间没调等锁那一步（拿 sleep 猜等于没等）")
-    assert len(checked) >= 6, (
+    assert len(checked) >= 5, (  # 2026-12-01：content-brief 的 content job（装 Chromium 渲 deck）已随 SUN-2026-116 删除，主语 6→5
         f"只扫到 {len(checked)} 条工作流装 Chromium，判据的主语像是没了")
 
 
@@ -5775,7 +5778,7 @@ def test_等dpkg锁的预算够长又不许撑爆步骤预算():
             f"{path.name} 等 {budget} 秒 + {ATTEMPTS}×{INSTALL_TIMEOUT} 秒安装 "
             f"＞ 步骤预算 {STEP_BUDGET} 秒——第 2 次会在眼看要成的时候被掐掉，"
             "而那和「装不上」长得一模一样")
-    assert len(checked) >= 6, (
+    assert len(checked) >= 5, (  # 2026-12-01：content-brief 的 content job（装 Chromium 渲 deck）已随 SUN-2026-116 删除，主语 6→5
         f"只扫到 {len(checked)} 条工作流有 pw_wait_apt，判据的主语像是没了")
 
 
@@ -5828,7 +5831,7 @@ def test_等满dpkg锁的预算之后要主动杀掉不能只是继续等():
         assert "dpkg --configure -a" in after_warning, (
             f"{path.name} 杀了孤儿却没有 `dpkg --configure -a` 收拾半装状态——"
             "SIGKILL 打断 apt-get 可能留下半配置好的包，下一次重试会撞见它")
-    assert len(checked) >= 6, (
+    assert len(checked) >= 5, (  # 2026-12-01：content-brief 的 content job（装 Chromium 渲 deck）已随 SUN-2026-116 删除，主语 6→5
         f"只扫到 {len(checked)} 条工作流有 pw_wait_apt，判据的主语像是没了")
 
 

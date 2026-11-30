@@ -192,7 +192,7 @@ _FONT_FILES = {
     "en": (str(ROOT / "assets/fonts/Inter-SemiBold.ttf"), None),
     "zh": ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
            "fonts-noto-cjk"),
-    # 顶栏走品牌显示体（得意黑）。**它在仓库里，不是 apt 装的**——`webcards`
+    # 顶栏走品牌显示体（得意黑）。**它在仓库里，不是 apt 装的**——`web_assets`
     # 用的是同一支字体的 woff2，而 **libass 读不了 woff2**，所以另存了一份 ttf。
     "head": (str(ROOT / "assets/fonts/SmileySans-Oblique.ttf"), None),
     # 比分走 `TL Score`，和 match-reel 顶栏、和封面比分板**同一批文件**。
@@ -4107,7 +4107,7 @@ def cover_html(spec: dict, frame: Path) -> str:
     import base64  # noqa: PLC0415
 
     sys.path.insert(0, str(ROOT / "src"))
-    from tennislive.render.webcards import _font_css  # noqa: PLC0415
+    from tennislive.render.web_assets import _font_css  # noqa: PLC0415
 
     cov = spec["cover"]
     zoom, focus_y = _cover_framing(cov)
@@ -4148,7 +4148,7 @@ def build_cover(spec: dict, frame: Path, dest: Path, page=None) -> Path:
     """封面：本场抽一帧 + 文案，**字体走仓库那套**。
 
     标题用 `TL Display SC`（得意黑），和「赛场之上」的海报是同一支——
-    通过 `webcards._font_css()` 把字体 base64 内嵌进 HTML，所以本地和 CI
+    通过 `web_assets._font_css()` 把字体 base64 内嵌进 HTML，所以本地和 CI
     渲出来一模一样，不依赖系统装了什么。
 
     底板是**渐变不是实色块**：实色块会在画面上切出一条硬边，
@@ -4228,7 +4228,7 @@ _CARD_WRAP = "word-break:keep-all;text-wrap:balance;overflow-wrap:anywhere"
 def takeaway_html(spec: dict, which: str) -> str:
     """解读卡那一页的 HTML（`build_takeaway_card` 截图用；测试直接读它）。"""
     sys.path.insert(0, str(ROOT / "src"))
-    from tennislive.render.webcards import _font_css  # noqa: PLC0415
+    from tennislive.render.web_assets import _font_css  # noqa: PLC0415
 
     card = (spec.get("takeaway") or {})[which]
     facts = "".join(f"<li>{f}</li>" for f in (card.get("facts") or []))
@@ -6707,7 +6707,7 @@ def _build_outro(outdir: Path) -> Path | None:
     """
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
     try:
-        from tennislive.render.webcards import _chromium_executable
+        from tennislive.render.web_assets import _chromium_executable
         from tennislive.video import outro_page
 
         clip = outro_page.build_with_voice(

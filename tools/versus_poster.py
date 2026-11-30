@@ -71,7 +71,7 @@ from tennislive.design_tokens import (  # noqa: E402
     TEXT_SHADOW_HOOK,
     rgb,
 )
-from tennislive.render.webcards import _font_css  # noqa: E402
+from tennislive.render.web_assets import _font_css  # noqa: E402
 from tennislive.video.explainer import _data_uri  # noqa: E402
 from tennislive.video.watermark import TOPIC_HEX  # noqa: E402
 
@@ -1694,7 +1694,8 @@ def _solo_body(cover: dict) -> tuple[str, str]:
 
     这不是我另拟的一套。这个栏目在知识贴／解说片那条线上早就有固定封面
     （`src/tennislive/video/explainer.py` 的 cover 屏、`webcards.py` 的
-    `knowledge-cover`），账号所有者 2026-07-31 指出剪辑线这版**不是那个版式**。
+    `knowledge-cover`；webcards 已于 2026-12-01 随晨报 deck 删除，见
+    SUN-2026-114，此处只记版式来路），账号所有者 2026-07-31 指出剪辑线这版**不是那个版式**。
     所以照着搬：同一个 1080×1440 画幅、同一条顶部彩条、同一组品牌行、
     同一颗品牌绿药丸、同一档标题字号和阴影。
 

@@ -104,77 +104,6 @@ def cmd_today(args) -> int:
 
 # ---------- 内容生成 ----------
 
-def cmd_flash_card(args) -> int:
-    """生成一张"单图快讯卡"（及时新闻 → 一张图即时输出），并附小红书文案。
-
-    快讯卡不套四卡知识帖模板、不需要外部球员照，因此能当天快速产出。事实
-    由调用方提供（本命令不编造）。涉及敏感社会/政治/法律/医疗话题的新闻，
-    默认拦截并提示转人工复核，除非显式 --force。
-    """
-    from .render.flashcard import generate_flash_card
-    from .render.sensitivity import sensitive_category
-    from .render.terminal import console
-
-    category = sensitive_category(
-        args.headline, args.event, args.punch, args.who
-    )
-    if category and not args.force:
-        console.print(
-            f"[yellow]该快讯命中敏感类别（{category}），默认转人工复核，未生成。"
-            f"确认无误可加 --force 强制生成。[/yellow]"
-        )
-        return 3
-
-    d = parse_date_arg(args.date)
-    outdir = Path(args.outdir)
-    outdir.mkdir(parents=True, exist_ok=True)
-    try:
-        card_path = generate_flash_card(
-            args.headline,
-            event=args.event,
-            when=args.when,
-            where=args.where,
-            who=args.who,
-            punch=args.punch,
-            source_label=args.source_label,
-            date_label=f"{d.month}.{d.day}",
-            out_path=outdir / "flash-card.jpg",
-            theme=args.theme,
-        )
-    except Exception as e:  # noqa: BLE001 - surface the real reason
-        console.print(f"[red]快讯卡渲染失败：{e}[/red]")
-        return 2
-
-    meta = "｜".join(
-        part
-        for part in (
-            f"🗓 {args.when}" if args.when else "",
-            f"📍 {args.where}" if args.where else "",
-            f"👤 {args.who}" if args.who else "",
-        )
-        if part
-    )
-    question = args.question or "你怎么看这件事？评论区聊聊。"
-    copy = "\n\n".join(
-        part
-        for part in (
-            args.headline,
-            meta,
-            args.event,
-            args.punch,
-            f"💬 {question}",
-            "关注 @网球时差｜第一时间把网球场内外的故事讲给你听。",
-            "#网球 #网球快讯 #网球时差",
-        )
-        if part
-    )
-    (outdir / "flash_copy.txt").write_text(copy, encoding="utf-8")
-    if category:
-        console.print(f"[yellow]注意：该快讯属敏感类别（{category}），已按 --force 生成。[/yellow]")
-    console.print(f"[green]快讯卡已生成：{card_path}（文案：{outdir / 'flash_copy.txt'}）[/green]")
-    return 0
-
-
 def cmd_flash_radar(args) -> int:
     """自动扫描场外网球新闻，筛出可发候选进待发队列。
 
@@ -225,28 +154,9 @@ def cmd_flash_radar(args) -> int:
         f"场外网球快讯候选 · {d.month}.{d.day}（{len(candidates)} 条）</div>"
         f"{items}"
         '<div style="color:#7a8580;font-size:12px;margin-top:10px;">'
-        "挑一条用 tennislive flash-card 补全时间/地点/人物/事件后成稿。</div></div>"
+        "挑一条人工补全时间/地点/人物/事件后成稿。</div></div>"
     )
     (outdir / "flash_radar_push.html").write_text(push_html, encoding="utf-8")
-
-    if not args.no_cards:
-        from .render.flashcard import generate_flash_card
-
-        for index, c in enumerate(candidates[: args.draft_cards]):
-            try:
-                generate_flash_card(
-                    c["title"],
-                    source_label=(
-                        f'资料：{c["source"]} · 网球时差整理'
-                        if c["source"]
-                        else "资料：网球时差整理"
-                    ),
-                    date_label=f"{d.month}.{d.day}",
-                    out_path=outdir / f"draft_{index:02d}.jpg",
-                    theme=args.theme,
-                )
-            except Exception as e:  # noqa: BLE001
-                console.print(f"[yellow]草稿卡渲染失败（跳过）：{e}[/yellow]")
 
     console.print(
         f"[green]场外快讯候选已生成：{outdir}（{len(candidates)} 条待人工成稿）[/green]"
@@ -618,138 +528,6 @@ def cmd_coverage(args) -> int:
     return 0
 
 
-def cmd_content(args) -> int:
-    """统一内容雷达：自动选择完赛热点或赛前焦点并生成完整待发布包。"""
-    import re
-    from datetime import timedelta
-
-    from .content_ops import prune_state, select_content
-    from .render.content_package import (
-        ContentGenerationError,
-        generate_content_package,
-    )
-    from .render.terminal import console
-    from .timeutil import beijing_today, now_beijing
-
-    today = beijing_today()
-    now = now_beijing()
-    manifest_path = Path(args.manifest) if args.manifest else None
-    if manifest_path and manifest_path.exists():
-        manifest_path.unlink()
-
-    matches = []
-    for requested in (
-        today - timedelta(days=1),
-        today,
-        today + timedelta(days=1),
-    ):
-        try:
-            matches.extend(fetch_day(requested, prefer=args.source).matches)
-        except SourceError as exc:
-            console.print(f"[yellow]{requested} 抓取失败：{exc}[/yellow]")
-    if not matches:
-        console.print("[red]无数据，跳过[/red]")
-        return 1
-
-    # 同源跨日接口可能返回同一场；优先保留已完赛和信息更完整的版本。
-    priority = {
-        MatchStatus.SCHEDULED: 0,
-        MatchStatus.LIVE: 1,
-        MatchStatus.FINISHED: 2,
-        MatchStatus.RETIRED: 2,
-        MatchStatus.WALKOVER: 2,
-    }
-    deduped: dict[tuple[str, str], Match] = {}
-    for match in matches:
-        key = (match.tour.value, match.match_id)
-        current = deduped.get(key)
-        if current is None or priority.get(match.status, -1) > priority.get(
-            current.status, -1
-        ):
-            deduped[key] = match
-    matches = list(deduped.values())
-
-    from .research.trends import apply_trend_signals
-
-    trend_result = apply_trend_signals(matches, now=now)
-    console.print(
-        f"趋势雷达 {trend_result.signals} 条信号，"
-        f"命中 {trend_result.matched_matches} 场比赛"
-    )
-
-    state_path = Path("data/content_state.json")
-    state_path.parent.mkdir(parents=True, exist_ok=True)
-    state: dict[str, str] = {}
-    if state_path.exists():
-        state = json.loads(state_path.read_text(encoding="utf-8"))
-    state = prune_state(state, today=today)
-
-    legacy_ids: set[str] = set()
-    legacy_path = Path("data/flash_state.json")
-    if legacy_path.exists():
-        legacy_ids = set(json.loads(legacy_path.read_text(encoding="utf-8")))
-
-    picks = select_content(
-        matches,
-        now=now,
-        state=state,
-        legacy_result_ids=legacy_ids,
-    )
-    if not picks:
-        state_path.write_text(
-            json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8"
-        )
-        console.print("本轮没有达到规则的待发布内容")
-        return 0
-
-    items = []
-    stamp = now.strftime("%H%M")
-    for index, pick in enumerate(picks):
-        safe_id = re.sub(r"[^A-Za-z0-9_-]+", "-", pick.match.match_id)[-32:]
-        package_dir = (
-            Path(args.outdir)
-            / today.isoformat()
-            / "queue"
-            / f"{pick.kind}_{stamp}_{index:02d}_{safe_id}"
-        )
-        try:
-            item = generate_content_package(
-                pick,
-                outdir=package_dir,
-                today=today,
-                generated_at=now,
-            )
-        except ContentGenerationError as exc:
-            console.print(f"[red]内容质检未通过：{exc}[/red]")
-            return 2
-        items.append(item)
-        state[pick.key] = today.isoformat()
-        label = "完赛热点" if pick.kind == "result" else "赛前焦点"
-        console.print(f"[green]{label} · {item['title']}[/green]")
-
-    state_path.write_text(
-        json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
-    if manifest_path:
-        manifest_path.parent.mkdir(parents=True, exist_ok=True)
-        manifest_path.write_text(
-            json.dumps(
-                {
-                    "generated_at": now.isoformat(),
-                    "date": today.isoformat(),
-                    "items": items,
-                },
-                ensure_ascii=False,
-                indent=2,
-            ),
-            encoding="utf-8",
-        )
-    console.print(f"已生成 {len(items)} 个完整待发布内容包")
-    return 0
-
-
-# ---------- 发布 ----------
-
 def cmd_publish_wechat(args) -> int:
     from .publish.wechat_mp import WeChatError, publish_image_post
     from .render.terminal import console
@@ -900,70 +678,6 @@ def cmd_publish_pushplus(args) -> int:
     return 0
 
 
-def cmd_publish_flash(args) -> int:
-    """提交图片后发送内容包，固定资源版本以绕开 CDN 旧图缓存。"""
-    import html
-    import re
-
-    from .publish.pushplus import PushPlusError, push
-    from .render.terminal import console
-
-    manifest = Path(args.manifest)
-    if not manifest.exists():
-        console.print(f"[red]{manifest} 不存在[/red]")
-        return 1
-    payload = json.loads(manifest.read_text(encoding="utf-8"))
-    items = payload.get("items") or []
-    if not items:
-        console.print("没有待发送热点")
-        return 0
-
-    repository = os.environ.get("GITHUB_REPOSITORY", "robertyang87/tennislive")
-    revision = os.environ.get("TENNISLIVE_ASSET_REV", "main")
-    if revision != "main" and not re.fullmatch(r"[0-9a-fA-F]{7,40}", revision):
-        revision = "main"
-    asset_root = f"{jsdelivr_base(repository, revision)}/"
-
-    sent = 0
-    for item in items:
-        title = str(item.get("title") or "网球热点")
-        # 内容雷达这条线的微信正文直接从 package.json 的 `text` 走，不经过
-        # `to_copy_page`。
-        raw_text = str(item.get("text") or "")
-        lines = raw_text.splitlines()
-        if lines and lines[0].strip() == title:
-            lines = lines[2:] if len(lines) > 1 and not lines[1].strip() else lines[1:]
-        text_html = "<br/>".join(html.escape(line) for line in lines)
-        cards = item.get("cards") or ([item.get("card")] if item.get("card") else [])
-        image_html = "".join(
-            f'<img src="{html.escape(asset_root + str(card).lstrip("/"))}" '
-            'style="width:100%;border-radius:10px;display:block;margin:0 0 12px;" />'
-            for card in cards
-        )
-        candidates = " / ".join(item.get("title_candidates") or [])
-        pinned = str(item.get("pinned_comment") or "")
-        review = (
-            '<div style="color:#65756d;font-size:12px;margin-top:12px;">'
-            f"备选标题：{html.escape(candidates)}<br/>"
-            f"置顶评论：{html.escape(pinned)}</div>"
-        )
-        prefix = "⏰" if item.get("kind") == "preview" else "⚡"
-        try:
-            push(
-                f"{prefix}{title}",
-                image_html + text_html + review,
-                asset_dir=Path.cwd(),
-            )
-            sent += 1
-        except PushPlusError as exc:
-            console.print(f"[red]{exc}[/red]")
-            return 1
-    console.print(f"[green]已发送 {sent} 条内容待发布包到微信[/green]")
-    return 0
-
-
-# ---------- 入口 ----------
-
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="tennislive",
@@ -996,48 +710,12 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("live", help="进行中的比赛")
     add_common(sp, with_date=False)
 
-    sp = sub.add_parser("content", help="内容雷达：自动选择完赛热点和赛前焦点")
-    sp.add_argument("--outdir", default="output", help="输出目录（默认 output/）")
-    sp.add_argument("--source", choices=["espn", "sofascore"], help="优先数据源")
-    sp.add_argument(
-        "--manifest",
-        help="写出本批待发布清单；工作流提交图片后再据此发送",
-    )
-
     sp = sub.add_parser(
         "coverage", help="数据源与赛事覆盖报告（只出一张 coverage.txt）"
     )
     sp.add_argument("--date", default="today")
     sp.add_argument("--source", default="auto")
     sp.add_argument("--outdir", default="output")
-    sp = sub.add_parser(
-        "flash-card",
-        help="单图快讯卡：一条及时网球新闻 → 一张品牌图 + 小红书文案（敏感话题默认转人工）",
-    )
-    sp.add_argument("--headline", required=True, help="新闻钩子标题")
-    sp.add_argument("--event", required=True, help="具体事件：到底发生了什么（由调用方核实）")
-    sp.add_argument("--when", default="", help="时间（如 2010 温网 / 昨夜）")
-    sp.add_argument("--where", default="", help="地点（如 温布尔登 18 号球场）")
-    sp.add_argument("--who", default="", help="人物（如 伊斯内尔 vs 马胡）")
-    sp.add_argument("--punch", default="", help="引爆金句/一句话钩子（可选）")
-    sp.add_argument(
-        "--source-label",
-        dest="source_label",
-        default="资料：网球时差整理",
-        help="底部小字来源署名",
-    )
-    sp.add_argument("--question", default="", help="结尾互动问题（留空用默认）")
-    sp.add_argument("--date", default="today", help="日期（北京时间，默认 today）")
-    sp.add_argument("--outdir", default="output/flash_card", help="输出目录")
-    sp.add_argument(
-        "--theme", choices=["dark", "light"], default="dark", help="卡片主题（默认 dark）"
-    )
-    sp.add_argument(
-        "--force",
-        action="store_true",
-        help="敏感话题默认拦截转人工；确认无误后加此项强制生成",
-    )
-
     sp = sub.add_parser(
         "brief",
         help="网球热点简报：扫新闻 → 聚热点 → 抓正文出中文要点 → 一份 HTML（一条推送）",
@@ -1090,23 +768,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = sub.add_parser(
         "flash-radar",
-        help="[底层工具] 只出场外快讯候选队列与草稿卡，不推送；日常走 brief",
+        help="[底层工具] 只出场外快讯候选队列，不推送；日常走 brief",
     )
     sp.add_argument("--date", default="today", help="日期（北京时间，默认 today）")
     sp.add_argument("--outdir", default="output", help="输出根目录（默认 output/）")
     sp.add_argument("--max", type=int, default=8, help="候选上限（默认 8）")
-    sp.add_argument(
-        "--draft-cards",
-        dest="draft_cards",
-        type=int,
-        default=3,
-        help="渲染前 N 条草稿卡供预览（默认 3）",
-    )
-    sp.add_argument("--no-cards", action="store_true", help="只出候选清单，不渲染草稿卡")
-    sp.add_argument(
-        "--theme", choices=["dark", "light"], default="dark", help="卡片主题（默认 dark）"
-    )
-
     sp = sub.add_parser(
         "explainer",
         help="AI 旁白解说视频（前因后果/技术原理/现状），适合抽象、难配图的知识点",
@@ -1132,8 +798,6 @@ def build_parser() -> argparse.ArgumentParser:
     spp.add_argument("--dir", required=True, help="digest 生成的内容目录")
     spp.add_argument("--receipt-out", default="",
                      help="PushPlus 成功后把流水号和消息网页写入这个 JSON（供 pushed.json 落证）")
-    spc = pub_sub.add_parser("content", help="发送已提交的内容待发布包")
-    spc.add_argument("--manifest", required=True, help="content 生成的批次清单 JSON")
 
     return p
 
@@ -1155,12 +819,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "live":
         args.date = "today"
         return cmd_day(args, [MatchStatus.LIVE], "进行中")
-    if args.command == "content":
-        return cmd_content(args)
     if args.command == "coverage":
         return cmd_coverage(args)
-    if args.command == "flash-card":
-        return cmd_flash_card(args)
     if args.command == "brief":
         return cmd_brief(args)
     if args.command == "topic-radar":
@@ -1174,8 +834,6 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_publish_wechat(args)
         if args.channel == "pushplus":
             return cmd_publish_pushplus(args)
-        if args.channel == "content":
-            return cmd_publish_flash(args)
         build_parser().parse_args(["publish", "--help"])
         return 1
 

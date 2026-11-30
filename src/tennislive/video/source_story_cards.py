@@ -159,7 +159,7 @@ def _annotation_enable(subtitles: Path, duration: float, annotation: dict) -> st
 def _render_source_annotation(annotation: dict, outdir: Path) -> Path:
     """Two transparent editorial lines, with a fine rule on the right."""
     from playwright.sync_api import sync_playwright
-    from ..render.webcards import _font_css
+    from ..render.web_assets import _font_css
     from ..chromium import launch_chromium
 
     title = html.escape(annotation['title'])

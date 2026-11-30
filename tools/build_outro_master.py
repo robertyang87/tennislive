@@ -68,7 +68,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tennislive import localca  # noqa: E402
-from tennislive.render.webcards import _chromium_executable  # noqa: E402
+from tennislive.render.web_assets import _chromium_executable  # noqa: E402
 from tennislive.video import outro_page  # noqa: E402
 
 # 母版落在 assets 里，跟着仓库走。**不放 output/**——那儿是按日期分的产物，

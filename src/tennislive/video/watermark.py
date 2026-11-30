@@ -53,7 +53,7 @@ BRAND_COLOUR = rgb(DARK["foreground"])   # (244, 251, 247)
 STROKE_COLOUR = rgb(DARK["background"])
 
 #: 得意黑。封面写的是 `font-family:'TL Display SC'`，而 `TL Display SC` 这个族名
-#: 在 `render/webcards._font_css()` 里绑的就是这个文件——**量宽度和渲画面都要用
+#: 在 `render/web_assets._font_css()` 里绑的就是这个文件——**量宽度和渲画面都要用
 #: 仓库里这一份**，拿系统字体渲出来的和封面对不上。
 BRAND_FONT = "SmileySans-Oblique.ttf"
 
