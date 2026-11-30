@@ -1,0 +1,75 @@
+# docs/system/sunset-registry.md — 一次性产物退场登记表
+
+> 效力：硬规的登记面（04 §6）。判据：`tests/test_repo_hygiene.py`
+> （`test_一次性件都登记在sunset表里` / `test_新增一次性件必须带sunset文件头`）
+> + 08 第 6 行的巡检机制。
+>
+> 规矩：一次性 workflow/脚本**建时登记**（本表一行 + 文件头 `sunset:` 一行，
+> 缺一不许合并）；退场动作执行后在备注列销账，**登记行只增不删**（留趋势）；
+> 到期前 14 天巡检开 issue，到期 30 天未处置升硬闸（03 §3.3 同机制）。
+> **不许以「以后可能用」续命**；真要复用的按通用工具重写并改名（04 §6.3）。
+
+## 存量首批登记（2026-11-30）
+
+首批共 50 条：一次性 workflow 23 条（02 分册 §6.1 点名的 19 条——
+import-approved 7 + land-approved 6 + noskova 4 + source-yuan-review +
+wang-vekic-visual-diagnostic——另加同模式的 import-*-release /
+import-hangzhou-masters / publish-medvedev24-approved 4 条）；
+工具 27 件（import 家族 10 件 + 单集 build/package/prepare/评审类 17 件，
+与 02 分册 §3.2 的单集化石清单同源）。退场日一律 2027-02-28
+（一季内清完，04 §6.4），备注统一注明「存量首批登记」；
+其中 import/land/publish 家族优先按 06 §3.4 参数化收敛，
+能收敛的退场动作即收敛完成之日执行，不必等到期。
+
+| id | 对象 | 用途 | 关联 slug/事件 | 登记日 | 退场日 | 退场动作 | 备注 |
+|---|---|---|---|---|---|---|---|
+| SUN-2026-001 | `.github/workflows/import-approved-china.yml` | 已批准素材导入通道（中国赛季批次） | china 批次 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-002 | `.github/workflows/import-approved-laver.yml` | 已批准素材导入通道 | laver-cup | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-003 | `.github/workflows/import-approved-rna10.yml` | 已批准素材导入通道 | rna10 批次 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-004 | `.github/workflows/import-approved-speech.yml` | 已批准演讲素材导入通道 | speech 批次 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-005 | `.github/workflows/import-approved-zheng-andreeva-beijing.yml` | 已批准素材导入通道 | zheng-andreeva-beijing-2026-final | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-006 | `.github/workflows/import-approved-zheng-mertens-beijing.yml` | 已批准素材导入通道 | zheng-mertens-beijing-2026-sf | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-007 | `.github/workflows/import-approved-zhou-musetti.yml` | 已批准素材导入通道 | zhou-musetti | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-008 | `.github/workflows/import-djokovic34-release.yml` | Release 素材导入通道 | djokovic34 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-009 | `.github/workflows/import-hangzhou-masters.yml` | 已批准素材导入通道 | hangzhou-masters | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-010 | `.github/workflows/import-nishikori-release.yml` | Release 素材导入通道 | nishikori-career-farewell | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-011 | `.github/workflows/land-bu-approved.yml` | 已批准成片落库通道 | bu-yunchaokete | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-012 | `.github/workflows/land-djokovic-approved.yml` | 已批准成片落库通道 | djokovic | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-013 | `.github/workflows/land-khachanov-approved.yml` | 已批准成片落库通道 | khachanov | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-014 | `.github/workflows/land-tabilo-approved.yml` | 已批准成片落库通道 | tabilo | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-015 | `.github/workflows/land-yuan-approved.yml` | 已批准成片落库通道 | yuan | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-016 | `.github/workflows/land-zhang-approved.yml` | 已批准成片落库通道 | zhang | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-017 | `.github/workflows/noskova-final-render.yml` | 单集终版渲染 | noskova-alexandrova-20261006 | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-018 | `.github/workflows/noskova-final-review-export.yml` | 单集评审导出 | noskova-alexandrova-20261006 | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-019 | `.github/workflows/noskova-final-source-review.yml` | 单集源片评审 | noskova-alexandrova-20261006 | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-020 | `.github/workflows/noskova-svitolina-source-probe.yml` | 单集源片探针 | noskova-svitolina | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-021 | `.github/workflows/publish-medvedev24-approved.yml` | 已批准单集推送通道 | medvedev24 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-022 | `.github/workflows/source-yuan-review.yml` | 单集源片评审 | yuan | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-023 | `.github/workflows/wang-vekic-visual-diagnostic.yml` | 单事视觉诊断 | wang-vekic | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-024 | `tools/import_approved_china.py` | 已批准素材导入工具（与同名 workflow 成套） | china 批次 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-025 | `tools/import_approved_laver.py` | 已批准素材导入工具（与同名 workflow 成套） | laver-cup | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-026 | `tools/import_approved_rna10.py` | 已批准素材导入工具（与同名 workflow 成套） | rna10 批次 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-027 | `tools/import_approved_speech.py` | 已批准演讲素材导入工具（与同名 workflow 成套） | speech 批次 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-028 | `tools/import_approved_zheng_andreeva_beijing.py` | 已批准素材导入工具（与同名 workflow 成套） | zheng-andreeva-beijing-2026-final | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-029 | `tools/import_approved_zheng_mertens_beijing.py` | 已批准素材导入工具（与同名 workflow 成套） | zheng-mertens-beijing-2026-sf | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-030 | `tools/import_approved_zhou_musetti.py` | 已批准素材导入工具（与同名 workflow 成套） | zhou-musetti | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-031 | `tools/import_djokovic34_release.py` | Release 素材导入工具 | djokovic34 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-032 | `tools/import_hangzhou_master.py` | 已批准素材导入工具 | hangzhou-masters | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-033 | `tools/import_nishikori_release.py` | Release 素材导入工具 | nishikori-career-farewell | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-034 | `tools/audit_zheng_presser_minimax.py` | 单集发布会评审（MiniMax 通道已定规拿掉） | zheng presser | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-035 | `tools/build_grand_slam_short.py` | 单集建集脚本（名字无单集 token，命名审查人工认定） | grand-slam-short | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-036 | `tools/build_nishikori_career_farewell.py` | 单集建集脚本 | nishikori-career-farewell | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-037 | `tools/build_nishikori_opening_candidate.py` | 单集片头候选脚本 | nishikori-career-farewell | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-038 | `tools/build_nishikori_story.py` | 单集建集脚本 | nishikori-story | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-039 | `tools/build_shelton_ncaa_story.py` | 单集建集脚本 | shelton-ncaa-story | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-040 | `tools/build_zheng_wildcard_story.py` | 单集建集脚本 | zheng-wildcard-story | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-041 | `tools/check_shelton_release.py` | 单集发布检查残留 | shelton-release | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-042 | `tools/make_chengdu_ng_cards.py` | 单站字卡脚本 | chengdu-ng | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-043 | `tools/package_nishikori_farewell.py` | 单集打包脚本 | nishikori-career-farewell | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-044 | `tools/package_zheng_wildcard_story.py` | 单集打包脚本 | zheng-wildcard-story | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-045 | `tools/prepare_icons_story_source.py` | 单集源片准备脚本 | icons-story | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-046 | `tools/prepare_vacherot_story.py` | 单集源片准备脚本 | vacherot-story | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-047 | `tools/publish_medvedev24_approved.py` | 单集已批准推送工具（与同名 workflow 成套） | medvedev24 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | 存量首批登记 |
+| SUN-2026-048 | `tools/refresh_icons_approved_cover.py` | 单集封面刷新脚本 | icons-story | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-049 | `tools/review_noskova_audio.py` | 单集音频评审残留 | noskova-alexandrova-20261006 | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+| SUN-2026-050 | `tools/review_zheng_rebuild.py` | 单集重建评审残留 | zheng-rebuild | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
