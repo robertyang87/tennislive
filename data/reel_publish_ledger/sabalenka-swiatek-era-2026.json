@@ -41,9 +41,10 @@
     {
       "key": "pushplus:reel:sabalenka-swiatek-era-2026:9ba053ef53fbe528a6fe57ec7cef4bdb3af608e2df19316f7fdbbbcdd308e947",
       "fingerprint": "9ba053ef53fbe528a6fe57ec7cef4bdb3af608e2df19316f7fdbbbcdd308e947",
-      "status": "uncertain",
+      "status": "not_sent",
       "at": "2026-11-29T21:04:30Z",
-      "run": "https://github.com/robertyang87/tennislive/actions/runs/46310007782"
+      "run": "https://github.com/robertyang87/tennislive/actions/runs/46310007782",
+      "evidence": "改判（原 status uncertain）：auto-push run 46310007782 的 job 日志 step 10 显示 push_reel.py 在发送前门禁处抛 waiting_voice_quality_review: Voice approval is stale for current spec/render/film/inventory（凭证同步 commit f7fbf957 变更 render.json 后、此前听审证据身份过期），早于 PushPlus 请求，无流水号、无 receipt、无 message_url，消息未发出。2026-11-30 所有者批准三步处置：重跑听审按现行 render.json 重新绑定（run 46329709179 已 success）、按此证据改判 not_sent、再重新 dispatch push。"
     }
   ]
 }
