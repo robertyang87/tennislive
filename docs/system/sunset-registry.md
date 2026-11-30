@@ -111,3 +111,4 @@ import-hangzhou-masters / publish-medvedev24-approved 4 条）；
 | SUN-2026-072 | `.github/workflows/import-approved-eala-shi.yml` | 已批准素材导入通道 | eala-shi | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | main 新增补登；待配套测试改写后同批删除（pending） |
 
 **销账注（import 家族删除批）**：SUN-2026-001、002、003、007、008、009、010、011、012、013、014、015、016、024、025、030、031、032、033 共 19 行的登记对象已随本批删除提交退场，状态改为「已退场」；pending 的 SUN-004、005、006、026、027、028、029 与暂缓的 SUN-021 不动。
+**销账注（import 家族收尾批）**：SUN-2026-004、005、006、026、027、028、029 与 069、070、071、072 共 11 行的登记对象已随收尾删除提交退场（配套四件测试已改写为对合并工具+registry 的等价测试、168 passed；speech 行 validate 与旧工具完全等价、7 项负向探针双拒），状态改为「已退场」。import 家族旧件至此全数退场（新统一工具 tools/import_approved.py + import-approved.yml 为唯一入口）。
