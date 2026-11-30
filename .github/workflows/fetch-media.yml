@@ -1,0 +1,1014 @@
+name: fetch-media
+run-name: "fetch-media · ${{ inputs.mode }}"
+
+# 取材工具箱（P3 批 6 收编，3 条在册 + 2 种 mode 语义复活 → 1）。
+# 原三条的 steps 逐字保留，按 mode 分 job：
+#
+#   mode      job       原文件 / 出处
+#   download  download  download-video.yml（活跃手动工具，以它为基底）
+#   grab      grab      frame-grab.yml
+#   assets    assets    assets.yml
+#   archive   archive   archive-media.yml 的 mode 语义（批 1 已删文件，不恢复；
+#                       其 upload/purge 子模式改名 archive_action，其余 inputs 原样）
+#   cut       cut       cut-source-section.yml 的 mode 语义（批 1 已删文件，不恢复；
+#                       url/start/end 与 grab 共用同名 inputs）
+#
+# 各 mode 的 inputs 全部可选（表单层），必填性由各 job 自己的步骤守住，
+# 与原文件「required: true」相比只是报错位置后移，语义不变。
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "download=下整片存 Release；grab=抽候选帧；assets=抓静态资源；archive=历史成片归档/清史；cut=按下区间切片存 Release"
+        required: true
+        type: choice
+        options: [download, grab, assets, archive, cut]
+      url:
+        description: "download/grab/cut：YouTube 链接"
+        required: false
+        type: string
+      slug:
+        description: "grab：落到 output/<日期>/frames/<slug>/"
+        required: false
+        type: string
+      every:
+        description: "grab：每几秒抽一帧"
+        required: false
+        type: string
+        default: "2"
+      width:
+        description: "grab：帧宽（像素）"
+        required: false
+        type: string
+        default: "1600"
+      start:
+        description: "grab/cut：起始秒（grab 留空＝从头）"
+        required: false
+        type: string
+        default: ""
+      end:
+        description: "grab/cut：结束秒（grab 留空＝到尾）"
+        required: false
+        type: string
+        default: ""
+      image_url:
+        description: "assets：可选，官方图片直链（仅 WTA 图片域名）"
+        required: false
+        type: string
+      image_out:
+        description: "assets：可选，assets/reel/ 下的文件名"
+        required: false
+        type: string
+      headshot_name:
+        description: "assets：可选，抓一位 WTA 官方头像（英文全名）"
+        required: false
+        type: string
+      archive_action:
+        description: "archive：upload＝历史成片传上 Release（幂等，可重跑）；purge＝重写历史抹掉媒体（一次性，先跑通 upload）"
+        required: false
+        type: choice
+        options: [upload, purge]
+        default: upload
+      confirm:
+        description: "archive：purge 必须在这里输入 PURGE；upload 留空即可"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  download:
+    if: inputs.mode == 'download'
+    concurrency:
+      group: download-video-${{ inputs.url }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VIDEO_URL: ${{ inputs.url }}
+      GH_TOKEN: ${{ github.token }}
+      # 下载和 Release 显式绑定仓库；仅检出共享依赖安装脚本。
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/ci_apt_install.sh
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 安装 YouTube 下载器
+        run: pip install -q "yt-dlp[default]" bgutil-ytdlp-pot-provider
+
+      - name: 恢复音视频工具 apt 缓存
+        id: apt_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: apt-pkgs-${{ runner.os }}-24.04-download-video-v1-${{ github.run_id }}
+          restore-keys: |
+            apt-pkgs-${{ runner.os }}-24.04-download-video-v1-
+      - name: 安装音视频合并工具
+        timeout-minutes: 15
+        run: |
+          source tools/ci_apt_install.sh
+          ensure_ffmpeg
+      - name: 回写实际下载的 apt 缓存
+        if: env.APT_CACHE_DIRTY == '1' && steps.apt_cache.outputs.cache-primary-key != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: ${{ steps.apt_cache.outputs.cache-primary-key }}
+
+      # YouTube 对机房 IP 经常要求 PO token。provider 起不来时不在
+      # 这里伪造一个根因，让 yt-dlp 在下一步输出真实诊断。
+      - name: 启动 PO token provider
+        continue-on-error: true
+        run: |
+          docker run --name bgutil-pot -d -p 4416:4416 \
+            brainicism/bgutil-ytdlp-pot-provider
+          for attempt in $(seq 1 25); do
+            if curl -sf http://127.0.0.1:4416/ping >/dev/null; then
+              echo "PO token provider 已就绪"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::warning::PO token provider 50 秒内未就绪，继续尝试 cookies/client 通道"
+          docker logs bgutil-pot 2>&1 | tail -20 || true
+
+      - name: 写入 YouTube cookies（如已配置）
+        id: cookies
+        env:
+          YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
+        run: |
+          if [ -n "$YT_COOKIES_TXT" ]; then
+            printf '%s' "$YT_COOKIES_TXT" > "$RUNNER_TEMP/yt-cookies.txt"
+            echo "path=$RUNNER_TEMP/yt-cookies.txt" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::未配置 YT_COOKIES_TXT，仅使用 PO token/client 通道"
+          fi
+
+      - name: 解析并下载原片
+        id: video
+        env:
+          YT_COOKIES: ${{ steps.cookies.outputs.path }}
+        run: |
+          set -euo pipefail
+          ARGS=(--js-runtimes node)
+          if [ -n "$YT_COOKIES" ]; then
+            ARGS+=(--cookies "$YT_COOKIES")
+          fi
+
+          VIDEO_ID=$(yt-dlp "${ARGS[@]}" --skip-download --print id "$VIDEO_URL" | tail -1)
+          TITLE=$(yt-dlp "${ARGS[@]}" --skip-download --print title "$VIDEO_URL" | tail -1)
+          test -n "$VIDEO_ID" || { echo "::error::无法解析 YouTube 视频 ID"; exit 1; }
+
+          mkdir -p "$RUNNER_TEMP/download"
+          yt-dlp "${ARGS[@]}" \
+            -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b" \
+            --merge-output-format mp4 --remux-video mp4 \
+            -o "$RUNNER_TEMP/download/$VIDEO_ID.%(ext)s" \
+            "$VIDEO_URL"
+
+          FILE="$RUNNER_TEMP/download/$VIDEO_ID.mp4"
+          test -s "$FILE" || { echo "::error::下载结束但没有生成 MP4"; exit 1; }
+          SIZE=$(stat -c%s "$FILE")
+          test "$SIZE" -gt 51200 || { echo "::error::文件只有 $SIZE 字节，不是有效视频"; exit 1; }
+
+          echo "id=$VIDEO_ID" >> "$GITHUB_OUTPUT"
+          echo "title<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$TITLE" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          echo "file=$FILE" >> "$GITHUB_OUTPUT"
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+
+      - name: 上传到 GitHub Release
+        env:
+          VIDEO_ID: ${{ steps.video.outputs.id }}
+          VIDEO_TITLE: ${{ steps.video.outputs.title }}
+          VIDEO_FILE: ${{ steps.video.outputs.file }}
+          VIDEO_SIZE: ${{ steps.video.outputs.size }}
+        run: |
+          set -euo pipefail
+          TAG="source-$VIDEO_ID"
+          ASSET="$VIDEO_ID.mp4"
+          cp "$VIDEO_FILE" "$RUNNER_TEMP/$ASSET"
+
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --title "$VIDEO_TITLE" \
+              --notes "由 download-video GitHub Action 保存的源视频。来源：$VIDEO_URL"
+
+          UPLOADED=0
+          for attempt in 1 2 3 4; do
+            if gh release upload "$TAG" "$RUNNER_TEMP/$ASSET" --clobber; then
+              UPLOADED=1
+              break
+            fi
+            sleep $((attempt * attempt * 5))
+          done
+          test "$UPLOADED" = 1 || { echo "::error::Release 附件连续 4 次上传失败"; exit 1; }
+
+          URL="https://github.com/${{ github.repository }}/releases/download/$TAG/$ASSET"
+          CODE=000
+          for attempt in 1 2 3 4 5 6 7 8; do
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' -L -r 0-99 "$URL" || echo 000)
+            if [ "$CODE" = 200 ] || [ "$CODE" = 206 ]; then
+              break
+            fi
+            sleep 5
+          done
+          if [ "$CODE" != 200 ] && [ "$CODE" != 206 ]; then
+            echo "::error::Release 已上传，但直链探活返回 HTTP $CODE"
+            exit 1
+          fi
+
+          {
+            echo "## 视频已保存"
+            echo
+            echo "- 标题：$VIDEO_TITLE"
+            echo "- 大小：$VIDEO_SIZE 字节"
+            echo "- [直接下载]($URL)"
+            echo "- [Release 页](https://github.com/${{ github.repository }}/releases/tag/$TAG)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "download_url=$URL"
+
+  grab:
+    if: inputs.mode == 'grab'
+    concurrency:
+      group: frame-grab-${{ inputs.slug }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # output/ 在 HEAD 上就有 1 GB 多，不稀疏检出的话光 checkout 就两分钟。
+          # 本次的 outdir 由下面「算目录」那一步 add 回来。
+          sparse-checkout: |
+            /*
+            !output
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # ⚠️ apt 镜像会抽风且不是偶发（2026-08-04/18/19 多次撞上 `apt-get
+      # update`/`install` 连着两次吃满 150 秒、零字节进度）——调重试参数治不了根，
+      # 真正的杠杆是大多数 run 根本不碰这个镜像。`tools/ci_apt_install.sh`
+      # 把索引和下载缓存住，先试零网络的本地安装，缓存没命中才回退到老路。
+      - name: 缓存 apt 包（ffmpeg，绕开镜像抽风）
+        id: apt_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          # 滚动键：actions/cache 的主键不可变，固定键会把第一趟存下的
+          # 半份缓存永远钉死，后面补装的包写不回去——形状照抄
+          # match-reel.yml「缓存 apt 包」那一步（那儿有完整注释）。
+          key: apt-pkgs-${{ runner.os }}-24.04-frame-grab-v2-${{ github.run_id }}
+          restore-keys: |
+            apt-pkgs-${{ runner.os }}-24.04-frame-grab-v2-
+      - name: 安装依赖
+        timeout-minutes: 15
+        run: |
+          source tools/ci_apt_install.sh
+          ensure_ffmpeg
+          # **`[default]` 不是可选的**：它才带 `yt-dlp-ejs`，而解 YouTube 的
+          # n challenge 要跑一段 JS。少了它 yt-dlp **不报「装少了」**，而是
+          # 格式表里只剩故事板，于是任何选择器（连 `worst`）都匹配不上，
+          # 报出来是 `Requested format is not available`——看起来像「这条片子
+          # 只有 DRM」。头两趟 run（30791003879 / 30791363067）八个 client
+          # 全红，我据此写下「卡在片源」，方向反了。JS 运行时用 runner 自带的
+          # node，命令行统一带 `--js-runtimes node`（在 YTDLP_BASE 里）。
+          pip install -q -e . "yt-dlp[default]"
+          node --version
+
+      # 只在这一趟真摸了网、下了新包时回写（`APT_CACHE_DIRTY` 由
+      # `tools/ci_apt_install.sh` 置位）。原来靠 actions/cache@v4 的 post 自动存：
+      # 命中的趟白传一份、只装 ffmpeg 的趟把空目录存成最新那一格——见那份脚本
+      # 顶部 2026-09-27 那段。判据 `tests/test_runner_setup_cache.py`。
+      - name: 回写 apt 缓存（这趟真下了新包才存）
+        if: env.APT_CACHE_DIRTY == '1' && steps.apt_cache.outputs.cache-primary-key != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: ${{ steps.apt_cache.outputs.cache-primary-key }}
+
+      # 起不来不算失败——退回 client 梯子，让下载那一步去报真正的原因。
+      - name: 起 PO token provider
+        id: pot
+        continue-on-error: true
+        run: |
+          pip install -q bgutil-ytdlp-pot-provider
+          docker run --name bgutil-pot -d -p 4416:4416 \
+            brainicism/bgutil-ytdlp-pot-provider
+          for i in $(seq 1 25); do
+            if curl -sf http://127.0.0.1:4416/ping >/dev/null; then
+              echo "provider 起来了（第 $i 次探活）"
+              echo "up=1" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            sleep 2
+          done
+          echo "::warning::PO token provider 50 秒内没起来，退回 client 梯子"
+          docker logs bgutil-pot 2>&1 | tail -20 || true
+
+      - name: 落 cookies（配了 Secret 才有）
+        id: cookies
+        env:
+          YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
+        run: |
+          if [ -n "$YT_COOKIES_TXT" ]; then
+            printf '%s' "$YT_COOKIES_TXT" > "$RUNNER_TEMP/yt-cookies.txt"
+            echo "path=$RUNNER_TEMP/yt-cookies.txt" >> "$GITHUB_OUTPUT"
+            echo "已写入 cookies（$(wc -l < "$RUNNER_TEMP/yt-cookies.txt") 行）"
+          else
+            echo "::notice::未配置 YT_COOKIES_TXT，只能靠 PO token + client 梯子"
+          fi
+
+      # ⚠️ 要排在抽帧**之前**：sparse-checkout add 会把 HEAD 上那一版先铺回
+      # 工作区，反过来会拿旧内容盖掉刚生成的。
+      - name: 算目录
+        id: paths
+        run: |
+          OUT_DATE=$(TZ=Asia/Shanghai date +%F)
+          OUT_DIR="output/$OUT_DATE/frames/${{ github.event.inputs.slug }}"
+          echo "outdir=$OUT_DIR" >> "$GITHUB_OUTPUT"
+          git sparse-checkout add "$OUT_DIR" || true
+          mkdir -p "$OUT_DIR"
+
+      - name: 抽帧
+        env:
+          YT_COOKIES: ${{ steps.cookies.outputs.path }}
+          # 起来了就让 POT 那三档排在前面（`_ladder()` 按这个变量决定顺序）。
+          # 不设的话八档照跑，只是把最可能成的那几档排到了最后。
+          YT_POT_PROVIDER: ${{ steps.pot.outputs.up }}
+          PYTHONPATH: src
+          # ⚠️ 这两个走 env 不走 `${{ }}` 直插：值可能是空串，而空串插进
+          # `--start ""` 会让 argparse 吃到一个空参数。空就整个不给这个开关。
+          # （CLAUDE.md 记过 `${{ inputs.x }}` 直接拼进 run 正文的引号打架。）
+          GRAB_START: ${{ github.event.inputs.start }}
+          GRAB_END: ${{ github.event.inputs.end }}
+        run: |
+          RANGE=()
+          [ -n "$GRAB_START" ] && RANGE+=(--start "$GRAB_START")
+          [ -n "$GRAB_END" ] && RANGE+=(--end "$GRAB_END")
+          python tools/grab_frames.py "${{ github.event.inputs.url }}" \
+            -o "${{ steps.paths.outputs.outdir }}" \
+            --every "${{ github.event.inputs.every }}" \
+            --width "${{ github.event.inputs.width }}" \
+            "${RANGE[@]}"
+          ls -la "${{ steps.paths.outputs.outdir }}" | head -20
+
+      # push 重试走共享脚本 tools/git_push_retry.sh（和另外十条工作流同一份）。
+      # 原来这里手搓的循环是「fetch → reset → 重放 → **睡 5~35 秒** → push」：睡在
+      # 拿到远端和推之间，main 在那几十秒里又被别的 run 推过，于是每一轮都撞车——
+      # run 36317540680（2026-09-27 12:01Z）五次全红，fetch 到 push 隔 13~28 秒，
+      # 远端每一轮都往前走了一格（b356cc9→93b7013→c2f5998→9fb4d2e→900522d）。
+      # 共享脚本先退避、再 rebase、rebase 完立刻推，撞车窗口只剩 rebase 那一两秒；
+      # 帧目录是本趟独有的（output/<日期>/frames/<slug>/），rebase 不会有内容冲突。
+      - name: 提交候选帧
+        run: |
+          OUTDIR="${{ steps.paths.outputs.outdir }}"
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          # 稀疏模式下裸的 git add 只警告、退出码 0，产物会静默丢掉
+          git add --sparse "$OUTDIR"
+          python tools/check_staged_file_sizes.py
+          git diff --cached --quiet && { echo "没有新内容"; exit 0; }
+          git commit -m "frames: ${{ github.event.inputs.slug }} 候选帧"
+          source tools/git_push_retry.sh
+          push_with_rebase_retry "${{ github.ref_name }}" 8
+
+  assets:
+    if: inputs.mode == 'assets'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # **别把 output/ 拉下来。** HEAD 上它就有 1.36 GB（.git 1.77 GiB），
+          # checkout 因此每次要一分半上下（daily 那条量到 1:31，match-reel 2:44），
+          # 而**这条工作流一个字节都不碰 output/**。稀疏检出把它挡在外面，
+          # 剩下的全部加起来 161 MB。cone 模式下根目录的文件总是带上。
+          #
+          # ⚠️ 这里没有 `git sparse-checkout add`——因为它不写产物。会写
+          # `output/` 的那几条要在算出目录之后把自己那一格 add 回来，
+          # 见 match-reel.yml。照抄这一段之前先确认你这条真的不写产物。
+          sparse-checkout: |
+            assets
+            data
+            docs
+            specs
+            src
+            tests
+            tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - if: ${{ inputs.image_url == '' && inputs.headshot_name == '' }}
+        run: python tools/fetch_flags.py
+      # 个别图片抓取失败（Commons 限流/无合规候选）不阻断提交已成功的部分
+      - if: ${{ inputs.image_url == '' && inputs.headshot_name == '' }}
+        run: python tools/fetch_venues.py || echo "::warning::some assets failed to fetch"
+      - name: Fetch one official WTA headshot
+        if: ${{ inputs.headshot_name != '' }}
+        env:
+          HEADSHOT_NAME: ${{ inputs.headshot_name }}
+        run: |
+          PYTHONPATH=src python tools/fetch_official_headshot.py wta "$HEADSHOT_NAME"
+      - name: Fetch one verified official WTA photo
+        if: ${{ inputs.image_url != '' }}
+        env:
+          IMAGE_URL: ${{ inputs.image_url }}
+          IMAGE_OUT: ${{ inputs.image_out }}
+        run: |
+          python - <<'PY'
+          import io
+          import os
+          import re
+          import urllib.parse
+          import urllib.request
+          from pathlib import Path
+          from PIL import Image
+
+          url = os.environ["IMAGE_URL"].strip()
+          name = os.environ["IMAGE_OUT"].strip()
+          parsed = urllib.parse.urlparse(url)
+          if parsed.scheme != "https" or parsed.hostname != "photoresources.wtatennis.com":
+              raise SystemExit("image_url 必须是 WTA 官方图片域名")
+          if not re.fullmatch(r"[A-Za-z0-9._-]+\.(?:jpg|jpeg|png)", name, re.I):
+              raise SystemExit("image_out 必须是 assets/reel 下的安全图片文件名")
+          req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+          blob = urllib.request.urlopen(req, timeout=60).read()
+          with Image.open(io.BytesIO(blob)) as im:
+              w, h = im.size
+              if w < 1600:
+                  raise SystemExit(f"图片只有 {w}x{h}，未达到 1600px 高清底线")
+              im.verify()
+          out = Path("assets/reel") / name
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_bytes(blob)
+          print(f"saved {out} ({w}x{h}, {len(blob)} bytes)")
+          PY
+      - name: Commit assets
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add assets/flags assets/venues assets/players assets/trivia assets/reel
+          git diff --cached --quiet && echo "no changes" && exit 0
+          python tools/check_staged_file_sizes.py
+          git commit -m "assets: flags and licensed venue/player images for story cards"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            git push && exit 0
+            echo "::warning::push race on attempt $attempt"
+            sleep $((attempt * 3))
+          done
+          echo "::error::连续 5 次 push 失败"
+          exit 1
+
+  archive:
+    if: inputs.mode == 'archive'
+    concurrency:
+      group: archive-media
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # **purge 要重写全史和 tags，浅克隆做不了**：filter-repo 改写的是
+          # 每一个提交。tags 不一起重写重推的话，老 tag 还钉在老历史上，
+          # 会把整条老历史重新拽进每一个 clone——瘦身等于白做。
+          # （这也是这条工作流独享 fetch-depth: 0 豁免的理由，见
+          # tests/test_match_reel.py 里那条判据的注释。）
+          fetch-depth: 0
+          fetch-tags: true
+
+      # **分类器只写一份，upload 和 purge 预检共用。** 写两份必分叉，而分叉
+      # 的样子是「预检探的 URL 和 upload 传的不是同一个」——预检会拿一批
+      # 探不到的 404 拦住一次其实已经传齐的 purge，或者反过来放行一次没传
+      # 齐的。这一步不分模式，两边都 source 它。
+      - name: 写出成片分类器
+        run: |
+          cat > /tmp/classify.sh <<'SH'
+          # classify <path> → 设置 TAG / TITLE / ASSET / PATCH
+          # 同 slug 跨日期重渲的（output/<日期>/reel/<slug>/…）会算出同一个
+          # TAG 和 ASSET：上传按 find | sort 的顺序 --clobber，最晚那份日期
+          # 目录排在后面、最后落盘——和仓库「同一 slug 取最晚」的惯例一致。
+          classify() {
+            local f="$1" slug
+            TAG=""; TITLE=""; ASSET=""; PATCH=""
+            if [[ "$f" =~ ^output/[^/]+/reel/([^/]+)/([^/]+)\.mp4$ ]] \
+                && [ "${BASH_REMATCH[2]}" = "${BASH_REMATCH[1]}" ]; then
+              slug="${BASH_REMATCH[1]}"
+              TAG="reel-$slug"; TITLE="赛场之上 · $slug"
+              ASSET="$slug.mp4"; PATCH="${f%/*}/render.json"
+            elif [[ "$f" =~ ^output/interviews/([^/]+)/([^/]+)\.mp4$ ]] \
+                && [ "${BASH_REMATCH[2]}" = "${BASH_REMATCH[1]}" ]; then
+              slug="${BASH_REMATCH[1]}"
+              TAG="interview-$slug"; TITLE="赛后开麦 · $slug"
+              ASSET="$slug.mp4"; PATCH="${f%/*}/render.json"
+            elif [[ "$f" =~ ^output/[^/]+/explainer/([^/]+)/[^/]+\.mp4$ ]]; then
+              slug="${BASH_REMATCH[1]}"
+              # 解说片一个目录里可能有多个 mp4（explainer.mp4、_outro.mp4），
+              # asset 用实际文件名，同一个 Release 里才不互相顶掉
+              TAG="explainer-$slug"; TITLE="知识解说 · $slug"
+              ASSET="${f##*/}"; PATCH="${f%/*}/render.json"
+            else
+              # 归不进三条线的（grand-slam-vertical 这类）收进一个兜底
+              # Release；asset 名 = 相对路径把 / 换成 __，同一 Release 里
+              # asset 名要唯一，光取 basename 会互相覆盖
+              TAG="video-archive"; TITLE="视频归档（迁出 git 的历史成片）"
+              ASSET="${f//\//__}"; PATCH=""
+            fi
+          }
+          SH
+          echo "写好 /tmp/classify.sh"
+
+      - name: 把历史成片传上 Release（幂等，可重跑）
+        if: inputs.archive_action == 'upload'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source /tmp/classify.sh
+          FAILED=/tmp/upload-failed.txt; : > "$FAILED"
+          TOTAL=0; BYTES=0
+          mkdir -p /tmp/renamed
+          # sort 保证同一 slug 跨日期重渲时，最晚那份排在后面、最后
+          # --clobber 落盘——「同一 slug 取最晚」是这个仓库的惯例
+          while IFS= read -r f; do
+            classify "$f"
+            SZ=$(stat -c%s "$f")
+            gh release view "$TAG" >/dev/null 2>&1 \
+              || gh release create "$TAG" --title "$TITLE" \
+                   --notes "从 git 历史迁出的成片归档（2026-08-13 起成片一律走 Release，不进 git）。"
+            # gh release upload 的 asset 名就是文件的 basename（# 后缀只是
+            # 显示 label），要改名只能先复制一份
+            SRC="$f"
+            if [ "$ASSET" != "${f##*/}" ]; then
+              cp "$f" "/tmp/renamed/$ASSET"
+              SRC="/tmp/renamed/$ASSET"
+            fi
+            # **传附件要重试**（结构连注释一起照 match-reel.yml 那一步抄）：
+            # 2026-08-13 李娜那条 render 跑了 14 分钟，死在一次 GitHub 自己的
+            # HTTP 500 上。--clobber 幂等，重发是安全的。
+            # ⚠️ 循环里不许写 `[ A ] && break`——`bash -e` 下 AND 列表整条
+            # 为假会直接把这一步杀掉。一律用 if。
+            UPLOADED=0
+            for i in 1 2 3 4; do
+              if gh release upload "$TAG" "$SRC" --clobber; then UPLOADED=1; break; fi
+              if [ "$i" != 4 ]; then
+                WAIT=$((5 * i * i))
+                echo "第 $i 次传 $ASSET 没成，${WAIT}s 后重试"
+                sleep "$WAIT"
+              fi
+            done
+            rm -f "/tmp/renamed/$ASSET"
+            if [ "$UPLOADED" != 1 ]; then
+              # 别死在第一个：收进列表，末尾一起报——一趟跑完就知道全部
+              # 缺口，不用修一个跑一趟
+              echo "$f（传了 4 次都没上去）" >> "$FAILED"
+              continue
+            fi
+            URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$ASSET"
+            # 传完自己探一次：Release 的 CDN 有几秒传播延迟，206/200 才算
+            # 真的在。`-r 0-99` 只下 100 字节，不用为探活拉整条片子。
+            CODE=000
+            for i in 1 2 3 4 5 6 7 8; do
+              CODE=$(curl -s -o /dev/null -w '%{http_code}' -L -r 0-99 "$URL" || echo 000)
+              if [ "$CODE" = "206" ] || [ "$CODE" = "200" ]; then break; fi
+              echo "第 $i 次探活 $CODE，5s 后重试"
+              sleep 5
+            done
+            if [ "$CODE" != "206" ] && [ "$CODE" != "200" ]; then
+              echo "$f（传上去了但探不到：$URL 返回 $CODE）" >> "$FAILED"
+              continue
+            fi
+            if [ -n "$PATCH" ]; then
+              # render.json 不存在就从 {} 创建（照 interview-clip.yml 同名
+              # 步骤的写法——解说片那条线原来不写 render.json）
+              python - "$PATCH" "$URL" "$SZ" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          path, url, size = Path(sys.argv[1]), sys.argv[2], int(sys.argv[3])
+          data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+          data["video_url"] = url
+          data["video_bytes"] = size
+          path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+                          encoding="utf-8")
+          print(f"{path} 记下 video_url")
+          PY
+            fi
+            TOTAL=$((TOTAL + 1)); BYTES=$((BYTES + SZ))
+            echo "✓ $f → $TAG/$ASSET（$((SZ / 1048576)) MiB）"
+          done < <(find output -name '*.mp4' | sort)
+          echo "传了 $TOTAL 个附件，共 $((BYTES / 1048576)) MiB"
+          if [ -s "$FAILED" ]; then
+            echo "::error::下面这些没传成。upload 幂等，修完整趟重跑就行："
+            cat "$FAILED"
+            exit 1
+          fi
+
+      - name: 提交 render.json 补丁
+        if: inputs.archive_action == 'upload'
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          # 只 add 这一趟改过/新建的 render.json，别整棵 output/ 扫进来
+          CHANGED=$(git status --porcelain -- output | grep 'render\.json$' | cut -c4- || true)
+          if [ -z "$CHANGED" ]; then
+            echo "没有要提交的 render.json"
+            exit 0
+          fi
+          for p in $CHANGED; do
+            git add -- "$p"
+          done
+          if git diff --cached --quiet; then
+            echo "没有要提交的 render.json"
+            exit 0
+          fi
+          python tools/check_staged_file_sizes.py
+          git commit -m "archive: 历史成片迁上 Release，链接写进 render.json"
+          # push 撞车就 fetch + rebase 重试。这里只有文本文件，
+          # 不需要 frame-grab.yml 那套二进制重放。
+          for i in 1 2 3 4 5; do
+            if git push origin "HEAD:${{ github.ref_name }}"; then
+              exit 0
+            fi
+            echo "第 $i 次 push 没成，fetch + rebase 后重试"
+            git fetch origin "${{ github.ref_name }}"
+            git rebase "origin/${{ github.ref_name }}"
+            sleep $((2 * i))
+          done
+          echo "::error::render.json 补丁推了 5 次都没上去"
+          exit 1
+
+      # ---------- 以下全是 purge。一次性操作，步步有闸。 ----------
+
+      - name: purge 确认闸
+        if: inputs.archive_action == 'purge'
+        env:
+          # 走 env 不走 ${{ }} 拼正文：值里带引号会和模板的引号相撞
+          # （probe_tnns 那次的教训）
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [ "$CONFIRM" != "PURGE" ]; then
+            echo "::error::purge 会用 git filter-repo 重写整个历史：已发微信消息里的 ▶ 视频链接（钉在 main 路径上）会全部失效（账号所有者 2026-08-13 认领过这个代价），所有 clone 都要重新拉。确认要做就在 confirm 里输入 PURGE 重跑。"
+            exit 1
+          fi
+          echo "确认闸通过"
+
+      - name: purge 预检：Release 上都齐了才许动历史
+        if: inputs.archive_action == 'purge'
+        run: |
+          source /tmp/classify.sh
+          # HEAD 上每个 mp4 都要在 Release 上探得到——purge 之后 git 里就
+          # 没有了，缺一个就是把那条片子永久抹掉
+          MISSING=/tmp/purge-missing.txt; : > "$MISSING"
+          while IFS= read -r f; do
+            classify "$f"
+            URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$ASSET"
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' -L -r 0-99 "$URL" || echo 000)
+            if [ "$CODE" != "206" ] && [ "$CODE" != "200" ]; then
+              echo "$f → $URL（$CODE）" >> "$MISSING"
+            fi
+          done < <(find output -name '*.mp4' | sort)
+          if [ -s "$MISSING" ]; then
+            echo "::error::这些成片在 Release 上探不到，purge 会把它们永久抹掉。出路：先跑一趟 mode=upload，全绿了再来。"
+            cat "$MISSING"
+            exit 1
+          fi
+          # 渲了还没推的片子：purge 会把海报从 HEAD 一起抹掉，之后再推就没有图。
+          #
+          # ⚠️ **判据是提交历史，不是 `pushed.json`。** 这一版原来查
+          # `<outdir>/pushed.json` 在不在，2026-08-13 拿真数据一验就露馅了：
+          # 那个标记**只有 `auto-push-reel` 那条路写**（2026-08-02 才上线），
+          # 手动 `match-reel mode=push` 发出去的一个都不写。实测全仓库 22 个
+          # 标记、36 个「没标记」的目录，而后者里 `eala-osaka`、`shang-rublev`
+          # 都是 CLAUDE.md 里白纸黑字记着已经发布的。**拿它当判据就是 36 个
+          # 假阳性，而它拦的是整趟 purge**——「一条常年红的检查和没有检查是
+          # 同一个毛病」。
+          #
+          # 真判据是推送那一刻留下的提交，两条路各一种写法（都实测过）：
+          #     reel: push <slug>            ← 手动 mode=push
+          #     reel: <slug> 已自动推送       ← auto-push-reel
+          # `pushed.json` 仍然认，它是这两者之外的第三个正信号。
+          #
+          # ⚠️ **只报不拦**，因为后果可逆：海报仍被下一步那条 `refs/keep/`
+          # 隐藏 ref 引着，真要补一句就够——
+          #     git checkout <keep ref 的 SHA> -- output/<日期>/reel/<slug>/poster.jpg
+          # 而拦下来的代价是整趟 purge 做不成。硬闸留给上面那道真正不可逆的
+          # （成片在 Release 上探不到）。
+          #
+          # ⚠️ `git log --all` 要全史才准，靠的是 checkout 那步的 `fetch-depth: 0`；
+          # 浅克隆上跑这段会把一批已推的片子误报成未推（本机沙箱就是浅克隆，
+          # 2026-08-13 在那儿验这段时正是这么被骗过一次的）。
+          UNPUSHED=/tmp/purge-unpushed.txt; : > "$UNPUSHED"
+          git log --all --pretty=%s > /tmp/purge-subjects.txt
+          for r in output/*/reel/*/render.json; do
+            [ -e "$r" ] || continue
+            d="${r%/render.json}"
+            slug="${d##*/}"
+            [ -f "$d/pushed.json" ] && continue
+            if grep -qF "reel: push $slug" /tmp/purge-subjects.txt; then continue; fi
+            if grep -qF "reel: $slug 已自动推送" /tmp/purge-subjects.txt; then continue; fi
+            echo "$d" >> "$UNPUSHED"
+          done
+          if [ -s "$UNPUSHED" ]; then
+            echo "::warning::这些片子查不到推送记录（三种正信号都没有），purge 会把它们的海报从 HEAD 抹掉。要用的话从备份 ref 取回 poster.jpg："
+            cat "$UNPUSHED"
+          else
+            echo "每条 reel 都查到了推送记录"
+          fi
+          echo "预检通过：HEAD 上的成片在 Release 上全探得到"
+
+      - name: 备份：老历史钉进隐藏 ref
+        if: inputs.archive_action == 'purge'
+        run: |
+          # refs/keep/* 是隐藏 ref：clone/fetch 默认不拉它，但对象被它引住
+          # 就不会被 GC——raw/jsDelivr 按 commit SHA 照样取得到（GitHub 对
+          # refs/pull/* 用的同一机制）。已发消息里钉 SHA 的图片链接全靠它
+          # 活着。**它也是 purge 唯一的回退杠杆**：
+          #     git push --force origin 'refs/keep/pre-purge-<当天>:refs/heads/main'
+          KEEP_REF="refs/keep/pre-purge-$(date -u +%Y%m%d)"
+          echo "KEEP_REF=$KEEP_REF" >> "$GITHUB_ENV"
+          git push origin "HEAD:$KEEP_REF"
+          echo "远端现有的 keep ref："
+          git ls-remote origin 'refs/keep/*'
+
+      - name: 重写历史：把 output 下的媒体从每个提交里抹掉
+        if: inputs.archive_action == 'purge'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q git-filter-repo
+          git log --all --pretty=format: --name-only | sort -u > /tmp/all-paths.txt
+          grep -E '^output/.*\.(mp4|webm|mov|jpg|jpeg|png)$' /tmp/all-paths.txt > /tmp/strip.txt || true
+          COUNT=$(wc -l < /tmp/strip.txt)
+          echo "待清路径 $COUNT 条（2026-08-13 量的是 3331 条上下）"
+          if [ "$COUNT" = 0 ]; then
+            echo "::error::清单是空的——一条待清路径都没扫到。空 ≠ 没有，先查清单那两行再动历史。"
+            exit 1
+          fi
+          # **自检：清单必须全部锚在 output/ 下。** assets/ 的历史里也有 mp4
+          # （outro_master.mp4、intro_toronto_crowd.mp4），那是渲染的输入
+          # 素材，清掉以后的片子就渲不出来了。
+          STRAY=$(grep -vc '^output/' /tmp/strip.txt || true)
+          if [ "$STRAY" != 0 ]; then
+            echo "::error::清单里混进了 $STRAY 条不在 output/ 下的路径，assets/ 的输入素材绝不能清："
+            grep -v '^output/' /tmp/strip.txt | head -20
+            exit 1
+          fi
+          git filter-repo --invert-paths --paths-from-file /tmp/strip.txt --force
+          # filter-repo 会把 origin remote 删掉，重新挂回去才能推
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin main
+          # tags 必须跟着重写后的历史一起重推：不推的话老 tag 还钉在老历史
+          # 上，会把整条老历史重新拽进每一个 clone
+          git push --force origin --tags
+
+      - name: 验收：重写真的生效了、已发推送的图还取得到
+        if: inputs.archive_action == 'purge'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # ⚠️⚠️ **这一步 2026-09-15 重写过，因为它上一版是恒真的、放行了一次真事故。**
+          #
+          # 那天 purge 之后**所有已发微信推送里的图当场 404**，而这一步打了
+          # 「验收通过」。三个缺陷叠在一起：
+          #
+          #   ① 正则写死 `cdn\.jsdelivr\.net` ＋ 40 位 SHA。而这个仓库的推送页
+          #      用的是 `gcore.jsdelivr.net/...@main/...`——**主机名可配**
+          #      （`TENNISLIVE_JSDELIVR_HOST`，默认早就是 gcore），**而且钉的是
+          #      分支不是 SHA**。于是一条都抽不到。
+          #   ② 抽不到只 `echo` 一句「空 ≠ 验过」然后**继续往下走**，`BAD` 保持 0。
+          #   ③ 体积只 `du -sh` 打印，**不断言**——所以「没瘦下来」也照样绿。
+          #
+          # **按分支钉死的链接才是 purge 会打断的那一种**（SHA 那种被 refs/keep/
+          # 引着，本来就不会断）。上一版偏偏只找 SHA 那种，等于专挑不会出事的验。
+          set -o pipefail
+
+          # ---- ① 重写真的生效了吗：全新 clone 的 main 上不许再有 output 媒体 ----
+          git clone --quiet --depth 1 --single-branch --branch main \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/verify_main
+          LEFT=$(cd /tmp/verify_main && git ls-files 'output' | grep -cE '\.(mp4|webm|mov|jpg|jpeg|png)$' || true)
+          echo "重写后 main 上残留的 output 媒体：${LEFT} 个"
+          if [ "$LEFT" != "0" ]; then
+            echo "::error::重写没生效——main 上还有 ${LEFT} 个 output 媒体。回退见 ${KEEP_REF}"
+            exit 1
+          fi
+
+          # ---- ② 体积：打印，并说清它为什么可能没瘦 ----
+          git clone --quiet --bare "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/verify
+          echo "全新 bare clone：$(du -sh /tmp/verify | cut -f1)"
+          BRANCHES=$(git -C /tmp/verify for-each-ref --format='%(refname)' refs/heads | wc -l)
+          echo "全新 depth-1 单分支 checkout（CI 走的就是这条）：$(du -sh /tmp/verify_main | cut -f1)"
+          # ⚠️ **filter-repo 只 force-push 了 main 和 tags**，遗留分支仍指着重写前的
+          # 历史、把老对象全钉着。2026-09-15 实测：main 树干净了，全量 clone 仍 3.5G，
+          # 因为有 ~700 条 claude/* codex/* 分支。所以「全量 clone 掉一个量级」
+          # **不是这一步能保证的事**，只打印不断言；真要瘦下来得另外清分支。
+          echo "远端分支数：${BRANCHES}（>50 的话全量 clone 不会明显变小：遗留分支还钉着旧历史）"
+
+          # ---- ③ 已发推送的图还取得到吗：这是唯一的安全性质 ----
+          # 主机名不写死（CLAUDE.md：「CDN 主机名一个地方定，判据别按 cdn. 写死」），
+          # ref 段既收 @main 这种分支引用，也收 40 位 SHA。
+          RE='https://[a-z]+\.jsdelivr\.net/gh/[^/@]+/[^/@]+@[^/]+/output/[^") ]+\.(jpg|jpeg|png)'
+          URLS=$(grep -rhoE "$RE" output --include='*.html' 2>/dev/null | sort -u | head -8 || true)
+          if [ -z "$URLS" ]; then
+            echo "::error::一条已发推送的图片链接都没抽到——**空 ≠ 验过**。这一层是整趟 purge 唯一的安全性质，抽不到样本就不能算验过，所以这里红而不是放行。回退见 ${KEEP_REF}"
+            exit 1
+          fi
+          BAD=0
+          for u in $URLS; do
+            # jsDelivr 有缓存，探它可能是缓存在答话；raw 才是真相。
+            RAW=$(printf '%s' "$u" | sed -E 's#^https://[a-z]+\.jsdelivr\.net/gh/([^/@]+)/([^/@]+)@([^/]+)/#https://raw.githubusercontent.com/\1/\2/\3/#')
+            R=$(curl -s -o /dev/null -w '%{http_code}' -L -r 0-99 "$RAW" || echo 000)
+            echo "raw ${R} ← ${u}"
+            if [ "$R" != "206" ] && [ "$R" != "200" ]; then BAD=1; fi
+          done
+          if [ "$BAD" = 1 ]; then
+            echo "::error::已发推送里的图取不到了。**按分支钉死的链接（@main）会被 purge 直接打断**，refs/keep/ 只保住按 SHA 钉的那种。回退命令：git push --force origin '${KEEP_REF}:refs/heads/main'"
+            exit 1
+          fi
+          echo "验收通过：重写生效（main 上 0 个 output 媒体），已发推送的图仍取得到"
+
+  cut:
+    if: inputs.mode == 'cut'
+    concurrency:
+      group: cut-source-section-${{ inputs.url }}-${{ inputs.start }}-${{ inputs.end }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VIDEO_URL: ${{ inputs.url }}
+      SECTION_START: ${{ inputs.start }}
+      SECTION_END: ${{ inputs.end }}
+      GH_TOKEN: ${{ github.token }}
+      # 下载和 Release 显式绑定仓库；仅检出共享依赖安装脚本。
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/ci_apt_install.sh
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 安装 YouTube 下载器
+        run: pip install -q "yt-dlp[default]" bgutil-ytdlp-pot-provider
+
+      - name: 恢复音视频工具 apt 缓存
+        id: apt_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: apt-pkgs-${{ runner.os }}-24.04-download-video-v1-${{ github.run_id }}
+          restore-keys: |
+            apt-pkgs-${{ runner.os }}-24.04-download-video-v1-
+      - name: 安装音视频合并工具
+        timeout-minutes: 15
+        run: |
+          source tools/ci_apt_install.sh
+          ensure_ffmpeg
+      - name: 回写实际下载的 apt 缓存
+        if: env.APT_CACHE_DIRTY == '1' && steps.apt_cache.outputs.cache-primary-key != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: ${{ steps.apt_cache.outputs.cache-primary-key }}
+
+      # YouTube 对机房 IP 经常要求 PO token。provider 起不来时不在
+      # 这里伪造一个根因，让 yt-dlp 在下一步输出真实诊断。
+      - name: 启动 PO token provider
+        continue-on-error: true
+        run: |
+          docker run --name bgutil-pot -d -p 4416:4416 \
+            brainicism/bgutil-ytdlp-pot-provider
+          for attempt in $(seq 1 25); do
+            if curl -sf http://127.0.0.1:4416/ping >/dev/null; then
+              echo "PO token provider 已就绪"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::warning::PO token provider 50 秒内未就绪，继续尝试 cookies/client 通道"
+          docker logs bgutil-pot 2>&1 | tail -20 || true
+
+      - name: 写入 YouTube cookies（如已配置）
+        id: cookies
+        env:
+          YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
+        run: |
+          if [ -n "$YT_COOKIES_TXT" ]; then
+            printf '%s' "$YT_COOKIES_TXT" > "$RUNNER_TEMP/yt-cookies.txt"
+            echo "path=$RUNNER_TEMP/yt-cookies.txt" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::未配置 YT_COOKIES_TXT，仅使用 PO token/client 通道"
+          fi
+
+      - name: 解析并切段下载
+        id: video
+        env:
+          YT_COOKIES: ${{ steps.cookies.outputs.path }}
+        run: |
+          set -euo pipefail
+          ARGS=(--js-runtimes node)
+          if [ -n "$YT_COOKIES" ]; then
+            ARGS+=(--cookies "$YT_COOKIES")
+          fi
+
+          VIDEO_ID=$(yt-dlp "${ARGS[@]}" --skip-download --print id "$VIDEO_URL" | tail -1)
+          TITLE=$(yt-dlp "${ARGS[@]}" --skip-download --print title "$VIDEO_URL" | tail -1)
+          test -n "$VIDEO_ID" || { echo "::error::无法解析 YouTube 视频 ID"; exit 1; }
+
+          mkdir -p "$RUNNER_TEMP/cut"
+          ASSET="${VIDEO_ID}-${SECTION_START}-${SECTION_END}.mp4"
+          yt-dlp "${ARGS[@]}" \
+            -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b" \
+            --merge-output-format mp4 --remux-video mp4 \
+            --download-sections "*${SECTION_START}-${SECTION_END}" \
+            --force-keyframes-at-cuts \
+            -o "$RUNNER_TEMP/cut/$ASSET" \
+            "$VIDEO_URL"
+
+          FILE="$RUNNER_TEMP/cut/$ASSET"
+          test -s "$FILE" || { echo "::error::切段结束但没有生成 MP4"; exit 1; }
+          SIZE=$(stat -c%s "$FILE")
+          test "$SIZE" -gt 51200 || { echo "::error::文件只有 $SIZE 字节，不是有效视频"; exit 1; }
+
+          echo "id=$VIDEO_ID" >> "$GITHUB_OUTPUT"
+          echo "title<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$TITLE" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          echo "file=$FILE" >> "$GITHUB_OUTPUT"
+          echo "asset=$ASSET" >> "$GITHUB_OUTPUT"
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+
+      - name: 上传到 GitHub Release
+        env:
+          VIDEO_ID: ${{ steps.video.outputs.id }}
+          VIDEO_TITLE: ${{ steps.video.outputs.title }}
+          VIDEO_FILE: ${{ steps.video.outputs.file }}
+          VIDEO_ASSET: ${{ steps.video.outputs.asset }}
+          VIDEO_SIZE: ${{ steps.video.outputs.size }}
+        run: |
+          set -euo pipefail
+          TAG="source-$VIDEO_ID"
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --title "$VIDEO_TITLE" \
+              --notes "由 cut-source-section GitHub Action 保存的源视频片段。来源：$VIDEO_URL"
+
+          UPLOADED=0
+          for attempt in 1 2 3 4; do
+            if gh release upload "$TAG" "$VIDEO_FILE" --clobber; then
+              UPLOADED=1
+              break
+            fi
+            sleep $((attempt * attempt * 5))
+          done
+          test "$UPLOADED" = 1 || { echo "::error::Release 附件连续 4 次上传失败"; exit 1; }
+
+          gh release view "$TAG" --json assets \
+            --jq '.assets[].name' | grep -qx "$VIDEO_ASSET" \
+            || { echo "::error::Release 里没有找到刚上传的附件"; exit 1; }
+
+          URL="https://github.com/${{ github.repository }}/releases/download/$TAG/$VIDEO_ASSET"
+          {
+            echo "## 片段已保存"
+            echo
+            echo "- 标题：$VIDEO_TITLE"
+            echo "- 片段：源 ${SECTION_START}s–${SECTION_END}s"
+            echo "- 大小：$VIDEO_SIZE 字节"
+            echo "- [直接下载]($URL)"
+            echo "- [Release 页](https://github.com/${{ github.repository }}/releases/tag/$TAG)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "download_url=$URL"

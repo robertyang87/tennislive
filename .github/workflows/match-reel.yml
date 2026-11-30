@@ -45,7 +45,11 @@ on:
         # 能用的那台机器上够不着（源片只在 runner 上活过几分钟）。
         # **`reattest` 是加在这儿的选项，不是新输入**——表单 25 项已满（见
         # `apply_tts_backend` 的 docstring）。它什么都不下、不渲，见文件头那段。
-        options: [probe, cover, narration, render, reattest, push, cookies]
+        options: [probe, cover, narration, render, reattest, push, cookies, compose]
+        # `compose`（P3 批 6 并入，原 compose-native-reel）：按已提交的
+        # data/reel-compositions/<slug>/request.json 把原生视频轨与原声轨合成。
+        # 表单 25 项已满、不许再加输入——video_run/audio_run 不走表单，
+        # 从 request.json 读（slug 用既有 slug 输入定位那份请求）。
         default: probe
       slug:
         description: "片子 slug，决定目录名与 spec 文件名"
@@ -196,11 +200,12 @@ concurrency:
   #   - 两个 reattest 前后脚 → 后一个排队，同样无害
   #   - ⚠️ GitHub 自己的口径：同组**排队中**的那一趟总会被后派的顶掉，不看 cancel-in-progress
   # 不拆成两组的理由就是上面那个撞车：拆开之后两者能并行，比排一次队更坏。
-  group: ${{ github.event.inputs.mode == 'push' && 'match-reel-publish' || format('match-reel-{0}-{1}', github.event.inputs.slug, github.event.inputs.mode == 'reattest' && 'render' || github.event.inputs.mode) }}
-  cancel-in-progress: ${{ github.event.inputs.mode != 'push' && github.event.inputs.mode != 'reattest' }}
+  group: ${{ github.event.inputs.mode == 'push' && 'match-reel-publish' || format('match-reel-{0}-{1}', github.event.inputs.slug, (github.event.inputs.mode == 'reattest' || github.event.inputs.mode == 'compose') && 'render' || github.event.inputs.mode) }}
+  cancel-in-progress: ${{ github.event.inputs.mode != 'push' && github.event.inputs.mode != 'reattest' && github.event.inputs.mode != 'compose' }}
 
 jobs:
   reel:
+    if: inputs.mode != 'compose'
     runs-on: ubuntu-latest
     # 各步骤声明的最坏预算之和是 59 分钟（dry-run 闸 3 + 抽帧封面渲前查官方图 2 +
     # 装 ffmpeg／中文字体各 15 + 装 Chromium 10 + 判据回喂修复步 8 + 源片认领的认领／摘认领／
@@ -1183,7 +1188,7 @@ jobs:
         run: |
           echo "url=$(python3 tools/release_source.py --url "$URL" --repo "$GITHUB_REPOSITORY")" >> "$GITHUB_OUTPUT"
 
-      # 原声审听要的两档英文转写**跟 probe 并行**跑（source-health.yml mode=asr，原 source-asr.yml，P3 批 4 收编，约 10 分钟）：只在用上
+      # 原声审听要的两档英文转写**跟 probe 并行**跑（source-asr.yml，约 10 分钟）：只在用上
       # Release 存档时派发（那条工作流只认直链），仓库里已有这条源片的转写就不重跑。
       # 派不出去不让 probe 红——转写是备料，不是 probe 的一环。判据 tests/test_source_asr.py
       - name: probe — 并行派发解说转写
@@ -1203,9 +1208,9 @@ jobs:
             echo "data/source_asr/$KEY 已有转写，不重跑"
             exit 0
           fi
-          gh workflow run source-health.yml --ref "${{ github.ref_name }}" \
-            -f mode=asr -f url="$URL" -f clip_from="$FROM" -f clip_to="$TO"
-          echo "[dispatch] source-health mode=asr $KEY → data/source_asr/$KEY/（分支 ${{ github.ref_name }}）"
+          gh workflow run source-asr.yml --ref "${{ github.ref_name }}" \
+            -f url="$URL" -f clip_from="$FROM" -f clip_to="$TO"
+          echo "[dispatch] source-asr $KEY → data/source_asr/$KEY/（分支 ${{ github.ref_name }}）"
 
       - name: probe — 下载 + 缩略图墙
         if: github.event.inputs.mode == 'probe'
@@ -2159,3 +2164,160 @@ jobs:
           git commit -m "reel: ${{ github.event.inputs.slug }} 推送状态待核实" || exit 0
           git pull --rebase origin main || { git rebase --abort || true; }
           git push origin main
+
+  compose-request:
+    if: inputs.mode == 'compose'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: read
+    outputs:
+      slug: ${{ steps.request.outputs.slug }}
+      video_run: ${{ steps.request.outputs.video_run }}
+      audio_run: ${{ steps.request.outputs.audio_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: data/reel-compositions
+      - name: Validate one explicit composition request
+        id: request
+        env:
+          INPUT_SLUG: ${{ inputs.slug }}
+        run: |
+          python - <<'PY_REQUEST'
+          import json,os,pathlib,re
+          slug=os.environ['INPUT_SLUG']
+          if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',slug):raise ValueError('Invalid slug')
+          path=pathlib.Path('data/reel-compositions')/slug/'request.json'
+          request=json.loads(path.read_text())
+          if path.parent.name!=request.get('slug'):raise ValueError('Request path and slug differ')
+          if set(request)!={'slug','video_run','audio_run'} or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',str(request['slug'])):raise ValueError('Invalid request schema')
+          if any(isinstance(request[k],bool) or not re.fullmatch(r'[1-9][0-9]*',str(request[k])) for k in ['video_run','audio_run']):raise ValueError('Invalid native run IDs')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              for k,v in request.items():f.write(f'{k}={v}\n')
+          PY_REQUEST
+  compose:
+    if: inputs.mode == 'compose'
+    needs: compose-request
+    concurrency:
+      group: match-reel-${{ needs.request.outputs.slug }}-render
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SLUG: ${{ needs.request.outputs.slug }}
+      VIDEO_RUN: ${{ needs.request.outputs.video_run }}
+      AUDIO_RUN: ${{ needs.request.outputs.audio_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            assets
+            data
+            specs
+            src
+            tools
+            pyproject.toml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Restore native checker apt cache
+        id: apt_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: apt-pkgs-${{ runner.os }}-24.04-compose-native-${{ github.run_id }}
+          restore-keys: |
+            apt-pkgs-${{ runner.os }}-24.04-compose-native-
+            apt-pkgs-${{ runner.os }}-24.04-ci-v2-
+      - name: Install native checker dependencies
+        timeout-minutes: 15
+        run: |
+          pip install -q -e . numpy edge-tts
+          source tools/ci_apt_install.sh
+          ensure_ffmpeg
+      - name: Save apt packages only after actual download
+        if: env.APT_CACHE_DIRTY == '1' && steps.apt_cache.outputs.cache-primary-key != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: ${{ steps.apt_cache.outputs.cache-primary-key }}
+      - name: Restore original audio run native paired TTS cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/tennislive-tts
+          key: reel-tts-${{ needs.request.outputs.slug }}-${{ needs.request.outputs.audio_run }}
+          # A failed native run does not save its cache. A successful input's
+          # cache is acceptable only after helper byte/paired-mark verification.
+          restore-keys: |
+            reel-tts-${{ needs.request.outputs.slug }}-${{ needs.request.outputs.video_run }}
+      - name: Verify current complete audio evidence
+        run: python tools/reel_review_files.py --slug "$SLUG" --require-review
+      - name: Fetch actual original native run artifacts
+        run: |
+          python tools/compose_native_reel.py fetch --slug "$SLUG" \
+            --video-run "$VIDEO_RUN" --audio-run "$AUDIO_RUN" \
+            --video-dir "$RUNNER_TEMP/native-video" --audio-dir "$RUNNER_TEMP/native-audio" \
+            --outdir "$RUNNER_TEMP/native-composed"
+      - name: Verify recipes and compose unchanged compressed streams
+        run: |
+          python tools/compose_native_reel.py compose --slug "$SLUG" \
+            --video-run "$VIDEO_RUN" --audio-run "$AUDIO_RUN" \
+            --video-dir "$RUNNER_TEMP/native-video" --audio-dir "$RUNNER_TEMP/native-audio" \
+            --outdir "$RUNNER_TEMP/native-composed"
+      - name: Run fresh native whole movie QC and verify uploaded Release bytes
+        run: |
+          python tools/compose_native_reel.py release --slug "$SLUG" \
+            --video-run "$VIDEO_RUN" --audio-run "$AUDIO_RUN" \
+            --video-dir "$RUNNER_TEMP/native-video" --audio-dir "$RUNNER_TEMP/native-audio" \
+            --outdir "$RUNNER_TEMP/native-composed"
+      - name: Commit only verified native metadata to this branch
+        run: |
+          OUTDIR="output/$(TZ=Asia/Shanghai date +%F)/reel/$SLUG"
+          git sparse-checkout add "$OUTDIR"
+          mkdir -p "$OUTDIR"
+          python - "$RUNNER_TEMP/native-composed" "$OUTDIR" <<'PY'
+          import pathlib,shutil,subprocess,sys,hashlib
+          src,dst=map(pathlib.Path,sys.argv[1:]);names=['render.json','render_inputs.json','qc_attestation.json','audio_review_binding.json','subtitles.ass','topbar.ass','poster.jpg','stat_card.jpg','scoreboard_qc.json','composition_provenance.json','composition_release_verification.json','copy.html','push.html']
+          files=[]
+          for mask in (src/'score_masks').glob('*.mkv'):
+              target=dst/'score_masks'/mask.name
+              if not target.is_file() or hashlib.sha256(mask.read_bytes()).digest()!=hashlib.sha256(target.read_bytes()).digest():raise ValueError('Committed video mask is missing/different; stop without sending')
+          for name in names:
+              path=src/name
+              if path.is_file():shutil.copy2(path,dst/name);files.append(str(dst/name))
+          if not files:raise ValueError('No verified publication metadata')
+          subprocess.run(['git','add','--sparse','--']+files,check=True)
+          PY
+          python tools/reel_review_files.py --slug "$SLUG" --stage
+          if git diff --cached --name-only | grep -E '\.(mp4|mp3|wav|zip|mov|mkv)$'; then
+            echo '::error::Media entered staging'; exit 1
+          fi
+          python tools/check_staged_file_sizes.py
+          git config user.name 'Claude'
+          git config user.email 'noreply@anthropic.com'
+          git commit -m "reel: compose verified native video and original sound $SLUG"
+          source tools/git_push_retry.sh
+          push_with_rebase_retry "$GITHUB_REF_NAME"
+      - name: Report without sending or merging
+        run: |
+          echo 'A fresh composed movie passed native QC and remote whole-file verification. Root operator must verify current-head CI and final video/audio evidence before merging. This workflow sends no message.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain actual composed artifact for independent review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: composed-native-${{ needs.request.outputs.slug }}-${{ github.run_id }}
+          compression-level: 0
+          path: |
+            ${{ runner.temp }}/native-composed
+            !${{ runner.temp }}/native-composed/source*.mp4
+            !${{ runner.temp }}/native-composed/source*.mkv
+          if-no-files-found: ignore

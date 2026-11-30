@@ -1,0 +1,296 @@
+name: build-anims
+run-name: "build-anims · ${{ inputs.episode }} ${{ inputs.action }} ${{ inputs.which }} ${{ inputs.ver }}"
+
+# 单集动画构建（P3 批 6 收编，5→1）。原五条一次性 workflow 的 steps 逐字保留，
+# 按 episode × action 分 job；每集的构建脚本路径、时长表与 Release 上传映射
+# 是各集自己的常量，写在对应 job 里（等价于一行 registry 配置，不另设输入）。
+#
+#   episode    action   job               原文件
+#   alternate  build    build-alternate   build-alternate-anims.yml
+#   alternate  rename   rename-alternate  rename-alt-anims.yml
+#   hotmic     build    build-hotmic      build-hotmic-anims.yml
+#   hotmic     rekey    rekey-hotmic      build-hotmic-rekey.yml
+#   slot8      build    build-slot8       build-slot8-anims.yml
+#
+# 新集照此加一个 job（或给既有 job 传 which/ver），不再新建 workflow 文件。
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "集：alternate | hotmic | slot8"
+        required: true
+        type: choice
+        options: [alternate, hotmic, slot8]
+      action:
+        description: "build=渲染并上传；rekey=Release 改键（仅 hotmic）；rename=改 11 字符 id（仅 alternate）"
+        required: true
+        type: choice
+        options: [build, rekey, rename]
+        default: build
+      which:
+        description: "build 用：a1|a2|...|all（alternate / slot8）"
+        required: false
+        type: string
+        default: "all"
+      dur:
+        description: "build 用：时长覆盖秒（单个 which 时；留空 = 基准）"
+        required: false
+        type: string
+        default: ""
+      ver:
+        description: "build 用：文件名版本标签"
+        required: false
+        type: string
+        default: "v1"
+
+permissions:
+  contents: write
+
+jobs:
+  build-alternate:
+    if: inputs.episode == 'alternate' && inputs.action == 'build'
+    concurrency:
+      group: build-alternate-anims
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            assets
+            tools
+      - name: Restore apt cache
+        id: apt_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: apt-pkgs-${{ runner.os }}-24.04-alternate-anims-v1-${{ github.run_id }}
+          restore-keys: |
+            apt-pkgs-${{ runner.os }}-24.04-alternate-anims-v1-
+            apt-pkgs-${{ runner.os }}-24.04-ci-v2-
+      - name: Deps
+        timeout-minutes: 20
+        run: |
+          pip install -q pillow numpy
+          source tools/ci_apt_install.sh
+          apt_install_cached fonts-noto-cjk ffmpeg
+          ls assets/fonts/ | head
+      - name: Save populated apt cache
+        if: env.APT_CACHE_DIRTY == '1' && steps.apt_cache.outputs.cache-primary-key != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: ${{ steps.apt_cache.outputs.cache-primary-key }}
+      - name: Render
+        env:
+          WHICH: ${{ inputs.which }}
+          DUR: ${{ inputs.dur }}
+          VER: ${{ inputs.ver }}
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          cp tools/alternate_anims/anim_common.py tools/alternate_anims/render_anims.py work/
+          cd work
+          sed -i "s|/home/hatch/workspace/tlrun/assets/fonts|$GITHUB_WORKSPACE/assets/fonts|" anim_common.py
+          if [ "$WHICH" = "all" ]; then
+            python3 render_anims.py all "" "$VER"
+          else
+            python3 render_anims.py "$WHICH" "$DUR" "$VER"
+          fi
+          ls -la
+      - name: Upload to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VER: ${{ inputs.ver }}
+        run: |
+          set -euo pipefail
+          cd work
+          for f in fa*anim*.mp4; do
+            tag="source-${f%.mp4}"
+            gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "source · alt-seg$nn" --notes "code-drawn animation source for wta-finals-alternate-2026 ($VER)"
+            gh release upload "$tag" "$f" --clobber
+            echo "uploaded $f -> $tag"
+          done
+
+  build-slot8:
+    if: inputs.episode == 'slot8' && inputs.action == 'build'
+    concurrency:
+      group: build-slot8-anims
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # 不碰 output/（只读 tools/slot8_anims 和 assets/fonts，产物传 Release），稀疏检出省掉那 1.36 GB——
+          # 判据 test_不碰产物的工作流不许把output拉下来；照 assets.yml
+          sparse-checkout: |
+            assets
+            tools
+      # apt 走共享脚本的本地缓存（照 explainer.yml：restore → 装 → 这趟真下了新包才 save）
+      - name: 缓存 apt 包
+        id: apt_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: apt-pkgs-${{ runner.os }}-24.04-slot8-v1-${{ github.run_id }}
+          restore-keys: |
+            apt-pkgs-${{ runner.os }}-24.04-slot8-v1-
+            apt-pkgs-${{ runner.os }}-24.04-ci-v2-
+      - name: Deps
+        timeout-minutes: 15
+        run: |
+          pip install -q pillow numpy
+          source tools/ci_apt_install.sh   # 不裸调 apt：走共享脚本的缓存与重试（test_工作流不许裸调apt要走共享脚本）
+          apt_install_cached fonts-noto-cjk
+          ensure_ffmpeg
+          ls assets/fonts/ && ls /usr/share/fonts/opentype/noto/ | head
+      - name: 回写 apt 缓存（这趟真下了新包才存）
+        if: env.APT_CACHE_DIRTY == '1' && steps.apt_cache.outputs.cache-primary-key != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: ${{ steps.apt_cache.outputs.cache-primary-key }}
+      - name: Render
+        env:
+          WHICH: ${{ inputs.which }}
+          DUR: ${{ inputs.dur }}
+          VER: ${{ inputs.ver }}
+        run: |
+          set -euo pipefail
+          mkdir -p work out
+          cp tools/slot8_anims/*.py work/
+          cd work
+          sed -i "s|/home/hatch/workspace/tlrun/assets/fonts|$GITHUB_WORKSPACE/assets/fonts|" anim_common.py render_anims.py build_a5.py
+          sed -i "s|/home/hatch/workspace/wta-finals-slot8-20261103/prod/anim/|$GITHUB_WORKSPACE/out/|" render_anims.py build_a5.py
+          if [ "$WHICH" = "all" ]; then
+            python3 render_anims.py a1 22 "$VER"
+            python3 render_anims.py a2 18 "$VER"
+            python3 render_anims.py a3 17 "$VER"
+            python3 render_anims.py a4 29 "$VER"
+            python3 build_a5.py 34 "$VER"
+            python3 build_a6a7.py a6 12 "$VER" "$GITHUB_WORKSPACE/out"
+            python3 build_a6a7.py a7 38 "$VER" "$GITHUB_WORKSPACE/out"
+          elif [ "$WHICH" = "a5" ]; then
+            python3 build_a5.py ${DUR:-24} "$VER"
+          elif [ "$WHICH" = "a6" ]; then
+            python3 build_a6a7.py a6 ${DUR:-12} "$VER" "$GITHUB_WORKSPACE/out"
+          elif [ "$WHICH" = "a7" ]; then
+            python3 build_a6a7.py a7 ${DUR:-38} "$VER" "$GITHUB_WORKSPACE/out"
+          else
+            case "$WHICH" in
+              a1) D=${DUR:-30};; a2) D=${DUR:-24};; a3) D=${DUR:-22};; a4) D=${DUR:-24};;
+            esac
+            python3 render_anims.py "$WHICH" "$D" "$VER"
+          fi
+          ls -la "$GITHUB_WORKSPACE/out/"
+      - name: Upload to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VER: ${{ inputs.ver }}
+        run: |
+          set -euo pipefail
+          cd out
+          for f in *.mp4; do
+            key=$(echo "$f" | sed -E 's/^slot8-(a[0-9]).*/\1/')
+            case "$key" in
+              a1) id=s8a1rule022;; a2) id=s8a2pnts018;; a3) id=s8a3y202417;; a4) id=s8a4draw029;; a5) id=s8a5atpc034;; a6) id=s8a6riyad12;; a7) id=s8a7kasat38;;
+            esac
+            cp "$f" "$id.mp4"
+            tag="source-$id"
+            gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "source $id" --notes "code-drawn animation source for wta-finals-slot8-2026 ($VER)"
+            gh release upload "$tag" "$id.mp4" --clobber
+            echo "uploaded $f -> $tag/$id.mp4"
+          done
+
+  build-hotmic:
+    if: inputs.episode == 'hotmic' && inputs.action == 'build'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # 不碰 output/：稀疏检出把它挡在外面（同 assets.yml，test_不碰产物的工作流不许把output拉下来）
+          sparse-checkout: |
+            assets
+            tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          pip install --quiet pillow numpy imageio-ffmpeg
+          FFMPEG=$(python3 -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())")
+          sudo ln -sf "$FFMPEG" /usr/local/bin/ffmpeg
+          ffmpeg -version | head -1
+      - name: Render animations
+        env:
+          HOTMIC_FONT_DIR: ${{ github.workspace }}/assets/fonts
+          HOTMIC_OUT: ${{ github.workspace }}/out
+        run: |
+          mkdir -p out
+          python3 tools/hotmic-anims/render_anims.py all
+          ls -la out/
+      - name: Upload to Release archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for k in hm1 hmq hm4 hm5 hm6 hm7; do
+            tag="source-hotmic-$k"
+            gh release view "$tag" > /dev/null 2>&1 || gh release create "$tag" --title "$tag" --notes "animation source for wta-finals-hotmic-2026"
+            gh release upload "$tag" "out/hotmic-$k-v1.mp4" --clobber
+          done
+
+  rekey-hotmic:
+    if: inputs.episode == 'hotmic' && inputs.action == 'rekey'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Rekey animation archives to 11-char video keys
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          declare -A MAP=( [hm1]=hm1mic00001 [hmq]=hmqmic00002 [hm4]=hm4mic00004 [hm5]=hm5mic00005 [hm6]=hm6mic00006 [hm7]=hm7mic00007 )
+          for k in "${!MAP[@]}"; do
+            key="${MAP[$k]}"
+            gh release download "source-hotmic-$k" --repo robertyang87/tennislive --pattern "hotmic-$k-v1.mp4" --dir /tmp/rk
+            mv "/tmp/rk/hotmic-$k-v1.mp4" "/tmp/rk/$key.mp4"
+            gh release view "source-$key" --repo robertyang87/tennislive > /dev/null 2>&1 || \
+              gh release create "source-$key" --repo robertyang87/tennislive --title "source-$key" --notes "animation source for wta-finals-hotmic-2026 (rekeyed)"
+            gh release upload "source-$key" "/tmp/rk/$key.mp4" --repo robertyang87/tennislive --clobber
+            echo "rekeyed $k -> $key"
+          done
+
+  rename-alternate:
+    if: inputs.episode == 'alternate' && inputs.action == 'rename'
+    concurrency:
+      group: rename-alt-anims
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Copy assets to 11-char-id releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p dl
+          for i in 01 02 03 04 05 06 07 08 09 10 11 12; do
+            gh release download "source-alt-seg$i" -R "$REPO" -p "alt-seg$i-v1.mp4" -D dl
+            mv "dl/alt-seg$i-v1.mp4" "dl/fa${i}anim001.mp4"
+            tag="source-fa${i}anim001"
+            gh release view "$tag" -R "$REPO" >/dev/null 2>&1 || gh release create "$tag" -R "$REPO" --title "source · fa${i}anim001" --notes "code-drawn animation source for wta-finals-alternate-2026 (v1)"
+            gh release upload "$tag" "dl/fa${i}anim001.mp4" -R "$REPO" --clobber
+            echo "copied alt-seg$i -> $tag"
+          done
