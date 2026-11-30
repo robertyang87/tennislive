@@ -1,0 +1,76 @@
+{
+ "slug": "hawkeye",
+ "beats": [
+  {
+   "kind": "human",
+   "label": "人眼时代",
+   "title": "这条线，最后归谁喊",
+   "narration": "在鹰眼出现以前，一条线是否被压到，全靠站在线后的这些人。他们弯着腰、盯着脚下那条白线，一站就是一整场；这套人工司线的做法，在网球场上沿用了上百年。可人眼有极限。2004 年美网四分之一决赛，小威廉姆斯遭遇多个关键球的误判被淘汰出局——她一记落在界内的回球，被主裁改判出界；赛后当值主裁被撤换、官方公开道歉。那成了回放技术上马的最后一根稻草，仅仅两年后，鹰眼挑战制正式走进大满贯。",
+   "image": "assets/explainer/hawkeye/us_open_court.jpg",
+   "credit": "Beyond My Ken · CC BY-SA 4.0 · Wikimedia Commons · 2021 US Open",
+   "points": [
+    "人工司线在网球沿用上百年",
+    "2004 美网：小威压线球被改判出界",
+    "主裁被撤换 · 两年后鹰眼进大满贯"
+   ]
+  },
+  {
+   "kind": "mechanism",
+   "label": "技术原理",
+   "title": "毫米级的电子眼，怎么看球",
+   "narration": "鹰眼到底怎么判？根据 Sony 官方说明，它的球追踪由二维视觉处理和三维三角测量组成，通常架设八到十二台高速摄像机，最高每秒 340 帧，系统误差小于两毫米。球员申请复核后，系统会根据多个机位的数据，生成球飞行轨迹与落点的三维可视化。首年挑战成功率只有三成左右——数据证明，肉眼真的会看错。",
+   "image": "",
+   "credit": "示意图 · 网球时差绘制",
+   "points": [
+    "8–12 台高速摄像机，最高 340fps",
+    "2D 视觉处理 + 3D 三角测量算落点",
+    "系统误差小于 2 毫米"
+   ],
+   "diagram": "\n<svg viewBox=\"0 0 900 660\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Court drawn to the real 78x36 ft proportions: doubles lines, singles\n       lines, service boxes, centre marks and the net across the middle, so it\n       reads as a tennis court rather than a plain rectangle. -->\n  <rect x=\"90\" y=\"150\" width=\"720\" height=\"332\" rx=\"4\"\n        fill=\"rgba(55,226,154,.07)\" stroke=\"#37e29a\" stroke-width=\"4\"/>\n  <line x1=\"90\" y1=\"191\" x2=\"810\" y2=\"191\" stroke=\"#37e29a\" stroke-width=\"3\"/>\n  <line x1=\"90\" y1=\"441\" x2=\"810\" y2=\"441\" stroke=\"#37e29a\" stroke-width=\"3\"/>\n  <line x1=\"256\" y1=\"191\" x2=\"256\" y2=\"441\" stroke=\"#37e29a\" stroke-width=\"3\"/>\n  <line x1=\"644\" y1=\"191\" x2=\"644\" y2=\"441\" stroke=\"#37e29a\" stroke-width=\"3\"/>\n  <line x1=\"256\" y1=\"316\" x2=\"644\" y2=\"316\" stroke=\"#37e29a\" stroke-width=\"3\"/>\n  <line x1=\"90\" y1=\"308\" x2=\"90\" y2=\"324\" stroke=\"#37e29a\" stroke-width=\"4\"/>\n  <line x1=\"810\" y1=\"308\" x2=\"810\" y2=\"324\" stroke=\"#37e29a\" stroke-width=\"4\"/>\n  <line x1=\"450\" y1=\"132\" x2=\"450\" y2=\"500\" stroke=\"#dff3e8\" stroke-width=\"6\"/>\n  <g stroke=\"#dff3e8\" stroke-width=\"3\" opacity=\".75\">\n    <line x1=\"450\" y1=\"150\" x2=\"450\" y2=\"482\" stroke-dasharray=\"3 9\"/>\n  </g>\n  <circle cx=\"450\" cy=\"132\" r=\"7\" fill=\"#dff3e8\"/>\n  <circle cx=\"450\" cy=\"500\" r=\"7\" fill=\"#dff3e8\"/>\n  <!-- cameras ringing the court, triangulating one bounce -->\n  <g fill=\"#9fb4aa\">\n    <circle cx=\"150\" cy=\"86\" r=\"12\"/><circle cx=\"450\" cy=\"62\" r=\"12\"/>\n    <circle cx=\"750\" cy=\"86\" r=\"12\"/><circle cx=\"846\" cy=\"316\" r=\"12\"/>\n    <circle cx=\"750\" cy=\"548\" r=\"12\"/><circle cx=\"450\" cy=\"572\" r=\"12\"/>\n    <circle cx=\"150\" cy=\"548\" r=\"12\"/><circle cx=\"54\" cy=\"316\" r=\"12\"/>\n  </g>\n  <g stroke=\"#c6f65a\" stroke-width=\"2\" stroke-dasharray=\"5 7\" opacity=\".75\">\n    <line x1=\"150\" y1=\"86\" x2=\"690\" y2=\"420\"/><line x1=\"450\" y1=\"62\" x2=\"690\" y2=\"420\"/>\n    <line x1=\"750\" y1=\"86\" x2=\"690\" y2=\"420\"/><line x1=\"846\" y1=\"316\" x2=\"690\" y2=\"420\"/>\n    <line x1=\"150\" y1=\"548\" x2=\"690\" y2=\"420\"/><line x1=\"54\" y1=\"316\" x2=\"690\" y2=\"420\"/>\n  </g>\n  <path d=\"M300 250 Q520 300 676 408\" fill=\"none\" stroke=\"#ffe08a\"\n        stroke-width=\"3\" stroke-dasharray=\"3 8\"/>\n  <circle cx=\"690\" cy=\"420\" r=\"13\" fill=\"#c6f65a\" stroke=\"#fff\" stroke-width=\"3\"/>\n  <text x=\"450\" y=\"628\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"30\" font-weight=\"700\">8–12 台摄像机 · 三角测量落点</text>\n</svg>\n"
+  },
+  {
+   "kind": "today",
+   "label": "当今现状",
+   "title": "站了上百年的司线员，正在退场",
+   "narration": "如今，电子司线正在取代人工。截至 2026 年，澳网、美网和温网都已完成转换；ATP 更宣布全部巡回赛全面启用电子司线。温网的草地上，已经没有司线员站在线后了——那些站了上百年的身影，正在退出网球舞台。",
+   "image": "assets/explainer/hawkeye/today.jpg",
+   "credit": "wimbledon.com",
+   "points": [
+    "澳网 · 美网 · 温网 已完成转换",
+    "ATP 全部巡回赛启用电子司线",
+    "线后不再站人，全部交给摄像机"
+   ]
+  },
+  {
+   "kind": "exception",
+   "label": "法网例外",
+   "title": "2026 年，这把椅子还在场边",
+   "narration": "但四大满贯里还有一个例外，就是法网。截至 2026 年，只有它仍然保留人工司线，没有采用实时电子司线。今年罗兰加洛斯场边还摆着罗兰加洛斯场边的司线员座椅——澳网、美网、温网早已把它撤走，只有这里还留着。",
+   "image": "assets/explainer/hawkeye/rg2026_linejudge_chair.jpg",
+   "credit": "CC BY-SA 4.0 · Wikimedia Commons · 2026 Roland Garros",
+   "points": [
+    "图为 2026 年法网的司线员座椅",
+    "四大满贯中，仅法网保留人工司线",
+    "另外三站已全部撤掉这个岗位"
+   ]
+  },
+  {
+   "kind": "why",
+   "label": "红土的底气",
+   "title": "主裁下椅，蹲下来看那个印子",
+   "narration": "法网敢这么坚持，底气就在脚下这片红土。球砸下去会留下一个印子，主裁可以走下裁判椅，蹲到线边看那个球印，再用眼睛给出最后一声判罚。别的场地上，球过了就没了；只有红土会把证据留在地上。那你觉得，法网还能坚持多久？什么时候也会换成电子司线？评论区聊聊。",
+   "image": "assets/explainer/hawkeye/ball_mark.jpg",
+   "credit": "用户提供",
+   "points": [
+    "球砸在红土上，会留下一个印子",
+    "主裁走下裁判椅，蹲到线边验印",
+    "这就是法网敢坚持人工的底气"
+   ],
+   "diagram": "",
+   "question": "你觉得法网什么时候会改用电子司线？"
+  }
+ ],
+ "diagram_sources": {
+  "1": "const:_HAWKEYE_DIAGRAM"
+ }
+}

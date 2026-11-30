@@ -1,0 +1,68 @@
+{
+ "slug": "equal-pay",
+ "beats": [
+  {
+   "kind": "cause",
+   "label": "前因后果",
+   "title": "两倍",
+   "narration": "二零二五年的辛辛那提，男子和女子在同一块场地打，同一周。第一轮就输的人，男选手拿两万三千七百六十美元。女选手拿一万一千二百七十美元。男的是女的两倍多一点。往签表上方走，差距在缩小。到冠军那一格，女子拿到男子的六成七。所以差得最多的不是冠军，是第一轮就回家的人。而第一轮，人最多。",
+   "image": "",
+   "credit": "示意图 · 网球时差绘制",
+   "points": [
+    "同一站 同一周 同一块场地",
+    "第一轮 男 23760 女 11270",
+    "越往下 差得越多"
+   ],
+   "diagram": "\n<svg viewBox=\"0 0 900 540\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"450\" y=\"46\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"36\" font-weight=\"800\">女子拿到男子的百分之多少</text>\n  <text x=\"450\" y=\"90\" text-anchor=\"middle\" fill=\"#9fb4aa\"\n        font-size=\"27\" font-weight=\"700\">同一站比赛，从冠军数到第一轮</text>\n\n  <line x1=\"100\" y1=\"181\" x2=\"830\" y2=\"181\"\n        stroke=\"rgba(231,243,236,.18)\" stroke-width=\"2\"/>\n  <line x1=\"100\" y1=\"376\" x2=\"830\" y2=\"376\"\n        stroke=\"rgba(231,243,236,.18)\" stroke-width=\"2\"/>\n\n  <polyline points=\"120,181 218,195 316,230 414,285 512,301 610,306 708,334 806,376\"\n            fill=\"none\" stroke=\"#c6f65a\" stroke-width=\"7\"\n            stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n  <circle cx=\"120\" cy=\"181\" r=\"12\" fill=\"#c6f65a\"/>\n  <circle cx=\"218\" cy=\"195\" r=\"9\" fill=\"#c6f65a\"/>\n  <circle cx=\"316\" cy=\"230\" r=\"9\" fill=\"#c6f65a\"/>\n  <circle cx=\"414\" cy=\"285\" r=\"9\" fill=\"#c6f65a\"/>\n  <circle cx=\"512\" cy=\"301\" r=\"9\" fill=\"#c6f65a\"/>\n  <circle cx=\"610\" cy=\"306\" r=\"9\" fill=\"#c6f65a\"/>\n  <circle cx=\"708\" cy=\"334\" r=\"9\" fill=\"#c6f65a\"/>\n  <circle cx=\"806\" cy=\"376\" r=\"14\" fill=\"#c6f65a\"/>\n\n  <text x=\"120\" y=\"152\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"31\" font-weight=\"800\">66.9%</text>\n  <text x=\"806\" y=\"422\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"31\" font-weight=\"800\">47.4%</text>\n\n  <text x=\"120\" y=\"470\" text-anchor=\"middle\" fill=\"#9fb4aa\"\n        font-size=\"27\" font-weight=\"700\">冠军</text>\n  <text x=\"463\" y=\"470\" text-anchor=\"middle\" fill=\"#9fb4aa\"\n        font-size=\"27\" font-weight=\"700\">中间六轮，一路往下</text>\n  <text x=\"806\" y=\"470\" text-anchor=\"middle\" fill=\"#9fb4aa\"\n        font-size=\"27\" font-weight=\"700\">第一轮</text>\n\n  <text x=\"450\" y=\"516\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"30\" font-weight=\"800\">第一轮那一格，人最多</text>\n</svg>\n"
+  },
+  {
+   "kind": "mechanism",
+   "label": "技术原理",
+   "title": "凭什么",
+   "narration": "赛事方给的理由不是性别，是收入。这个理由有账本撑着。报税申报上，二零二四年，男子巡回赛进账两亿九千三百七十万美元。女子巡回赛一亿四千两百六十万。女子这边不到男子的一半，那一年还亏了钱。可是把奖金比例放到旁边，事情就反过来了。辛辛那提女子拿走了奖金的五成六，进账却只占四成九。按这个理由自己的算法，女子现在拿的已经偏多了。",
+   "image": "",
+   "credit": "示意图 · 网球时差绘制",
+   "points": [
+    "理由是收入 不是性别",
+    "全年进账 女子占 48.6%",
+    "这一站奖金 女子占 56.0%"
+   ],
+   "diagram": "\n<svg viewBox=\"0 0 900 500\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"450\" y=\"46\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"36\" font-weight=\"800\">女子这边占男子的几成</text>\n  <text x=\"450\" y=\"90\" text-anchor=\"middle\" fill=\"#9fb4aa\"\n        font-size=\"27\" font-weight=\"700\">左边是一整年的账，右边是一站比赛</text>\n\n  <text x=\"260\" y=\"164\" fill=\"#9fb4aa\" font-size=\"27\" font-weight=\"700\">全年进账</text>\n  <rect x=\"260\" y=\"180\" width=\"560\" height=\"52\" rx=\"10\"\n        fill=\"rgba(231,243,236,.12)\"/>\n  <rect x=\"260\" y=\"180\" width=\"272\" height=\"52\" rx=\"10\"\n        fill=\"rgba(231,243,236,.62)\"/>\n  <text x=\"556\" y=\"220\" fill=\"#e7f3ec\" font-size=\"32\" font-weight=\"800\">48.6%</text>\n\n  <text x=\"260\" y=\"300\" fill=\"#c6f65a\" font-size=\"27\" font-weight=\"700\">这一站的奖金</text>\n  <rect x=\"260\" y=\"316\" width=\"560\" height=\"52\" rx=\"10\"\n        fill=\"rgba(231,243,236,.12)\"/>\n  <rect x=\"260\" y=\"316\" width=\"314\" height=\"52\" rx=\"10\" fill=\"#c6f65a\"/>\n  <text x=\"598\" y=\"356\" fill=\"#e7f3ec\" font-size=\"32\" font-weight=\"800\">56.0%</text>\n\n  <text x=\"450\" y=\"440\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"31\" font-weight=\"800\">按「谁挣得多谁拿得多」算</text>\n  <text x=\"450\" y=\"478\" text-anchor=\"middle\" fill=\"#c6f65a\"\n        font-size=\"31\" font-weight=\"800\">女子现在拿的，反而偏多</text>\n</svg>\n"
+  },
+  {
+   "kind": "mechanism",
+   "label": "技术原理",
+   "title": "谁挣的",
+   "narration": "可是这笔钱，本来就分不开。辛辛那提是男女合办的。观众买一张票进场，两边的比赛都能看。转播是一路信号。所以这笔收入到底是男选手挣的，还是女选手挣的，这个问题没有答案。两个巡回赛自己也没算清楚。二零二五年年底，他们谈过把商业权益合到一起。谈判停住了，卡的正是收入怎么分。",
+   "image": "",
+   "credit": "示意图 · 网球时差绘制",
+   "points": [
+    "一张票 两边的比赛都能看",
+    "转播 是一路信号",
+    "两家自己谈 也没分明白"
+   ],
+   "diagram": "\n<svg viewBox=\"0 0 900 520\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"450\" y=\"46\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"36\" font-weight=\"800\">这笔钱，是谁挣的</text>\n\n  <rect x=\"150\" y=\"86\" width=\"600\" height=\"196\" rx=\"18\"\n        fill=\"rgba(231,243,236,.08)\" stroke=\"rgba(231,243,236,.28)\" stroke-width=\"2\"/>\n  <text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"#9fb4aa\"\n        font-size=\"27\" font-weight=\"700\">同一周，同一块场地</text>\n  <rect x=\"196\" y=\"156\" width=\"234\" height=\"88\" rx=\"12\"\n        fill=\"rgba(231,243,236,.14)\"/>\n  <text x=\"313\" y=\"210\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"30\" font-weight=\"800\">男子比赛</text>\n  <rect x=\"470\" y=\"156\" width=\"234\" height=\"88\" rx=\"12\"\n        fill=\"rgba(231,243,236,.14)\"/>\n  <text x=\"587\" y=\"210\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"30\" font-weight=\"800\">女子比赛</text>\n\n  <path d=\"M450 282 L450 330\" stroke=\"#c6f65a\" stroke-width=\"6\"\n        stroke-linecap=\"round\"/>\n  <path d=\"M436 316 L450 332 L464 316\" fill=\"none\" stroke=\"#c6f65a\"\n        stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n\n  <rect x=\"228\" y=\"342\" width=\"444\" height=\"66\" rx=\"14\" fill=\"#c6f65a\"/>\n  <text x=\"450\" y=\"386\" text-anchor=\"middle\" fill=\"#0f2a1c\"\n        font-size=\"31\" font-weight=\"800\">一张票　一路转播信号</text>\n\n  <text x=\"450\" y=\"456\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"32\" font-weight=\"800\">进来的钱是一笔</text>\n  <text x=\"450\" y=\"498\" text-anchor=\"middle\" fill=\"#9fb4aa\"\n        font-size=\"28\" font-weight=\"700\">两个巡回赛自己也没分明白</text>\n</svg>\n"
+  },
+  {
+   "kind": "today",
+   "label": "当今现状",
+   "title": "等到 2033",
+   "narration": "女子巡回赛定过一张时间表。男女同场的那些站，二零二七年补齐。女子单独办的那些站，二零三三年。这份公告里没有任何一个中间刻度。没有分年目标，也没有百分比。原话只有一句，说它会随着时间慢慢发生。所以在二零三三年之前，外面的人没办法判断它到底走到哪儿了。",
+   "image": "",
+   "credit": "示意图 · 网球时差绘制",
+   "points": [
+    "男女同场的站 2027",
+    "女子单独办的站 2033",
+    "中间 没有任何刻度"
+   ],
+   "diagram": "\n<svg viewBox=\"0 0 900 460\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"450\" y=\"46\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"36\" font-weight=\"800\">这张时间表上只有两个点</text>\n  <text x=\"450\" y=\"90\" text-anchor=\"middle\" fill=\"#9fb4aa\"\n        font-size=\"27\" font-weight=\"700\">女子巡回赛 2023 年定下的路线图</text>\n\n  <line x1=\"110\" y1=\"212\" x2=\"820\" y2=\"212\"\n        stroke=\"rgba(231,243,236,.28)\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n\n  <circle cx=\"150\" cy=\"212\" r=\"10\" fill=\"rgba(231,243,236,.55)\"/>\n  <text x=\"150\" y=\"176\" text-anchor=\"middle\" fill=\"#9fb4aa\"\n        font-size=\"27\" font-weight=\"700\">2023</text>\n  <text x=\"150\" y=\"262\" text-anchor=\"middle\" fill=\"#9fb4aa\"\n        font-size=\"25\" font-weight=\"700\">定下</text>\n\n  <circle cx=\"520\" cy=\"212\" r=\"14\" fill=\"#c6f65a\"/>\n  <text x=\"520\" y=\"176\" text-anchor=\"middle\" fill=\"#c6f65a\"\n        font-size=\"30\" font-weight=\"800\">2027</text>\n  <text x=\"520\" y=\"266\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"27\" font-weight=\"700\">男女同场的站</text>\n\n  <circle cx=\"800\" cy=\"212\" r=\"14\" fill=\"#c6f65a\"/>\n  <text x=\"800\" y=\"176\" text-anchor=\"middle\" fill=\"#c6f65a\"\n        font-size=\"30\" font-weight=\"800\">2033</text>\n  <text x=\"800\" y=\"266\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"27\" font-weight=\"700\">女子单独办的站</text>\n\n  <text x=\"335\" y=\"336\" text-anchor=\"middle\" fill=\"#9fb4aa\"\n        font-size=\"27\" font-weight=\"700\">中间没有任何刻度</text>\n  <text x=\"335\" y=\"374\" text-anchor=\"middle\" fill=\"#9fb4aa\"\n        font-size=\"27\" font-weight=\"700\">没有分年目标</text>\n\n  <text x=\"450\" y=\"432\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"31\" font-weight=\"800\">到点没到点，只能等 2033 年才知道</text>\n</svg>\n",
+   "question": "同酬是冠军拿一样多，还是第一轮输球的人拿一样多？"
+  }
+ ],
+ "diagram_sources": {
+  "0": "const:_PAY_ROUND_DIAGRAM",
+  "1": "const:_PAY_SHARE_DIAGRAM",
+  "2": "const:_PAY_ONE_GATE_DIAGRAM",
+  "3": "const:_PAY_ROADMAP_DIAGRAM"
+ }
+}
