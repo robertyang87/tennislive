@@ -2,12 +2,12 @@
   "version": 2,
   "rules": "523e4424d232045ef36a1795b9a0b3efa9ee9610db32ff56e3e95a74911c9c5a",
   "slug": "italy-davis-cup-title-run-2026",
-  "written_at": "2026-11-30T03:25:15Z",
-  "code_sha": "463bc78d75b68deed49ce3038cfb07c449430086",
-  "spec_sha256": "93bd0c573b1539d6cce8bebb225d224d134bf23be73a86ffd413781cb1a29885",
-  "film_sha256": "f51ad910ea9b4308189ef8688aa3561e6aa865df7897feb3e678dde862465995",
-  "film_bytes": 170933913,
-  "projection_sha256": "86c05362a63972beb66aa5d73d38e9f9c6762ea005ea1c52239a84504470979c",
+  "written_at": "2026-11-30T04:15:48Z",
+  "code_sha": "f32bf4c10e002b98ca7997c4bce21c79b4e2bc9a",
+  "spec_sha256": "15a23f5460342a664374402fccc751515c23760caa125dd379bf5af37f08b077",
+  "film_sha256": "71240294c608ed441b3f705292f39c13ddd445f37e8573b41acf54022467290c",
+  "film_bytes": 171793942,
+  "projection_sha256": "c75b22062995ce6be517c7372e30084929794f4be64c3f54275b3c2b553fe2ad",
   "claims": [
     [
       "segments",
@@ -249,11 +249,11 @@
   },
   "artifacts": {
     "audio_review_binding.json": "859a8a5d050dd3edbe942eba7056ae757c4a7e2524cc181115904487beea8739",
-    "subtitles.ass": "e568a73921782f3b66fed7dcd544a261b342c2119105ef3e66c7bdd42bbb76ed",
+    "subtitles.ass": "4b2e920b19955e47dea89e88f121c371066f8bd65f569403cbea425ea0db56d4",
     "topbar.ass": "c96844098006f3cdb0d9fdbb82f55eb347a3b69381affb20f68cef6b7079721a",
     "poster.jpg": "908690766cc2cbece2d2993fcbe2ba5d428f5deca2fa7060dfd85b6441fe1870",
     "stat_card.jpg": "26222293293689c4fcc8f72709d17c53c67a60b6d6e2314381fbf981e1d324f7",
-    "scoreboard_qc.json": "d979258da3446887fe9390a02b707ef2f3bafa5c2fff912c1a75b66fb53022ce",
+    "scoreboard_qc.json": "8930632a7d0f837e7814bb2475a3c41e52e7b9f89eaf612fc3a4328986324ffe",
     "voice_quality_inventory.json": "3c5f25c440695cf57e89b7e887aaee1539465e140abe2fc82f9b9db6ca5116c8"
   },
   "projection": {
@@ -384,12 +384,16 @@
       {
         "title_card": "三轮都打到最后一场\n意大利戴杯四连冠",
         "seconds": 13.2,
-        "narration": "北京时间十一月三十日凌晨，戴维斯杯决赛，意大利二比一击败西班牙，完成四连冠。但这一路，三轮都得靠最后一场双打过关。"
+        "narration": "北京时间十一月三十日凌晨，戴维斯杯决赛，意大利二比一击败西班牙，完成四连冠。但这一路，三轮都得靠最后一场双打过关。",
+        "kicker": "戴维斯杯 · 博洛尼亚",
+        "subtitle_bottom": 176
       },
       {
         "title_card": "单打战成1比1\n双打救回4个盘点",
         "seconds": 15.2,
-        "narration": "四分之一决赛对韩国，穆塞蒂先赢，科博利被逆转。一比一之后，贝雷蒂尼和瓦瓦索里两盘都打到抢七，第二盘救回四个盘点。十二比十一，第三个赛点。"
+        "narration": "四分之一决赛对韩国，穆塞蒂先赢，科博利被逆转。一比一之后，贝雷蒂尼和瓦瓦索里两盘都打到抢七，第二盘救回四个盘点。十二比十一，第三个赛点。",
+        "kicker": "1/4决赛 · 意大利对韩国",
+        "subtitle_bottom": 176
       },
       {
         "source": "qf_d",
@@ -441,12 +445,30 @@
       {
         "title_card": "13比11赢下小分\n意大利闯过第一关",
         "seconds": 8.6,
-        "narration": "十三比十一，二比一。意大利闯过第一关，却还要再过两次同样的考验。"
+        "narration": "十三比十一，二比一。意大利闯过第一关，却还要再过两次同样的考验。",
+        "kicker": "1/4决赛 · 第二盘抢七",
+        "subtitle_bottom": 176
       },
       {
         "title_card": "再度战成1比1\n穆塞蒂改打双打",
         "seconds": 14.2,
-        "narration": "半决赛对捷克，又是穆塞蒂先赢、科博利落败。这次，穆塞蒂搭档瓦瓦索里。先丢一盘后，他们六比一扳平，再打到决胜盘抢七。"
+        "narration": "半决赛对捷克，又是穆塞蒂先赢、科博利落败。这次，穆塞蒂搭档瓦瓦索里。先丢一盘后，他们六比一扳平，再打到决胜盘抢七。",
+        "kicker": "半决赛双打 · 意大利视角",
+        "transition_card": {
+          "scores": [
+            {
+              "label": "首盘",
+              "value": "3–6",
+              "source": "https://www.daviscup.com/en/news/italy-v-czechia-semifinal-recap"
+            },
+            {
+              "label": "第二盘",
+              "value": "6–1",
+              "source": "https://www.daviscup.com/en/news/italy-v-czechia-semifinal-recap"
+            }
+          ]
+        },
+        "subtitle_bottom": 176
       },
       {
         "source": "sf_d",
@@ -483,7 +505,28 @@
       {
         "title_card": "领先5比1却丢首盘\n从落后到连赢9局",
         "seconds": 15.5,
-        "narration": "七比四，意大利再次赢下决胜双打。决赛首场，穆塞蒂一度五比一领先，却丢掉首盘。第二盘又零比二落后，他从这里连赢九局，最终逆转霍达尔。"
+        "narration": "七比四，意大利再次赢下决胜双打。决赛首场，穆塞蒂一度五比一领先，却丢掉首盘。第二盘又零比二落后，他从这里连赢九局，最终逆转霍达尔。",
+        "kicker": "穆塞蒂对霍达尔 · 穆塞蒂视角",
+        "transition_card": {
+          "scores": [
+            {
+              "label": "首盘",
+              "value": "6–7",
+              "source": "https://www.daviscup.com/en/news/italy-v-spain-finals-recap"
+            },
+            {
+              "label": "第二盘",
+              "value": "6–2",
+              "source": "https://www.daviscup.com/en/news/italy-v-spain-finals-recap"
+            },
+            {
+              "label": "决胜盘",
+              "value": "6–1",
+              "source": "https://www.daviscup.com/en/news/italy-v-spain-finals-recap"
+            }
+          ]
+        },
+        "subtitle_bottom": 176
       },
       {
         "source": "final_s1",
@@ -545,7 +588,23 @@
       {
         "title_card": "阿尔卡拉斯扳平\n冠军再由双打决定",
         "seconds": 10.2,
-        "narration": "阿尔卡拉斯随后六比二、七比六击败科博利。一比一，意大利第三次走进决定胜负的双打。"
+        "narration": "阿尔卡拉斯随后六比二、七比六击败科博利。一比一，意大利第三次走进决定胜负的双打。",
+        "kicker": "阿尔卡拉斯对科博利 · 阿尔卡拉斯视角",
+        "transition_card": {
+          "scores": [
+            {
+              "label": "首盘",
+              "value": "6–2",
+              "source": "https://www.daviscup.com/en/news/italy-v-spain-finals-recap"
+            },
+            {
+              "label": "第二盘",
+              "value": "7–6",
+              "source": "https://www.daviscup.com/en/news/italy-v-spain-finals-recap"
+            }
+          ]
+        },
+        "subtitle_bottom": 176
       },
       {
         "source": "final_s2",
@@ -587,7 +646,9 @@
       {
         "title_card": "首盘6比2领先\n第二盘4比5遇险",
         "seconds": 14.3,
-        "narration": "穆塞蒂和瓦瓦索里，对上阿尔卡拉斯和格拉诺列尔斯。意大利六比二拿下首盘。第二盘四比五，穆塞蒂发球，四十比三十，只差一分保发。"
+        "narration": "穆塞蒂和瓦瓦索里，对上阿尔卡拉斯和格拉诺列尔斯。意大利六比二拿下首盘。第二盘四比五，穆塞蒂发球，四十比三十，只差一分保发。",
+        "kicker": "决赛双打 · 穆塞蒂发球",
+        "subtitle_bottom": 176
       },
       {
         "source": "final_d",
@@ -619,7 +680,9 @@
       {
         "title_card": "艰难保发追到5比5\n下一局争关键破发",
         "seconds": 14.2,
-        "narration": "格拉诺列尔斯追到平分。意大利随后救回一个盘点，艰难保发。五比五，双方又回到同一起跑线。下一局，轮到意大利拿到破发点。"
+        "narration": "格拉诺列尔斯追到平分。意大利随后救回一个盘点，艰难保发。五比五，双方又回到同一起跑线。下一局，轮到意大利拿到破发点。",
+        "kicker": "决赛双打 · 西班牙发球",
+        "subtitle_bottom": 176
       },
       {
         "source": "final_d",
@@ -651,7 +714,9 @@
       {
         "title_card": "发球胜赛局遇险\n从15比40救回来",
         "seconds": 12.2,
-        "narration": "六比五，瓦瓦索里发球。一度十五比四十，两个破发点。第一个救回了，三十比四十，还有一个破发点。"
+        "narration": "六比五，瓦瓦索里发球。一度十五比四十，两个破发点。第一个救回了，三十比四十，还有一个破发点。",
+        "kicker": "决赛双打 · 发球胜赛局",
+        "subtitle_bottom": 176
       },
       {
         "source": "final_d",
@@ -718,7 +783,9 @@
       {
         "title_card": "球拍撞在一起\n这一分保住了",
         "seconds": 10.8,
-        "narration": "两人抢向同一拍，穆塞蒂在网前把球顶了回去。这一分保住了。随后，格拉诺列尔斯截击失误，第一个冠军点来了。"
+        "narration": "两人抢向同一拍，穆塞蒂在网前把球顶了回去。这一分保住了。随后，格拉诺列尔斯截击失误，第一个冠军点来了。",
+        "kicker": "决赛双打 · 冠军点",
+        "subtitle_bottom": 176
       },
       {
         "source": "final_d",
@@ -745,7 +812,9 @@
       {
         "title_card": "穆塞蒂5场全胜\n瓦瓦索里3胜双打",
         "seconds": 17.0,
-        "narration": "外角发球直接得分，瓦瓦索里结束比赛，全队冲进球场。三轮都是二比一。穆塞蒂五场全胜，瓦瓦索里三次赢下决胜双打。意大利的第四座连冠奖杯，留在了博洛尼亚。"
+        "narration": "外角发球直接得分，瓦瓦索里结束比赛，全队冲进球场。三轮都是二比一。穆塞蒂五场全胜，瓦瓦索里三次赢下决胜双打。意大利的第四座连冠奖杯，留在了博洛尼亚。",
+        "kicker": "博洛尼亚 · 颁奖仪式",
+        "subtitle_bottom": 176
       },
       {
         "source": "final_d",
@@ -869,6 +938,7 @@
         "approved_by": "user",
         "reason": "2026-11-30用户明确回复“画质可以接受”；仅本集该官方QF完整赛点源原生1280×720，其他选用源1920×1080。展示缩放不冒充原生高清。"
       }
-    }
+    },
+    "title_card_full_canvas": true
   }
 }

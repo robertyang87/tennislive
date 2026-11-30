@@ -3,10 +3,10 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "aecfc8ab4f16c4eaa32d4e028d720b4632be1be148de9121005f39217aaa3074",
-    "render_inputs_sha256": "c33563c758b3c9155bd8a40c079bff4e03852b0edec9cebec4bceaaf49366987",
-    "spec_sha256": "93bd0c573b1539d6cce8bebb225d224d134bf23be73a86ffd413781cb1a29885",
-    "film_sha256": "f51ad910ea9b4308189ef8688aa3561e6aa865df7897feb3e678dde862465995",
+    "render_sha256": "930e5e2c3afe52d03abf5366d5caf00960a748be846dec92e89f3e5a98e7313e",
+    "render_inputs_sha256": "45e14089e7aaf769e2bf0c421144c498bab20c6f59fe019af16d6b767342e3ba",
+    "spec_sha256": "15a23f5460342a664374402fccc751515c23760caa125dd379bf5af37f08b077",
+    "film_sha256": "71240294c608ed441b3f705292f39c13ddd445f37e8573b41acf54022467290c",
     "inventory_sha256": "3c5f25c440695cf57e89b7e887aaee1539465e140abe2fc82f9b9db6ca5116c8"
   },
   "asr_model": "faster-whisper small",
@@ -18,7 +18,7 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-11-30T03:27:55+00:00",
+  "reviewed_at": "2026-11-30T04:18:23+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
@@ -215,7 +215,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.256,
+              "score": 0.672,
               "confidence": "low",
               "near": null
             }
@@ -236,7 +236,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.349,
+              "score": 0.637,
               "confidence": "low",
               "near": null
             }
@@ -278,7 +278,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.6,
+              "score": 0.626,
               "confidence": "low",
               "near": null
             }
@@ -315,7 +315,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "外交发球直接得分,瓦瓦索里结束比赛,全队冲进球场。三轮都是二比一。穆塞蒂五场全胜,瓦瓦索里三次赢下,决胜双打。意大利的第四座莲冠奖杯留在了博洛尼亚。"
+        "transcript": "外角发球直接得分,瓦瓦索里结束比赛,全队冲进球场。三轮都是二比一。穆塞蒂五场全胜,瓦瓦索里三次赢下,决胜双打。意大利的第四座莲冠奖杯留在了博洛尼亚。"
       },
       "polyphones": [
         {
@@ -332,7 +332,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.211,
+              "score": 0.28,
               "confidence": "low",
               "near": null
             }
@@ -382,7 +382,7 @@
         "substituted": 1,
         "sub_ratio": 0.019,
         "longest_deletion": 0,
-        "transcript": "穆塞蒂和瓦瓦索里,对上阿尔卡拉斯和格拉诺利尔斯。意大利6比2拿下手盘。第二盘4比5,穆塞蒂发球,40比30,只差1分爆发。"
+        "transcript": "穆塞蒂和瓦瓦索里对上阿尔卡拉斯和格拉诺利尔斯。意大利6比2拿下手盘。第二盘4比5穆塞蒂发球,40比30只差1分爆发。"
       },
       "polyphones": [
         {
@@ -399,7 +399,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.351,
+              "score": 0.359,
               "confidence": "low",
               "near": null
             }
@@ -420,7 +420,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.639,
+              "score": 0.416,
               "confidence": "low",
               "near": null
             }
@@ -503,7 +503,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "13比11、2比1,意大利闯过第一关,却还要再过两次同样的考验。"
+        "transcript": "13比11：2比1,意大利闯过第一关,却还要再过两次同样的考验。"
       },
       "polyphones": [
         {
@@ -520,8 +520,8 @@
             {
               "wrong": "huan2",
               "verdict": "correct",
-              "score": 0.351,
-              "confidence": "medium",
+              "score": 0.344,
+              "confidence": "low",
               "near": null
             }
           ],
@@ -557,7 +557,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "半决赛对捷克又是穆塞蒂先赢科博利落败。这次穆塞蒂搭档瓦瓦索里,先丢一盘后,他们6比1颁平,再打到决胜盘抢7。"
+        "transcript": "半决赛对捷克又是穆塞蒂先赢科博利落败。这次穆塞蒂搭档瓦瓦索里,先丢一盘后,他们6比1颁平再打到决胜盘抢7。"
       },
       "polyphones": [
         {
@@ -570,19 +570,19 @@
             "lao4"
           ],
           "tier": "B",
-          "verdict": "correct",
+          "verdict": "uncertain",
           "runs": [
             {
               "wrong": "la4",
-              "verdict": "correct",
-              "score": 0.217,
-              "confidence": "low",
+              "verdict": "unreliable",
+              "score": 0.224,
+              "confidence": null,
               "near": null
             },
             {
               "wrong": "lao4",
               "verdict": "correct",
-              "score": 0.23,
+              "score": 0.234,
               "confidence": "low",
               "near": null
             }
@@ -619,7 +619,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "阿尔卡拉斯,随后6比2,7比6,击败科博利。1比1,意大利第三次走近,决定胜负的双打。"
+        "transcript": "阿尔卡拉斯随后6比2、7比6、击败科博利。1比1,意大利第三次走近决定胜负的双打。"
       },
       "polyphones": [],
       "pauses": {
@@ -651,7 +651,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "四分之一决赛对韩国、穆塞蒂先赢、科博利被逆转。一比一之后,贝雷蒂尼和瓦瓦索里两盘都打到抢期,第二盘就回四个盘点。12比11,第三个赛点。"
+        "transcript": "四分之一决赛对韩国、穆塞蒂先赢、科博利被逆转。一比一之后,贝雷蒂尼和瓦瓦索里两盘都打到抢期,第二盘就回四个盘点。十二比十一,第三个赛点。"
       },
       "polyphones": [],
       "pauses": {
@@ -765,7 +765,7 @@
             {
               "wrong": "de2",
               "verdict": "unreliable",
-              "score": 0.275,
+              "score": 0.296,
               "confidence": null,
               "near": null
             }
@@ -786,7 +786,7 @@
             {
               "wrong": "huan2",
               "verdict": "correct",
-              "score": 0.272,
+              "score": 0.328,
               "confidence": "low",
               "near": null
             }
@@ -807,7 +807,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.979,
+              "score": 0.941,
               "confidence": "low",
               "near": "intended"
             }
@@ -862,14 +862,14 @@
             {
               "wrong": "la4",
               "verdict": "correct",
-              "score": 0.272,
+              "score": 0.28,
               "confidence": "low",
               "near": null
             },
             {
               "wrong": "lao4",
               "verdict": "uncertain",
-              "score": 0.083,
+              "score": 0.166,
               "confidence": null,
               "near": null
             }
@@ -903,10 +903,10 @@
         "ref_syllables": 51,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
+        "substituted": 1,
+        "sub_ratio": 0.02,
         "longest_deletion": 0,
-        "transcript": "格拉诺列尔斯追倒评分,意大利随后就回一个盘点,艰难爆发。5比5,双方又回到同一气跑线。下一局,轮到意大利,拿到破发点。"
+        "transcript": "格拉诺利尔斯追倒评分,意大利随后就回一个盘点,艰难爆发。5比5,双方又回到同一气跑线。下一局,轮到意大利,拿到破发点。"
       },
       "polyphones": [
         {
@@ -923,7 +923,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.224,
+              "score": 0.277,
               "confidence": "low",
               "near": null
             }
@@ -939,12 +939,12 @@
             "fa4"
           ],
           "tier": "B",
-          "verdict": "misread",
+          "verdict": "correct",
           "runs": [
             {
               "wrong": "fa4",
-              "verdict": "misread",
-              "score": -0.33,
+              "verdict": "correct",
+              "score": 0.412,
               "confidence": "low",
               "near": null
             }
