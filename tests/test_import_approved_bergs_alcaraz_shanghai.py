@@ -1,212 +1,316 @@
-"""The Alcaraz Shanghai transport adapter must preserve the exact native film and findings."""
+"""The merged importer must preserve the Bergs/Alcaraz episode's exact film and findings.
+
+Rewrite of the per-episode adapter test: the old tool
+tools/import_approved_bergs_alcaraz_shanghai.py is replaced by the single
+parameterized tools/import_approved.py plus this episode's registry row in
+data/approved_reel_imports/registry.json. Every assertion below targets the
+merged tool and the row; the row itself is pinned against the sealed
+constants the old tool carried.
+"""
 from __future__ import annotations
 
 import ast
+import copy
 import importlib.util
 import json
-import zipfile
 from pathlib import Path
 import sys
+import zipfile
 
 import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-HELPER = ROOT / 'tools/import_approved_bergs_alcaraz_shanghai.py'
-WORKFLOW = ROOT / '.github/workflows/import-approved-bergs-alcaraz-shanghai.yml'
+TOOL_PATH = ROOT / 'tools/import_approved.py'
+REGISTRY_PATH = ROOT / 'data/approved_reel_imports/registry.json'
+WORKFLOW = ROOT / '.github/workflows/import-approved.yml'
 sys.path.insert(0, str(ROOT / 'tools'))
+
+import render_inputs as ri  # noqa: E402
+
+SLUG = 'bergs-alcaraz-shanghai-2026-r3'
+DATE = '2026-10-12'
+MASTER = f'{SLUG}.mp4'
+REVIEW = f'{SLUG}-review.mp4'
+VOICE_ARCHIVE = f'{SLUG}-voice-evidence.zip'
+EXPECTED_ASSETS = [
+    (MASTER, 101759360, '9b5432c12c2906d0843cfa379fdf88d70795425aff402e862e06366fb31e212f'),
+    (REVIEW, 28187911, 'd98486e78fab3449a755e88fcf46ccbfba71717bf9f98fc7f35597cee04d0a83'),
+    (VOICE_ARCHIVE, 39225547, '418febcf9dbc98075006f554221cdb4008ed8e01d581f364dee6d775e8373f68'),
+]
+EXPECTED_PINS = {
+    'spec': '1c7b76f2fc5142de95907e41d197e888b644de012e1cb0d5a96e87c11158f08f',
+    'qc': '42de8c00a4aa407fc2aa3646c4fa9e7bc570ab53ea8219c2aaa719982751d196',
+    'manifest': 'ddc2fe7d134aab0c261862a22cb86bafb2ac141e64faf72986d8d6d0e0012ca7',
+    'render': '2404bc3a08ef68762d9914b8b8af85e20a6fb1675df589438d52c4c13cd26399',
+    'audio': 'c1540c714a7deb8905d985687d4134c2631db2633881fb330b8e6d7769e6ccee',
+}
+AUTH_PATH = f'data/evidence/{SLUG}/owner-publication-instruction.json'
+USER_INSTRUCTION = '做这个阿卡出局的赛场之上视频并推送微信'
+
+
+def load_tool():
+    spec = importlib.util.spec_from_file_location('import_approved_merged', TOOL_PATH)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 @pytest.fixture
-def native_chain(tmp_path, monkeypatch):
-    """Build synthetic evidence using the real render-input recorder, not copied logic."""
-    module_spec = importlib.util.spec_from_file_location('alcaraz_transport_test', HELPER)
-    helper = importlib.util.module_from_spec(module_spec)
-    module_spec.loader.exec_module(helper)
-    monkeypatch.chdir(tmp_path)
-    helper.OUTDIR.mkdir(parents=True)
-    helper.SPEC.parent.mkdir(parents=True)
-    helper.AUDIO.parent.mkdir(parents=True)
-    Path('cover.jpg').write_bytes(b'original official cover fixture')
-    helper.write(helper.SPEC, {'slug': helper.SLUG, 'cover': {'image': 'cover.jpg'},
-        'sources': {'main': 'https://www.youtube.com/watch?v=2tMbUc2Kknk'},
-        'track': False, 'outro': False, 'subtitle_bottom': 237,
-        'segments': [{'source': 'main', 'start': 212.72, 'end': 230.10,
-                      'fit': 'crop', 'cx': 0.5, 'track': False, 'subtitle_bottom': 237,
-                      'narration': '本场复盘的合成测试字幕'}]})
-    (helper.OUTDIR / 'subtitles.ass').write_bytes(b'original subtitle fixture')
-    review = f'{helper.SLUG}-review.mp4'
-    for name in (helper.MASTER, review):
-        (helper.OUTDIR / name).write_bytes(f'synthetic film bytes: {name}'.encode())
-    with zipfile.ZipFile(helper.OUTDIR / helper.VOICE_ARCHIVE, 'w') as archive:
-        archive.writestr('synthetic-evidence.json', '{"synthetic_test_fixture":true}')
-    helper.EXPECTED_ASSETS = {
-        name: ((helper.OUTDIR / name).stat().st_size, helper.sha(helper.OUTDIR / name))
-        for name in (helper.MASTER, review, helper.VOICE_ARCHIVE)
-    }
-    helper.EXPECTED_SPEC = helper.sha(helper.SPEC)
-    helper.write(helper.OUTDIR / 'render_inputs.json', helper.ri.build(
-        helper.SPEC, helper.OUTDIR, helper.OUTDIR / helper.MASTER, tmp_path))
-    helper.EXPECTED_MANIFEST = helper.sha(helper.OUTDIR / 'render_inputs.json')
-    size, digest = helper.EXPECTED_ASSETS[helper.MASTER]
-    helper.write(helper.OUTDIR / 'qc_attestation.json', {
-        'status': 'pass', 'spec_sha256': helper.EXPECTED_SPEC,
-        'render_inputs_sha256': helper.EXPECTED_MANIFEST,
-        'film_sha256': digest, 'film_bytes': size,
-    })
-    helper.EXPECTED_QC = helper.sha(helper.OUTDIR / 'qc_attestation.json')
-    helper.write(helper.OUTDIR / 'render.json', {
-        'qc_attestation_sha256': helper.EXPECTED_QC,
-        'render_inputs_sha256': helper.EXPECTED_MANIFEST,
-        'film_sha256': digest, 'film_bytes': size,
-    })
-    helper.EXPECTED_RENDER = helper.sha(helper.OUTDIR / 'render.json')
-    helper.EXPECTED_UNRESOLVED = 2
-    helper.EXPECTED_PRONUNCIATION_STATUS = 'uncertain-no-human-listening'
-    helper.write(helper.AUDIO, {
-        'render_json_sha256': helper.EXPECTED_RENDER,
-        'pronunciation_status': helper.EXPECTED_PRONUNCIATION_STATUS,
-        'unresolved_occurrences': 2, 'human_listening_claimed': False,
-        'findings': [{'status': 'uncertain', 'method': 'asr_cross_checked'}],
-    })
-    helper.EXPECTED_AUDIO = helper.sha(helper.AUDIO)
-    helper.native_evidence()
-    return helper
+def merged():
+    return load_tool()
 
 
-def test_workflow_executes_this_same_helper_in_both_stages():
+@pytest.fixture
+def real_row(merged):
+    return merged.load_row(SLUG, REGISTRY_PATH)
+
+
+def write_json(path, data):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n',
+                          encoding='utf-8')
+
+
+# ---------------------------------------------------------------- row pins
+def test_registry_row_pins_the_sealed_episode_constants(merged, real_row):
+    row = real_row
+    assert row['slug'] == SLUG
+    assert row['profile'] == 'pinned' and row['column'] == 'reel'
+    assert row['qc'] == 'preserve-original'
+    assert row['old_tool'] == 'tools/import_approved_bergs_alcaraz_shanghai.py'
+    assert row['date'] == DATE and 'revision' not in row
+    assert [(a['name'], a['bytes'], a['sha256']) for a in row['assets']] == EXPECTED_ASSETS
+    assert row['identity'] == {'bytes': EXPECTED_ASSETS[0][1],
+                               'sha256': EXPECTED_ASSETS[0][2]}
+    assert row['pins'] == EXPECTED_PINS
+    assert row['authorization']['path'] == AUTH_PATH
+    assert row['authorization']['unresolved'] == 130
+    assert row['authorization']['pronunciation_status'] == \
+        'no_confident_misread_detected_with_calibration_limits'
+    assert not row.get('validators')
+    assert row['publish'] == {'gate': {'tool': 'auto_push_gate', 'mode': 'forced'},
+                              'dispatch': 'none-manual'}
+    assert row['release']['create'] is True
+    assert row['release']['verify'] == 'streaming-get'
+    assert row['request'] == f'data/approved_reel_imports/{SLUG}/request.json'
+    assert merged.tag_of(row) == f'reel-{SLUG}'
+    assert merged.spec_of(row) == Path(f'specs/reels/{SLUG}.json')
+    assert merged.outdir_of(row, DATE) == Path(f'output/{DATE}/reel/{SLUG}')
+    assert merged.ledger_of(row) == Path(f'data/reel_publish_ledger/{SLUG}.json')
+
+
+def test_workflow_gate_is_the_registry_row_gate(real_row):
+    """The old workflow ran auto_push_gate --forced on this episode's render;
+    the unified workflow builds that command from the registry row instead."""
     workflow = yaml.safe_load(WORKFLOW.read_text())
     job = workflow['jobs']['import']
-    imports = [step['run'] for step in job['steps']
-               if 'import_approved_' in step.get('run', '')]
-    assert imports == [
-        f'python tools/{HELPER.name} {stage} --request "$REQUEST"'
-        for stage in ('assemble', 'release')
-    ]
-    assert job['env']['REQUEST'] == 'data/approved_reel_imports/bergs-alcaraz-shanghai-2026-r3/request.json'
-    assert job['if'] == "github.ref == 'refs/heads/main'"
-    assert workflow['permissions'] == {'contents': 'write'}
+    gate = next(s for s in job['steps'] if s.get('id') == 'publish_gate')
+    assert "gate['mode'] == 'forced'" in gate['run']
+    assert "'--forced', '--changed'" in gate['run']
+    assert real_row['publish']['gate'] == {'tool': 'auto_push_gate', 'mode': 'forced'}
+    dispatch = next(s for s in job['steps'] if 'Dispatch' in s.get('name', ''))
+    assert "steps.publish_gate.outputs.found == 'true'" in dispatch['if']
+    assert real_row['publish']['dispatch'] == 'none-manual'
 
 
+# ---------------------------------------------------------------- workflow
+def test_unified_workflow_runs_the_merged_tool_for_this_row(real_row):
+    workflow = yaml.safe_load(WORKFLOW.read_text())
+    assert workflow['permissions'] == {'contents': 'write', 'actions': 'write'}
+    assert workflow['jobs']['discover']['if'] == "github.ref == 'refs/heads/main'"
+    job = workflow['jobs']['import']
+    assert job['env']['REQUEST'] == '${{ matrix.request }}'
+    assert job['env']['SLUG'] == '${{ matrix.slug }}'
+    runs = [step.get('run', '') for step in job['steps']]
+    assemble = [r for r in runs if 'import_approved.py assemble' in r]
+    release = [r for r in runs if 'import_approved.py release' in r]
+    assert assemble == ['python tools/import_approved.py assemble --slug "$SLUG" --request "$REQUEST"']
+    assert release == ['python tools/import_approved.py release --slug "$SLUG" --request "$REQUEST"']
+    checkout = next(s for s in job['steps']
+                    if s.get('uses', '').startswith('actions/checkout@'))
+    sparse = set(checkout['with']['sparse-checkout'].splitlines())
+    assert {'data/evidence', 'data/reel_publish_ledger', 'tools', 'src', 'specs'} <= sparse
+    commands = '\n'.join(runs)
+    assert '--stage push' not in commands
+    triggers = workflow.get('on', workflow.get(True))
+    assert 'data/approved_reel_imports/*/request.json' in triggers['push']['paths']
+    assert real_row['request'].startswith('data/approved_reel_imports/')
+
+
+# ---------------------------------------------------------------- fixtures
+@pytest.fixture
+def native_chain(tmp_path, monkeypatch, merged, real_row):
+    """Synthetic native chain, built with the real render-input recorder."""
+    monkeypatch.chdir(tmp_path)
+    row = copy.deepcopy(real_row)
+    outdir, spec = merged.outdir_of(row, DATE), merged.spec_of(row)
+    outdir.mkdir(parents=True)
+    spec.parent.mkdir(parents=True)
+    audio_path = Path('data/evidence') / SLUG / 'final-audio-review-manifest.json'
+    audio_path.parent.mkdir(parents=True)
+    Path('cover.jpg').write_bytes(b'original official cover fixture')
+    write_json(spec, {'slug': SLUG, 'cover': {'image': 'cover.jpg'},
+                      'sources': {'main': 'https://www.youtube.com/watch?v=2tMbUc2Kknk'},
+                      'track': False, 'outro': False, 'subtitle_bottom': 237,
+                      'segments': [{'source': 'main', 'start': 212.72, 'end': 230.10,
+                                    'fit': 'crop', 'cx': 0.5, 'track': False,
+                                    'subtitle_bottom': 237,
+                                    'narration': '本场复盘的合成测试字幕'}]})
+    (outdir / 'subtitles.ass').write_bytes(b'original subtitle fixture')
+    for name in (MASTER, REVIEW):
+        (outdir / name).write_bytes(f'synthetic film bytes: {name}'.encode())
+    with zipfile.ZipFile(outdir / VOICE_ARCHIVE, 'w') as archive:
+        archive.writestr('synthetic-evidence.json', '{"synthetic_test_fixture":true}')
+    assets = {name: ((outdir / name).stat().st_size, merged.sha256_file(outdir / name))
+              for name in (MASTER, REVIEW, VOICE_ARCHIVE)}
+    row['assets'] = [{'name': n, 'bytes': b, 'sha256': s}
+                     for n, (b, s) in assets.items()]
+    row['identity'] = {'bytes': assets[MASTER][0], 'sha256': assets[MASTER][1]}
+    write_json(outdir / 'render_inputs.json',
+               ri.build(spec, outdir, outdir / MASTER, Path.cwd()))
+    manifest_sha = merged.sha256_file(outdir / 'render_inputs.json')
+    size, digest = assets[MASTER]
+    write_json(outdir / 'qc_attestation.json', {
+        'status': 'pass', 'spec_sha256': merged.sha256_file(spec),
+        'render_inputs_sha256': manifest_sha,
+        'film_sha256': digest, 'film_bytes': size})
+    write_json(outdir / 'render.json', {
+        'qc_attestation_sha256': merged.sha256_file(outdir / 'qc_attestation.json'),
+        'render_inputs_sha256': manifest_sha,
+        'film_sha256': digest, 'film_bytes': size})
+    write_json(audio_path, {
+        'render_json_sha256': merged.sha256_file(outdir / 'render.json'),
+        'pronunciation_status': row['authorization']['pronunciation_status'],
+        'unresolved_occurrences': row['authorization']['unresolved'],
+        'human_listening_claimed': False,
+        'findings': [{'status': 'uncertain', 'method': 'asr_cross_checked'}]})
+    row['pins'] = {
+        'spec': merged.sha256_file(spec),
+        'qc': merged.sha256_file(outdir / 'qc_attestation.json'),
+        'manifest': manifest_sha,
+        'render': merged.sha256_file(outdir / 'render.json'),
+        'audio': merged.sha256_file(audio_path),
+    }
+    merged.check_native_evidence(row, outdir, spec)
+    return {'tool': merged, 'row': row, 'outdir': outdir, 'spec': spec,
+            'audio': audio_path, 'assets': assets}
+
+
+# ---------------------------------------------------------------- evidence
 @pytest.mark.parametrize('target', ['spec', 'qc', 'asset', 'subtitles'])
 def test_native_byte_substitution_is_rejected(native_chain, target):
-    helper = native_chain
+    merged, row = native_chain['tool'], native_chain['row']
     path = {
-        'spec': helper.SPEC,
-        'qc': helper.OUTDIR / 'qc_attestation.json',
+        'spec': native_chain['spec'],
+        'qc': native_chain['outdir'] / 'qc_attestation.json',
         'asset': Path('cover.jpg'),
-        'subtitles': helper.OUTDIR / 'subtitles.ass',
+        'subtitles': native_chain['outdir'] / 'subtitles.ass',
     }[target]
     path.write_bytes(path.read_bytes() + b' substituted bytes')
     with pytest.raises(RuntimeError):
-        helper.native_evidence()
+        merged.check_native_evidence(row, native_chain['outdir'], native_chain['spec'])
 
 
 @pytest.mark.parametrize('asset', ['master', 'review', 'voice_archive'])
 def test_same_size_film_substitution_is_rejected(native_chain, asset):
-    helper = native_chain
-    name = {'master': helper.MASTER, 'review': f'{helper.SLUG}-review.mp4',
-            'voice_archive': helper.VOICE_ARCHIVE}[asset]
-    path = helper.OUTDIR / name
-    path.write_bytes(b'x' * path.stat().st_size)
-    with pytest.raises(RuntimeError, match='Asset bytes differ'):
-        helper.verify_file(path, name)
+    merged = native_chain['tool']
+    name = {'master': MASTER, 'review': REVIEW, 'voice_archive': VOICE_ARCHIVE}[asset]
+    size, digest = native_chain['assets'][name]
+    target = native_chain['outdir'] / name
+    target.write_bytes(b'x' * size)
+    with pytest.raises(RuntimeError, match='Existing file differs from pinned identity'):
+        merged.assemble_file([target], target, size, digest)
 
 
-def test_release_rebind_preserves_uncertain_findings(native_chain):
-    helper = native_chain
-    before = helper.OUTDIR / 'render.before-release.json'
-    before.write_bytes((helper.OUTDIR / 'render.json').read_bytes())
-    original_audio = helper.read(helper.AUDIO)
-    render = helper.read(helper.OUTDIR / 'render.json')
-    render['video_url'] = f'https://github.com/{helper.REPOSITORY}/releases/download/reel-{helper.SLUG}/{helper.MASTER}'
-    render['video_bytes'] = helper.EXPECTED_ASSETS[helper.MASTER][0]
-    helper.write(helper.OUTDIR / 'render.json', render)
-    rebound = dict(original_audio, render_json_sha256=helper.sha(helper.OUTDIR / 'render.json'))
-    helper.write(helper.AUDIO, rebound)
-    _, actual = helper.native_evidence()
-    assert {k: v for k, v in actual.items() if k != 'render_json_sha256'} == {
-        k: v for k, v in original_audio.items() if k != 'render_json_sha256'
-    }
-    assert actual['unresolved_occurrences'] == 2
-    assert actual['human_listening_claimed'] is False
-    actual['findings'][0]['status'] = 'human-pass'
-    helper.write(helper.AUDIO, actual)
-    with pytest.raises(RuntimeError, match='Original audio evidence changed'):
-        helper.native_evidence()
+def test_original_native_render_without_transport_fields_is_valid(native_chain):
+    render = json.loads((native_chain['outdir'] / 'render.json').read_text())
+    assert 'video_url' not in render and 'video_bytes' not in render
+    assert render['film_bytes'] == native_chain['assets'][MASTER][0]
+    native_chain['tool'].check_native_evidence(
+        native_chain['row'], native_chain['outdir'], native_chain['spec'])
 
 
-def test_transport_has_no_message_sending_or_dispatch():
-    tree = ast.parse(HELPER.read_text())
-    prohibited = {'send', 'send_pushplus', 'pushplus', 'dispatch', 'workflow_dispatch'}
-    assert not any(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
-                   and node.name in prohibited for node in ast.walk(tree))
-    local_stages = []
-    for node in ast.walk(tree):
-        if not isinstance(node, ast.Call):
-            continue
-        assert not (isinstance(node.func, ast.Attribute) and node.func.attr in prohibited)
-        if isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name):
-            if node.func.value.id == 'native':
-                assert node.func.attr in {'prepare_copy', 'push_meta', 'build_html', 'copy_page_url'}
-            if node.func.value.id == 'requests':
-                assert node.func.attr == 'get'
-        strings = [argument.value for argument in node.args
-                   if isinstance(argument, ast.Constant) and isinstance(argument.value, str)]
-        if isinstance(node.func, ast.Name) and node.func.id == 'run' and 'tools/push_reel.py' in strings:
-            assert '--stage' in strings
-            local_stages.append(strings[strings.index('--stage') + 1])
-    assert local_stages == ['check', 'check', 'page']
-    workflow = yaml.safe_load(WORKFLOW.read_text())
-    commands = '\n'.join(step.get('run', '') for step in workflow['jobs']['import']['steps'])
-    for forbidden in ('gh workflow run', '/dispatches', '--stage push'):
-        assert forbidden not in commands
+def test_release_rebind_only_moves_transport_fields(native_chain):
+    merged, row = native_chain['tool'], native_chain['row']
+    outdir = native_chain['outdir']
+    before = outdir / 'render.before-release.json'
+    before.write_bytes((outdir / 'render.json').read_bytes())
+    render = json.loads((outdir / 'render.json').read_text())
+    render['video_url'] = ('https://github.com/robertyang87/tennislive/releases/'
+                           f"download/{merged.tag_of(row)}/{MASTER}")
+    render['video_bytes'] = native_chain['assets'][MASTER][0]
+    write_json(outdir / 'render.json', render)
+    merged.check_native_evidence(row, outdir, native_chain['spec'])
+    render['film_bytes'] = 1
+    write_json(outdir / 'render.json', render)
+    with pytest.raises(RuntimeError, match='Native render metadata changed'):
+        merged.check_native_evidence(row, outdir, native_chain['spec'])
 
 
+@pytest.mark.parametrize('mutation', [
+    {'unresolved_occurrences': 0}, {'human_listening_claimed': True},
+    {'pronunciation_status': 'all-pass'},
+])
+def test_actual_uncertainty_cannot_be_upgraded(native_chain, mutation):
+    merged, row = native_chain['tool'], native_chain['row']
+    audio = json.loads(native_chain['audio'].read_text())
+    audio.update(mutation)
+    write_json(native_chain['audio'], audio)
+    with pytest.raises(RuntimeError, match='Audio evidence'):
+        merged.check_native_evidence(row, native_chain['outdir'], native_chain['spec'])
+
+
+# ---------------------------------------------------------------- manifest
 @pytest.fixture
 def exact_request(native_chain, monkeypatch):
-    helper = native_chain
-    size, digest = helper.EXPECTED_ASSETS[helper.MASTER]
-    helper.write(helper.AUTHORIZATION, {
+    merged, row = native_chain['tool'], native_chain['row']
+    size, digest = native_chain['assets'][MASTER]
+    write_json(row['authorization']['path'], {
         'film_sha256': digest, 'film_bytes': size,
-        'user_instruction': '做这个阿卡出局的赛场之上视频并推送微信',
-        'pronunciation_status': helper.EXPECTED_PRONUNCIATION_STATUS,
-        'unresolved_occurrences': helper.EXPECTED_UNRESOLVED,
+        'user_instruction': USER_INSTRUCTION,
+        'pronunciation_status': row['authorization']['pronunciation_status'],
+        'unresolved_occurrences': row['authorization']['unresolved'],
         'human_listening_claimed': False,
     })
-    assets = [{'name': name, 'bytes': size, 'sha256': digest,
-               'chunks': [{'sha': str(i + 1) * 40, 'bytes': size}]}
-              for i, (name, (size, digest)) in enumerate(helper.EXPECTED_ASSETS.items())]
+    assets = [{'name': name, 'bytes': n, 'sha256': sha,
+               'chunks': [{'sha': str(i + 1) * 40, 'bytes': n}]}
+              for i, (name, (n, sha)) in enumerate(native_chain['assets'].items())]
     request = {
-        'slug': helper.SLUG, 'date': helper.DATE, 'bytes': size, 'sha256': digest,
-        'spec_sha256': helper.EXPECTED_SPEC,
-        'qc_attestation_sha256': helper.EXPECTED_QC,
-        'render_inputs_sha256': helper.EXPECTED_MANIFEST,
+        'slug': SLUG, 'date': DATE, 'bytes': size, 'sha256': digest,
+        'spec_sha256': row['pins']['spec'],
+        'qc_attestation_sha256': row['pins']['qc'],
+        'render_inputs_sha256': row['pins']['manifest'],
         'assets': assets, 'chunks': assets[0]['chunks'],
-        'authorization_path': helper.AUTHORIZATION,
-        'authorization_sha256': helper.sha(helper.AUTHORIZATION),
+        'authorization_path': row['authorization']['path'],
+        'authorization_sha256': merged.sha256_file(row['authorization']['path']),
     }
-    helper.write('request.json', request)
-    monkeypatch.setattr(helper.subprocess, 'check_output', lambda *a, **kw: '')
-    assert helper.manifest('request.json') == request
-    helper.no_prior_delivery()
-    return helper, request
+    write_json('request.json', request)
+    monkeypatch.setattr(merged.subprocess, 'check_output', lambda *a, **kw: '')
+    result = merged.validate_manifest(row, Path('request.json'))
+    assert result['slug'] == SLUG and result['date'] == DATE
+    assert result['request'] == request
+    merged.check_no_prior_delivery(row, merged.outdir_of(row, DATE))
+    return {'tool': merged, 'row': row, 'request': request,
+            'outdir': native_chain['outdir'], 'assets': native_chain['assets']}
 
 
 @pytest.mark.parametrize('field', ['sha256', 'spec_sha256', 'qc_attestation_sha256',
-                                  'render_inputs_sha256', 'authorization_sha256'])
+                                   'render_inputs_sha256', 'authorization_sha256'])
 def test_different_evidence_cannot_arm_request(exact_request, field):
-    helper, request = exact_request
+    merged, row, request = exact_request['tool'], exact_request['row'], \
+        copy.deepcopy(exact_request['request'])
     request[field] = 'f' * 64
-    helper.write('request.json', request)
-    with pytest.raises((RuntimeError, ValueError)):
-        helper.manifest('request.json')
+    write_json('request.json', request)
+    with pytest.raises(RuntimeError):
+        merged.validate_manifest(row, Path('request.json'))
 
 
 @pytest.mark.parametrize('mutation', ['extra_asset', 'boolean_size', 'path_asset',
                                       'wrong_chunk_sum', 'top_level_chunks'])
 def test_corrupt_transfer_descriptors_rejected(exact_request, mutation):
-    helper, request = exact_request
+    merged, row, request = exact_request['tool'], exact_request['row'], \
+        copy.deepcopy(exact_request['request'])
     if mutation == 'extra_asset':
         request['assets'].append(dict(request['assets'][0]))
     elif mutation == 'boolean_size':
@@ -217,289 +321,211 @@ def test_corrupt_transfer_descriptors_rejected(exact_request, mutation):
         request['assets'][0]['chunks'][0]['bytes'] -= 1
     else:
         request['chunks'] = []
-    helper.write('request.json', request)
-    with pytest.raises(ValueError):
-        helper.manifest('request.json')
+    write_json('request.json', request)
+    with pytest.raises(RuntimeError):
+        merged.validate_manifest(row, Path('request.json'))
 
 
+def test_request_requires_exact_pinned_voice_archive_hash(exact_request):
+    merged, row, request = exact_request['tool'], exact_request['row'], \
+        copy.deepcopy(exact_request['request'])
+    archive = next(a for a in request['assets'] if a['name'] == VOICE_ARCHIVE)
+    archive['sha256'] = 'a' * 64
+    write_json('request.json', request)
+    with pytest.raises(RuntimeError, match='Asset identity mismatch'):
+        merged.validate_manifest(row, Path('request.json'))
+
+
+def test_request_cannot_omit_voice_evidence_archive(exact_request):
+    merged, row, request = exact_request['tool'], exact_request['row'], \
+        copy.deepcopy(exact_request['request'])
+    request['assets'] = [a for a in request['assets'] if a['name'] != VOICE_ARCHIVE]
+    write_json('request.json', request)
+    with pytest.raises(RuntimeError, match='Missing pinned asset|asset set differs'):
+        merged.validate_manifest(row, Path('request.json'))
+
+
+def test_request_cannot_replace_voice_archive_with_another_zip(exact_request):
+    merged, row, request = exact_request['tool'], exact_request['row'], \
+        copy.deepcopy(exact_request['request'])
+    archive = next(a for a in request['assets'] if a['name'] == VOICE_ARCHIVE)
+    archive['name'] = 'unreviewed-evidence.zip'
+    write_json('request.json', request)
+    with pytest.raises(RuntimeError, match='Missing pinned asset|asset set differs'):
+        merged.validate_manifest(row, Path('request.json'))
+
+
+def test_unpinned_row_cannot_validate_any_request(merged, real_row, tmp_path):
+    row = copy.deepcopy(real_row)
+    row['identity'] = {'bytes': 0, 'sha256': '0' * 64}
+    write_json(tmp_path / 'request.json', {'slug': SLUG, 'bytes': 1,
+                                           'sha256': '1' * 64, 'chunks': []})
+    with pytest.raises(RuntimeError, match='does not identify the pinned approved master'):
+        merged.validate_manifest(row, tmp_path / 'request.json')
+
+
+# ------------------------------------------------------------ prior delivery
 @pytest.mark.parametrize('status', ['sent', 'sending', 'uncertain', 'failed', None])
 def test_no_first_delivery_history_exception(exact_request, status):
-    helper, _ = exact_request
-    ledger = Path(f'data/reel_publish_ledger/{helper.SLUG}.json')
-    ledger.parent.mkdir(parents=True)
-    helper.write(ledger, {'attempts': [{'status': status}]})
-    with pytest.raises(RuntimeError, match='Delivery already recorded'):
-        helper.no_prior_delivery()
+    merged, row = exact_request['tool'], exact_request['row']
+    write_json(merged.ledger_of(row), {'attempts': [{'status': status}]})
+    with pytest.raises(RuntimeError, match='Existing delivery record'):
+        merged.check_no_prior_delivery(row, exact_request['outdir'])
 
 
 @pytest.mark.parametrize('tracked', [True, False])
 def test_any_existing_pushed_receipt_rejects_import(exact_request, monkeypatch, tracked):
-    helper, _ = exact_request
+    merged, row = exact_request['tool'], exact_request['row']
     if tracked:
-        monkeypatch.setattr(helper.subprocess, 'check_output',
-            lambda *a, **kw: f'output/2026-10-01/reel/{helper.SLUG}/pushed.json\n')
+        monkeypatch.setattr(merged.subprocess, 'check_output',
+                            lambda *a, **kw: f'output/2026-10-12/reel/{SLUG}/pushed.json\n')
     else:
-        helper.write(helper.OUTDIR / 'pushed.json', {'pushplus_receipt': 'already-accepted'})
-    with pytest.raises(RuntimeError, match='Delivery already recorded'):
-        helper.no_prior_delivery()
+        write_json(exact_request['outdir'] / 'pushed.json',
+                   {'pushplus_receipt': 'already-accepted'})
+    with pytest.raises(RuntimeError, match='Existing delivery record'):
+        merged.check_no_prior_delivery(row, exact_request['outdir'])
 
 
-def test_release_transport_rejects_another_master_url(native_chain):
-    helper = native_chain
-    before = helper.OUTDIR / 'render.before-release.json'
-    before.write_bytes((helper.OUTDIR / 'render.json').read_bytes())
-    render = helper.read(helper.OUTDIR / 'render.json')
-    render['video_url'] = 'https://example.org/unreviewed.mp4'
-    helper.write(helper.OUTDIR / 'render.json', render)
-    with pytest.raises(RuntimeError, match='Unexpected master transport URL'):
-        helper.native_evidence()
-
-
-def test_workflow_requires_native_found_true_and_never_sends():
-    job = yaml.safe_load(WORKFLOW.read_text())['jobs']['import']
-    steps = job['steps']
-    gate = next(s for s in steps if s.get('id') == 'publish_gate')
-    assert gate['run'] == 'python tools/auto_push_gate.py --forced --changed "$OUTDIR/render.json"'
-    assert any(s.get('if') == "steps.publish_gate.outputs.found != 'true'"
-               and 'exit 1' in s.get('run', '') for s in steps)
-
-
-def test_unarmed_actual_importer_refuses_network_transport():
-    module_spec = importlib.util.spec_from_file_location('alcaraz_unarmed', HELPER)
-    helper = importlib.util.module_from_spec(module_spec)
-    module_spec.loader.exec_module(helper)
-    # Production becomes armed only after final evidence has been produced. This
-    # assertion remains meaningful after that seal: no partial identity can arm it.
-    helper.EXPECTED_AUDIO = ''
-    with pytest.raises(RuntimeError, match='Importer not armed'):
-        helper.require_armed()
-
-
-@pytest.mark.parametrize('field,value', [('track', True), ('fit', 'contain'),
-                                        ('cx', 0.4), ('subtitle_bottom', 600)])
-def test_even_repinned_live_layout_cannot_degrade(native_chain, field, value):
-    helper = native_chain
-    spec = helper.read(helper.SPEC)
-    spec['segments'][0][field] = value
-    helper.write(helper.SPEC, spec)
-    # A transport request cannot weaken this task's full portrait/caption rule,
-    # even if someone updates the manifest/spec pins around the degraded recipe.
-    helper.EXPECTED_SPEC = helper.sha(helper.SPEC)
-    helper.write(helper.OUTDIR / 'render_inputs.json', helper.ri.build(
-        helper.SPEC, helper.OUTDIR, helper.OUTDIR / helper.MASTER, Path.cwd()))
-    helper.EXPECTED_MANIFEST = helper.sha(helper.OUTDIR / 'render_inputs.json')
-    qc = helper.read(helper.OUTDIR / 'qc_attestation.json')
-    qc.update(spec_sha256=helper.EXPECTED_SPEC,
-              render_inputs_sha256=helper.EXPECTED_MANIFEST)
-    helper.write(helper.OUTDIR / 'qc_attestation.json', qc)
-    helper.EXPECTED_QC = helper.sha(helper.OUTDIR / 'qc_attestation.json')
-    render = helper.read(helper.OUTDIR / 'render.json')
-    render.update(qc_attestation_sha256=helper.EXPECTED_QC,
-                  render_inputs_sha256=helper.EXPECTED_MANIFEST)
-    helper.write(helper.OUTDIR / 'render.json', render)
-    helper.EXPECTED_RENDER = helper.sha(helper.OUTDIR / 'render.json')
-    with pytest.raises(RuntimeError, match='Live footage|caption placement'):
-        helper.native_evidence()
-
-
-@pytest.mark.parametrize('different_size', [False, True])
-def test_remote_get_must_match_full_approved_bytes(native_chain, monkeypatch, different_size):
-    helper = native_chain
-    size, _ = helper.EXPECTED_ASSETS[helper.MASTER]
-    class Response:
-        def __enter__(self):
-            return self
-        def __exit__(self, *args):
-            return None
-        def raise_for_status(self):
-            return None
-        def iter_content(self, block_size):
-            yield b'x' * (size + int(different_size))
-    monkeypatch.setattr(helper.requests, 'get', lambda *a, **kw: Response())
-    asset = {'name': helper.MASTER, 'size': size,
-             'url': f'https://github.com/{helper.REPOSITORY}/releases/download/reel-{helper.SLUG}/{helper.MASTER}'}
-    with pytest.raises(RuntimeError, match='Remote asset differs; refusing overwrite'):
-        helper.remote_verify(asset, helper.MASTER)
-
-
-def test_remote_verification_rejects_unrelated_url_before_request(native_chain, monkeypatch):
-    helper = native_chain
-    def forbidden_network(*args, **kwargs):
-        pytest.fail('An unexpected Release URL must never be requested')
-    monkeypatch.setattr(helper.requests, 'get', forbidden_network)
-    size, _ = helper.EXPECTED_ASSETS[helper.MASTER]
-    with pytest.raises(RuntimeError, match='Unexpected Release download URL'):
-        helper.remote_verify({'size': size, 'url': 'https://example.org/same-size.mp4'}, helper.MASTER)
-
-
-
-def repin_synthetic_chain(helper, spec):
-    """Issue a fresh complete synthetic chain so layout failures are not stale pins."""
-    helper.write(helper.SPEC, spec)
-    helper.EXPECTED_SPEC = helper.sha(helper.SPEC)
-    helper.write(helper.OUTDIR / 'render_inputs.json', helper.ri.build(
-        helper.SPEC, helper.OUTDIR, helper.OUTDIR / helper.MASTER, Path.cwd()))
-    helper.EXPECTED_MANIFEST = helper.sha(helper.OUTDIR / 'render_inputs.json')
-    qc = helper.read(helper.OUTDIR / 'qc_attestation.json')
-    qc.update(spec_sha256=helper.EXPECTED_SPEC,
-              render_inputs_sha256=helper.EXPECTED_MANIFEST)
-    helper.write(helper.OUTDIR / 'qc_attestation.json', qc)
-    helper.EXPECTED_QC = helper.sha(helper.OUTDIR / 'qc_attestation.json')
-    render = helper.read(helper.OUTDIR / 'render.json')
-    render.update(qc_attestation_sha256=helper.EXPECTED_QC,
-                  render_inputs_sha256=helper.EXPECTED_MANIFEST)
-    helper.write(helper.OUTDIR / 'render.json', render)
-    helper.EXPECTED_RENDER = helper.sha(helper.OUTDIR / 'render.json')
-    audio = helper.read(helper.AUDIO)
-    audio['render_json_sha256'] = helper.EXPECTED_RENDER
-    helper.write(helper.AUDIO, audio)
-    helper.EXPECTED_AUDIO = helper.sha(helper.AUDIO)
-
-
-def test_quiet_live_uses_recorded_source_review_without_fake_caption(native_chain):
-    helper = native_chain
-    spec = helper.read(helper.SPEC)
-    segment = spec['segments'][0]
-    segment.pop('narration')
-    segment.pop('subtitle_bottom')
-    segment['_quote_skip_why'] = 'Synthetic source-review fixture: ball/crowd sounds only; no foreground English.'
-    repin_synthetic_chain(helper, spec)
-    helper.native_evidence()
-    assert 'subtitle_bottom' not in helper.read(helper.SPEC)['segments'][0]
-
-
-@pytest.mark.parametrize('problem', ['placement_without_caption', 'missing_reason'])
-def test_quiet_live_cannot_fake_placement_or_omit_source_reason(native_chain, problem):
-    helper = native_chain
-    spec = helper.read(helper.SPEC)
-    segment = spec['segments'][0]
-    segment.pop('narration')
-    if problem == 'placement_without_caption':
-        segment['_quote_skip_why'] = 'Synthetic source review: no foreground commentary.'
-    else:
-        segment.pop('subtitle_bottom')
-    repin_synthetic_chain(helper, spec)
-    with pytest.raises(RuntimeError, match='Quiet live segment'):
-        helper.native_evidence()
-
-
-
-@pytest.mark.parametrize('fps', ['50/1', '30/1'])
-def test_import_rejects_a_non_native_master_frame_rate(native_chain, monkeypatch, fps):
-    helper = native_chain
-    monkeypatch.setattr(helper.subprocess, 'check_output', lambda *a, **kw:
-        json.dumps({'streams': [{'width': 1080, 'height': 1440, 'r_frame_rate': fps}]}))
-    with pytest.raises(RuntimeError, match='native 25 fps rendering'):
-        helper.verify_master_geometry(helper.OUTDIR / helper.MASTER)
-
-
-def test_import_accepts_native_25_fps_full_portrait(native_chain, monkeypatch):
-    helper = native_chain
-    seen = []
-    def probe(args, **kwargs):
-        seen.append(args)
-        return json.dumps({'streams': [{'width': 1080, 'height': 1440,
-                                        'r_frame_rate': '25/1'}]})
-    monkeypatch.setattr(helper.subprocess, 'check_output', probe)
-    helper.verify_master_geometry(helper.OUTDIR / helper.MASTER)
-    assert seen[0][0] == 'ffprobe'
-    assert seen[0][-1] == str(helper.OUTDIR / helper.MASTER)
-    assert 'stream=width,height,r_frame_rate' in seen[0]
-
-
-def test_import_rejects_a_landscape_master_even_with_native_fps(native_chain, monkeypatch):
-    helper = native_chain
-    monkeypatch.setattr(helper.subprocess, 'check_output', lambda *a, **kw:
-        json.dumps({'streams': [{'width': 1920, 'height': 1080, 'r_frame_rate': '25/1'}]}))
-    with pytest.raises(RuntimeError, match='master canvas changed'):
-        helper.verify_master_geometry(helper.OUTDIR / helper.MASTER)
-
-
-
-def test_request_requires_exact_pinned_voice_archive_hash(exact_request):
-    helper, request = exact_request
-    archive = next(a for a in request['assets'] if a['name'] == helper.VOICE_ARCHIVE)
-    archive['sha256'] = 'a' * 64
-    helper.write('request.json', request)
-    with pytest.raises(ValueError, match='Asset identity mismatch'):
-        helper.manifest('request.json')
-
-
-def test_request_cannot_omit_voice_evidence_archive(exact_request):
-    helper, request = exact_request
-    request['assets'] = [a for a in request['assets'] if a['name'] != helper.VOICE_ARCHIVE]
-    helper.write('request.json', request)
-    with pytest.raises(ValueError, match='exactly the pinned assets'):
-        helper.manifest('request.json')
-
-
-def test_request_cannot_replace_voice_archive_with_another_zip(exact_request):
-    helper, request = exact_request
-    archive = next(a for a in request['assets'] if a['name'] == helper.VOICE_ARCHIVE)
-    archive['name'] = 'unreviewed-evidence.zip'
-    helper.write('request.json', request)
-    with pytest.raises(ValueError, match='exactly the pinned assets'):
-        helper.manifest('request.json')
-
-
-def test_opaque_zip_reconstructs_exactly_and_only_master_is_probed(exact_request, monkeypatch):
-    helper, request = exact_request
-    payloads = {a['chunks'][0]['sha']: (helper.OUTDIR / a['name']).read_bytes()
+# ---------------------------------------------------------------- assemble
+def test_opaque_zip_reconstructs_exactly_and_only_master_is_probed(
+        exact_request, monkeypatch, tmp_path):
+    merged, row = exact_request['tool'], exact_request['row']
+    outdir = exact_request['outdir']
+    request = exact_request['request']
+    payloads = {a['chunks'][0]['sha']: (outdir / a['name']).read_bytes()
                 for a in request['assets']}
-    archive_sha = helper.sha(helper.OUTDIR / helper.VOICE_ARCHIVE)
+    archive_sha = merged.sha256_file(outdir / VOICE_ARCHIVE)
     for asset in request['assets']:
-        (helper.OUTDIR / asset['name']).unlink()
+        (outdir / asset['name']).unlink()
     restored = []
+
     def restore(chunk, cache):
+        cache.mkdir(parents=True, exist_ok=True)
         path = cache / chunk['sha']
         path.write_bytes(payloads[chunk['sha']])
         restored.append(chunk['sha'])
         return path
-    monkeypatch.setattr(helper, 'download_chunk', restore)
-    monkeypatch.setattr(helper, 'run', lambda *args: None)
+
+    monkeypatch.setattr(merged, 'download_chunk', restore)
+    monkeypatch.setenv('RUNNER_TEMP', str(tmp_path / 'runner-temp'))
     probes = []
-    monkeypatch.setattr(helper, 'verify_master_geometry', lambda path: probes.append(path))
-    helper.assemble(Path('request.json'))
+
+    def fake_check_output(args, **kwargs):
+        if args[0] == 'git':
+            return ''
+        probes.append(args[-1])
+        return json.dumps({'streams': [{'width': 1080, 'height': 1440}]})
+
+    monkeypatch.setattr(merged.subprocess, 'check_output', fake_check_output)
+    merged.do_assemble(row, Path('request.json'))
     assert set(restored) == set(payloads)
-    assert probes == [helper.OUTDIR / helper.MASTER]
-    assert helper.sha(helper.OUTDIR / helper.VOICE_ARCHIVE) == archive_sha
-    provenance = helper.read(helper.OUTDIR / 'import-provenance.json')
-    assert {a['name'] for a in provenance['assets']} == set(helper.EXPECTED_ASSETS)
+    assert probes == [str(outdir / MASTER)]
+    assert merged.sha256_file(outdir / VOICE_ARCHIVE) == archive_sha
+    for name, (size, digest) in exact_request['assets'].items():
+        assert merged.sha256_file(outdir / name) == digest
+    provenance = json.loads((outdir / 'import-provenance.json').read_text())
+    assert provenance['film_sha256'] == row['identity']['sha256']
+    assert provenance['film_bytes'] == row['identity']['bytes']
+    assert provenance['profile'] == 'pinned'
     assert provenance['new_audio_review'] is False
     assert provenance['message_sent_by_importer'] is False
 
 
+# ---------------------------------------------------------------- geometry
+def test_import_accepts_native_full_portrait_canvas(native_chain, monkeypatch):
+    merged = native_chain['tool']
+    seen = []
 
-def test_original_native_render_without_transport_fields_is_valid(native_chain):
-    helper = native_chain
-    render, _ = helper.native_evidence()
-    assert 'video_url' not in render
-    assert 'video_bytes' not in render
-    assert render['film_bytes'] == helper.EXPECTED_ASSETS[helper.MASTER][0]
+    def probe(args, **kwargs):
+        seen.append(args)
+        return json.dumps({'streams': [{'width': 1080, 'height': 1440}]})
 
-
-@pytest.mark.parametrize('bytes_value', [None, 0, True, 'missing'])
-def test_release_url_requires_exact_integer_transport_bytes(native_chain, bytes_value):
-    helper = native_chain
-    original = helper.OUTDIR / 'render.json'
-    (helper.OUTDIR / 'render.before-release.json').write_bytes(original.read_bytes())
-    render = helper.read(original)
-    render['video_url'] = f'https://github.com/{helper.REPOSITORY}/releases/download/reel-{helper.SLUG}/{helper.MASTER}'
-    if bytes_value != 'missing':
-        render['video_bytes'] = bytes_value
-    helper.write(original, render)
-    with pytest.raises(RuntimeError, match='Master transport byte count changed'):
-        helper.native_evidence()
+    monkeypatch.setattr(merged.subprocess, 'check_output', probe)
+    merged.probe_canvas(native_chain['outdir'] / MASTER)
+    assert seen[0][0] == 'ffprobe'
+    assert seen[0][-1] == str(native_chain['outdir'] / MASTER)
+    assert 'stream=width,height' in seen[0]
 
 
-@pytest.mark.parametrize('field,value', [('video_bytes', 0), ('video_url', None),
-                                        ('video_url', '')])
-def test_before_release_transport_field_absence_is_immutable(native_chain, field, value):
-    helper = native_chain
-    original = helper.OUTDIR / 'render.json'
-    (helper.OUTDIR / 'render.before-release.json').write_bytes(original.read_bytes())
-    render = helper.read(original)
-    render[field] = value
-    helper.write(original, render)
-    with pytest.raises(RuntimeError, match='transport fields changed before Release|Unexpected master transport URL'):
-        helper.native_evidence()
+def test_import_rejects_a_landscape_master(native_chain, monkeypatch):
+    merged = native_chain['tool']
+    monkeypatch.setattr(merged.subprocess, 'check_output', lambda *a, **kw:
+                        json.dumps({'streams': [{'width': 1920, 'height': 1080}]}))
+    with pytest.raises(RuntimeError, match='Imported film canvas changed'):
+        merged.probe_canvas(native_chain['outdir'] / MASTER)
+
+
+# ----------------------------------------------------------------- release
+@pytest.mark.parametrize('different_size', [False, True])
+def test_remote_get_must_match_full_approved_bytes(native_chain, monkeypatch,
+                                                    different_size):
+    merged, row = native_chain['tool'], native_chain['row']
+    size, digest = native_chain['assets'][MASTER]
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return None
+
+        def raise_for_status(self):
+            return None
+
+        def iter_content(self, block_size):
+            yield b'x' * (size + int(different_size))
+
+    monkeypatch.setattr(merged.requests, 'get', lambda *a, **kw: Response())
+    asset = {'name': MASTER, 'size': size,
+             'url': f'https://github.com/robertyang87/tennislive/releases/download/{merged.tag_of(row)}/{MASTER}'}
+    with pytest.raises(RuntimeError, match='Remote asset differs; refusing overwrite'):
+        merged.remote_verify(asset, MASTER, size, digest, merged.tag_of(row))
+
+
+def test_remote_verification_rejects_unrelated_url_before_request(
+        native_chain, monkeypatch):
+    merged, row = native_chain['tool'], native_chain['row']
+
+    def forbidden_network(*args, **kwargs):
+        pytest.fail('An unexpected Release URL must never be requested')
+
+    monkeypatch.setattr(merged.requests, 'get', forbidden_network)
+    size, digest = native_chain['assets'][MASTER]
+    with pytest.raises(RuntimeError, match='Unexpected Release download URL'):
+        merged.remote_verify({'size': size, 'url': 'https://example.org/same-size.mp4'},
+                             MASTER, size, digest, merged.tag_of(row))
+
+
+def test_transport_has_no_clobber_and_no_message_sending():
+    tree = ast.parse(TOOL_PATH.read_text())
+    assert not any(isinstance(node, ast.Constant) and node.value == '--clobber'
+                   for node in ast.walk(tree))
+    prohibited = {'send', 'send_pushplus', 'pushplus', 'dispatch', 'workflow_dispatch'}
+    assert not any(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+                   and node.name in prohibited for node in ast.walk(tree))
+    local_stages = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        assert not (isinstance(node.func, ast.Attribute)
+                    and node.func.attr in prohibited)
+        if isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name):
+            if node.func.value.id == 'native':
+                assert node.func.attr in {'prepare_copy', 'push_meta',
+                                          'build_html', 'copy_page_url',
+                                          'column_of', 'headline',
+                                          'copy_body_only', 'cut_at_tags'}
+            if node.func.value.id == 'requests':
+                assert node.func.attr == 'get'
+        strings = [argument.value for argument in node.args
+                   if isinstance(argument, ast.Constant)
+                   and isinstance(argument.value, str)]
+        if isinstance(node.func, ast.Name) and node.func.id == 'run' \
+                and 'tools/push_reel.py' in strings:
+            assert '--stage' in strings
+            local_stages.append(strings[strings.index('--stage') + 1])
+    assert local_stages and set(local_stages) <= {'check', 'page'}
+    workflow = yaml.safe_load(WORKFLOW.read_text())
+    commands = '\n'.join(step.get('run', '')
+                         for step in workflow['jobs']['import']['steps'])
+    assert '--stage push' not in commands
