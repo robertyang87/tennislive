@@ -11425,7 +11425,8 @@ def render(spec: dict, outdir: Path, *, voice: str, rate: str,
                                          scrim_input=scrim_input, scrim_y=scrim_y),
                        "-map", "[out]"])
         video_args[1] = full_canvas_filtergraph(video_args[1], segments, cover_secs,
-                                              subtitles_ass=ass)
+                                              subtitles_ass=ass,
+                                              card_exit_fade=SEG_FADE if spec.get("title_card_full_canvas") else 0.0)
         # The native audio mixer still copies the intermediate video's exact
         # clock for -shortest. Only the full-size video is joined at final encode.
         # Decoration indices were built for the original 0=video/1=mix inputs;
@@ -12530,7 +12531,7 @@ def band_foot_strip(dest: Path) -> Path:
 
 
 def full_canvas_filtergraph(graph: str, segments: list[Segment], cover_secs: float,
-                          subtitles_ass: Path | None = None) -> str:
+                          subtitles_ass: Path | None = None, *, card_exit_fade: float = 0.0) -> str:
     """Use the undecorated full-frame card during its exact half-open interval.
 
     The original canvas already contains the complete card design. Restore it after
@@ -12542,10 +12543,17 @@ def full_canvas_filtergraph(graph: str, segments: list[Segment], cover_secs: flo
     cursor = cover_secs
     windows = []
     captioned_windows = []
-    for seg in segments:
+    for i, seg in enumerate(segments):
         end = cursor + seg.length
         if seg.full_canvas:
-            window = f"gte(t,{cursor:.6f})*lt(t,{end:.6f})"
+            # The outgoing card remains visible under the incoming footage for
+            # the native dissolve. Keep its embedded brand alone until it clears.
+            overlay_end = end
+            if i + 1 < len(segments):
+                following = segments[i + 1]
+                if not (following.image or following.visual_image or following.full_canvas):
+                    overlay_end += min(card_exit_fade, following.length)
+            window = f"gte(t,{cursor:.6f})*lt(t,{overlay_end:.6f})"
             if (seg.subtitle_bottom is not None or seg.subtitle_bottom_windows) and subtitles_ass is not None:
                 captioned_windows.append(window)
             else:

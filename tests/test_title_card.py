@@ -227,6 +227,9 @@ def test_band_footage_and_full_canvas_title_card(tmp_path, monkeypatch):
     assert landed[1].subtitle_bottom == reel.TITLE_CARD_SUBTITLE_BOTTOM
     graph = reel.full_canvas_filtergraph("[0:v]null[out]", landed, 1, tmp_path / "subtitles.ass")
     assert "captioned_canvas" in graph and "gte(t,6.000000)*lt(t,8.400000)" in graph
+    dissolve = reel.full_canvas_filtergraph("[0:v]null[out]", landed, 1,
+                                            tmp_path / "subtitles.ass", card_exit_fade=.5)
+    assert "gte(t,6.000000)*lt(t,8.900000)" in dissolve
 
 
 def test_卡上那句话不写标点_换行表达停顿_太长当场红():
