@@ -1,0 +1,425 @@
+name: voice-review
+
+# 配音评审/试听统一入口（P3 批 3 收编，2026-11-30）：收编旧 6 条——
+# voice-review-{money-story,no1-vs-top10,rybakina-almaty,sabalenka}（SUN-2026-094~097）、
+# voice-sample（SUN-2026-098）、alcaraz-voice-review（SUN-2026-099）。
+# 三个 job 按 mode/tool 分流，各 job 的 steps 与旧件逐字同构，差异只在参数替换：
+#
+# job review（mode=review + tool=voice_auto_review）← 旧 voice-review-* 四条。
+# 四条旧件只差下列常量，dispatch 时照表传参（cache_tag/apt_cache_tag 是旧缓存键
+# 里的历史标签，与 slug 不是同一串，照表传才能命中旧缓存命名空间）：
+#   旧文件                        slug                        request_path（OUTDIR）                                    cache_tag  apt_cache_tag
+#   voice-review-money-story      tennis-money-story-2026     output/2026-11-20/reel/tennis-money-story-2026          money      money
+#   voice-review-no1-vs-top10     no1-vs-top10-story-2026     output/2026-11-27/reel/no1-vs-top10-story-2026          no1        no1
+#   voice-review-rybakina-almaty  rybakina-almaty-story-2026  output/2026-11-30/reel/rybakina-almaty-story-2026       rybakina   rybakina-almaty
+#   voice-review-sabalenka        sabalenka-swiatek-era-2026  output/2026-11-29/reel/sabalenka-swiatek-era-2026       sabalenka  sabalenka
+# 新集留空 cache_tag/apt_cache_tag 时回退用 slug（新命名空间，无旧缓存可继承）。
+#
+# job alcaraz-review（mode=review + tool=alcaraz_voice_review）← 旧 alcaraz-voice-review。
+# 自带工具 tools/alcaraz_voice_review.py 是个案，按收编计划先保留为工具层差异：
+# 集与证据路径写死在工具/步骤内（bergs-alcaraz-shanghai-2026-r3），slug/request_path 不生效。
+#
+# job sample（mode=sample）← 旧 voice-sample。子模式走 sample_mode（旧件的 mode
+# 输入全集 sample/ssml/azure/compare/phoneme/hd/oss）；voice/text_profile 是计划
+# 预留的可选输入，当前只透传为 job env，旧工具未消费（下一轮工具统一时接）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "review=配音自动听审；sample=TTS 试听/探针（原子模式走 sample_mode）"
+        type: choice
+        options: [review, sample]
+        default: review
+      slug:
+        description: "review+通用工具：集 slug（提交信息用，如 sabalenka-swiatek-era-2026，映射表见文件头）"
+        type: string
+        required: false
+        default: ""
+      request_path:
+        description: "review+通用工具：评审请求路径 = 产物目录 OUTDIR（如 output/2026-11-29/reel/sabalenka-swiatek-era-2026）"
+        type: string
+        required: false
+        default: ""
+      tool:
+        description: "review 模式的工具：voice_auto_review=通用听审；alcaraz_voice_review=Alcaraz 个案工具"
+        type: choice
+        options: [voice_auto_review, alcaraz_voice_review]
+        default: voice_auto_review
+      cache_tag:
+        description: "review+通用工具：模型缓存键标签（存量四集照文件头映射表；留空用 slug）"
+        type: string
+        required: false
+        default: ""
+      apt_cache_tag:
+        description: "review+通用工具：apt 缓存键标签（存量四集照文件头映射表；留空依次用 cache_tag、slug）"
+        type: string
+        required: false
+        default: ""
+      sample_mode:
+        description: "sample 模式的子模式（旧 voice-sample 的 mode 输入全集）"
+        type: choice
+        options: [sample, ssml, azure, compare, phoneme, hd, oss]
+        default: sample
+      voice:
+        description: "sample 模式：指定音色（预留透传，旧 voice-sample 无此输入，当前工具未消费）"
+        type: string
+        required: false
+        default: ""
+      text_profile:
+        description: "sample 模式：文本剖面（预留透传，旧 voice-sample 无此输入，当前工具未消费）"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main' && inputs.mode == 'review' && inputs.tool == 'voice_auto_review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # 旧四条各有独立 concurrency group（每集一组、同集串行）；参数化后按 slug
+    # 分组，分区语义不变（组名由旧的每集手写名改为 voice-review-<slug>）。
+    concurrency:
+      group: voice-review-${{ inputs.slug }}
+      cancel-in-progress: false
+    env:
+      OUTDIR: ${{ inputs.request_path }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            ${{ inputs.request_path }}
+            specs/reels
+            tools
+            src
+      # 参数化后 OUTDIR 无法在 sparse-checkout 里静态列举成 output/ 字面量，
+      # 补一步显式 add（已在列举内时为 no-op），保住「稀疏后把自己那格 add 回来」
+      # 的语义，也兜住 request_path 写新目录的情况。
+      - name: 把评审目录加进稀疏范围
+        run: git sparse-checkout add "$OUTDIR"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Cache voice review models and references
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/tennislive/polyphone
+          key: voice-auto-${{ runner.os }}-v1-${{ inputs.cache_tag || inputs.slug }}-${{ github.run_id }}
+          restore-keys: voice-auto-${{ runner.os }}-v1-
+      - name: 恢复音视频工具 apt 缓存
+        id: apt_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: apt-pkgs-${{ runner.os }}-24.04-voice-review-${{ inputs.apt_cache_tag || inputs.cache_tag || inputs.slug }}-v1-${{ github.run_id }}
+          restore-keys: |
+            apt-pkgs-${{ runner.os }}-24.04-voice-review-${{ inputs.apt_cache_tag || inputs.cache_tag || inputs.slug }}-v1-
+      - name: Install review dependencies
+        timeout-minutes: 15
+        run: |
+          source tools/ci_apt_install.sh
+          ensure_ffmpeg
+          pip install -q -e ".[polyphone]" faster-whisper
+      - name: 回写实际下载的 apt 缓存
+        if: env.APT_CACHE_DIRTY == '1' && steps.apt_cache.outputs.cache-primary-key != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: ${{ steps.apt_cache.outputs.cache-primary-key }}
+      - name: Run native voice auto review on the actual frozen bundle
+        run: |
+          python tools/voice_auto_review.py \
+            --outdir "$OUTDIR" \
+            --bundle "$OUTDIR/tts_bundle.zip"
+      - name: Verify the publish gate now passes
+        run: |
+          test -f "$OUTDIR/voice_quality_review.json"
+          python tools/voice_quality_gate.py --outdir "$OUTDIR" --check
+      - name: Commit voice review evidence
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add --sparse "$OUTDIR/voice_auto_review.json" "$OUTDIR/voice_quality_review.json"
+          python tools/check_staged_file_sizes.py
+          if ! git diff --cached --quiet; then
+            git commit -m 'reel: ${{ inputs.slug }} 配音自动听审证据（五项全过）'
+          fi
+          source tools/git_push_retry.sh
+          push_with_rebase_retry main
+
+  alcaraz-review:
+    if: inputs.mode == 'review' && inputs.tool == 'alcaraz_voice_review'
+    # 旧件是 contents: read（只传 artifact、不写仓）——job 级权限收窄回 read，
+    # 不随 workflow 级 write 放宽。
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TENNISLIVE_TTS_BACKEND: edge
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            src
+            specs/reels
+            data/evidence/bergs-alcaraz-shanghai-2026-r3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set native cache directory
+        run: printf 'TENNISLIVE_TTS_CACHE=%s/alcaraz-native-cache\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Restore audio tool apt cache
+        id: apt_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: apt-pkgs-${{ runner.os }}-24.04-alcaraz-voice-v1-${{ github.run_id }}
+          restore-keys: |
+            apt-pkgs-${{ runner.os }}-24.04-alcaraz-voice-v1-
+      - name: Install native audio measurement dependencies
+        timeout-minutes: 15
+        run: |
+          source tools/ci_apt_install.sh
+          ensure_ffmpeg
+          python -m pip install -e '.[polyphone]'
+      - name: Save downloaded audio tool apt packages
+        if: env.APT_CACHE_DIRTY == '1' && steps.apt_cache.outputs.cache-primary-key != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: ${{ steps.apt_cache.outputs.cache-primary-key }}
+      - name: Prepare actual frozen nine utterances and paired ZIP evidence
+        run: python tools/alcaraz_voice_review.py --stage prepare --outdir "$RUNNER_TEMP/alcaraz-voice-artifact"
+      - name: Upload native speech immediately
+        uses: actions/upload-artifact@v4
+        with:
+          name: alcaraz-native-speech-${{ github.run_id }}
+          path: ${{ runner.temp }}/alcaraz-voice-artifact
+          if-no-files-found: error
+          retention-days: 7
+      - name: Fresh full-sentence homophone controls and self-calibration
+        run: python tools/alcaraz_voice_review.py --stage analyze --outdir "$RUNNER_TEMP/alcaraz-voice-artifact"
+      - name: Upload complete fresh evidence including limitations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alcaraz-complete-voice-review-${{ github.run_id }}
+          path: ${{ runner.temp }}/alcaraz-voice-artifact
+          if-no-files-found: error
+          retention-days: 7
+
+  sample:
+    if: inputs.mode == 'sample'
+    runs-on: ubuntu-latest
+    # oss 模式要装 CPU torch + 拉 2GB 模型 + CPU 合成，30 分钟起步；
+    # 其余模式仍在 12 分钟内跑完，超时只是上限不是目标
+    #
+    # ⚠️ **2026-08-19：这两步自己声明的最坏预算已经有 47 分钟**（装依赖 12 ＋
+    # 试 CosyVoice2 35），比原来这行的 40 分钟还多——装依赖那步的预算是同一天
+    # 从 7 分钟提到 12 分钟的（见 `tools/ci_apt_install.sh`），提完没人回头
+    # 检查外层这道 job 级的壳还装不装得下（`ci.yml` 当天真撞过同一个缺口，
+    # 见那边的注释）。65 分钟＝47（两步最坏情况）＋18（checkout/pip 的余量，
+    # 这个 job 大头本来就在 CosyVoice2 那 35 分钟里，其余步骤都很轻）。
+    # 判据在 `test_job级超时要兜得住各步骤自己声明的最坏预算之和`。
+    timeout-minutes: 65
+    # 旧件的 workflow 级 concurrency（全模式同组串行）原样降为 job 级。
+    concurrency:
+      group: voice-sample
+      cancel-in-progress: false
+    env:
+      # 计划预留输入的透传位：旧工具（voice_sample.py 等）尚未消费，
+      # 下一轮工具统一时从这两个 env 读。
+      VOICE_REVIEW_VOICE: ${{ inputs.voice }}
+      VOICE_REVIEW_TEXT_PROFILE: ${{ inputs.text_profile }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # **别把整个 output/ 拉下来**（1.36 GB）。产物目录是固定的 `output/voice-samples`，
+          # 所以直接列进稀疏范围，不用另算日期再 add。
+          sparse-checkout: |
+            assets
+            data
+            docs
+            specs
+            src
+            tests
+            tools
+            output/voice-samples
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      # ⚠️ apt 镜像会抽风且不是偶发（2026-08-04/18/19 多次撞上 `apt-get
+      # update`/`install` 连着两次吃满 150 秒、零字节进度）——调重试参数治不了根，
+      # 真正的杠杆是大多数 run 根本不碰这个镜像。`tools/ci_apt_install.sh`
+      # 把索引和下载缓存住，先试零网络的本地安装，缓存没命中才回退到老路。
+      - name: 缓存 apt 包（ffmpeg，绕开镜像抽风）
+        id: apt_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          # 滚动键：actions/cache 的主键不可变，固定键会把第一趟存下的
+          # 半份缓存永远钉死，后面补装的包写不回去——形状照抄
+          # match-reel.yml「缓存 apt 包」那一步（那儿有完整注释）。
+          key: apt-pkgs-${{ runner.os }}-24.04-voice-sample-v2-${{ github.run_id }}
+          restore-keys: |
+            apt-pkgs-${{ runner.os }}-24.04-voice-sample-v2-
+      - name: 安装 edge-tts + ffmpeg
+        timeout-minutes: 15
+        run: |
+          pip install -q edge-tts
+          # Azure 那条路要 SDK 才拿得到词边界（REST 接口不给）——而字幕整条线
+          # 就建立在词边界上。只在 mode=azure 时用得到，装着不碍别的模式。
+          pip install -q azure-cognitiveservices-speech
+          source tools/ci_apt_install.sh
+          ensure_ffmpeg
+
+      # 只在这一趟真摸了网、下了新包时回写（`APT_CACHE_DIRTY` 由
+      # `tools/ci_apt_install.sh` 置位）。原来靠 actions/cache@v4 的 post 自动存：
+      # 命中的趟白传一份、只装 ffmpeg 的趟把空目录存成最新那一格——见那份脚本
+      # 顶部 2026-09-27 那段。判据 `tests/test_runner_setup_cache.py`。
+      - name: 回写 apt 缓存（这趟真下了新包才存）
+        if: env.APT_CACHE_DIRTY == '1' && steps.apt_cache.outputs.cache-primary-key != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: ${{ steps.apt_cache.outputs.cache-primary-key }}
+
+      # 探一遍免费端点认哪些 SSML（break / express-as / prosody）。报告直接
+      # print 进日志——这台沙箱下不了 artifact，写文件等于白跑。
+      - name: 探 SSML 支持范围
+        if: inputs.sample_mode == 'ssml'
+        run: python tools/probe_tts_ssml.py
+
+      # F0 免费层到底给不给情绪风格和 <break>，只能量。要两个 secret；
+      # 没配就自己报出来并退出，不装作探过。
+      - name: 探 Azure 的风格和停顿
+        if: inputs.sample_mode == 'azure'
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python tools/probe_azure_tts.py
+
+      # 多音字唯一能自动查的那条路：viseme 事件里有没有音素、<phoneme> 能不能
+      # 把读音钉死。词边界只给字符串，「一发」读 fā 还是 fà 在 text 字段里
+      # 长得一模一样——又一个「不吭声」。
+      - name: 探 Azure 的音素（多音字）
+        if: inputs.sample_mode == 'phoneme'
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python tools/probe_azure_phoneme.py
+
+      # 同一段真旁白两版并排——**判据是打开听**，时长表证明不了情绪。
+      - name: 两版并排（edge vs Azure）
+        if: inputs.sample_mode == 'compare'
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python tools/compare_tts.py output/voice-samples
+
+      # DragonHD 高自然度声线试音（抖音七批诊断 7/7 点名配音机器感之后）。
+      # 判据除了听，还有**词边界个数**——HD 声不给 WordBoundary 的话字幕会漂，
+      # 探针会把这一项和失败原因逐声打进日志。
+      - name: 试 DragonHD 声线
+        if: inputs.sample_mode == 'hd'
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python tools/probe_azure_hd.py output/voice-samples/hd
+
+      # 开源拟真 TTS（CosyVoice2-0.5B，Apache-2.0 可商用）试音——账号所有者
+      # 2026-08-09 拍板的方向。装依赖和拉模型都在这一步，选型和判据见
+      # tools/probe_oss_tts.py 的 docstring。⚠️ 依赖是从官方 requirements
+      # 挑的 CPU 最小集，第一趟跑红了按报错补，别整包照抄（GPU 依赖装不上）。
+      - name: 试开源拟真 TTS（CosyVoice2）
+        if: inputs.sample_mode == 'oss'
+        timeout-minutes: 35
+        env:
+          COSYVOICE_DIR: /tmp/CosyVoice
+          COSY_MODEL_DIR: /tmp/cosy-model
+        run: |
+          set -e
+          echo "== 拉代码（含 Matcha-TTS 子模块）=="
+          git clone -q --depth 1 --recursive \
+            https://github.com/FunAudioLLM/CosyVoice.git "$COSYVOICE_DIR"
+          echo "== 装 CPU torch（钉 <2.9）=="
+          # ⚠️ torchaudio 2.9 把内置文件 I/O 后端删了（torchaudio.load 一律
+          # 转发 torchcodec，连 backend='soundfile' 都无视）——而 CosyVoice 的
+          # load_wav 正是这么写的。钉在 2.8 系，upstream 代码原样能跑，
+          # 不用引入 torchcodec 这个新依赖（第 4、5 趟都是死在这一类上）
+          pip install -q "torch<2.9" "torchaudio<2.9" --index-url https://download.pytorch.org/whl/cpu
+          echo "== 按官方 requirements 装（滤掉 GPU 行）=="
+          # ⚠️ 手挑依赖集是打地鼠（第一趟缺 rich、第二趟缺 matplotlib，
+          # 都死在 flow_matching 的 import）。正解是抄官方清单、只滤掉
+          # CPU 上装不动/不需要的：deepspeed（要编译）、tensorrt、
+          # onnxruntime-gpu（用 CPU 版顶上）、torch 系（上面已装 CPU 版，
+          # 别让它重装 GPU 版）、triton、以及 --extra-index-url 那些行
+          # openai-whisper 的老 setup.py 要 pkg_resources，而构建隔离环境装的
+          # 新 setuptools（>=82）把它删了——降级 setuptools 后关掉隔离单独装，
+          # 并从批量清单里滤掉
+          grep -vE "^(--|#)|deepspeed|tensorrt|onnxruntime|torch|triton|openai-whisper" \
+            "$COSYVOICE_DIR/requirements.txt" > /tmp/cosy-req.txt
+          pip install -q "setuptools<81" wheel
+          pip install -q --no-build-isolation openai-whisper
+          pip install -q onnxruntime
+          pip install -q -r /tmp/cosy-req.txt
+          echo "== 拉模型（约 2GB）=="
+          python -c "from huggingface_hub import snapshot_download; \
+            snapshot_download('FunAudioLLM/CosyVoice2-0.5B', local_dir='$COSY_MODEL_DIR')"
+          echo "== 合成样品 =="
+          python tools/probe_oss_tts.py output/voice-samples/oss
+
+      - name: 合成语音样本
+        if: inputs.sample_mode == 'sample'
+        run: python tools/voice_sample.py output/voice-samples
+
+      - name: 提交样本到仓库
+        if: inputs.sample_mode == 'sample' || inputs.sample_mode == 'compare' || inputs.sample_mode == 'hd' || inputs.sample_mode == 'oss'
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add output/voice-samples
+          if git diff --cached --quiet; then
+            echo "样本没有变化"
+            exit 0
+          fi
+          python tools/check_staged_file_sizes.py
+          git commit -m "chore: 语音样本（供试听选嗓）"
+          for attempt in 1 2 3 4 5; do
+            git push origin "HEAD:${{ github.ref_name }}" && exit 0
+            git fetch origin "${{ github.ref_name }}"
+            git branch -f rendered HEAD
+            git reset --hard "origin/${{ github.ref_name }}"
+            git checkout rendered -- output/voice-samples
+            git add output/voice-samples
+            python tools/check_staged_file_sizes.py
+            git diff --cached --quiet || git commit -m "chore: 语音样本（供试听选嗓）"
+            sleep $((attempt * 4))
+          done
+          echo "::error::推送样本失败"
+          exit 1
