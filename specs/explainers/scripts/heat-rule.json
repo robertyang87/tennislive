@@ -1,0 +1,79 @@
+{
+ "slug": "heat-rule",
+ "beats": [
+  {
+   "kind": "now",
+   "label": "两天前",
+   "title": "第二盘中间 他双手撑在了地上",
+   "narration": "八月十五号，辛辛那提第二轮。德约科维奇第二盘第三局保发，打了十八分钟、九次平分，救下四个破发点。那一局之后他叫了医疗暂停，理疗师先上，队医跟着上，冰毛巾敷在头颈上。他先赢下第一盘六比二，然后四比六、四比六，输给了蒂兰特。赛后他说：这是一个跟了我好多年的健康问题，湿度和高温大的时候，它特别麻烦。",
+   "image": "assets/explainer/heat-rule/djokovic.jpg",
+   "credit": "Cincinnati Open 官方图 · 2026 辛辛那提第二轮，德约科维奇",
+   "points": [
+    "第二盘第三局 18 分钟 9 次平分",
+    "那一局之后叫了医疗暂停",
+    "他说湿热让老毛病加重"
+   ]
+  },
+  {
+   "kind": "numbers",
+   "label": "那天到底多热",
+   "title": "气温只有二十八度",
+   "narration": "先看那天到底多热。比赛在当地下午两点一刻开打。气象记录上，三点钟的气温是二十八点六度——听起来一点都不吓人。可同一时刻，湿度七成六；风速每小时一点三公里，几乎没有风；太阳还有每平方米四百九十一瓦。风不吹，汗就蒸不出去，热也就散不掉。",
+   "image": "assets/explainer/heat-rule/stadium.jpg",
+   "credit": "Cincinnati Open 官方图 · 2026-08-15 中心球场满场",
+   "points": [
+    "气温 28.6 度 湿度 76%",
+    "风速 1.3 太阳 491 瓦",
+    "要不要停赛 不看第一个数"
+   ]
+  },
+  {
+   "kind": "recipe",
+   "label": "所以今年换了个数",
+   "title": "湿球七成 气温一成",
+   "narration": "所以从今年起，ATP 不看气温了，看一个叫 WBGT 的数，湿球黑球温度。湿球那支温度计裹着湿布、敞在风里，所以湿度和风都算在它里面；黑球是一个涂黑的空心铜球，量的是太阳晒在身上有多少。户外的配方写在国际标准里：湿球占七成，黑球占两成，气温只占一成。温度计上那个数，在这个公式里只算十分之一。",
+   "image": "",
+   "credit": "示意图 · 网球时差绘制",
+   "points": [
+    "湿球 70% 黑球 20% 气温 10%",
+    "湿球裹湿布 敞在风里",
+    "配方出自 ISO 7243"
+   ],
+   "diagram": "<svg viewBox=\"0 0 900 600\" xmlns=\"http://www.w3.org/2000/svg\">\n<text x=\"450\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#f4fbf7\">WBGT 是怎么合出来的</text>\n<text x=\"450\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" fill=\"#cfe6d8\">ISO 7243:2017 户外公式 · 三份权重</text>\n<rect x=\"60\" y=\"168\" width=\"540\" height=\"76\" rx=\"8\" fill=\"#c6f65a\" fill-opacity=\"0.55\" stroke=\"#c6f65a\" stroke-width=\"1\"/>\n<text x=\"330\" y=\"152\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#c6f65a\">70%</text>\n<text x=\"330\" y=\"280\" text-anchor=\"middle\" font-size=\"28\" fill=\"#f4fbf7\">湿球</text>\n<rect x=\"606\" y=\"168\" width=\"150\" height=\"76\" rx=\"8\" fill=\"#8fd6a8\" fill-opacity=\"0.28\" stroke=\"#8fd6a8\" stroke-width=\"1\"/>\n<text x=\"681\" y=\"152\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#8fd6a8\">20%</text>\n<text x=\"681\" y=\"280\" text-anchor=\"middle\" font-size=\"28\" fill=\"#f4fbf7\">黑球</text>\n<rect x=\"762\" y=\"168\" width=\"72\" height=\"76\" rx=\"8\" fill=\"#8fd6a8\" fill-opacity=\"0.28\" stroke=\"#8fd6a8\" stroke-width=\"1\"/>\n<text x=\"798\" y=\"152\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#8fd6a8\">10%</text>\n<text x=\"798\" y=\"280\" text-anchor=\"middle\" font-size=\"28\" fill=\"#f4fbf7\">干球</text>\n<text x=\"112\" y=\"318\" text-anchor=\"end\" font-size=\"27\" fill=\"#cfe6d8\">湿球</text>\n<text x=\"132\" y=\"318\" font-size=\"27\" fill=\"#f4fbf7\">湿度：汗蒸不蒸得出去</text>\n<text x=\"112\" y=\"364\" text-anchor=\"end\" font-size=\"27\" fill=\"#cfe6d8\">黑球</text>\n<text x=\"132\" y=\"364\" font-size=\"27\" fill=\"#f4fbf7\">日照：太阳晒在身上</text>\n<text x=\"112\" y=\"410\" text-anchor=\"end\" font-size=\"27\" fill=\"#cfe6d8\">干球</text>\n<text x=\"132\" y=\"410\" font-size=\"27\" fill=\"#f4fbf7\">气温：温度计上那个数</text>\n<text x=\"450\" y=\"496\" text-anchor=\"middle\" font-size=\"32\" fill=\"#c6f65a\">气温只占一成</text>\n</svg>"
+  },
+  {
+   "kind": "lines",
+   "label": "三条线",
+   "title": "到了三十二点二，整片室外场停",
+   "narration": "规则书在这个数上画了三条线。三十点一以上，任一方可以申请十分钟降温休息，能冲澡、能换衣、能接受指导，而且一方申请，对双方都生效。三十二点二以上、持续十五分钟，监督暂停所有室外球场；要等它降到三十点五以下、持续二十分钟，才能复赛。双打没有这十分钟，只有三十一度以上，主裁可以在盘间多给九十秒补水。",
+   "image": "",
+   "credit": "示意图 · 网球时差绘制",
+   "points": [
+    "30.1 以上 可申请 10 分钟",
+    "32.2 持续 15 分钟 全场停",
+    "双打没有那十分钟"
+   ],
+   "diagram": "<svg viewBox=\"0 0 900 600\" xmlns=\"http://www.w3.org/2000/svg\">\n<text x=\"450\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#f4fbf7\">三条线，画在 WBGT 上</text>\n<text x=\"450\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" fill=\"#cfe6d8\">ATP 2026 规则书 · Heat Policy（今年新增）</text>\n<rect x=\"52\" y=\"112\" width=\"796\" height=\"72\" rx=\"10\" fill=\"#ffd166\" fill-opacity=\"0.2\" stroke=\"#ffd166\" stroke-width=\"3\"/>\n<text x=\"76\" y=\"142\" font-size=\"26\" fill=\"#cfe6d8\">Extreme Heat 2</text>\n<text x=\"76\" y=\"174\" font-size=\"32\" font-weight=\"700\" fill=\"#ffd166\">32.2 以上</text>\n<text x=\"824\" y=\"160\" text-anchor=\"end\" font-size=\"27\" fill=\"#f4fbf7\">持续 15 分钟 → 监督暂停所有室外场</text>\n<rect x=\"52\" y=\"194\" width=\"796\" height=\"72\" rx=\"10\" fill=\"#8fd6a8\" fill-opacity=\"0.12\" stroke=\"#8fd6a8\" stroke-width=\"1\"/>\n<text x=\"76\" y=\"224\" font-size=\"26\" fill=\"#cfe6d8\">Extreme Heat 1</text>\n<text x=\"76\" y=\"256\" font-size=\"32\" font-weight=\"700\" fill=\"#8fd6a8\">30.1 以上</text>\n<text x=\"824\" y=\"242\" text-anchor=\"end\" font-size=\"27\" fill=\"#f4fbf7\">任一方可申请 10 分钟降温休息</text>\n<rect x=\"52\" y=\"276\" width=\"796\" height=\"72\" rx=\"10\" fill=\"#8fd6a8\" fill-opacity=\"0.12\" stroke=\"#8fd6a8\" stroke-width=\"1\"/>\n<text x=\"76\" y=\"306\" font-size=\"26\" fill=\"#cfe6d8\">Heat Advisory</text>\n<text x=\"76\" y=\"338\" font-size=\"32\" font-weight=\"700\" fill=\"#8fd6a8\">29.0 ~ 30.0</text>\n<text x=\"824\" y=\"324\" text-anchor=\"end\" font-size=\"27\" fill=\"#f4fbf7\">高温提示</text>\n<rect x=\"52\" y=\"358\" width=\"796\" height=\"72\" rx=\"10\" fill=\"#8fd6a8\" fill-opacity=\"0.12\" stroke=\"#8fd6a8\" stroke-width=\"1\"/>\n<text x=\"76\" y=\"388\" font-size=\"26\" fill=\"#cfe6d8\">Normal</text>\n<text x=\"76\" y=\"420\" font-size=\"32\" font-weight=\"700\" fill=\"#8fd6a8\">29.0 以下</text>\n<text x=\"824\" y=\"406\" text-anchor=\"end\" font-size=\"27\" fill=\"#f4fbf7\">照常打</text>\n<text x=\"450\" y=\"452\" text-anchor=\"middle\" font-size=\"27\" fill=\"#cfe6d8\">停了之后要降到 30.5 以下、持续 20 分钟才复赛</text>\n<text x=\"450\" y=\"496\" text-anchor=\"middle\" font-size=\"30\" fill=\"#f4fbf7\">双打没有那十分钟</text>\n</svg>"
+  },
+  {
+   "kind": "where",
+   "label": "这条规则从哪儿来",
+   "title": "「你们是想让球员死在场上吗」",
+   "narration": "这条规则去年还不存在。二〇二五年十月的上海，气温三十出头，湿度超过八成。鲁内在医疗暂停里问主裁：你们是想让球员死在场上吗。主裁答：我不知道，但这是个很好的问题。德约那一站也吐了。一年之后，这一节写进了规则书。只是那十分钟写明了，只能在第二盘和第三盘之间用——而德约这一次，是在第二盘中间撑到地上的。",
+   "image": "",
+   "credit": "示意图 · 网球时差绘制",
+   "points": [
+    "2025 年 10 月 上海",
+    "气温 30 出头 湿度超过 80%",
+    "十分钟只能用在盘间"
+   ],
+   "diagram": "<svg viewBox=\"0 0 900 600\" xmlns=\"http://www.w3.org/2000/svg\">\n<text x=\"450\" y=\"44\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#f4fbf7\">这条规则是怎么来的</text>\n<text x=\"450\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" fill=\"#cfe6d8\">2025 年 10 月 · 上海大师赛</text>\n<rect x=\"60\" y=\"108\" width=\"380\" height=\"72\" rx=\"10\" fill=\"#8fd6a8\" fill-opacity=\"0.12\" stroke=\"#8fd6a8\" stroke-width=\"1\"/>\n<text x=\"84\" y=\"152\" font-size=\"28\" fill=\"#cfe6d8\">气温</text>\n<text x=\"416\" y=\"152\" text-anchor=\"end\" font-size=\"32\" font-weight=\"700\" fill=\"#c6f65a\">30 度出头</text>\n<rect x=\"460\" y=\"108\" width=\"380\" height=\"72\" rx=\"10\" fill=\"#8fd6a8\" fill-opacity=\"0.12\" stroke=\"#8fd6a8\" stroke-width=\"1\"/>\n<text x=\"484\" y=\"152\" font-size=\"28\" fill=\"#cfe6d8\">湿度</text>\n<text x=\"816\" y=\"152\" text-anchor=\"end\" font-size=\"32\" font-weight=\"700\" fill=\"#c6f65a\">超过 80%</text>\n<text x=\"60\" y=\"250\" font-size=\"27\" fill=\"#cfe6d8\">鲁内</text>\n<text x=\"60\" y=\"292\" font-size=\"30\" fill=\"#f4fbf7\">「你们是想让球员死在场上吗？」</text>\n<text x=\"60\" y=\"346\" font-size=\"27\" fill=\"#cfe6d8\">主裁</text>\n<text x=\"60\" y=\"388\" font-size=\"30\" fill=\"#f4fbf7\">「我不知道，但这是个很好的问题。」</text>\n<text x=\"450\" y=\"472\" text-anchor=\"middle\" font-size=\"30\" fill=\"#f4fbf7\">一年之后，这一节写进了规则书</text>\n</svg>",
+   "question": "该等球员开口要，还是到线就自动给？"
+  }
+ ],
+ "diagram_sources": {
+  "2": "call:wbgt_recipe()",
+  "3": "call:heat_ladder()",
+  "4": "call:where_it_came_from()"
+ }
+}

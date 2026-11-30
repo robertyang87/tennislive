@@ -1,0 +1,140 @@
+{
+ "slug": "ranking-math",
+ "beats": [
+  {
+   "kind": "cap",
+   "label": "上限",
+   "title": "打满一年，只算 19 个",
+   "narration": "先把两个官方数字摆出来：男子这边，ATP 对外说一年数十九个成绩；女子那边，WTA 说十八个。而一年打二十五站、三十站都可以，算进排名的格子就那么多。更反直觉的是下面这件事：这些格子大部分并不是留给分数最高的那几站的——哪几站算数，规则书早就写死了。所以这套算法从一开始就不奖励谁打得多，它只问你最好的那几站打成什么样。",
+   "image": "assets/explainer/masters-format/sinner.jpg",
+   "credit": "FFT / Roland-Garros 官方 · 2026 年 5 月 28 日，法网次轮，辛纳抽筋后独自站在场上",
+   "points": [
+    "ATP 数 19 个成绩",
+    "WTA 数 18 个",
+    "多打的 不自动加分"
+   ]
+  },
+  {
+   "kind": "slam",
+   "label": "底座",
+   "title": "4 个大满贯，进了签表就算",
+   "narration": "先看钉死的那一半。四个大满贯——澳网、法网、温网、美网——两边都必算。这里有一条很多人不知道的规矩：只要你的名字进了正赛签表，这一站就算你的分，打没打都算。直接入围、从资格赛打上来、幸运落败者递补，一律如此。女子那边留了一个例外：拿外卡进正赛的，只有真上场了才算。所以对进得去的人来说，大满贯这四个格子从来不是要不要打的选择题，签表出来那一刻就已经占住了。",
+   "image": "assets/explainer/entry-deadline/us_open_court_34.jpg",
+   "credit": "美网官方图 · 亚瑟·阿什球场俯瞰，满场看台",
+   "points": [
+    "4 个大满贯 两边都必算",
+    "进了签表 打没打都算",
+    "WTA 外卡 打了才算"
+   ]
+  },
+  {
+   "kind": "frame",
+   "label": "骨架",
+   "title": "一多半位置，轮不到你挑",
+   "narration": "把这些格子摆开看，结构就清楚了。男子这边，四个大满贯加八个强制的大师赛，十二个格子钉死，剩下六个才是自己挑的。女子那边，四个大满贯加七个一千赛，十一个钉死，剩七个自己挑。两边都是十八个格子，而钉死的比例男子还更高一点。也就是说，能靠多打几站去改变的，只有右边那一小截；左边那一大片，你唯一能做的是把它打好。年终总决赛不在这十八个里，它是另一件事，后面单说。",
+   "image": "",
+   "credit": "示意图 · 网球时差绘制",
+   "points": [
+    "ATP 12 个钉死 剩 6 个",
+    "WTA 11 个钉死 剩 7 个",
+    "能改的 只有右边那截"
+   ],
+   "diagram": "<svg viewBox=\"0 0 900 560\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"450\" y=\"46\" text-anchor=\"middle\" fill=\"#f4fbf7\"\n        font-size=\"36\" font-weight=\"800\">必算的 18 个格子，两边一样多</text>\n  <text x=\"450\" y=\"92\" text-anchor=\"middle\" fill=\"#cfe6d8\"\n        font-size=\"26\" font-weight=\"700\">左边是钉死的，右边才是自己挑的</text>\n\n  <text x=\"60\" y=\"176\" fill=\"#f4fbf7\" font-size=\"30\" font-weight=\"800\">ATP</text>\n  <text x=\"60\" y=\"212\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">18 个</text>\n  <rect x=\"200\" y=\"150\" width=\"138.9\" height=\"72\" fill=\"#8fd6a8\"/>\n  <rect x=\"338.9\" y=\"150\" width=\"277.9\" height=\"72\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"616.8\" y=\"150\" width=\"208.4\" height=\"72\" fill=\"none\"\n        stroke=\"rgba(244,251,247,.34)\" stroke-width=\"3\"/>\n\n  <text x=\"60\" y=\"306\" fill=\"#f4fbf7\" font-size=\"30\" font-weight=\"800\">WTA</text>\n  <text x=\"60\" y=\"342\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">18 个</text>\n  <rect x=\"200\" y=\"280\" width=\"138.9\" height=\"72\" fill=\"#8fd6a8\"/>\n  <rect x=\"338.9\" y=\"280\" width=\"243.1\" height=\"72\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"582.0\" y=\"280\" width=\"243.1\" height=\"72\" fill=\"none\"\n        stroke=\"rgba(244,251,247,.34)\" stroke-width=\"3\"/>\n\n  <rect x=\"60\" y=\"404\" width=\"30\" height=\"30\" fill=\"#8fd6a8\"/>\n  <text x=\"102\" y=\"428\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">4 个大满贯</text>\n  <rect x=\"470\" y=\"404\" width=\"30\" height=\"30\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <text x=\"512\" y=\"428\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">强制的 1000</text>\n\n  <rect x=\"60\" y=\"474\" width=\"30\" height=\"30\" fill=\"none\"\n        stroke=\"rgba(244,251,247,.34)\" stroke-width=\"3\"/>\n  <text x=\"102\" y=\"498\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">自己挑最好的</text>\n  <text x=\"470\" y=\"498\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">年终总决赛不在这 18 个里</text>\n</svg>\n\n"
+  },
+  {
+   "kind": "mandatory",
+   "label": "例外",
+   "title": "9 个大师赛，强制的只有 8 个",
+   "narration": "再看第二块，这儿有个常被记错的地方。男子的一千分大师赛一共有九站，可强制的只有八站——蒙特卡洛不在里面。规则书把它写得很死：蒙特卡洛在承诺和排名两头，都按五百赛那一档算。注意，这不是说它只给五百分——蒙特卡洛的冠军照样是一千分；变的是它不占那个自动算数的格子。也就是说你在那儿打得再好，那个成绩也得去和五百赛、二百五十赛抢自己挑的位置。女子那边没有这个例外。",
+   "image": "assets/venues/montecarlo-centre-court.jpg",
+   "credit": "montecarlotennismasters.com 官方图库 · 蒙特卡洛乡村俱乐部雷尼尔三世球场，背景是地中海",
+   "points": [
+    "大师赛 9 站 强制只有 8 站",
+    "蒙特卡洛 冠军照样 1000 分",
+    "它只是 不占必算的格子"
+   ]
+  },
+  {
+   "kind": "pool",
+   "label": "两个桶",
+   "title": "7 个里挑 6 个，落选的不作废",
+   "narration": "女子这边还有一层，是最容易被讲错的。那七个必算的一千赛其实分成两桶。男女合办的有七站——印第安维尔斯、迈阿密、马德里、罗马、多伦多或者蒙特利尔、辛辛那提、中网，这七站里只取最好的六个。女子独办的有三站——多哈、迪拜、武网，这三站里只取最好的一个。中网在合办那一桶，武网在独办那一桶，两站都在中国，却不在同一个桶里。而没被取中的并不作废：它们会掉进后面那个自选池，跟五百赛、二百五十赛一起抢剩下的七个位置。所以都去打从来不会白打，只是从保送变成了竞争。顺带说一句：多哈和迪拜以前是逐年在一千赛和五百赛之间轮换的，二〇二四年起两站同时固定成了一千赛，女子独办这一桶也是从那一年才定型成今天这三站。",
+   "image": "",
+   "credit": "示意图 · 网球时差绘制",
+   "points": [
+    "合办 7 站 取最好的 6 个",
+    "独办 3 站 取最好的 1 个",
+    "落选的 掉进自选池继续抢"
+   ],
+   "diagram": "<svg viewBox=\"0 0 900 560\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"450\" y=\"46\" text-anchor=\"middle\" fill=\"#f4fbf7\"\n        font-size=\"36\" font-weight=\"800\">WTA 的 1000 分两桶装</text>\n  <text x=\"450\" y=\"92\" text-anchor=\"middle\" fill=\"#cfe6d8\"\n        font-size=\"26\" font-weight=\"700\">实心＝占住必算的位置　空心＝这一桶没取中</text>\n\n  <text x=\"60\" y=\"168\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">男女合办</text>\n  <rect x=\"300\" y=\"132\" width=\"52\" height=\"52\" rx=\"8\" fill=\"#8fd6a8\"/>\n  <rect x=\"364\" y=\"132\" width=\"52\" height=\"52\" rx=\"8\" fill=\"#8fd6a8\"/>\n  <rect x=\"428\" y=\"132\" width=\"52\" height=\"52\" rx=\"8\" fill=\"#8fd6a8\"/>\n  <rect x=\"492\" y=\"132\" width=\"52\" height=\"52\" rx=\"8\" fill=\"#8fd6a8\"/>\n  <rect x=\"556\" y=\"132\" width=\"52\" height=\"52\" rx=\"8\" fill=\"#8fd6a8\"/>\n  <rect x=\"620\" y=\"132\" width=\"52\" height=\"52\" rx=\"8\" fill=\"#8fd6a8\"/>\n  <rect x=\"684\" y=\"132\" width=\"52\" height=\"52\" rx=\"8\" fill=\"none\"\n        stroke=\"rgba(244,251,247,.34)\" stroke-width=\"3\"/>\n  <text x=\"790\" y=\"168\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">取 6</text>\n\n  <text x=\"60\" y=\"286\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">女子独办</text>\n  <rect x=\"300\" y=\"250\" width=\"52\" height=\"52\" rx=\"8\" fill=\"#8fd6a8\"/>\n  <rect x=\"364\" y=\"250\" width=\"52\" height=\"52\" rx=\"8\" fill=\"none\"\n        stroke=\"rgba(244,251,247,.34)\" stroke-width=\"3\"/>\n  <rect x=\"428\" y=\"250\" width=\"52\" height=\"52\" rx=\"8\" fill=\"none\"\n        stroke=\"rgba(244,251,247,.34)\" stroke-width=\"3\"/>\n  <text x=\"790\" y=\"286\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">取 1</text>\n\n  <path d=\"M 470 320 L 470 386\" stroke=\"#c6f65a\" stroke-width=\"4\" fill=\"none\"/>\n  <path d=\"M 458 374 L 470 392 L 482 374 Z\" fill=\"#c6f65a\"/>\n  <text x=\"510\" y=\"368\" fill=\"#c6f65a\" font-size=\"26\" font-weight=\"800\">落选的 3 个转到这儿</text>\n\n  <rect x=\"120\" y=\"410\" width=\"660\" height=\"96\" rx=\"12\" fill=\"none\"\n        stroke=\"#c6f65a\" stroke-width=\"3\"/>\n  <text x=\"450\" y=\"452\" text-anchor=\"middle\" fill=\"#f4fbf7\"\n        font-size=\"30\" font-weight=\"800\">自选池：最好的 7 个</text>\n  <text x=\"450\" y=\"490\" text-anchor=\"middle\" fill=\"#cfe6d8\"\n        font-size=\"26\" font-weight=\"700\">和 500 / 250 / 125 / ITF 一起抢</text>\n</svg>\n\n"
+  },
+  {
+   "kind": "zero",
+   "label": "代价",
+   "title": "不去，记的是 0",
+   "narration": "再说不去的代价。强制的赛事不去，记的不是没有分，是一个零分，而且要在排名上挂满五十二周。两边绑的人不一样：男子这边只绑前三十，按上一年十一月的一份排名钉死，一整年不变，规则书管这批人叫承诺球员；女子这边不设这个排名门槛，十八岁以上的，只要够得着正赛就被绑住。所以同样是世界第五十位，男子可以自己安排赛程，女子不行。女子那边还有一张五百赛的阶梯表：够得着六站就得打六站，够得着三站就打三站，少一站记一个零分。",
+   "image": "assets/explainer/mandatory-1000/monfils_montreal_2026.jpg",
+   "credit": "Tennis Canada 官方图 · 2026 年 8 月，加拿大大师赛蒙特利尔站，孟菲尔斯走向球场",
+   "points": [
+    "不打 记 0 分 挂满 52 周",
+    "ATP 只绑前 30",
+    "WTA 够得着正赛就被绑"
+   ]
+  },
+  {
+   "kind": "ceiling",
+   "label": "配额",
+   "title": "18 岁之前，一年能打几站有上限",
+   "narration": "上面说的都是必须打什么。还有一件事正好相反：有些人是不许多打的。WTA 有一张按年龄排的表——未满十四岁，一站职业赛都不许打；十四岁那一年最多八站，其中 W75 以上的最多三站；十五岁十站，十六岁十二站，十七岁十六站；满十八岁才没有上限。配套的还有一层：未满十八岁的，强制赛那套要求也跟着减免。另一头，世界前十的球员每年最多只能打三个二百五十赛，一百二十五赛更是连报名都不许。而 ATP 的规则书里没有这张表。",
+   "image": "",
+   "credit": "示意图 · 网球时差绘制",
+   "points": [
+    "14 岁 8 站 15 岁 10 站",
+    "16 岁 12 站 17 岁 16 站",
+    "满 18 岁 才没有上限"
+   ],
+   "diagram": "<svg viewBox=\"0 0 900 560\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"450\" y=\"46\" text-anchor=\"middle\" fill=\"#f4fbf7\"\n        font-size=\"36\" font-weight=\"800\">一年最多能打几站职业赛</text>\n  <text x=\"450\" y=\"92\" text-anchor=\"middle\" fill=\"#cfe6d8\"\n        font-size=\"26\" font-weight=\"700\">WTA 按年龄给的配额，ATP 没有这张表</text>\n\n  <text x=\"60\" y=\"170\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">未满 14 岁</text>\n  <rect x=\"280\" y=\"142\" width=\"6\" height=\"44\" fill=\"#8fd6a8\" opacity=\".4\"/>\n  <text x=\"306\" y=\"170\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">一站都不许打</text>\n\n  <text x=\"60\" y=\"238\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">14 岁</text>\n  <rect x=\"280\" y=\"210\" width=\"192\" height=\"44\" fill=\"#8fd6a8\"/>\n  <text x=\"490\" y=\"238\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">8 站</text>\n\n  <text x=\"60\" y=\"306\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">15 岁</text>\n  <rect x=\"280\" y=\"278\" width=\"240\" height=\"44\" fill=\"#8fd6a8\"/>\n  <text x=\"538\" y=\"306\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">10 站</text>\n\n  <text x=\"60\" y=\"374\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">16 岁</text>\n  <rect x=\"280\" y=\"346\" width=\"288\" height=\"44\" fill=\"#8fd6a8\"/>\n  <text x=\"586\" y=\"374\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">12 站</text>\n\n  <text x=\"60\" y=\"442\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">17 岁</text>\n  <rect x=\"280\" y=\"414\" width=\"384\" height=\"44\" fill=\"#8fd6a8\"/>\n  <text x=\"682\" y=\"442\" fill=\"#cfe6d8\" font-size=\"26\" font-weight=\"700\">16 站</text>\n\n  <text x=\"60\" y=\"510\" fill=\"#f4fbf7\" font-size=\"26\" font-weight=\"800\">满 18 岁</text>\n  <rect x=\"280\" y=\"482\" width=\"380\" height=\"44\" fill=\"#c6f65a\"/>\n  <path d=\"M 660 482 L 706 504 L 660 526 Z\" fill=\"#c6f65a\"/>\n  <text x=\"722\" y=\"510\" fill=\"#c6f65a\" font-size=\"26\" font-weight=\"800\">没有上限</text>\n</svg>\n\n"
+  },
+  {
+   "kind": "floor",
+   "label": "池子",
+   "title": "自己挑的那几个，从哪儿挑",
+   "narration": "那自己挑的那几个位置，能从哪儿挑。池子比很多人想的宽：男子这边是联合杯、蒙特卡洛、五百赛、二百五十赛，再往下还有挑战赛和 ITF；女子那边是所有一千赛、五百赛、二百五十赛、一百二十五赛，再加上 ITF。而这儿还藏着一条对低排名球员很关键的规矩：那些你压根够不着的大满贯和强制赛，不但不记零分，反而会把你自己挑的名额多加一个——够不着一站，就多给一个。所以他们的成绩表里可能一个大满贯正赛都没有，那十八个格子照样是满的。同一套算法，顶尖球员拿它做减法，往上爬的人拿它做加法。",
+   "image": "assets/explainer/challenger-climb/zhang_usopen_2023.jpg",
+   "credit": "Wikimedia Commons · 2023 年 8 月 28 日美网首轮，张之臻在外场发球",
+   "points": [
+    "池子一直通到 ITF",
+    "够不着的 不记 0 分",
+    "反而多给 一个自选名额"
+   ]
+  },
+  {
+   "kind": "finals",
+   "label": "总决赛",
+   "title": "19 和 18，其实是同一个结构",
+   "narration": "现在回到开头那两个数。ATP 说十九，WTA 说十八，看着像两套规则，其实不是。翻开两边的规则书：女子那边写得明明白白，十八个成绩之外，打了年终总决赛再作为奖励赛事额外加上去；男子那边把四个大满贯、八个大师赛、年终总决赛和最好的六个成绩加在一起，正好十九。也就是说两边都是十八个必算的格子，再加一个总决赛，差别只在于 ATP 把总决赛算进了它对外说的那个数，WTA 没算。真正不一样的在双打：那边的总决赛不是额外加的，它得去抢位置——男子抢最好的十九个里的一格，女子抢最好的十二个里的一格。",
+   "image": "assets/explainer/finals-venues/rybakina-trophy-riyadh-2025.jpg",
+   "credit": "WTA 官方图 · 2025 年 11 月 8 日利雅得，莱巴金娜亲吻比利·简·金杯冠军奖杯",
+   "points": [
+    "单打 两边都是 18 ＋ 总决赛",
+    "差的只是 怎么报那个数",
+    "双打 总决赛要抢位置"
+   ]
+  },
+  {
+   "kind": "ask",
+   "label": "落点",
+   "title": "奖励的是高度，不是出勤",
+   "narration": "把这套算法连起来看，它在说一件很明确的事：排名奖励的不是出勤，是高度。对已经把自选位置填满的顶尖球员来说，多打一站换不来分，除非那一站比手里最差的那个自选成绩更好；而对还在往上爬的人，多打一站就是实实在在的加分——同一条规则，对两头的意思正好相反。还有一个数字值得记住：二〇二六年男子这边又收紧了一档，自选的位置从七个减到了六个，留给低级别赛事的空间更小了。那么问题来了：这套只数最好那几个成绩的算法，到底是在保护球员的身体，还是在把中小赛事推得更远？",
+   "image": "assets/explainer/fonseca-oconnell/cincinnati_outer_court_2026.jpg",
+   "credit": "Cincinnati Open 官方图库 · 2026 年 8 月 16 日，辛辛那提外场满场",
+   "points": [
+    "2026 ATP 自选档 7 减到 6",
+    "顶尖球员 多打换不来分",
+    "往上爬的 多打就是加分"
+   ],
+   "diagram": "",
+   "question": "是在保护球员的身体，还是在把中小赛事推得更远？"
+  }
+ ]
+}
