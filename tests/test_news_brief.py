@@ -27,6 +27,20 @@ def _workflow(name: str) -> str:
     return (Path(".github/workflows") / name).read_text(encoding="utf-8")
 
 
+def _brief_workflow() -> str:
+    """P3 批 6：news-brief.yml 已并入 content-brief.yml（brief job）。
+
+    判据只看 brief 那一半：把 content job（原 flash 雷达）整段摘掉，
+    输入面与 brief job 原样保留——不然雷达自己的推送步会混进
+    「一天只发一条推送」的计数，判据就失真了。
+    """
+    text = _workflow("content-brief.yml")
+    head, sep1, rest = text.partition("\n  content:\n")
+    _, sep2, brief = rest.partition("\n  brief:\n")
+    assert sep1 and sep2, "content-brief.yml 的 job 布局变了，先重看这条判据的切法"
+    return head + "\n  brief:\n" + brief
+
+
 def _yaml_only(text: str) -> str:
     """去掉整行注释再扫。
 
@@ -214,7 +228,7 @@ def test_空产要分得清是没热点还是抓取全挂了():
 # 六、工作流：合并的全部意义在于只剩一条推送
 # ---------------------------------------------------------------------------
 def test_一天只发一条推送():
-    body = _yaml_only(_workflow("news-brief.yml"))
+    body = _yaml_only(_brief_workflow())
     # 失败告警那条不算——它发的是「跑挂了」，不是内容
     steps = [s for s in body.split("\n      - name: ") if "pushplus.plus/send" in s]
     content_pushes = [s for s in steps if "failure()" not in s]
@@ -235,7 +249,7 @@ def test_不发微信那一趟也要出声():
     ——那正是 `mode=push` 那次栽的坑（27 秒、绿的、什么都没发，日志里
     一个字都没说）。所以判断必须在 `run:` 里面，而且要 echo 一句。
     """
-    text = _yaml_only(_workflow("news-brief.yml"))
+    text = _yaml_only(_brief_workflow())
 
     # ① 开关在，而且**默认是发**——默认改成 false 等于把这条线静默停产
     assert "\n      push:\n" in text, "没有 push 这个开关"
@@ -266,7 +280,7 @@ def test_不发微信那一趟也要出声():
 
 def test_老那两条推送不许回来():
     """判据钉在**产物名**上，不是步骤名：改个步骤名就绕过去的判据等于没装。"""
-    body = _yaml_only(_workflow("news-brief.yml"))
+    body = _yaml_only(_brief_workflow())
     assert "flash_radar_push.html" not in body
     assert "topic_radar_push.html" not in body
     assert "brief_push.html" in body
@@ -274,14 +288,14 @@ def test_老那两条推送不许回来():
 
 def test_简报不许再装Chromium和中文字体():
     """它一张图都不出。原来那一分半是给 flash-radar 的草稿卡装的。"""
-    body = _yaml_only(_workflow("news-brief.yml"))
+    body = _yaml_only(_brief_workflow())
     for heavy in ("playwright install", "fonts-noto-cjk", "webrender"):
         assert heavy not in body, f"简报不渲图，不该装 {heavy}"
 
 
 def test_停掉的定时不许自己回来():
     """2026-08-02 账号所有者停的是定时；这次改的是内容形态，不是那个决定。"""
-    body = _yaml_only(_workflow("news-brief.yml"))
+    body = _yaml_only(_brief_workflow())
     assert "cron:" not in body, "定时是 2026-08-02 明确停掉的，要恢复得先问"
     assert "workflow_dispatch:" in body, "手动入口不许跟着一起摘掉"
 
@@ -292,14 +306,14 @@ def test_简报要在推送之前提交进仓库():
     这条简报的正文是**整段渲在消息里**的，不靠链接；但产物仍要先落库，
     不然「本次推了什么」事后查不到。
     """
-    body = _yaml_only(_workflow("news-brief.yml"))
+    body = _yaml_only(_brief_workflow())
     assert body.index("git commit") < body.index("pushplus.plus/send")
 
 
 def test_稀疏检出那一格要在生成之前加回来():
     """`sparse-checkout add` 会把 HEAD 上那一版先铺回工作区——排在生成后面
     会拿旧内容盖掉刚生成的。"""
-    body = _yaml_only(_workflow("news-brief.yml"))
+    body = _yaml_only(_brief_workflow())
     assert body.index("git sparse-checkout add") < body.index("tennislive brief")
     assert "git add --sparse" in body, "裸的 git add 在稀疏模式下只警告、退出码 0"
 

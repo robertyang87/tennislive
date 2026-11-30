@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 
-WORKFLOW = Path(".github/workflows/download-video.yml")
+WORKFLOW = Path(".github/workflows/fetch-media.yml")
 
 
 def _body() -> str:
@@ -15,7 +15,11 @@ def test_手动入口只要视频链接():
     body = _body()
     assert "workflow_dispatch:" in body
     assert re.search(r"\n\s+url:\n\s+description:", body)
-    assert re.search(r"\n\s+url:.*?\n\s+required:\s*true", body, re.S)
+    # P3 批 6：download 已并入 fetch-media 的多 mode 表单——url 只对
+    # download/grab/cut 必填，表单层改 required: false、由各 job 守必填；
+    # 表单层真正的必填项是 mode 选择器。旧判据钉的 url required: true 随合并退场。
+    assert re.search(r"\n\s+mode:\n\s+description:.*?required:\s*true", body, re.S)
+    assert re.search(r"\n\s+url:\n\s+description:.*?required:\s*false", body, re.S)
 
 
 def test_下载复用现有youtube解锁链路():

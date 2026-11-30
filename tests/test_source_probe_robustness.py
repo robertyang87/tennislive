@@ -670,13 +670,16 @@ def test_反例_睡在rebase和push之间的老写法每一轮都撞车(tmp_path
 
 
 def test_frame_grab推送走共享重试_同slug排队():
-    wf = _yaml("frame-grab.yml")
-    step = _step("frame-grab.yml", "grab", "提交候选帧")
+    wf = _yaml("fetch-media.yml")
+    step = _step("fetch-media.yml", "grab", "提交候选帧")
     assert "source tools/git_push_retry.sh" in step["run"]
     assert "push_with_rebase_retry" in step["run"]
     assert "git push origin" not in step["run"] and "sleep" not in step["run"]
-    assert "frame-grab-${{ github.event.inputs.slug }}" in wf["concurrency"]["group"]
-    assert wf["concurrency"]["cancel-in-progress"] is False
+    # P3 批 6：frame-grab 已并入 fetch-media——组名逐字不变，但 concurrency
+    # 随合并降到 job 级；上下文写法由 github.event.inputs 简写为 inputs（等价）。
+    conc = wf["jobs"]["grab"]["concurrency"]
+    assert "frame-grab-${{ inputs.slug }}" in conc["group"]
+    assert conc["cancel-in-progress"] is False
 
 
 # ── ⑦ 上游 5xx：feed 先重试，备料接住 SystemExit 只报 ─────────────────────────

@@ -22,7 +22,7 @@ PREFIXES = {
     'news': ('specs/news/', 'requests/news/'),
 }
 WORKFLOWS = {
-    'match-reel.yml': 'reel', 'compose-native-reel.yml': 'reel',
+    'match-reel.yml': 'reel',
     'auto-push.yml': ('reel', 'interview', 'explainer'),
     'interview-clip.yml': 'interview', 'interview-auto-render.yml': 'interview',
     'explainer.yml': 'explainer',
