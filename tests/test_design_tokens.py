@@ -396,6 +396,7 @@ def test_绕过检测器自己认得出绕过():
 #: 登记之后再想拿掉，就得同时改这张表，在 diff 里看得见。WP1–WP8 接完 token
 #: 各自往这儿加一行。
 _ENFORCED_FLOOR = (
+    "dashboard/index.html",                  # WP1 看板：仅两处 theme-color meta 字面（同行 token-exempt）
     "dashboard/styles.css",                  # WP1 看板：样式只写 var(--tl-…)
     "src/tennislive/render/knowledge.py",    # WP2 推送：字卡那条推送正文
     "src/tennislive/render/push_style.py",   # WP2 推送 + 复制页的唯一样式出处
@@ -403,6 +404,7 @@ _ENFORCED_FLOOR = (
     "src/tennislive/video/explainer_card_palette.py",  # WP4 字卡
     "src/tennislive/video/outro_page.py",    # WP7 片尾
     "src/tennislive/video/watermark.py",     # WP6 常驻角标
+    "tools/build_dashboard_snapshot.py",     # WP1 看板：快照构建（无字面色）
     "tools/build_interview_clip.py",         # WP3 赛后开麦封面、收尾卡、字幕
     "tools/design_compare_sheet.py",
     "tools/gen_tokens_css.py",

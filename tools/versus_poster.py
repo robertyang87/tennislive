@@ -77,7 +77,7 @@ from tennislive.video.watermark import TOPIC_HEX  # noqa: E402
 
 # design-tokens: enforced
 #
-# ⭐ 2026-09-27 UI/VI 评审 WP6：这份海报的颜色**一律从 `tennislive.design_tokens`
+# ⭐ 2026-09-27 UI/VI 评审 WP5：这份海报的颜色**一律从 `tennislive.design_tokens`
 # 取**，不再每个文件各配各的（评审量出来全仓库 185 个 hex、73 簇）。接法是
 # 「值不变、只换出处」——五张真封面（wong-vallejo / zverev-deminaur /
 # medvedev-royer / svitolina-paolini / ruud-zverev-doubles）换前换后重渲，

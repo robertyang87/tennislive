@@ -45,6 +45,18 @@ from typing import Callable, Sequence
 from collections.abc import MutableMapping
 from ..cdn import jsdelivr_base
 from ..design_tokens import MOTION as _MOTION
+from ..design_tokens import BRAND_BAR as _BRAND_BAR, DARK as _DARK
+
+# 示意图/字卡的颜色出处（P4 WP4）：值一律来自 design_tokens，不在本文件写字面色。
+_PRIMARY = _DARK["primary"]  # 唯一品牌强调
+_FOREGROUND = _DARK["foreground"]
+_SUBTITLE_FG = _DARK["subtitle-foreground"]
+_MUTED_FG = _DARK["muted-foreground"]
+_SUBTLE_FG = _DARK["subtle-foreground"]
+_FILL = _DARK["fill"]
+_DESTRUCTIVE = _DARK["destructive"]
+_WARNING = _DARK["warning"]
+_BAR_MINT = _BRAND_BAR[1][0]  # 顶部彩条第二站的值（非 DARK 角色，token 表里只住在这儿）
 from ..render.hashtags import with_campaign_tags
 from .numeral_halves import other_half_is_arabic
 from .pronounce import apply as _apply_homophones
@@ -188,20 +200,20 @@ class ExplainerSegment:
 
 # Original, labelled schematic for the "how Hawk-Eye works" beat — clearly a
 # diagram (cameras triangulating the ball), not fabricated footage.
-_HAWKEYE_DIAGRAM = """
+_HAWKEYE_DIAGRAM = f"""
 <svg viewBox="0 0 900 660" xmlns="http://www.w3.org/2000/svg">
   <!-- Court drawn to the real 78x36 ft proportions: doubles lines, singles
        lines, service boxes, centre marks and the net across the middle, so it
        reads as a tennis court rather than a plain rectangle. -->
   <rect x="90" y="150" width="720" height="332" rx="4"
-        fill="rgba(55,226,154,.07)" stroke="#37e29a" stroke-width="4"/>
-  <line x1="90" y1="191" x2="810" y2="191" stroke="#37e29a" stroke-width="3"/>
-  <line x1="90" y1="441" x2="810" y2="441" stroke="#37e29a" stroke-width="3"/>
-  <line x1="256" y1="191" x2="256" y2="441" stroke="#37e29a" stroke-width="3"/>
-  <line x1="644" y1="191" x2="644" y2="441" stroke="#37e29a" stroke-width="3"/>
-  <line x1="256" y1="316" x2="644" y2="316" stroke="#37e29a" stroke-width="3"/>
-  <line x1="90" y1="308" x2="90" y2="324" stroke="#37e29a" stroke-width="4"/>
-  <line x1="810" y1="308" x2="810" y2="324" stroke="#37e29a" stroke-width="4"/>
+        fill="rgba(55,226,154,.07)" stroke="{_BAR_MINT}" stroke-width="4"/>
+  <line x1="90" y1="191" x2="810" y2="191" stroke="{_BAR_MINT}" stroke-width="3"/>
+  <line x1="90" y1="441" x2="810" y2="441" stroke="{_BAR_MINT}" stroke-width="3"/>
+  <line x1="256" y1="191" x2="256" y2="441" stroke="{_BAR_MINT}" stroke-width="3"/>
+  <line x1="644" y1="191" x2="644" y2="441" stroke="{_BAR_MINT}" stroke-width="3"/>
+  <line x1="256" y1="316" x2="644" y2="316" stroke="{_BAR_MINT}" stroke-width="3"/>
+  <line x1="90" y1="308" x2="90" y2="324" stroke="{_BAR_MINT}" stroke-width="4"/>
+  <line x1="810" y1="308" x2="810" y2="324" stroke="{_BAR_MINT}" stroke-width="4"/>
   <line x1="450" y1="132" x2="450" y2="500" stroke="#dff3e8" stroke-width="6"/>
   <g stroke="#dff3e8" stroke-width="3" opacity=".75">
     <line x1="450" y1="150" x2="450" y2="482" stroke-dasharray="3 9"/>
@@ -215,15 +227,15 @@ _HAWKEYE_DIAGRAM = """
     <circle cx="750" cy="548" r="12"/><circle cx="450" cy="572" r="12"/>
     <circle cx="150" cy="548" r="12"/><circle cx="54" cy="316" r="12"/>
   </g>
-  <g stroke="#c6f65a" stroke-width="2" stroke-dasharray="5 7" opacity=".75">
+  <g stroke="{_PRIMARY}" stroke-width="2" stroke-dasharray="5 7" opacity=".75">
     <line x1="150" y1="86" x2="690" y2="420"/><line x1="450" y1="62" x2="690" y2="420"/>
     <line x1="750" y1="86" x2="690" y2="420"/><line x1="846" y1="316" x2="690" y2="420"/>
     <line x1="150" y1="548" x2="690" y2="420"/><line x1="54" y1="316" x2="690" y2="420"/>
   </g>
   <path d="M300 250 Q520 300 676 408" fill="none" stroke="#ffe08a"
         stroke-width="3" stroke-dasharray="3 8"/>
-  <circle cx="690" cy="420" r="13" fill="#c6f65a" stroke="#fff" stroke-width="3"/>
-  <text x="450" y="628" text-anchor="middle" fill="#e7f3ec"
+  <circle cx="690" cy="420" r="13" fill="{_PRIMARY}" stroke="#fff" stroke-width="3"/>
+  <text x="450" y="628" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="30" font-weight="700">8–12 台摄像机 · 三角测量落点</text>
 </svg>
 """
@@ -235,43 +247,43 @@ _HAWKEYE_DIAGRAM = """
 # inside the line, called out.
 # The subject of this beat is a calendar, not a place — no photograph shows
 # "seven of nine events grew to twelve days". Draw it instead, and label it.
-_MASTERS_FORMAT_DIAGRAM = """
+_MASTERS_FORMAT_DIAGRAM = f"""
 <svg viewBox="0 0 900 660" xmlns="http://www.w3.org/2000/svg">
   <text x="70" y="58" fill="#9fb4aa" font-size="27" font-weight="700">赛期</text>
-  <text x="70" y="118" fill="#e7f3ec" font-size="30" font-weight="700">过去</text>
+  <text x="70" y="118" fill="{_SUBTITLE_FG}" font-size="30" font-weight="700">过去</text>
   <rect x="200" y="92" width="182" height="38" rx="6" fill="rgba(55,226,154,.35)"
-        stroke="#37e29a" stroke-width="3"/>
-  <text x="398" y="120" fill="#37e29a" font-size="29" font-weight="800">7 天</text>
-  <text x="70" y="196" fill="#e7f3ec" font-size="30" font-weight="700">现在</text>
+        stroke="{_BAR_MINT}" stroke-width="3"/>
+  <text x="398" y="120" fill="{_BAR_MINT}" font-size="29" font-weight="800">7 天</text>
+  <text x="70" y="196" fill="{_SUBTITLE_FG}" font-size="30" font-weight="700">现在</text>
   <rect x="200" y="170" width="312" height="38" rx="6" fill="rgba(198,246,90,.30)"
-        stroke="#c6f65a" stroke-width="3"/>
-  <text x="528" y="198" fill="#c6f65a" font-size="29" font-weight="800">12 天</text>
+        stroke="{_PRIMARY}" stroke-width="3"/>
+  <text x="528" y="198" fill="{_PRIMARY}" font-size="29" font-weight="800">12 天</text>
 
   <line x1="70" y1="250" x2="830" y2="250" stroke="rgba(159,180,170,.35)" stroke-width="2"/>
 
   <text x="70" y="296" fill="#9fb4aa" font-size="27" font-weight="700">正赛签表</text>
-  <text x="248" y="312" fill="#e7f3ec" font-size="44" font-weight="800">56</text>
+  <text x="248" y="312" fill="{_SUBTITLE_FG}" font-size="44" font-weight="800">56</text>
   <text x="320" y="312" fill="#9fb4aa" font-size="36" font-weight="700">&#8594;</text>
-  <text x="378" y="312" fill="#c6f65a" font-size="44" font-weight="800">96</text>
+  <text x="378" y="312" fill="{_PRIMARY}" font-size="44" font-weight="800">96</text>
   <text x="452" y="312" fill="#9fb4aa" font-size="25" font-weight="700">人（2025 起）</text>
 
   <line x1="70" y1="352" x2="830" y2="352" stroke="rgba(159,180,170,.35)" stroke-width="2"/>
 
   <text x="70" y="412" fill="#9fb4aa" font-size="27" font-weight="700">九站大师赛</text>
   <g>
-    <rect x="70"  y="446" width="72" height="52" rx="7" fill="rgba(198,246,90,.32)" stroke="#c6f65a" stroke-width="3"/>
-    <rect x="156" y="446" width="72" height="52" rx="7" fill="rgba(198,246,90,.32)" stroke="#c6f65a" stroke-width="3"/>
-    <rect x="242" y="446" width="72" height="52" rx="7" fill="rgba(198,246,90,.32)" stroke="#c6f65a" stroke-width="3"/>
-    <rect x="328" y="446" width="72" height="52" rx="7" fill="rgba(198,246,90,.32)" stroke="#c6f65a" stroke-width="3"/>
-    <rect x="414" y="446" width="72" height="52" rx="7" fill="rgba(198,246,90,.32)" stroke="#c6f65a" stroke-width="3"/>
-    <rect x="500" y="446" width="72" height="52" rx="7" fill="rgba(198,246,90,.32)" stroke="#c6f65a" stroke-width="3"/>
-    <rect x="586" y="446" width="72" height="52" rx="7" fill="rgba(198,246,90,.32)" stroke="#c6f65a" stroke-width="3"/>
+    <rect x="70"  y="446" width="72" height="52" rx="7" fill="rgba(198,246,90,.32)" stroke="{_PRIMARY}" stroke-width="3"/>
+    <rect x="156" y="446" width="72" height="52" rx="7" fill="rgba(198,246,90,.32)" stroke="{_PRIMARY}" stroke-width="3"/>
+    <rect x="242" y="446" width="72" height="52" rx="7" fill="rgba(198,246,90,.32)" stroke="{_PRIMARY}" stroke-width="3"/>
+    <rect x="328" y="446" width="72" height="52" rx="7" fill="rgba(198,246,90,.32)" stroke="{_PRIMARY}" stroke-width="3"/>
+    <rect x="414" y="446" width="72" height="52" rx="7" fill="rgba(198,246,90,.32)" stroke="{_PRIMARY}" stroke-width="3"/>
+    <rect x="500" y="446" width="72" height="52" rx="7" fill="rgba(198,246,90,.32)" stroke="{_PRIMARY}" stroke-width="3"/>
+    <rect x="586" y="446" width="72" height="52" rx="7" fill="rgba(198,246,90,.32)" stroke="{_PRIMARY}" stroke-width="3"/>
     <rect x="672" y="446" width="72" height="52" rx="7" fill="none" stroke="#9fb4aa" stroke-width="3" stroke-dasharray="6 6"/>
     <rect x="758" y="446" width="72" height="52" rx="7" fill="none" stroke="#9fb4aa" stroke-width="3" stroke-dasharray="6 6"/>
   </g>
-  <text x="70"  y="540" fill="#c6f65a" font-size="26" font-weight="800">7 站已改 12 天</text>
+  <text x="70"  y="540" fill="{_PRIMARY}" font-size="26" font-weight="800">7 站已改 12 天</text>
   <text x="600" y="540" fill="#9fb4aa" font-size="26" font-weight="700">2 站仍一周</text>
-  <text x="450" y="614" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="614" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="29" font-weight="700">仍为一周的是：巴黎 · 蒙特卡洛</text>
 </svg>
 """
@@ -282,11 +294,11 @@ _MASTERS_FORMAT_DIAGRAM = """
 # a fallback here — it *is* the evidence: ten rows of ten names against ten
 # rows that collapse into five blocks. Every name is the champion the year's
 # own Wikipedia article names (2016-2026; 2020 was cancelled, so ten).
-_TEN_CHAMPIONS_DIAGRAM = """
+_TEN_CHAMPIONS_DIAGRAM = f"""
 <svg viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg">
   <text x="70"  y="66" fill="#9fb4aa" font-size="26" font-weight="700">年份</text>
-  <text x="196" y="66" fill="#c6f65a" font-size="27" font-weight="800">女单冠军</text>
-  <text x="560" y="66" fill="#37e29a" font-size="27" font-weight="800">男单冠军</text>
+  <text x="196" y="66" fill="{_PRIMARY}" font-size="27" font-weight="800">女单冠军</text>
+  <text x="560" y="66" fill="{_BAR_MINT}" font-size="27" font-weight="800">男单冠军</text>
   <line x1="70" y1="86" x2="830" y2="86" stroke="rgba(159,180,170,.35)" stroke-width="2"/>
 
   <g fill="rgba(231,243,236,.04)">
@@ -310,14 +322,14 @@ _TEN_CHAMPIONS_DIAGRAM = """
     <text x="70" y="550">2026</text>
   </g>
 
-  <g fill="#c6f65a">
+  <g fill="{_PRIMARY}">
     <circle cx="178" cy="129" r="5"/><circle cx="178" cy="175" r="5"/>
     <circle cx="178" cy="221" r="5"/><circle cx="178" cy="267" r="5"/>
     <circle cx="178" cy="313" r="5"/><circle cx="178" cy="359" r="5"/>
     <circle cx="178" cy="405" r="5"/><circle cx="178" cy="451" r="5"/>
     <circle cx="178" cy="497" r="5"/><circle cx="178" cy="543" r="5"/>
   </g>
-  <g fill="#e7f3ec" font-size="27" font-weight="700">
+  <g fill="{_SUBTITLE_FG}" font-size="27" font-weight="700">
     <text x="198" y="138">小威</text>
     <text x="198" y="184">穆古鲁扎</text>
     <text x="198" y="230">科贝尔</text>
@@ -332,14 +344,14 @@ _TEN_CHAMPIONS_DIAGRAM = """
 
   <!-- One box per man, spanning the years he held it: four boxes for
        Djokovic's four, two apiece for Alcaraz and Sinner. -->
-  <g fill="rgba(55,226,154,.16)" stroke="#37e29a" stroke-width="3">
+  <g fill="rgba(55,226,154,.16)" stroke="{_BAR_MINT}" stroke-width="3">
     <rect x="540" y="108" width="290" height="38" rx="7"/>
     <rect x="540" y="154" width="290" height="38" rx="7"/>
     <rect x="540" y="200" width="290" height="176" rx="7"/>
     <rect x="540" y="384" width="290" height="84" rx="7"/>
     <rect x="540" y="476" width="290" height="84" rx="7"/>
   </g>
-  <g fill="#e7f3ec" font-size="27" font-weight="700" text-anchor="middle">
+  <g fill="{_SUBTITLE_FG}" font-size="27" font-weight="700" text-anchor="middle">
     <text x="685" y="136">穆雷</text>
     <text x="685" y="182">费德勒</text>
     <text x="685" y="297">德约科维奇 ×4</text>
@@ -348,8 +360,8 @@ _TEN_CHAMPIONS_DIAGRAM = """
   </g>
 
   <line x1="70" y1="584" x2="830" y2="584" stroke="rgba(159,180,170,.35)" stroke-width="2"/>
-  <text x="198" y="634" fill="#c6f65a" font-size="33" font-weight="800">女单 10 个人</text>
-  <text x="560" y="634" fill="#37e29a" font-size="33" font-weight="800">男单 5 个人</text>
+  <text x="198" y="634" fill="{_PRIMARY}" font-size="33" font-weight="800">女单 10 个人</text>
+  <text x="560" y="634" fill="{_BAR_MINT}" font-size="33" font-weight="800">男单 5 个人</text>
   <text x="450" y="682" text-anchor="middle" fill="#9fb4aa"
         font-size="24" font-weight="700">2016-2026 共十届，2020 年停办</text>
 </svg>
@@ -362,7 +374,7 @@ _TEN_CHAMPIONS_DIAGRAM = """
 # wording underneath. Only times confirmed on the record are plotted — the
 # Sinner closure has no published clock time, so it is named in the narration
 # instead of guessed at here.
-_ROOF_DIAGRAM = """
+_ROOF_DIAGRAM = f"""
 <svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg">
   <text x="450" y="40" text-anchor="middle" fill="#9fb4aa"
         font-size="27" font-weight="700">同样是「光线不足」，关顶时间差了 50 分钟</text>
@@ -380,27 +392,27 @@ _ROOF_DIAGRAM = """
   </g>
 
   <!-- 2026-07-07, Djokovic v Auger-Aliassime: 19:40, before the third set -->
-  <line x1="330" y1="168" x2="330" y2="330" stroke="#c6f65a" stroke-width="5"/>
-  <circle cx="330" cy="330" r="13" fill="#c6f65a"/>
-  <text x="330" y="152" text-anchor="middle" fill="#c6f65a"
+  <line x1="330" y1="168" x2="330" y2="330" stroke="{_PRIMARY}" stroke-width="5"/>
+  <circle cx="330" cy="330" r="13" fill="{_PRIMARY}"/>
+  <text x="330" y="152" text-anchor="middle" fill="{_PRIMARY}"
         font-size="40" font-weight="800">19:40</text>
-  <text x="330" y="110" text-anchor="middle" fill="#e7f3ec"
+  <text x="330" y="110" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="25" font-weight="700">2026 · 德约 对 阿利亚西姆</text>
   <text x="330" y="204" text-anchor="middle" fill="#9fb4aa"
         font-size="23" font-weight="700">1/4 决赛，第三盘开始前</text>
 
   <!-- 2025-07-07, Dimitrov v Sinner: 20:30, after the second set -->
-  <line x1="630" y1="330" x2="630" y2="470" stroke="#37e29a" stroke-width="5"/>
-  <circle cx="630" cy="330" r="13" fill="#37e29a"/>
-  <text x="630" y="516" text-anchor="middle" fill="#37e29a"
+  <line x1="630" y1="330" x2="630" y2="470" stroke="{_BAR_MINT}" stroke-width="5"/>
+  <circle cx="630" cy="330" r="13" fill="{_BAR_MINT}"/>
+  <text x="630" y="516" text-anchor="middle" fill="{_BAR_MINT}"
         font-size="40" font-weight="800">20:30</text>
-  <text x="630" y="552" text-anchor="middle" fill="#e7f3ec"
+  <text x="630" y="552" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="25" font-weight="700">2025 · 迪米特洛夫 对 辛纳</text>
   <text x="630" y="586" text-anchor="middle" fill="#9fb4aa"
         font-size="23" font-weight="700">第四轮，第二盘打完</text>
 
-  <path d="M330 264 L630 264" stroke="#e7f3ec" stroke-width="3" stroke-dasharray="8 8"/>
-  <text x="480" y="252" text-anchor="middle" fill="#e7f3ec"
+  <path d="M330 264 L630 264" stroke="{_SUBTITLE_FG}" stroke-width="3" stroke-dasharray="8 8"/>
+  <text x="480" y="252" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="27" font-weight="800">相差 50 分钟</text>
 </svg>
 """
@@ -410,7 +422,7 @@ _ROOF_DIAGRAM = """
 # numbers and the missing two games happened before the match started. A
 # photograph of balls cannot say that; three rows of game boxes can, with the
 # warm-up drawn as part of the first row.
-_BALL_CHANGE_DIAGRAM = """
+_BALL_CHANGE_DIAGRAM = f"""
 <svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg">
   <text x="450" y="42" text-anchor="middle" fill="#9fb4aa"
         font-size="27" font-weight="700">一场比赛里，球什么时候换</text>
@@ -421,7 +433,7 @@ _BALL_CHANGE_DIAGRAM = """
         stroke="#9fb4aa" stroke-width="3" stroke-dasharray="7 7"/>
   <text x="129" y="133" text-anchor="middle" fill="#9fb4aa"
         font-size="25" font-weight="700">热身</text>
-  <g fill="rgba(55,226,154,.30)" stroke="#37e29a" stroke-width="3">
+  <g fill="rgba(55,226,154,.30)" stroke="{_BAR_MINT}" stroke-width="3">
     <rect x="202" y="96" width="52" height="58" rx="8"/>
     <rect x="260" y="96" width="52" height="58" rx="8"/>
     <rect x="318" y="96" width="52" height="58" rx="8"/>
@@ -430,11 +442,11 @@ _BALL_CHANGE_DIAGRAM = """
     <rect x="492" y="96" width="52" height="58" rx="8"/>
     <rect x="550" y="96" width="52" height="58" rx="8"/>
   </g>
-  <text x="628" y="133" fill="#e7f3ec" font-size="30" font-weight="800">7 局</text>
-  <text x="716" y="133" fill="#c6f65a" font-size="29" font-weight="800">→ 换球</text>
+  <text x="628" y="133" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">7 局</text>
+  <text x="716" y="133" fill="{_PRIMARY}" font-size="29" font-weight="800">→ 换球</text>
 
   <!-- second and third sets: nine clean games each -->
-  <g fill="rgba(198,246,90,.28)" stroke="#c6f65a" stroke-width="3">
+  <g fill="rgba(198,246,90,.28)" stroke="{_PRIMARY}" stroke-width="3">
     <rect x="70"  y="266" width="52" height="58" rx="8"/>
     <rect x="128" y="266" width="52" height="58" rx="8"/>
     <rect x="186" y="266" width="52" height="58" rx="8"/>
@@ -445,10 +457,10 @@ _BALL_CHANGE_DIAGRAM = """
     <rect x="476" y="266" width="52" height="58" rx="8"/>
     <rect x="534" y="266" width="52" height="58" rx="8"/>
   </g>
-  <text x="612" y="303" fill="#e7f3ec" font-size="30" font-weight="800">9 局</text>
-  <text x="700" y="303" fill="#c6f65a" font-size="29" font-weight="800">→ 换球</text>
+  <text x="612" y="303" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">9 局</text>
+  <text x="700" y="303" fill="{_PRIMARY}" font-size="29" font-weight="800">→ 换球</text>
 
-  <g fill="rgba(198,246,90,.28)" stroke="#c6f65a" stroke-width="3">
+  <g fill="rgba(198,246,90,.28)" stroke="{_PRIMARY}" stroke-width="3">
     <rect x="70"  y="392" width="52" height="58" rx="8"/>
     <rect x="128" y="392" width="52" height="58" rx="8"/>
     <rect x="186" y="392" width="52" height="58" rx="8"/>
@@ -459,12 +471,12 @@ _BALL_CHANGE_DIAGRAM = """
     <rect x="476" y="392" width="52" height="58" rx="8"/>
     <rect x="534" y="392" width="52" height="58" rx="8"/>
   </g>
-  <text x="612" y="429" fill="#e7f3ec" font-size="30" font-weight="800">9 局</text>
-  <text x="700" y="429" fill="#c6f65a" font-size="29" font-weight="800">→ 换球</text>
+  <text x="612" y="429" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">9 局</text>
+  <text x="700" y="429" fill="{_PRIMARY}" font-size="29" font-weight="800">→ 换球</text>
 
   <text x="70" y="192" fill="#9fb4aa" font-size="23" font-weight="700">第一批球从热身就开始磨</text>
   <text x="70" y="500" fill="#9fb4aa" font-size="23" font-weight="700">之后每一批都是净打九局</text>
-  <text x="450" y="572" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="572" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="30" font-weight="800">首次 7 局，此后每 9 局</text>
 </svg>
 """
@@ -474,13 +486,13 @@ _BALL_CHANGE_DIAGRAM = """
 # start*, and that is invisible: no photograph distinguishes a clock that
 # began at the umpire's call from one that began the instant the point ended.
 # Two axes, same length, different starting gun.
-_SHOT_CLOCK_DIAGRAM = """
+_SHOT_CLOCK_DIAGRAM = f"""
 <svg viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg">
   <text x="450" y="40" text-anchor="middle" fill="#9fb4aa"
         font-size="27" font-weight="700">25 秒没变，变的是从哪一秒开始数</text>
 
   <!-- 2018-2025: the clock is started by the chair umpire, after the call -->
-  <text x="70" y="112" fill="#e7f3ec" font-size="27" font-weight="800">2018 起</text>
+  <text x="70" y="112" fill="{_SUBTITLE_FG}" font-size="27" font-weight="800">2018 起</text>
   <circle cx="150" cy="168" r="11" fill="#9fb4aa"/>
   <text x="150" y="146" text-anchor="middle" fill="#9fb4aa"
         font-size="22" font-weight="700">一分结束</text>
@@ -488,38 +500,38 @@ _SHOT_CLOCK_DIAGRAM = """
         stroke-dasharray="7 7"/>
   <text x="225" y="204" text-anchor="middle" fill="#9fb4aa"
         font-size="21" font-weight="700">掌声 · 主裁报分</text>
-  <circle cx="300" cy="168" r="11" fill="#37e29a"/>
+  <circle cx="300" cy="168" r="11" fill="{_BAR_MINT}"/>
   <rect x="300" y="150" width="470" height="36" rx="8"
-        fill="rgba(55,226,154,.28)" stroke="#37e29a" stroke-width="3"/>
-  <text x="535" y="176" text-anchor="middle" fill="#37e29a"
+        fill="rgba(55,226,154,.28)" stroke="{_BAR_MINT}" stroke-width="3"/>
+  <text x="535" y="176" text-anchor="middle" fill="{_BAR_MINT}"
         font-size="26" font-weight="800">25 秒</text>
   <text x="790" y="176" fill="#9fb4aa" font-size="22" font-weight="700">发球</text>
 
   <line x1="70" y1="250" x2="830" y2="250" stroke="rgba(159,180,170,.35)" stroke-width="2"/>
 
   <!-- 2026 ATP: automatic, and it starts at the point, not at the call -->
-  <text x="70" y="296" fill="#e7f3ec" font-size="27" font-weight="800">2026 · ATP</text>
-  <circle cx="150" cy="364" r="11" fill="#c6f65a"/>
-  <text x="150" y="342" text-anchor="middle" fill="#c6f65a"
+  <text x="70" y="296" fill="{_SUBTITLE_FG}" font-size="27" font-weight="800">2026 · ATP</text>
+  <circle cx="150" cy="364" r="11" fill="{_PRIMARY}"/>
+  <text x="150" y="342" text-anchor="middle" fill="{_PRIMARY}"
         font-size="22" font-weight="700">一分结束</text>
   <rect x="150" y="346" width="470" height="36" rx="8"
-        fill="rgba(198,246,90,.28)" stroke="#c6f65a" stroke-width="3"/>
-  <text x="385" y="372" text-anchor="middle" fill="#c6f65a"
+        fill="rgba(198,246,90,.28)" stroke="{_PRIMARY}" stroke-width="3"/>
+  <text x="385" y="372" text-anchor="middle" fill="{_PRIMARY}"
         font-size="26" font-weight="800">25 秒</text>
   <text x="640" y="372" fill="#9fb4aa" font-size="22" font-weight="700">发球</text>
   <text x="150" y="416" fill="#9fb4aa" font-size="21" font-weight="700">全自动起算，不等报分</text>
 
-  <path d="M300 214 L300 330" stroke="#ff5a6a" stroke-width="3" stroke-dasharray="7 7"/>
-  <path d="M150 214 L150 330" stroke="#ff5a6a" stroke-width="3" stroke-dasharray="7 7"/>
-  <text x="225" y="452" text-anchor="middle" fill="#ff5a6a"
+  <path d="M300 214 L300 330" stroke="{_DESTRUCTIVE}" stroke-width="3" stroke-dasharray="7 7"/>
+  <path d="M150 214 L150 330" stroke="{_DESTRUCTIVE}" stroke-width="3" stroke-dasharray="7 7"/>
+  <text x="225" y="452" text-anchor="middle" fill="{_DESTRUCTIVE}"
         font-size="25" font-weight="800">少掉的就是这一段</text>
 
   <line x1="70" y1="490" x2="830" y2="490" stroke="rgba(159,180,170,.35)" stroke-width="2"/>
   <text x="70" y="548" fill="#9fb4aa" font-size="24" font-weight="700">超时罚则</text>
-  <text x="240" y="548" fill="#e7f3ec" font-size="25" font-weight="800">第一次警告</text>
+  <text x="240" y="548" fill="{_SUBTITLE_FG}" font-size="25" font-weight="800">第一次警告</text>
   <text x="440" y="548" fill="#9fb4aa" font-size="30" font-weight="700">&#8594;</text>
-  <text x="490" y="548" fill="#ff5a6a" font-size="25" font-weight="800">之后每次罚掉一个一发</text>
-  <text x="450" y="604" text-anchor="middle" fill="#e7f3ec"
+  <text x="490" y="548" fill="{_DESTRUCTIVE}" font-size="25" font-weight="800">之后每次罚掉一个一发</text>
+  <text x="450" y="604" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="24" font-weight="700">大满贯此前是 20 秒，2018 年起统一为 25 秒</text>
 </svg>
 """
@@ -530,15 +542,15 @@ _SHOT_CLOCK_DIAGRAM = """
 # have already played. Nobody holds a photograph of a ranking, and the Asian
 # Games semi-final is not in any reachable free archive either, so the beat
 # that carries both is drawn.
-_ZHENG_EALA_DIAGRAM = """
+_ZHENG_EALA_DIAGRAM = f"""
 <svg viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="40" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="40" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="30" font-weight="800">三年里，两条线换了位置</text>
 
   <line x1="286" y1="76" x2="338" y2="76" stroke="#e0938f" stroke-width="7"/>
-  <text x="348" y="85" fill="#e7f3ec" font-size="25" font-weight="800">郑钦文</text>
+  <text x="348" y="85" fill="{_SUBTITLE_FG}" font-size="25" font-weight="800">郑钦文</text>
   <line x1="496" y1="76" x2="548" y2="76" stroke="#a8cf7d" stroke-width="7"/>
-  <text x="558" y="85" fill="#e7f3ec" font-size="25" font-weight="800">伊埃拉</text>
+  <text x="558" y="85" fill="{_SUBTITLE_FG}" font-size="25" font-weight="800">伊埃拉</text>
 
   <g stroke="rgba(159,180,170,.18)" stroke-width="2">
     <line x1="150" y1="150" x2="810" y2="150"/>
@@ -566,7 +578,7 @@ _ZHENG_EALA_DIAGRAM = """
   <circle cx="782" cy="252" r="14" fill="#a8cf7d" stroke="#061c14" stroke-width="4"/>
   <text x="602" y="452" text-anchor="end" fill="#9fb4aa"
         font-size="21" font-weight="700">2025 年 3 月 · 第 140</text>
-  <text x="762" y="232" text-anchor="end" fill="#e7f3ec"
+  <text x="762" y="232" text-anchor="end" fill="{_SUBTITLE_FG}"
         font-size="27" font-weight="800">第 28 · 生涯新高</text>
 
   <path d="M200 214 L678 150" fill="none" stroke="#e0938f" stroke-width="8"/>
@@ -577,12 +589,12 @@ _ZHENG_EALA_DIAGRAM = """
   <circle cx="752" cy="430" r="8" fill="#e0938f" opacity=".55"/>
   <circle cx="782" cy="402" r="14" fill="#e0938f" stroke="#061c14" stroke-width="4"/>
   <text x="214" y="250" fill="#9fb4aa" font-size="21" font-weight="700">2023 年底 · 第 15</text>
-  <text x="678" y="126" text-anchor="middle" fill="#e7f3ec"
+  <text x="678" y="126" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="27" font-weight="800">生涯最高 第 4</text>
-  <text x="782" y="456" text-anchor="middle" fill="#e7f3ec"
+  <text x="782" y="456" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="26" font-weight="800">跌出前 100</text>
 
-  <text x="450" y="572" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="572" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="25" font-weight="800">线尾那一小段，是两周前的雅典八强</text>
   <text x="450" y="612" text-anchor="middle" fill="#9fb4aa"
         font-size="20" font-weight="700">7 月 27 日是两人第二次交手 · 标注点均为公开排名</text>
@@ -602,48 +614,48 @@ _ZHENG_EALA_DIAGRAM = """
 # 那张（640 / 572）低 14px，**正好撞进序号药丸那一行**，注脚的头几个字被
 # 「② 唯一一次」盖住。四道闸门和全量测试对这个一点声音都没有——
 # **只有渲出来打开看才看得见**。改这张图要连高度一起看。
-_WANG_SABALENKA_AO2022_DIAGRAM = """
+_WANG_SABALENKA_AO2022_DIAGRAM = f"""
 <svg viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="40" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="40" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="32" font-weight="800">2022 年 1 月 · 澳网次轮 · 罗德·拉沃尔球场</text>
 
-  <g fill="#cfe6d8" font-size="22" font-weight="700" text-anchor="middle">
+  <g fill="{_MUTED_FG}" font-size="22" font-weight="700" text-anchor="middle">
     <text x="440" y="98">第一盘</text><text x="580" y="98">第二盘</text><text x="720" y="98">第三盘</text>
   </g>
 
   <rect x="378" y="112" width="124" height="62" rx="8"
-        fill="rgba(198,246,90,.16)" stroke="#c6f65a" stroke-width="4"/>
-  <text x="150" y="154" fill="#f4fbf7" font-size="27" font-weight="800">王欣瑜</text>
+        fill="rgba(198,246,90,.16)" stroke="{_PRIMARY}" stroke-width="4"/>
+  <text x="150" y="154" fill="{_FOREGROUND}" font-size="27" font-weight="800">王欣瑜</text>
   <g font-size="40" font-weight="800" text-anchor="middle">
-    <text x="440" y="157" fill="#c6f65a">6</text>
-    <text x="580" y="157" fill="#cfe6d8">4</text>
-    <text x="720" y="157" fill="#cfe6d8">2</text>
+    <text x="440" y="157" fill="{_PRIMARY}">6</text>
+    <text x="580" y="157" fill="{_MUTED_FG}">4</text>
+    <text x="720" y="157" fill="{_MUTED_FG}">2</text>
   </g>
-  <text x="150" y="220" fill="#f4fbf7" font-size="27" font-weight="800">萨巴伦卡</text>
-  <g font-size="40" font-weight="800" text-anchor="middle" fill="#cfe6d8">
+  <text x="150" y="220" fill="{_FOREGROUND}" font-size="27" font-weight="800">萨巴伦卡</text>
+  <g font-size="40" font-weight="800" text-anchor="middle" fill="{_MUTED_FG}">
     <text x="440" y="223">1</text><text x="580" y="223">6</text><text x="720" y="223">6</text>
   </g>
 
   <line x1="140" y1="262" x2="810" y2="262" stroke="rgba(207,230,216,.35)" stroke-width="2"/>
 
-  <text x="140" y="314" fill="#f4fbf7" font-size="27" font-weight="800">双误</text>
-  <rect x="330" y="292" width="98" height="30" rx="6" fill="#c6f65a"/>
-  <text x="444" y="317" fill="#f4fbf7" font-size="28" font-weight="800">7</text>
-  <rect x="330" y="336" width="266" height="30" rx="6" fill="#8fd6a8"/>
-  <text x="612" y="361" fill="#f4fbf7" font-size="28" font-weight="800">19</text>
-  <text x="140" y="362" fill="#cfe6d8" font-size="21" font-weight="700">其中首盘 12</text>
+  <text x="140" y="314" fill="{_FOREGROUND}" font-size="27" font-weight="800">双误</text>
+  <rect x="330" y="292" width="98" height="30" rx="6" fill="{_PRIMARY}"/>
+  <text x="444" y="317" fill="{_FOREGROUND}" font-size="28" font-weight="800">7</text>
+  <rect x="330" y="336" width="266" height="30" rx="6" fill="{_FILL}"/>
+  <text x="612" y="361" fill="{_FOREGROUND}" font-size="28" font-weight="800">19</text>
+  <text x="140" y="362" fill="{_MUTED_FG}" font-size="21" font-weight="700">其中首盘 12</text>
 
   <line x1="140" y1="396" x2="810" y2="396" stroke="rgba(207,230,216,.35)" stroke-width="2"/>
 
-  <text x="140" y="448" fill="#f4fbf7" font-size="27" font-weight="800">全场总得分</text>
-  <rect x="330" y="426" width="424" height="30" rx="6" fill="#c6f65a"/>
-  <text x="770" y="451" fill="#f4fbf7" font-size="28" font-weight="800">84</text>
-  <rect x="330" y="470" width="419" height="30" rx="6" fill="#8fd6a8"/>
-  <text x="765" y="495" fill="#f4fbf7" font-size="28" font-weight="800">83</text>
+  <text x="140" y="448" fill="{_FOREGROUND}" font-size="27" font-weight="800">全场总得分</text>
+  <rect x="330" y="426" width="424" height="30" rx="6" fill="{_PRIMARY}"/>
+  <text x="770" y="451" fill="{_FOREGROUND}" font-size="28" font-weight="800">84</text>
+  <rect x="330" y="470" width="419" height="30" rx="6" fill="{_FILL}"/>
+  <text x="765" y="495" fill="{_FOREGROUND}" font-size="28" font-weight="800">83</text>
 
-  <text x="450" y="568" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="568" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="30" font-weight="800">多的那一分在她手上，她还是输了</text>
-  <text x="450" y="608" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="608" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="20" font-weight="700">全场 1 小时 56 分 · 数据出自 flashscore</text>
 </svg>
 """
@@ -653,11 +665,11 @@ _WANG_SABALENKA_AO2022_DIAGRAM = """
 # 阿尼西莫娃这一年：一条线，二月见顶之后一路平。
 # 「她还没走回去」是**一段时间里发生的事**，单张照片说不出来；把每一站的
 # 最好轮次点在同一条轴上，那个平段自己就现形了。
-_ANISIMOVA_2026_DIAGRAM = """
+_ANISIMOVA_2026_DIAGRAM = f"""
 <svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="42" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="42" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="34" font-weight="800">阿尼西莫娃的 2026：二月之后</text>
-  <text x="450" y="80" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="80" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="21" font-weight="700">每个点＝那一站走到的最后一轮</text>
 
   <g stroke="rgba(207,230,216,.18)" stroke-width="2">
@@ -666,7 +678,7 @@ _ANISIMOVA_2026_DIAGRAM = """
     <line x1="150" y1="284" x2="836" y2="284"/>
     <line x1="150" y1="356" x2="836" y2="356"/>
   </g>
-  <g fill="#cfe6d8" font-size="21" font-weight="700" text-anchor="end">
+  <g fill="{_MUTED_FG}" font-size="21" font-weight="700" text-anchor="end">
     <text x="138" y="147">四强</text>
     <text x="138" y="219">八强</text>
     <text x="138" y="291">16 强</text>
@@ -674,7 +686,7 @@ _ANISIMOVA_2026_DIAGRAM = """
   </g>
 
   <line x1="150" y1="410" x2="836" y2="410" stroke="rgba(207,230,216,.40)" stroke-width="3"/>
-  <g fill="#cfe6d8" font-size="21" font-weight="700" text-anchor="middle">
+  <g fill="{_MUTED_FG}" font-size="21" font-weight="700" text-anchor="middle">
     <text x="196" y="444">1 月</text>
     <text x="290" y="444">2 月</text>
     <text x="430" y="444">3 月</text>
@@ -685,27 +697,27 @@ _ANISIMOVA_2026_DIAGRAM = """
   </g>
 
   <path d="M196 212 L290 140 L384 284 L478 284 L570 356 L664 212 L758 356 L836 284"
-        fill="none" stroke="#8fd6a8" stroke-width="6"/>
-  <g fill="#8fd6a8">
+        fill="none" stroke="{_FILL}" stroke-width="6"/>
+  <g fill="{_FILL}">
     <circle cx="196" cy="212" r="9"/><circle cx="384" cy="284" r="9"/>
     <circle cx="478" cy="284" r="9"/><circle cx="570" cy="356" r="9"/>
     <circle cx="664" cy="212" r="9"/><circle cx="758" cy="356" r="9"/>
     <circle cx="836" cy="284" r="9"/>
   </g>
-  <circle cx="290" cy="140" r="15" fill="#c6f65a" stroke="#061c14" stroke-width="4"/>
-  <text x="290" y="116" text-anchor="middle" fill="#c6f65a"
+  <circle cx="290" cy="140" r="15" fill="{_PRIMARY}" stroke="#061c14" stroke-width="4"/>
+  <text x="290" y="116" text-anchor="middle" fill="{_PRIMARY}"
         font-size="25" font-weight="800">迪拜 四强</text>
-  <text x="196" y="192" text-anchor="middle" fill="#cfe6d8"
+  <text x="196" y="192" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="20" font-weight="700">澳网 八强</text>
   <!-- ⚠️ 六月那个点必须标出来是**八强**。它在图上是二月之后最高的一个尖峰，
        而这一屏的要点第三条写着「2 月之后再没打进过四强」——不标的话两者读起来
        像在打架，其实八强比四强还差一轮。渲出来看才发现的。 -->
-  <text x="664" y="192" text-anchor="middle" fill="#cfe6d8"
+  <text x="664" y="192" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="20" font-weight="700">女王 八强</text>
 
-  <text x="450" y="536" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="536" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="30" font-weight="800">半年过去，那条线再没抬起来过</text>
-  <text x="450" y="580" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="580" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="20" font-weight="700">今年 18 胜 10 负 · 去年整季 48 胜 19 负</text>
 </svg>
 """
@@ -714,38 +726,38 @@ _ANISIMOVA_2026_DIAGRAM = """
 # not a moment, it is the absence of moments. Drawing it also puts the two
 # facts that matter side by side — her last win and the start of the streak
 # happened at the same tournament, one round apart.
-_VENUS_STREAK_DIAGRAM = """
+_VENUS_STREAK_DIAGRAM = f"""
 <svg viewBox="0 0 900 580" xmlns="http://www.w3.org/2000/svg">
-  <text x="52" y="44" fill="#e7f3ec" font-size="38" font-weight="800">那场胜利之后，十一连败</text>
-  <text x="52" y="80" fill="#a9bcb2" font-size="23" font-weight="700">条长＝这一场她拿到的局数占比</text>
+  <text x="52" y="44" fill="{_SUBTITLE_FG}" font-size="38" font-weight="800">那场胜利之后，十一连败</text>
+  <text x="52" y="80" fill="{_SUBTLE_FG}" font-size="23" font-weight="700">条长＝这一场她拿到的局数占比</text>
 
-  <text x="450" y="110" text-anchor="middle" fill="#a9bcb2"
+  <text x="450" y="110" text-anchor="middle" fill="{_SUBTLE_FG}"
         font-size="21" font-weight="700">一半</text>
   <line x1="450" y1="120" x2="450" y2="368" stroke="rgba(199,216,208,.5)"
         stroke-width="2" stroke-dasharray="7 7"/>
 
-  <text x="52" y="164" fill="#e7f3ec" font-size="30" font-weight="800">2025.7.22 华盛顿首轮</text>
+  <text x="52" y="164" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">2025.7.22 华盛顿首轮</text>
   <text x="848" y="164" text-anchor="end" fill="#a8cf7d" font-size="30" font-weight="800">6-3 6-4</text>
   <rect x="52" y="180" width="796" height="44" rx="22" fill="rgba(231,243,236,.10)"/>
   <rect x="52" y="180" width="503" height="44" rx="22" fill="#a8cf7d"/>
 
-  <text x="52" y="300" fill="#e7f3ec" font-size="30" font-weight="800">2026.1 奥克兰 · 利内特</text>
-  <text x="848" y="300" text-anchor="end" fill="#e7f3ec" font-size="30" font-weight="800">4-6 6-4 2-6</text>
+  <text x="52" y="300" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">2026.1 奥克兰 · 利内特</text>
+  <text x="848" y="300" text-anchor="end" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">4-6 6-4 2-6</text>
   <rect x="52" y="316" width="796" height="44" rx="22" fill="rgba(231,243,236,.10)"/>
   <rect x="52" y="316" width="341" height="44" rx="22" fill="rgba(231,243,236,.42)"/>
 
-  <text x="52" y="410" fill="#a9bcb2" font-size="24" font-weight="700">
+  <text x="52" y="410" fill="{_SUBTLE_FG}" font-size="24" font-weight="700">
     这是有公开比分的几场里，她咬得最紧的一场
   </text>
-  <text x="52" y="444" fill="#a9bcb2" font-size="24" font-weight="700">
+  <text x="52" y="444" fill="{_SUBTLE_FG}" font-size="24" font-weight="700">
     其余各场——辛辛那提、美网、澳网、迈阿密、洪堡——均止步首轮
   </text>
 
   <rect x="40" y="478" width="820" height="80" rx="14"
         fill="none" stroke="rgba(231,243,236,.6)" stroke-width="3" stroke-dasharray="10 8"/>
-  <text x="64" y="516" fill="#e7f3ec" font-size="30" font-weight="800">2026.7.27 华盛顿首轮</text>
-  <text x="64" y="546" fill="#a9bcb2" font-size="22" font-weight="700">又是这一站</text>
-  <text x="832" y="532" text-anchor="end" fill="#e7f3ec" font-size="46" font-weight="800">？</text>
+  <text x="64" y="516" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">2026.7.27 华盛顿首轮</text>
+  <text x="64" y="546" fill="{_SUBTLE_FG}" font-size="22" font-weight="700">又是这一站</text>
+  <text x="832" y="532" text-anchor="end" fill="{_SUBTITLE_FG}" font-size="46" font-weight="800">？</text>
 </svg>
 """
 
@@ -756,36 +768,36 @@ _VENUS_STREAK_DIAGRAM = """
 #
 # 一屏一个强调色：只有外卡那一段给品牌绿，其余两段一律中性半透明白，靠
 # 长度说话；条上一个字都不写，算式写在条的上一行。
-_DRAW_SPLIT_DIAGRAM = """
+_DRAW_SPLIT_DIAGRAM = f"""
 <svg viewBox="0 0 900 580" xmlns="http://www.w3.org/2000/svg">
-  <text x="52" y="46" fill="#e7f3ec" font-size="38" font-weight="800">128 个签位，规则书给了三种分法</text>
-  <text x="52" y="82" fill="#a9bcb2" font-size="24" font-weight="700">条长＝签位数　绿色＝外卡</text>
+  <text x="52" y="46" fill="{_SUBTITLE_FG}" font-size="38" font-weight="800">128 个签位，规则书给了三种分法</text>
+  <text x="52" y="82" fill="{_SUBTLE_FG}" font-size="24" font-weight="700">条长＝签位数　绿色＝外卡</text>
 
   <line x1="795" y1="104" x2="795" y2="474" stroke="rgba(199,216,208,.55)"
         stroke-width="2" stroke-dasharray="8 8"/>
 
-  <text x="52" y="152" fill="#e7f3ec" font-size="30" font-weight="800">直接进入 104　＋　资格赛 16　＋　外卡 8</text>
+  <text x="52" y="152" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">直接进入 104　＋　资格赛 16　＋　外卡 8</text>
   <rect x="52"  y="164" width="641" height="54" rx="10" fill="rgba(231,243,236,.34)"/>
   <rect x="701" y="164" width="89"  height="54" rx="10" fill="rgba(231,243,236,.15)"
         stroke="rgba(231,243,236,.34)" stroke-width="1.5"/>
   <rect x="800" y="164" width="48"  height="54" rx="10" fill="#a8cf7d"/>
 
-  <text x="52" y="272" fill="#e7f3ec" font-size="30" font-weight="800">直接进入 108　＋　资格赛 12　＋　外卡 8</text>
+  <text x="52" y="272" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">直接进入 108　＋　资格赛 12　＋　外卡 8</text>
   <rect x="52"  y="284" width="666" height="54" rx="10" fill="rgba(231,243,236,.34)"/>
   <rect x="726" y="284" width="64"  height="54" rx="10" fill="rgba(231,243,236,.15)"
         stroke="rgba(231,243,236,.34)" stroke-width="1.5"/>
   <rect x="800" y="284" width="48"  height="54" rx="10" fill="#a8cf7d"/>
 
-  <text x="52" y="392" fill="#e7f3ec" font-size="30" font-weight="800">直接进入 112　＋　资格赛 8　＋　外卡 8</text>
+  <text x="52" y="392" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">直接进入 112　＋　资格赛 8　＋　外卡 8</text>
   <rect x="52"  y="404" width="690" height="54" rx="10" fill="rgba(231,243,236,.34)"/>
   <rect x="750" y="404" width="40"  height="54" rx="10" fill="rgba(231,243,236,.15)"
         stroke="rgba(231,243,236,.34)" stroke-width="1.5"/>
   <rect x="800" y="404" width="48"  height="54" rx="10" fill="#a8cf7d"/>
 
-  <text x="52" y="514" fill="#a9bcb2" font-size="25" font-weight="700">
+  <text x="52" y="514" fill="{_SUBTLE_FG}" font-size="25" font-weight="700">
     前两栏一直在变，外卡那一栏三种分法都是 8
   </text>
-  <text x="52" y="550" fill="#a9bcb2" font-size="25" font-weight="700">
+  <text x="52" y="550" fill="{_SUBTLE_FG}" font-size="25" font-weight="700">
     资格赛签表另发 8–9 张；一届大满贯发出去的外卡，三十张出头
   </text>
 </svg>
@@ -794,9 +806,9 @@ _DRAW_SPLIT_DIAGRAM = """
 # 「空出来的位置给谁」——**照片讲不清的那一类**：它是一条按时刻分岔的流程，
 # 不是一个能被拍下来的瞬间。两条路的判据是同一个时刻（资格赛打完那一刻正赛空没空），
 # 所以画成一条主干往下分叉。一屏一个强调色：只有「抽签」那一支给品牌绿。
-_LUCKY_LOSER_PICK_DIAGRAM = """
+_LUCKY_LOSER_PICK_DIAGRAM = f"""
 <svg viewBox="0 0 900 580" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">资格赛打完那一刻，正赛空没空</text>
 
   <path d="M450 70 L450 150 M210 150 L690 150 M210 150 L210 190 M690 150 L690 190"
@@ -804,11 +816,11 @@ _LUCKY_LOSER_PICK_DIAGRAM = """
 
   <text x="210" y="232" text-anchor="middle" fill="#9fb4aa"
         font-size="28" font-weight="700">还没空出来</text>
-  <text x="690" y="232" text-anchor="middle" fill="#c6f65a"
+  <text x="690" y="232" text-anchor="middle" fill="{_PRIMARY}"
         font-size="28" font-weight="700">已经空着了</text>
-  <text x="210" y="282" text-anchor="middle" fill="#e7f3ec"
+  <text x="210" y="282" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="33" font-weight="800">按排名排队</text>
-  <text x="690" y="282" text-anchor="middle" fill="#e7f3ec"
+  <text x="690" y="282" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="33" font-weight="800">前两名抽签</text>
 
   <rect x="96"  y="316" width="228" height="54" rx="10" fill="rgba(231,243,236,.34)"/>
@@ -820,22 +832,22 @@ _LUCKY_LOSER_PICK_DIAGRAM = """
         font-size="27" font-weight="700">排最前的那个进</text>
 
   <rect x="576" y="316" width="106" height="54" rx="10" fill="rgba(231,243,236,.12)"
-        stroke="#c6f65a" stroke-width="2"/>
+        stroke="{_PRIMARY}" stroke-width="2"/>
   <rect x="698" y="316" width="106" height="54" rx="10" fill="rgba(231,243,236,.12)"
-        stroke="#c6f65a" stroke-width="2"/>
+        stroke="{_PRIMARY}" stroke-width="2"/>
   <path d="M629 378 L690 430 M751 378 L690 430" stroke="#9fb4aa"
         stroke-width="3" fill="none" stroke-dasharray="7 7"/>
-  <rect x="637" y="436" width="106" height="54" rx="10" fill="#c6f65a"/>
-  <text x="690" y="552" text-anchor="middle" fill="#c6f65a"
+  <rect x="637" y="436" width="106" height="54" rx="10" fill="{_PRIMARY}"/>
+  <text x="690" y="552" text-anchor="middle" fill="{_PRIMARY}"
         font-size="27" font-weight="700">抽中的那个进</text>
 </svg>
 """
 
 # 「大满贯七轮，第四轮到顶」——同样拍不出来：它是一个**没有发生过**的纪录。
 # 条上一个字都不写（轮次标在条的上一行），一屏一个强调色。
-_LUCKY_LOSER_WALL_DIAGRAM = """
+_LUCKY_LOSER_WALL_DIAGRAM = f"""
 <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">大满贯打七轮，他们最远只到第四轮</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="27" font-weight="700">绿色＝有人到过　空格＝至今没有人</text>
@@ -850,10 +862,10 @@ _LUCKY_LOSER_WALL_DIAGRAM = """
     <text x="782" y="186">决赛</text>
   </g>
 
-  <rect x="68"  y="206" width="100" height="88" rx="12" fill="#c6f65a"/>
-  <rect x="178" y="206" width="100" height="88" rx="12" fill="#c6f65a"/>
-  <rect x="288" y="206" width="100" height="88" rx="12" fill="#c6f65a"/>
-  <rect x="398" y="206" width="100" height="88" rx="12" fill="#c6f65a"/>
+  <rect x="68"  y="206" width="100" height="88" rx="12" fill="{_PRIMARY}"/>
+  <rect x="178" y="206" width="100" height="88" rx="12" fill="{_PRIMARY}"/>
+  <rect x="288" y="206" width="100" height="88" rx="12" fill="{_PRIMARY}"/>
+  <rect x="398" y="206" width="100" height="88" rx="12" fill="{_PRIMARY}"/>
   <rect x="512" y="206" width="100" height="88" rx="12" fill="rgba(231,243,236,.10)"
         stroke="rgba(231,243,236,.34)" stroke-width="2"/>
   <rect x="622" y="206" width="100" height="88" rx="12" fill="rgba(231,243,236,.10)"
@@ -861,9 +873,9 @@ _LUCKY_LOSER_WALL_DIAGRAM = """
   <rect x="732" y="206" width="100" height="88" rx="12" fill="rgba(231,243,236,.10)"
         stroke="rgba(231,243,236,.34)" stroke-width="2"/>
 
-  <line x1="505" y1="190" x2="505" y2="310" stroke="#e7f3ec"
+  <line x1="505" y1="190" x2="505" y2="310" stroke="{_SUBTITLE_FG}"
         stroke-width="4" stroke-dasharray="10 8"/>
-  <text x="505" y="352" text-anchor="middle" fill="#e7f3ec"
+  <text x="505" y="352" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="31" font-weight="800">这条线还没人越过</text>
 
   <text x="450" y="430" text-anchor="middle" fill="#9fb4aa"
@@ -880,34 +892,34 @@ _LUCKY_LOSER_WALL_DIAGRAM = """
 # 每天签到截止是当天第一场开打前半小时；男子五分钟内准备上场。
 # 「美网用扑克筹码抽」「今年第一天九女五男」出自 ESPN 2026-09-02 那篇现场稿
 # （裁判长办公室，10:30 闹钟一响就收表）。一屏一个强调色。
-_LL_SLAM_PICK_DIAGRAM = """
+_LL_SLAM_PICK_DIAGRAM = f"""
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="44" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="44" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="36" font-weight="800">大满贯的空位，按这个顺序给</text>
-  <text x="450" y="80" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="80" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="23" font-weight="700">资格赛最后一轮输掉的 16 个人</text>
 
   <rect x="48" y="104" width="804" height="118" rx="14"
         fill="rgba(143,214,168,.16)"/>
-  <text x="72" y="140" fill="#cfe6d8" font-size="22" font-weight="700">第一步</text>
-  <text x="72" y="182" fill="#f4fbf7" font-size="30" font-weight="800">排名最高的 4 个人，抽签定顺序</text>
-  <text x="72" y="210" fill="#cfe6d8" font-size="21" font-weight="700">美网用的是扑克筹码　·　第 5 个起按排名排队</text>
+  <text x="72" y="140" fill="{_MUTED_FG}" font-size="22" font-weight="700">第一步</text>
+  <text x="72" y="182" fill="{_FOREGROUND}" font-size="30" font-weight="800">排名最高的 4 个人，抽签定顺序</text>
+  <text x="72" y="210" fill="{_MUTED_FG}" font-size="21" font-weight="700">美网用的是扑克筹码　·　第 5 个起按排名排队</text>
 
   <rect x="48" y="240" width="804" height="118" rx="14"
         fill="rgba(207,230,216,.07)" stroke="rgba(207,230,216,.30)" stroke-width="2"/>
-  <text x="72" y="276" fill="#cfe6d8" font-size="22" font-weight="700">每天早上</text>
-  <text x="72" y="318" fill="#f4fbf7" font-size="30" font-weight="800">第一场开打前半小时，到裁判长办公室签到</text>
-  <text x="72" y="346" fill="#cfe6d8" font-size="21" font-weight="700">今年美网正赛第一天：截止 10:30，签到的有 9 女 5 男</text>
+  <text x="72" y="276" fill="{_MUTED_FG}" font-size="22" font-weight="700">每天早上</text>
+  <text x="72" y="318" fill="{_FOREGROUND}" font-size="30" font-weight="800">第一场开打前半小时，到裁判长办公室签到</text>
+  <text x="72" y="346" fill="{_MUTED_FG}" font-size="21" font-weight="700">今年美网正赛第一天：截止 10:30，签到的有 9 女 5 男</text>
 
   <rect x="48" y="376" width="804" height="118" rx="14"
         fill="rgba(207,230,216,.07)" stroke="rgba(207,230,216,.30)" stroke-width="2"/>
-  <text x="72" y="412" fill="#cfe6d8" font-size="22" font-weight="700">然后等</text>
-  <text x="72" y="454" fill="#f4fbf7" font-size="30" font-weight="800">留在场馆里，有人退赛就顶上</text>
-  <text x="72" y="482" fill="#cfe6d8" font-size="21" font-weight="700">男子 5 分钟内准备好　·　第一轮打完就不再递补</text>
+  <text x="72" y="412" fill="{_MUTED_FG}" font-size="22" font-weight="700">然后等</text>
+  <text x="72" y="454" fill="{_FOREGROUND}" font-size="30" font-weight="800">留在场馆里，有人退赛就顶上</text>
+  <text x="72" y="482" fill="{_MUTED_FG}" font-size="21" font-weight="700">男子 5 分钟内准备好　·　第一轮打完就不再递补</text>
 
   <rect x="48" y="514" width="804" height="64" rx="14"
-        fill="rgba(198,246,90,.10)" stroke="#c6f65a" stroke-width="2" stroke-dasharray="8 6"/>
-  <text x="450" y="556" text-anchor="middle" fill="#c6f65a"
+        fill="rgba(198,246,90,.10)" stroke="{_PRIMARY}" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="450" y="556" text-anchor="middle" fill="{_PRIMARY}"
         font-size="27" font-weight="800">2026 美网第一天：14 个人签到，空出来 1 个位置</text>
 </svg>
 """
@@ -917,41 +929,41 @@ _LL_SLAM_PICK_DIAGRAM = """
 # 八强 780,000 美元）；「现场退赛拿首轮一半」出自 2026 Grand Slam Rule Book
 # Article I（2018 年起执行，ESPN 2017-11 那篇解读）。条上不写字，
 # 数字钉在右边（`text-anchor="end"`），一屏一个强调色。
-_LL_MONEY_DIAGRAM = """
+_LL_MONEY_DIAGRAM = f"""
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="44" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="44" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="36" font-weight="800">2026 美网单打奖金（美元）</text>
-  <text x="450" y="80" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="80" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="23" font-weight="700">递补进正赛，起点就从资格赛末轮跳到首轮</text>
 
   <g font-size="26" font-weight="700">
-    <text x="72" y="140" fill="#cfe6d8">资格赛末轮输</text>
+    <text x="72" y="140" fill="{_MUTED_FG}">资格赛末轮输</text>
     <rect x="290" y="118" width="62" height="30" rx="8" fill="rgba(207,230,216,.34)"/>
-    <text x="852" y="140" text-anchor="end" fill="#cfe6d8">66,000</text>
+    <text x="852" y="140" text-anchor="end" fill="{_MUTED_FG}">66,000</text>
 
-    <text x="72" y="196" fill="#f4fbf7">正赛首轮输</text>
-    <rect x="290" y="174" width="131" height="30" rx="8" fill="#c6f65a"/>
-    <text x="852" y="196" text-anchor="end" fill="#c6f65a" font-weight="800">140,000</text>
+    <text x="72" y="196" fill="{_FOREGROUND}">正赛首轮输</text>
+    <rect x="290" y="174" width="131" height="30" rx="8" fill="{_PRIMARY}"/>
+    <text x="852" y="196" text-anchor="end" fill="{_PRIMARY}" font-weight="800">140,000</text>
 
-    <text x="72" y="252" fill="#f4fbf7">第二轮输</text>
-    <rect x="290" y="230" width="178" height="30" rx="8" fill="#8fd6a8"/>
-    <text x="852" y="252" text-anchor="end" fill="#f4fbf7">190,000</text>
+    <text x="72" y="252" fill="{_FOREGROUND}">第二轮输</text>
+    <rect x="290" y="230" width="178" height="30" rx="8" fill="{_FILL}"/>
+    <text x="852" y="252" text-anchor="end" fill="{_FOREGROUND}">190,000</text>
 
-    <text x="72" y="308" fill="#f4fbf7">第三轮输</text>
-    <rect x="290" y="286" width="272" height="30" rx="8" fill="#8fd6a8"/>
-    <text x="852" y="308" text-anchor="end" fill="#f4fbf7">290,000</text>
+    <text x="72" y="308" fill="{_FOREGROUND}">第三轮输</text>
+    <rect x="290" y="286" width="272" height="30" rx="8" fill="{_FILL}"/>
+    <text x="852" y="308" text-anchor="end" fill="{_FOREGROUND}">290,000</text>
 
-    <text x="72" y="364" fill="#f4fbf7">第四轮输</text>
-    <rect x="290" y="342" width="450" height="30" rx="8" fill="#8fd6a8"/>
-    <text x="852" y="364" text-anchor="end" fill="#f4fbf7">480,000</text>
+    <text x="72" y="364" fill="{_FOREGROUND}">第四轮输</text>
+    <rect x="290" y="342" width="450" height="30" rx="8" fill="{_FILL}"/>
+    <text x="852" y="364" text-anchor="end" fill="{_FOREGROUND}">480,000</text>
   </g>
 
   <rect x="48" y="404" width="804" height="170" rx="14"
-        fill="rgba(198,246,90,.10)" stroke="#c6f65a" stroke-width="2" stroke-dasharray="8 6"/>
-  <text x="72" y="442" fill="#c6f65a" font-size="24" font-weight="800">退赛那一头：2018 年起的规矩</text>
-  <text x="72" y="484" fill="#f4fbf7" font-size="27" font-weight="800">开赛前在现场被赛会医生认定不能打，退赛拿首轮的一半</text>
-  <text x="72" y="522" fill="#cfe6d8" font-size="22" font-weight="700">今年美网就是 70,000 美元　·　每人每年最多用两次</text>
-  <text x="72" y="556" fill="#cfe6d8" font-size="22" font-weight="700">顶上来的幸运落败者，按正赛打到的轮次拿钱</text>
+        fill="rgba(198,246,90,.10)" stroke="{_PRIMARY}" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="72" y="442" fill="{_PRIMARY}" font-size="24" font-weight="800">退赛那一头：2018 年起的规矩</text>
+  <text x="72" y="484" fill="{_FOREGROUND}" font-size="27" font-weight="800">开赛前在现场被赛会医生认定不能打，退赛拿首轮的一半</text>
+  <text x="72" y="522" fill="{_MUTED_FG}" font-size="22" font-weight="700">今年美网就是 70,000 美元　·　每人每年最多用两次</text>
+  <text x="72" y="556" fill="{_MUTED_FG}" font-size="22" font-weight="700">顶上来的幸运落败者，按正赛打到的轮次拿钱</text>
 </svg>
 """
 
@@ -963,14 +975,14 @@ _LL_MONEY_DIAGRAM = """
 # 「零人进八强」两个源：Olympics.com 2026-06 德容那篇（one win short of the
 # first lucky loser ever to reach a men's Grand Slam quarter-final）、
 # WTA 谢拉那篇（女子最远第四轮）。
-_LL_WALL_COUNT_DIAGRAM = """
+_LL_WALL_COUNT_DIAGRAM = f"""
 <svg viewBox="0 0 900 580" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="44" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="44" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="36" font-weight="800">公开赛年代，幸运落败者在大满贯走到哪儿</text>
-  <text x="450" y="80" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="80" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="23" font-weight="700">绿格＝有人到过　·　数字＝到过这一轮之后没再往前的人</text>
 
-  <g fill="#cfe6d8" font-size="24" font-weight="700" text-anchor="middle">
+  <g fill="{_MUTED_FG}" font-size="24" font-weight="700" text-anchor="middle">
     <text x="118" y="150">首轮</text>
     <text x="228" y="150">2 轮</text>
     <text x="338" y="150">3 轮</text>
@@ -980,10 +992,10 @@ _LL_WALL_COUNT_DIAGRAM = """
     <text x="782" y="150">决赛</text>
   </g>
 
-  <rect x="68"  y="170" width="100" height="96" rx="12" fill="#8fd6a8"/>
-  <rect x="178" y="170" width="100" height="96" rx="12" fill="#8fd6a8"/>
-  <rect x="288" y="170" width="100" height="96" rx="12" fill="#8fd6a8"/>
-  <rect x="398" y="170" width="100" height="96" rx="12" fill="#c6f65a"/>
+  <rect x="68"  y="170" width="100" height="96" rx="12" fill="{_FILL}"/>
+  <rect x="178" y="170" width="100" height="96" rx="12" fill="{_FILL}"/>
+  <rect x="288" y="170" width="100" height="96" rx="12" fill="{_FILL}"/>
+  <rect x="398" y="170" width="100" height="96" rx="12" fill="{_PRIMARY}"/>
   <rect x="512" y="170" width="100" height="96" rx="12" fill="rgba(207,230,216,.08)"
         stroke="rgba(207,230,216,.34)" stroke-width="2"/>
   <rect x="622" y="170" width="100" height="96" rx="12" fill="rgba(207,230,216,.08)"
@@ -993,63 +1005,63 @@ _LL_WALL_COUNT_DIAGRAM = """
 
   <text x="448" y="232" text-anchor="middle" fill="#062018"
         font-size="40" font-weight="800">≈20</text>
-  <text x="562" y="232" text-anchor="middle" fill="#f4fbf7"
+  <text x="562" y="232" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="40" font-weight="800">0</text>
-  <text x="672" y="232" text-anchor="middle" fill="#cfe6d8"
+  <text x="672" y="232" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="40" font-weight="800">0</text>
-  <text x="782" y="232" text-anchor="middle" fill="#cfe6d8"
+  <text x="782" y="232" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="40" font-weight="800">0</text>
 
-  <line x1="505" y1="160" x2="505" y2="290" stroke="#f4fbf7"
+  <line x1="505" y1="160" x2="505" y2="290" stroke="{_FOREGROUND}"
         stroke-width="4" stroke-dasharray="10 8"/>
-  <text x="505" y="330" text-anchor="middle" fill="#f4fbf7"
+  <text x="505" y="330" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="30" font-weight="800">这条线，男女都还没人越过</text>
 
-  <text x="72" y="398" fill="#cfe6d8" font-size="24" font-weight="700">女子 · WTA 数的 7 个</text>
-  <text x="72" y="436" fill="#f4fbf7" font-size="25" font-weight="700">1980 年到 1993 年 4 个　·　2023 法网 阿瓦涅相</text>
-  <text x="72" y="472" fill="#f4fbf7" font-size="25" font-weight="700">2025 澳网 利斯　·　2025 温网 谢拉</text>
+  <text x="72" y="398" fill="{_MUTED_FG}" font-size="24" font-weight="700">女子 · WTA 数的 7 个</text>
+  <text x="72" y="436" fill="{_FOREGROUND}" font-size="25" font-weight="700">1980 年到 1993 年 4 个　·　2023 法网 阿瓦涅相</text>
+  <text x="72" y="472" fill="{_FOREGROUND}" font-size="25" font-weight="700">2025 澳网 利斯　·　2025 温网 谢拉</text>
 
-  <text x="72" y="524" fill="#cfe6d8" font-size="24" font-weight="700">男子 · 最近三个</text>
-  <text x="72" y="560" fill="#f4fbf7" font-size="25" font-weight="700">2014 澳网 罗贝尔　·　2022 美网 穆泰　·　2026 法网 德容</text>
+  <text x="72" y="524" fill="{_MUTED_FG}" font-size="24" font-weight="700">男子 · 最近三个</text>
+  <text x="72" y="560" fill="{_FOREGROUND}" font-size="25" font-weight="700">2014 澳网 罗贝尔　·　2022 美网 穆泰　·　2026 法网 德容</text>
 </svg>
 """
 
 
 #: 「保护排名」到底替你做什么、不替你做什么。这件事没有任何一张照片能表达——
 #: 它是一张权限表，不是一个瞬间。两栏对照，只给"能用"那一栏上品牌绿。
-_PR_SCOPE_DIAGRAM = """
+_PR_SCOPE_DIAGRAM = f"""
 <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">它替你报名，别的一概不管</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="27" font-weight="700">绿色＝可以用它　空格＝一律按真实排名</text>
 
-  <text x="245" y="156" text-anchor="middle" fill="#c6f65a"
+  <text x="245" y="156" text-anchor="middle" fill="{_PRIMARY}"
         font-size="30" font-weight="800">能用</text>
   <text x="655" y="156" text-anchor="middle" fill="#9fb4aa"
         font-size="30" font-weight="800">不能用</text>
 
-  <rect x="70" y="182" width="350" height="76" rx="12" fill="#c6f65a"/>
+  <rect x="70" y="182" width="350" height="76" rx="12" fill="{_PRIMARY}"/>
   <text x="245" y="230" text-anchor="middle" fill="#0d2a1c"
         font-size="29" font-weight="800">报名正赛</text>
-  <rect x="70" y="272" width="350" height="76" rx="12" fill="#c6f65a"/>
+  <rect x="70" y="272" width="350" height="76" rx="12" fill="{_PRIMARY}"/>
   <text x="245" y="320" text-anchor="middle" fill="#0d2a1c"
         font-size="29" font-weight="800">报名资格赛</text>
-  <rect x="70" y="362" width="350" height="76" rx="12" fill="#c6f65a"/>
+  <rect x="70" y="362" width="350" height="76" rx="12" fill="{_PRIMARY}"/>
   <text x="245" y="410" text-anchor="middle" fill="#0d2a1c"
         font-size="29" font-weight="800">特殊豁免位</text>
 
   <rect x="480" y="182" width="350" height="76" rx="12" fill="rgba(231,243,236,.10)"
         stroke="rgba(231,243,236,.34)" stroke-width="2"/>
-  <text x="655" y="230" text-anchor="middle" fill="#e7f3ec"
+  <text x="655" y="230" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="29" font-weight="800">种子</text>
   <rect x="480" y="272" width="350" height="76" rx="12" fill="rgba(231,243,236,.10)"
         stroke="rgba(231,243,236,.34)" stroke-width="2"/>
-  <text x="655" y="320" text-anchor="middle" fill="#e7f3ec"
+  <text x="655" y="320" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="29" font-weight="800">幸运落败者顺位</text>
   <rect x="480" y="362" width="350" height="76" rx="12" fill="rgba(231,243,236,.10)"
         stroke="rgba(231,243,236,.34)" stroke-width="2"/>
-  <text x="655" y="410" text-anchor="middle" fill="#e7f3ec"
+  <text x="655" y="410" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="29" font-weight="800">你的世界排名</text>
 
   <text x="450" y="490" text-anchor="middle" fill="#9fb4aa"
@@ -1060,9 +1072,9 @@ _PR_SCOPE_DIAGRAM = """
 #: 26 周为什么不能拆。两截各自量、各自不够，而合计比门槛还多——
 #: 这个"加起来够了却一分不算"只有并排画出来才一眼看得懂。
 #: 横轴 0–32 周映射到 x 150–780，即 1 周 ≈ 19.7px；26 周落在 x=662。
-_PR_GAP_DIAGRAM = """
+_PR_GAP_DIAGRAM = f"""
 <svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="48" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="48" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">26 周必须是连着的一段</text>
   <text x="450" y="92" text-anchor="middle" fill="#9fb4aa"
         font-size="27" font-weight="700">虚线＝门槛　中网那两场把它切成了两截</text>
@@ -1070,19 +1082,19 @@ _PR_GAP_DIAGRAM = """
   <text x="60" y="162" fill="#9fb4aa" font-size="27" font-weight="700">温网结束 → 中网复出</text>
   <rect x="60" y="180" width="211" height="86" rx="12" fill="rgba(231,243,236,.18)"
         stroke="rgba(231,243,236,.38)" stroke-width="2"/>
-  <text x="291" y="236" fill="#e7f3ec" font-size="30" font-weight="800">10.7 周</text>
+  <text x="291" y="236" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">10.7 周</text>
 
   <text x="60" y="308" fill="#9fb4aa" font-size="27" font-weight="700">中网结束 → 多哈复出</text>
   <rect x="60" y="340" width="357" height="86" rx="12" fill="rgba(231,243,236,.18)"
         stroke="rgba(231,243,236,.38)" stroke-width="2"/>
-  <text x="437" y="396" fill="#e7f3ec" font-size="30" font-weight="800">18.1 周</text>
+  <text x="437" y="396" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">18.1 周</text>
 
-  <line x1="572" y1="150" x2="572" y2="446" stroke="#e7f3ec"
+  <line x1="572" y1="150" x2="572" y2="446" stroke="{_SUBTITLE_FG}"
         stroke-width="4" stroke-dasharray="10 8"/>
-  <text x="572" y="484" text-anchor="middle" fill="#e7f3ec"
+  <text x="572" y="484" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="30" font-weight="800">26 周</text>
 
-  <text x="450" y="538" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="538" text-anchor="middle" fill="{_PRIMARY}"
         font-size="32" font-weight="800">两截加起来 28.8 周，一分不算</text>
 </svg>
 """
@@ -1090,30 +1102,30 @@ _PR_GAP_DIAGRAM = """
 
 #: 手术之后那个春天，德约科维奇的排名一路往下。照片拍不出「排名」，
 #: 而这条片子的第一段全靠这个数字的分量——12 年来第一次跌出前 20。
-_MIDDLE_FALL_DIAGRAM = """
+_MIDDLE_FALL_DIAGRAM = f"""
 <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">手术之后的那个春天</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="27" font-weight="700">他的世界排名，2018 年 2 月到 5 月</text>
 
   <polyline points="120,160 300,160 300,250 520,250 520,340 780,340"
-            fill="none" stroke="#c6f65a" stroke-width="7"
+            fill="none" stroke="{_PRIMARY}" stroke-width="7"
             stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="120" cy="160" r="11" fill="#c6f65a"/>
-  <circle cx="300" cy="250" r="11" fill="#c6f65a"/>
-  <circle cx="520" cy="340" r="11" fill="#c6f65a"/>
-  <circle cx="780" cy="340" r="13" fill="#c6f65a"/>
+  <circle cx="120" cy="160" r="11" fill="{_PRIMARY}"/>
+  <circle cx="300" cy="250" r="11" fill="{_PRIMARY}"/>
+  <circle cx="520" cy="340" r="11" fill="{_PRIMARY}"/>
+  <circle cx="780" cy="340" r="13" fill="{_PRIMARY}"/>
 
-  <text x="120" y="140" fill="#e7f3ec" font-size="29" font-weight="800">第 14</text>
-  <text x="300" y="300" fill="#e7f3ec" font-size="29" font-weight="800">第 18</text>
-  <text x="540" y="392" fill="#e7f3ec" font-size="29" font-weight="800">第 22</text>
+  <text x="120" y="140" fill="{_SUBTITLE_FG}" font-size="29" font-weight="800">第 14</text>
+  <text x="300" y="300" fill="{_SUBTITLE_FG}" font-size="29" font-weight="800">第 18</text>
+  <text x="540" y="392" fill="{_SUBTITLE_FG}" font-size="29" font-weight="800">第 22</text>
 
   <text x="120" y="440" fill="#9fb4aa" font-size="26" font-weight="700">2 月动刀</text>
   <text x="272" y="440" fill="#9fb4aa" font-size="26" font-weight="700">马德里</text>
   <text x="492" y="440" fill="#9fb4aa" font-size="26" font-weight="700">罗马</text>
 
-  <text x="450" y="496" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="496" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="31" font-weight="800">上一次跌出前 20，是 2006 年 10 月</text>
 </svg>
 """
@@ -1121,30 +1133,30 @@ _MIDDLE_FALL_DIAGRAM = """
 #: 两条轨迹并排。这是整条片子的论点，而且**没有任何一张照片能表达**——
 #: 它要同时呈现两个人、四年时间，以及「中段重叠」这件事本身。
 #: 一屏一个强调色：回来的那条给品牌绿，没回来的那条留中性白。
-_MIDDLE_SAME_DIAGRAM = """
+_MIDDLE_SAME_DIAGRAM = f"""
 <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">两条路，前半段一模一样</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="27" font-weight="700">横轴＝手术之后过了多久</text>
 
   <rect x="96" y="126" width="212" height="286" rx="14"
         fill="rgba(231,243,236,.10)" stroke="rgba(231,243,236,.30)" stroke-width="2"/>
-  <text x="202" y="176" text-anchor="middle" fill="#e7f3ec"
+  <text x="202" y="176" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="28" font-weight="800">这一段</text>
-  <text x="202" y="214" text-anchor="middle" fill="#e7f3ec"
+  <text x="202" y="214" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="28" font-weight="800">分不出来</text>
 
   <polyline points="120,340 200,398 292,376 470,254 700,220 812,220"
-            fill="none" stroke="#c6f65a" stroke-width="7"
+            fill="none" stroke="{_PRIMARY}" stroke-width="7"
             stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="612" y="166" fill="#c6f65a" font-size="30" font-weight="800">德约科维奇</text>
-  <text x="612" y="202" fill="#c6f65a" font-size="26" font-weight="700">拿了温网</text>
+  <text x="612" y="166" fill="{_PRIMARY}" font-size="30" font-weight="800">德约科维奇</text>
+  <text x="612" y="202" fill="{_PRIMARY}" font-size="26" font-weight="700">拿了温网</text>
 
   <polyline points="120,340 200,398 294,380 434,326 566,356 700,414 812,420"
             fill="none" stroke="rgba(231,243,236,.62)" stroke-width="7"
             stroke-dasharray="14 10" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="640" y="326" fill="#e7f3ec" font-size="30" font-weight="800">锦织圭</text>
+  <text x="640" y="326" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">锦织圭</text>
   <text x="640" y="362" fill="#9fb4aa" font-size="26" font-weight="700">再没回去</text>
 
   <text x="112" y="466" fill="#9fb4aa" font-size="26" font-weight="700">动刀</text>
@@ -1174,9 +1186,9 @@ _MIDDLE_SAME_DIAGRAM = """
 #: 离奖杯最近的那一层。照片讲不清层级和升降级，只能画。
 
 
-_EXEMPTION_LADDER_DIAGRAM = """
+_EXEMPTION_LADDER_DIAGRAM = f"""
 <svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">打够了，就可以少打</text>
   <text x="450" y="92" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">三条里程碑：正赛 600 场　服务 12 年　年满 30 岁</text>
@@ -1187,25 +1199,25 @@ _EXEMPTION_LADDER_DIAGRAM = """
   <rect x="250" y="154" width="500" height="62" rx="10" fill="rgba(231,243,236,.08)"
         stroke="rgba(231,243,236,.22)" stroke-width="2"/>
   <rect x="250" y="154" width="438" height="62" rx="10" fill="rgba(231,243,236,.32)"/>
-  <text x="870" y="196" text-anchor="end" fill="#e7f3ec"
+  <text x="870" y="196" text-anchor="end" fill="{_SUBTITLE_FG}"
         font-size="30" font-weight="800">7 站</text>
 
   <text x="60" y="294" fill="#9fb4aa" font-size="28" font-weight="700">达成 2 条</text>
   <rect x="250" y="252" width="500" height="62" rx="10" fill="rgba(231,243,236,.08)"
         stroke="rgba(231,243,236,.22)" stroke-width="2"/>
   <rect x="250" y="252" width="375" height="62" rx="10" fill="rgba(231,243,236,.32)"/>
-  <text x="870" y="294" text-anchor="end" fill="#e7f3ec"
+  <text x="870" y="294" text-anchor="end" fill="{_SUBTITLE_FG}"
         font-size="30" font-weight="800">6 站</text>
 
-  <text x="60" y="392" fill="#c6f65a" font-size="28" font-weight="800">三条全占</text>
+  <text x="60" y="392" fill="{_PRIMARY}" font-size="28" font-weight="800">三条全占</text>
   <rect x="250" y="350" width="500" height="62" rx="10" fill="none"
-        stroke="#c6f65a" stroke-width="3" stroke-dasharray="12 9"/>
-  <text x="870" y="392" text-anchor="end" fill="#c6f65a"
+        stroke="{_PRIMARY}" stroke-width="3" stroke-dasharray="12 9"/>
+  <text x="870" y="392" text-anchor="end" fill="{_PRIMARY}"
         font-size="30" font-weight="800">0 站</text>
 
   <text x="450" y="470" text-anchor="middle" fill="#9fb4aa"
         font-size="25" font-weight="700">2023 年起 ATP 取消了这套，只有 2022 年底前挣到的人还留着</text>
-  <text x="450" y="532" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="532" text-anchor="middle" fill="{_PRIMARY}"
         font-size="32" font-weight="800">可它管的是「用不用报名」</text>
 </svg>
 """
@@ -1218,9 +1230,9 @@ _EXEMPTION_LADDER_DIAGRAM = """
 #: 缺 4 站及以上一律 100% 且没有减免。**浅色那截越往下越短，到第四行归零**，
 #: 这一层「越躲越买不回来」是文字列不出来的，画出来才一眼看见。
 #: 几何：横轴 0–100% 映射到 x 210–730，即 1% = 5.2px。
-_MANDATORY_BILL_DIAGRAM = """
+_MANDATORY_BILL_DIAGRAM = f"""
 <svg viewBox="0 0 900 570" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">缺席强制赛，奖金池扣多少</text>
   <text x="450" y="92" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">深色＝一定要扣的　浅色＝到场做推广能拿回来的</text>
@@ -1229,29 +1241,29 @@ _MANDATORY_BILL_DIAGRAM = """
   <rect x="210" y="170" width="65" height="62" rx="10" fill="rgba(231,243,236,.30)"/>
   <rect x="275" y="170" width="65" height="62" rx="10" fill="rgba(231,243,236,.10)"
         stroke="rgba(231,243,236,.30)" stroke-width="2" stroke-dasharray="8 6"/>
-  <text x="870" y="212" text-anchor="end" fill="#e7f3ec"
+  <text x="870" y="212" text-anchor="end" fill="{_SUBTITLE_FG}"
         font-size="30" font-weight="800">−25%</text>
 
   <text x="60" y="296" fill="#9fb4aa" font-size="28" font-weight="700">缺 2 站</text>
   <rect x="210" y="254" width="130" height="62" rx="10" fill="rgba(231,243,236,.30)"/>
   <rect x="340" y="254" width="130" height="62" rx="10" fill="rgba(231,243,236,.10)"
         stroke="rgba(231,243,236,.30)" stroke-width="2" stroke-dasharray="8 6"/>
-  <text x="870" y="296" text-anchor="end" fill="#e7f3ec"
+  <text x="870" y="296" text-anchor="end" fill="{_SUBTITLE_FG}"
         font-size="30" font-weight="800">−50%</text>
 
   <text x="60" y="380" fill="#9fb4aa" font-size="28" font-weight="700">缺 3 站</text>
   <rect x="210" y="338" width="260" height="62" rx="10" fill="rgba(231,243,236,.30)"/>
   <rect x="470" y="338" width="130" height="62" rx="10" fill="rgba(231,243,236,.10)"
         stroke="rgba(231,243,236,.30)" stroke-width="2" stroke-dasharray="8 6"/>
-  <text x="870" y="380" text-anchor="end" fill="#e7f3ec"
+  <text x="870" y="380" text-anchor="end" fill="{_SUBTITLE_FG}"
         font-size="30" font-weight="800">−75%</text>
 
   <text x="60" y="464" fill="#9fb4aa" font-size="28" font-weight="700">缺 4 站</text>
   <rect x="210" y="422" width="520" height="62" rx="10" fill="rgba(231,243,236,.30)"/>
-  <text x="870" y="464" text-anchor="end" fill="#e7f3ec"
+  <text x="870" y="464" text-anchor="end" fill="{_SUBTITLE_FG}"
         font-size="30" font-weight="800">−100%</text>
 
-  <text x="450" y="548" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="548" text-anchor="middle" fill="{_PRIMARY}"
         font-size="32" font-weight="800">排名那一笔记 0，推广活动一分赎不回</text>
 </svg>
 """
@@ -1262,26 +1274,26 @@ _MANDATORY_BILL_DIAGRAM = """
 #: 是去年同一站**也是零**（净变化为零），辛辛那提的零换掉的是去年那站**真的
 #: 打进了决赛**。虚线空槽＝零分（呼应 `_EXEMPTION_LADDER_DIAGRAM` 里「0 站」
 #: 同一种画法），实心条＝真实战绩。
-_CINCINNATI_AGAIN_DIAGRAM = """
+_CINCINNATI_AGAIN_DIAGRAM = f"""
 <svg viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">辛辛那提，去年和今年</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">同一站，两种结局都要算进排名</text>
 
   <text x="60" y="212" fill="#9fb4aa" font-size="28" font-weight="700">2025</text>
   <rect x="220" y="170" width="560" height="62" rx="10" fill="rgba(231,243,236,.30)"/>
-  <text x="240" y="212" fill="#e7f3ec" font-size="27" font-weight="800">打进决赛，0 比 5 时因病退赛</text>
+  <text x="240" y="212" fill="{_SUBTITLE_FG}" font-size="27" font-weight="800">打进决赛，0 比 5 时因病退赛</text>
 
-  <text x="60" y="326" fill="#c6f65a" font-size="28" font-weight="800">2026</text>
+  <text x="60" y="326" fill="{_PRIMARY}" font-size="28" font-weight="800">2026</text>
   <rect x="220" y="284" width="560" height="62" rx="10" fill="none"
-        stroke="#c6f65a" stroke-width="3" stroke-dasharray="12 9"/>
-  <text x="870" y="326" text-anchor="end" fill="#c6f65a"
+        stroke="{_PRIMARY}" stroke-width="3" stroke-dasharray="12 9"/>
+  <text x="870" y="326" text-anchor="end" fill="{_PRIMARY}"
         font-size="30" font-weight="800">0</text>
 
   <text x="450" y="410" text-anchor="middle" fill="#9fb4aa"
         font-size="25" font-weight="700">多伦多那个零，换掉的是去年同一站也是零</text>
-  <text x="450" y="452" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="452" text-anchor="middle" fill="{_PRIMARY}"
         font-size="32" font-weight="800">这一次，换掉的是一场决赛</text>
 </svg>
 """
@@ -1291,31 +1303,31 @@ _CINCINNATI_AGAIN_DIAGRAM = """
 #: 大满贯六周、巡回赛正赛四周、资格赛三周——**条越长＝要提前越久报名**。
 #: 照片拍不出「一条画在六周之前的线」，而这条片子的全部落点就是那条线。
 #: 几何：赛事周周一钉在 x=800，往左每周 90px。
-_ENTRY_DEADLINE_DIAGRAM = """
+_ENTRY_DEADLINE_DIAGRAM = f"""
 <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">名单在开赛前多久就定了</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">条越长＝要提前越久报名</text>
 
-  <text x="60" y="176" fill="#c6f65a" font-size="28" font-weight="800">大满贯正赛</text>
+  <text x="60" y="176" fill="{_PRIMARY}" font-size="28" font-weight="800">大满贯正赛</text>
   <rect x="260" y="140" width="540" height="54" rx="10" fill="rgba(198,246,90,.26)"
-        stroke="#c6f65a" stroke-width="2"/>
-  <text x="272" y="176" fill="#c6f65a" font-size="30" font-weight="800">6 周</text>
+        stroke="{_PRIMARY}" stroke-width="2"/>
+  <text x="272" y="176" fill="{_PRIMARY}" font-size="30" font-weight="800">6 周</text>
 
   <text x="60" y="266" fill="#9fb4aa" font-size="28" font-weight="700">巡回赛正赛</text>
   <rect x="440" y="230" width="360" height="54" rx="10" fill="rgba(231,243,236,.28)"/>
-  <text x="452" y="266" fill="#e7f3ec" font-size="30" font-weight="800">4 周</text>
+  <text x="452" y="266" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">4 周</text>
 
   <text x="60" y="356" fill="#9fb4aa" font-size="28" font-weight="700">资格赛</text>
   <rect x="530" y="320" width="270" height="54" rx="10" fill="rgba(231,243,236,.28)"/>
-  <text x="542" y="356" fill="#e7f3ec" font-size="30" font-weight="800">3 周</text>
+  <text x="542" y="356" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">3 周</text>
 
-  <line x1="800" y1="120" x2="800" y2="394" stroke="#e7f3ec" stroke-width="3"/>
+  <line x1="800" y1="120" x2="800" y2="394" stroke="{_SUBTITLE_FG}" stroke-width="3"/>
   <text x="800" y="112" text-anchor="end" fill="#9fb4aa"
         font-size="24" font-weight="700">赛事周周一</text>
 
-  <text x="450" y="472" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="472" text-anchor="middle" fill="{_PRIMARY}"
         font-size="32" font-weight="800">之后涨的用不上，跌的也不还</text>
 </svg>
 """
@@ -1324,9 +1336,9 @@ _ENTRY_DEADLINE_DIAGRAM = """
 #: 2026 美网那张名单在 7 月 20 日那天的样子。一条排名轴、一道直入线、三个点——
 #: 「差了 22 位」和「差了 46 位」这种距离感，文字列不出来，画出来一眼就看见。
 #: 几何：排名 1 在 x=180，排名 160 在 x=820，即 1 位 = 4.025px。
-_ENTRY_CUTLINE_DIAGRAM = """
+_ENTRY_CUTLINE_DIAGRAM = f"""
 <svg viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">7 月 20 日那天的男子名单</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">虚线左边直入正赛，右边不在名单上</text>
@@ -1334,21 +1346,21 @@ _ENTRY_CUTLINE_DIAGRAM = """
   <line x1="180" y1="250" x2="820" y2="250" stroke="rgba(231,243,236,.30)" stroke-width="4"/>
   <text x="180" y="300" text-anchor="middle" fill="#9fb4aa" font-size="24" font-weight="700">第 1</text>
 
-  <line x1="582" y1="150" x2="582" y2="330" stroke="#c6f65a"
+  <line x1="582" y1="150" x2="582" y2="330" stroke="{_PRIMARY}"
         stroke-width="4" stroke-dasharray="11 8"/>
-  <text x="582" y="138" text-anchor="middle" fill="#c6f65a"
+  <text x="582" y="138" text-anchor="middle" fill="{_PRIMARY}"
         font-size="30" font-weight="800">直入线 101</text>
 
-  <circle cx="582" cy="250" r="12" fill="#c6f65a"/>
-  <text x="560" y="300" text-anchor="end" fill="#e7f3ec" font-size="24" font-weight="700">科梅萨尼亚</text>
+  <circle cx="582" cy="250" r="12" fill="{_PRIMARY}"/>
+  <text x="560" y="300" text-anchor="end" fill="{_SUBTITLE_FG}" font-size="24" font-weight="700">科梅萨尼亚</text>
 
   <circle cx="671" cy="250" r="12" fill="rgba(231,243,236,.72)"/>
-  <text x="671" y="358" text-anchor="middle" fill="#e7f3ec" font-size="26" font-weight="800">郑钦文 123</text>
+  <text x="671" y="358" text-anchor="middle" fill="{_SUBTITLE_FG}" font-size="26" font-weight="800">郑钦文 123</text>
 
   <circle cx="768" cy="250" r="12" fill="rgba(231,243,236,.72)"/>
-  <text x="768" y="300" text-anchor="middle" fill="#e7f3ec" font-size="26" font-weight="800">德雷珀 147</text>
+  <text x="768" y="300" text-anchor="middle" fill="{_SUBTITLE_FG}" font-size="26" font-weight="800">德雷珀 147</text>
 
-  <text x="450" y="440" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="440" text-anchor="middle" fill="{_PRIMARY}"
         font-size="32" font-weight="800">名单只认这一天的排名</text>
 </svg>
 """
@@ -1357,35 +1369,35 @@ _ENTRY_CUTLINE_DIAGRAM = """
 #: 同一周、同一片大陆的两站，种子表并排。**这一屏要一眼推翻的是「低级别对手更强」**——
 #: ATP250 的 8 号种子比挑战赛的 1 号种子还高 36 位。照片拍不出「一张签表有多深」。
 #: 几何：排名 1 在 x=150，排名 160 在 x=830，即 1 位 = 4.25px。
-_CLIMB_FIELD_DIAGRAM = """
+_CLIMB_FIELD_DIAGRAM = f"""
 <svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">同一周，两站的种子有多强</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">左边＝排名越高　每条的两端是 1 号种子和 8 号种子</text>
 
-  <text x="60" y="164" fill="#c6f65a" font-size="27" font-weight="800">ATP250 洛斯卡沃斯</text>
-  <line x1="197" y1="196" x2="435" y2="196" stroke="#c6f65a" stroke-width="9" stroke-linecap="round"/>
-  <circle cx="197" cy="196" r="10" fill="#c6f65a"/><circle cx="435" cy="196" r="10" fill="#c6f65a"/>
-  <text x="197" y="234" text-anchor="middle" fill="#c6f65a" font-size="25" font-weight="800">12</text>
-  <text x="435" y="234" text-anchor="middle" fill="#c6f65a" font-size="25" font-weight="800">67</text>
+  <text x="60" y="164" fill="{_PRIMARY}" font-size="27" font-weight="800">ATP250 洛斯卡沃斯</text>
+  <line x1="197" y1="196" x2="435" y2="196" stroke="{_PRIMARY}" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="197" cy="196" r="10" fill="{_PRIMARY}"/><circle cx="435" cy="196" r="10" fill="{_PRIMARY}"/>
+  <text x="197" y="234" text-anchor="middle" fill="{_PRIMARY}" font-size="25" font-weight="800">12</text>
+  <text x="435" y="234" text-anchor="middle" fill="{_PRIMARY}" font-size="25" font-weight="800">67</text>
 
   <text x="60" y="288" fill="#9fb4aa" font-size="27" font-weight="700">挑战赛 125 温哥华</text>
   <line x1="583" y1="320" x2="783" y2="320" stroke="rgba(231,243,236,.72)" stroke-width="9" stroke-linecap="round"/>
   <circle cx="583" cy="320" r="10" fill="rgba(231,243,236,.72)"/><circle cx="783" cy="320" r="10" fill="rgba(231,243,236,.72)"/>
-  <text x="583" y="358" text-anchor="middle" fill="#e7f3ec" font-size="25" font-weight="800">103</text>
-  <text x="783" y="358" text-anchor="middle" fill="#e7f3ec" font-size="25" font-weight="800">150</text>
+  <text x="583" y="358" text-anchor="middle" fill="{_SUBTITLE_FG}" font-size="25" font-weight="800">103</text>
+  <text x="783" y="358" text-anchor="middle" fill="{_SUBTITLE_FG}" font-size="25" font-weight="800">150</text>
 
   <line x1="435" y1="180" x2="435" y2="336" stroke="rgba(198,246,90,.45)"
         stroke-width="3" stroke-dasharray="9 7"/>
   <line x1="583" y1="180" x2="583" y2="336" stroke="rgba(231,243,236,.35)"
         stroke-width="3" stroke-dasharray="9 7"/>
-  <text x="509" y="410" text-anchor="middle" fill="#e7f3ec"
+  <text x="509" y="410" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="27" font-weight="800">差 36 位</text>
   <text x="509" y="446" text-anchor="middle" fill="#9fb4aa"
         font-size="24" font-weight="700">两条中间没有交叠</text>
 
-  <text x="450" y="512" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="512" text-anchor="middle" fill="{_PRIMARY}"
         font-size="32" font-weight="800">低级别的对手，其实没有更强</text>
 </svg>
 """
@@ -1394,25 +1406,25 @@ _CLIMB_FIELD_DIAGRAM = """
 #: 兑换率。同样是「赢五场」，在挑战赛换 125 分，而在 ATP250 只要赢两场就有 100。
 #: 这一层是纯算术，照片讲不出来。条越长＝分越多；括号里是要赢几场。
 #: 几何：0–260 分映射到 x 300–830，即 1 分 ≈ 2.04px。
-_CLIMB_POINTS_DIAGRAM = """
+_CLIMB_POINTS_DIAGRAM = f"""
 <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">同样的力气，换来的分不一样</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">条越长＝分越多　左边括号里是要赢几场</text>
 
   <text x="60" y="176" fill="#9fb4aa" font-size="26" font-weight="700">挑战赛 125 冠军（赢 5 场）</text>
   <rect x="300" y="196" width="255" height="52" rx="10" fill="rgba(231,243,236,.30)"/>
-  <text x="573" y="234" fill="#e7f3ec" font-size="29" font-weight="800">125 分</text>
+  <text x="573" y="234" fill="{_SUBTITLE_FG}" font-size="29" font-weight="800">125 分</text>
 
-  <text x="60" y="300" fill="#c6f65a" font-size="26" font-weight="800">ATP250 四强（赢 2 场）</text>
+  <text x="60" y="300" fill="{_PRIMARY}" font-size="26" font-weight="800">ATP250 四强（赢 2 场）</text>
   <rect x="300" y="320" width="204" height="52" rx="10" fill="rgba(198,246,90,.30)"
-        stroke="#c6f65a" stroke-width="2"/>
-  <text x="522" y="358" fill="#c6f65a" font-size="29" font-weight="800">100 分</text>
+        stroke="{_PRIMARY}" stroke-width="2"/>
+  <text x="522" y="358" fill="{_PRIMARY}" font-size="29" font-weight="800">100 分</text>
 
   <text x="60" y="424" fill="#9fb4aa" font-size="26" font-weight="700">挑战赛输第一轮</text>
   <rect x="300" y="444" width="6" height="52" rx="3" fill="rgba(231,243,236,.30)"/>
-  <text x="324" y="482" fill="#e7f3ec" font-size="29" font-weight="800">0 分</text>
+  <text x="324" y="482" fill="{_SUBTITLE_FG}" font-size="29" font-weight="800">0 分</text>
 </svg>
 """
 
@@ -1421,30 +1433,30 @@ _CLIMB_POINTS_DIAGRAM = """
 #: 而打一年的开销从最省的四万到带教练的二十万。**地板确实修了，只是只够一个人站**——
 #: 这个「够不够」是两条数叠在一起才看得见的，列成文字看不出来。
 #: 几何：0–20 万美元映射到 x 300–830，即 1 万美元 = 26.5px。
-_CLIMB_MONEY_DIAGRAM = """
+_CLIMB_MONEY_DIAGRAM = f"""
 <svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">地板修了，只是只够一个人站</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">单位：万美元／年　保底档位为 2025 年口径</text>
 
-  <text x="60" y="176" fill="#c6f65a" font-size="26" font-weight="800">排名 176–250 保底</text>
+  <text x="60" y="176" fill="{_PRIMARY}" font-size="26" font-weight="800">排名 176–250 保底</text>
   <rect x="300" y="196" width="265" height="52" rx="10" fill="rgba(198,246,90,.30)"
-        stroke="#c6f65a" stroke-width="2"/>
-  <text x="583" y="234" fill="#c6f65a" font-size="29" font-weight="800">10 万</text>
+        stroke="{_PRIMARY}" stroke-width="2"/>
+  <text x="583" y="234" fill="{_PRIMARY}" font-size="29" font-weight="800">10 万</text>
 
   <text x="60" y="290" fill="#9fb4aa" font-size="26" font-weight="700">最省的一年</text>
   <rect x="300" y="310" width="106" height="46" rx="9" fill="rgba(231,243,236,.28)"/>
-  <text x="424" y="344" fill="#e7f3ec" font-size="27" font-weight="800">4 万</text>
+  <text x="424" y="344" fill="{_SUBTITLE_FG}" font-size="27" font-weight="800">4 万</text>
 
   <text x="60" y="382" fill="#9fb4aa" font-size="26" font-weight="700">常见开销（不带教练）</text>
   <rect x="300" y="402" width="186" height="46" rx="9" fill="rgba(231,243,236,.28)"/>
-  <text x="504" y="436" fill="#e7f3ec" font-size="27" font-weight="800">7 万</text>
+  <text x="504" y="436" fill="{_SUBTITLE_FG}" font-size="27" font-weight="800">7 万</text>
 
   <text x="60" y="474" fill="#9fb4aa" font-size="26" font-weight="700">带教练和体能师</text>
   <rect x="300" y="494" width="530" height="30" rx="8" fill="none"
         stroke="rgba(231,243,236,.55)" stroke-width="3" stroke-dasharray="12 8"/>
-  <text x="560" y="516" text-anchor="middle" fill="#e7f3ec" font-size="26" font-weight="800">20 万</text>
+  <text x="560" y="516" text-anchor="middle" fill="{_SUBTITLE_FG}" font-size="26" font-weight="800">20 万</text>
 </svg>
 """
 
@@ -1452,15 +1464,15 @@ _CLIMB_MONEY_DIAGRAM = """
 #: 保护排名的额度表。两档、四个数，而**关键是那个「或」**——两个上限同时在倒计时，
 #: 谁先到算谁。照片没法表达「两个计时器并排跑」，所以画。
 #: 几何：两档各占一行，站数用格子（数得出来），月数用一根横条（时间是连续的）。
-_PR_ALLOWANCE_DIAGRAM = """
+_PR_ALLOWANCE_DIAGRAM = f"""
 <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">停多久，给多少</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">两个上限同时在走，谁先到算谁</text>
 
   <text x="52" y="168" fill="#9fb4aa" font-size="27" font-weight="700">停 6–12 个月</text>
-  <g fill="rgba(198,246,90,.30)" stroke="#c6f65a" stroke-width="2">
+  <g fill="rgba(198,246,90,.30)" stroke="{_PRIMARY}" stroke-width="2">
     <rect x="270" y="140" width="34" height="38" rx="6"/>
     <rect x="312" y="140" width="34" height="38" rx="6"/>
     <rect x="354" y="140" width="34" height="38" rx="6"/>
@@ -1471,11 +1483,11 @@ _PR_ALLOWANCE_DIAGRAM = """
     <rect x="564" y="140" width="34" height="38" rx="6"/>
     <rect x="606" y="140" width="34" height="38" rx="6"/>
   </g>
-  <text x="660" y="168" fill="#c6f65a" font-size="30" font-weight="800">9 站</text>
+  <text x="660" y="168" fill="{_PRIMARY}" font-size="30" font-weight="800">9 站</text>
   <text x="52" y="232" fill="#9fb4aa" font-size="27" font-weight="700">或者</text>
   <rect x="270" y="204" width="370" height="38" rx="10" fill="rgba(198,246,90,.30)"
-        stroke="#c6f65a" stroke-width="2"/>
-  <text x="660" y="232" fill="#c6f65a" font-size="30" font-weight="800">9 个月</text>
+        stroke="{_PRIMARY}" stroke-width="2"/>
+  <text x="660" y="232" fill="{_PRIMARY}" font-size="30" font-weight="800">9 个月</text>
 
   <line x1="52" y1="286" x2="848" y2="286" stroke="rgba(231,243,236,.22)" stroke-width="2"/>
 
@@ -1494,12 +1506,12 @@ _PR_ALLOWANCE_DIAGRAM = """
     <rect x="690" y="328" width="34" height="38" rx="6"/>
     <rect x="732" y="328" width="34" height="38" rx="6"/>
   </g>
-  <text x="786" y="356" fill="#e7f3ec" font-size="30" font-weight="800">12 站</text>
+  <text x="786" y="356" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">12 站</text>
   <text x="52" y="420" fill="#9fb4aa" font-size="27" font-weight="700">或者</text>
   <rect x="270" y="392" width="496" height="38" rx="10" fill="rgba(231,243,236,.26)"/>
-  <text x="786" y="420" fill="#e7f3ec" font-size="30" font-weight="800">12 个月</text>
+  <text x="786" y="420" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">12 个月</text>
 
-  <text x="450" y="492" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="492" text-anchor="middle" fill="{_PRIMARY}"
         font-size="32" font-weight="800">每个大满贯，还只能用一次</text>
 </svg>
 """
@@ -1508,37 +1520,37 @@ _PR_ALLOWANCE_DIAGRAM = """
 #: 商竣程那两段空白，以及中间那次「冻结」。这一屏要讲的是**时间被按了暂停**——
 #: 一根从左走到右的钟，中间挖掉一段。文字排不出「挖掉」这个动作，所以画。
 #: 几何：2025-07-28 复出在 x=110，39 周走完在 x=790，即 1 周 ≈ 17.4px。
-_PR_FREEZE_DIAGRAM = """
+_PR_FREEZE_DIAGRAM = f"""
 <svg viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">那 9 个月的钟，可以按暂停</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">再伤停满 3 个月，剩下的原样留着</text>
 
   <text x="110" y="160" fill="#9fb4aa" font-size="24" font-weight="700">复出</text>
-  <text x="110" y="188" fill="#e7f3ec" font-size="26" font-weight="800">2025.7</text>
+  <text x="110" y="188" fill="{_SUBTITLE_FG}" font-size="26" font-weight="800">2025.7</text>
   <rect x="110" y="210" width="412" height="46" rx="10" fill="rgba(231,243,236,.26)"/>
   <text x="316" y="296" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">走掉约 30 周</text>
 
   <rect x="530" y="210" width="120" height="46" rx="10" fill="none"
-        stroke="#c6f65a" stroke-width="3" stroke-dasharray="10 8"/>
-  <text x="590" y="160" text-anchor="middle" fill="#c6f65a"
+        stroke="{_PRIMARY}" stroke-width="3" stroke-dasharray="10 8"/>
+  <text x="590" y="160" text-anchor="middle" fill="{_PRIMARY}"
         font-size="24" font-weight="700">再伤，冻结</text>
-  <text x="590" y="188" text-anchor="middle" fill="#c6f65a"
+  <text x="590" y="188" text-anchor="middle" fill="{_PRIMARY}"
         font-size="26" font-weight="800">2026.2</text>
-  <text x="590" y="296" text-anchor="middle" fill="#c6f65a"
+  <text x="590" y="296" text-anchor="middle" fill="{_PRIMARY}"
         font-size="26" font-weight="800">停 5 个月</text>
 
   <rect x="658" y="210" width="132" height="46" rx="10" fill="rgba(231,243,236,.26)"/>
   <text x="790" y="160" text-anchor="end" fill="#9fb4aa" font-size="24" font-weight="700">接着走</text>
-  <text x="790" y="188" text-anchor="end" fill="#e7f3ec" font-size="26" font-weight="800">2026.7</text>
+  <text x="790" y="188" text-anchor="end" fill="{_SUBTITLE_FG}" font-size="26" font-weight="800">2026.7</text>
   <text x="724" y="296" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">还剩约 9 周</text>
 
-  <text x="450" y="392" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="392" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="28" font-weight="800">最多冻两次</text>
-  <text x="450" y="452" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="452" text-anchor="middle" fill="{_PRIMARY}"
         font-size="30" font-weight="800">而那三年的总时效，一天都不会停</text>
 </svg>
 """
@@ -1553,9 +1565,9 @@ _PR_FREEZE_DIAGRAM = """
 #: 画出来才看得见的那件事：**整届温网（6.30–7.13）正好占满这段等待的最后 13 天。**
 #: 六个月满在 7 月 13 日，而温网决赛也是 7 月 13 日——他要是打了，
 #: 断的是终点线前的最后十三天。日期两头都核过（维基 2025 温网 30 June – 13 July）。
-_PR_BLANK_DIAGRAM = """
+_PR_BLANK_DIAGRAM = f"""
 <svg viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">温网开赛那天，他还差 13 天</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">门槛：连续 6 个月不打任何比赛，表演赛也算</text>
@@ -1566,44 +1578,44 @@ _PR_BLANK_DIAGRAM = """
         font-size="26" font-weight="700">缺席</text>
   <line x1="615" y1="204" x2="615" y2="248" stroke="#9fb4aa" stroke-width="3"/>
 
-  <text x="784" y="156" text-anchor="middle" fill="#c6f65a"
+  <text x="784" y="156" text-anchor="middle" fill="{_PRIMARY}"
         font-size="26" font-weight="800">温网 6.30</text>
-  <text x="784" y="188" text-anchor="middle" fill="#c6f65a"
+  <text x="784" y="188" text-anchor="middle" fill="{_PRIMARY}"
         font-size="26" font-weight="800">他能打，没打</text>
-  <line x1="784" y1="204" x2="784" y2="248" stroke="#c6f65a" stroke-width="3"/>
+  <line x1="784" y1="204" x2="784" y2="248" stroke="{_PRIMARY}" stroke-width="3"/>
 
   <rect x="90" y="248" width="720" height="52" rx="10" fill="rgba(231,243,236,.18)"/>
   <rect x="758" y="248" width="52" height="52" rx="10" fill="rgba(198,246,90,.85)"/>
 
   <text x="90" y="346" fill="#9fb4aa" font-size="26" font-weight="700">2025.1.13</text>
   <text x="90" y="378" fill="#9fb4aa" font-size="26" font-weight="700">澳网首轮，停赛前最后一场</text>
-  <text x="810" y="346" text-anchor="end" fill="#e7f3ec"
+  <text x="810" y="346" text-anchor="end" fill="{_SUBTITLE_FG}"
         font-size="26" font-weight="800">7.13</text>
-  <text x="810" y="378" text-anchor="end" fill="#e7f3ec"
+  <text x="810" y="378" text-anchor="end" fill="{_SUBTITLE_FG}"
         font-size="26" font-weight="800">六个月满</text>
 
-  <text x="450" y="446" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="446" text-anchor="middle" fill="{_PRIMARY}"
         font-size="30" font-weight="800">整届温网，正好压在最后 13 天里</text>
 </svg>
 """
 
 
-_PR_USE_DIAGRAM = """
+_PR_USE_DIAGRAM = f"""
 <svg viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">它只管进门，不管座次</text>
 
-  <text x="60" y="120" fill="#c6f65a" font-size="28" font-weight="800">能用来</text>
-  <g font-size="27" font-weight="700" fill="#e7f3ec">
+  <text x="60" y="120" fill="{_PRIMARY}" font-size="28" font-weight="800">能用来</text>
+  <g font-size="27" font-weight="700" fill="{_SUBTITLE_FG}">
     <rect x="60" y="140" width="360" height="52" rx="10" fill="rgba(198,246,90,.26)"
-          stroke="#c6f65a" stroke-width="2"/>
-    <text x="80" y="174" fill="#c6f65a">进正赛</text>
+          stroke="{_PRIMARY}" stroke-width="2"/>
+    <text x="80" y="174" fill="{_PRIMARY}">进正赛</text>
     <rect x="60" y="204" width="360" height="52" rx="10" fill="rgba(198,246,90,.26)"
-          stroke="#c6f65a" stroke-width="2"/>
-    <text x="80" y="228" fill="#c6f65a">进资格赛</text>
+          stroke="{_PRIMARY}" stroke-width="2"/>
+    <text x="80" y="228" fill="{_PRIMARY}">进资格赛</text>
     <rect x="60" y="268" width="360" height="52" rx="10" fill="rgba(198,246,90,.26)"
-          stroke="#c6f65a" stroke-width="2"/>
-    <text x="80" y="302" fill="#c6f65a">占特殊豁免位</text>
+          stroke="{_PRIMARY}" stroke-width="2"/>
+    <text x="80" y="302" fill="{_PRIMARY}">占特殊豁免位</text>
   </g>
 
   <text x="480" y="120" fill="#9fb4aa" font-size="28" font-weight="800">不能用来</text>
@@ -1618,7 +1630,7 @@ _PR_USE_DIAGRAM = """
 
   <text x="450" y="392" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">这个数＝停赛后头 3 个月排名的平均值</text>
-  <text x="450" y="446" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="446" text-anchor="middle" fill="{_PRIMARY}"
         font-size="30" font-weight="800">抽签还是按你真实的排名摆</text>
 </svg>
 """
@@ -1628,9 +1640,9 @@ _PR_USE_DIAGRAM = """
 #: 只能说华盛顿下雨了，说不了「而加拿大那边资格赛已经打完」。跨城市、跨日期的
 #: 关系正是「照片讲不清」那一档（跟保护排名那条的「温网正好压在最后 13 天」同族）。
 #: 日期是北京时间，四天的场次数由 `fetch_day` 核过（见 docs/rain-delay-research.md 第七节）。
-_SE_CHAIN_DIAGRAM = """
+_SE_CHAIN_DIAGRAM = f"""
 <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">同一场雨，两个城市的日程对不上</text>
   <text x="450" y="88" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">北京时间</text>
@@ -1642,8 +1654,8 @@ _SE_CHAIN_DIAGRAM = """
     <text x="771" y="132">8 月 4 日</text>
   </g>
 
-  <text x="40" y="200" fill="#e7f3ec" font-size="28" font-weight="800">华盛顿</text>
-  <g font-size="26" font-weight="700" text-anchor="middle" fill="#e7f3ec">
+  <text x="40" y="200" fill="{_SUBTITLE_FG}" font-size="28" font-weight="800">华盛顿</text>
+  <g font-size="26" font-weight="700" text-anchor="middle" fill="{_SUBTITLE_FG}">
     <rect x="180" y="158" width="150" height="64" rx="10" fill="rgba(231,243,236,.16)"/>
     <text x="255" y="198">半决赛</text>
     <rect x="352" y="158" width="150" height="64" rx="10" fill="rgba(231,243,236,.16)"/>
@@ -1654,26 +1666,26 @@ _SE_CHAIN_DIAGRAM = """
     <text x="771" y="198">周一补打</text>
   </g>
 
-  <text x="40" y="352" fill="#e7f3ec" font-size="28" font-weight="800">加拿大站</text>
+  <text x="40" y="352" fill="{_SUBTITLE_FG}" font-size="28" font-weight="800">加拿大站</text>
   <g font-size="26" font-weight="700" text-anchor="middle">
     <rect x="180" y="310" width="150" height="64" rx="10" fill="rgba(198,246,90,.26)"
-          stroke="#c6f65a" stroke-width="2"/>
-    <text x="255" y="350" fill="#c6f65a">资格赛</text>
+          stroke="{_PRIMARY}" stroke-width="2"/>
+    <text x="255" y="350" fill="{_PRIMARY}">资格赛</text>
     <rect x="352" y="310" width="150" height="64" rx="10" fill="rgba(198,246,90,.26)"
-          stroke="#c6f65a" stroke-width="2"/>
-    <text x="427" y="350" fill="#c6f65a">资格赛</text>
+          stroke="{_PRIMARY}" stroke-width="2"/>
+    <text x="427" y="350" fill="{_PRIMARY}">资格赛</text>
     <rect x="524" y="310" width="150" height="64" rx="10" fill="rgba(231,243,236,.16)"/>
-    <text x="599" y="350" fill="#e7f3ec">正赛首轮</text>
+    <text x="599" y="350" fill="{_SUBTITLE_FG}">正赛首轮</text>
     <rect x="696" y="310" width="150" height="64" rx="10" fill="rgba(231,243,236,.16)"/>
-    <text x="771" y="350" fill="#e7f3ec">正赛首轮</text>
+    <text x="771" y="350" fill="{_SUBTITLE_FG}">正赛首轮</text>
   </g>
 
-  <path d="M180 288 L180 268 L502 268 L502 288" stroke="#c6f65a"
+  <path d="M180 288 L180 268 L502 268 L502 288" stroke="{_PRIMARY}"
         stroke-width="3" fill="none"/>
-  <text x="341" y="256" text-anchor="middle" fill="#c6f65a"
+  <text x="341" y="256" text-anchor="middle" fill="{_PRIMARY}"
         font-size="25" font-weight="700">这两天打完，过期不补</text>
 
-  <text x="450" y="442" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="442" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="31" font-weight="800">还在华盛顿打的人，赶不上加拿大的资格赛</text>
 </svg>
 """
@@ -1683,9 +1695,9 @@ _SE_CHAIN_DIAGRAM = """
 #: 一格一个名额、只有一格是亮的，「整站只有一个」这句话就不用读者做除法。
 #: ⚠️ 故意不画「直接入围/资格赛/外卡各多少」——那几个数没核到，
 #: 而画上去就是替签表声明了一件没核过的事。
-_SE_SLOT_DIAGRAM = """
+_SE_SLOT_DIAGRAM = f"""
 <svg viewBox="0 0 900 490" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">大师赛九十六个正赛名额</text>
   <text x="450" y="88" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">一格＝一个名额　亮的那格＝特殊豁免</text>
@@ -1793,9 +1805,9 @@ _SE_SLOT_DIAGRAM = """
     <rect x="789" y="330" width="42" height="34" rx="6"/>
   </g>
 
-  <rect x="453" y="204" width="42" height="34" rx="6" fill="#c6f65a"/>
+  <rect x="453" y="204" width="42" height="34" rx="6" fill="{_PRIMARY}"/>
 
-  <text x="450" y="416" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="416" text-anchor="middle" fill="{_PRIMARY}"
         font-size="32" font-weight="800">整站就这一个</text>
   <text x="450" y="466" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">500 赛也是 1 个　250 赛和挑战赛 2 个</text>
@@ -1805,23 +1817,23 @@ _SE_SLOT_DIAGRAM = """
 
 #: 「认不认雨」——两本规则书的条文差别，照片没有语法去表达。
 #: 左边给强调色，因为这一屏的落点是「WTA 那本把天气写进了条文」。
-_SE_BOOKS_DIAGRAM = """
+_SE_BOOKS_DIAGRAM = f"""
 <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">同一件事，两本规则书写得不一样</text>
 
-  <text x="250" y="110" text-anchor="middle" fill="#c6f65a"
+  <text x="250" y="110" text-anchor="middle" fill="{_PRIMARY}"
         font-size="32" font-weight="800">WTA</text>
   <rect x="60" y="130" width="380" height="284" rx="14"
-        fill="rgba(198,246,90,.16)" stroke="#c6f65a" stroke-width="2"/>
+        fill="rgba(198,246,90,.16)" stroke="{_PRIMARY}" stroke-width="2"/>
   <text x="250" y="186" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">条文原文里就有</text>
-  <text x="250" y="242" text-anchor="middle" fill="#c6f65a"
+  <text x="250" y="242" text-anchor="middle" fill="{_PRIMARY}"
         font-size="40" font-weight="800">因天气</text>
   <line x1="110" y1="282" x2="390" y2="282" stroke="rgba(198,246,90,.45)" stroke-width="2"/>
   <text x="250" y="330" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">而且</text>
-  <text x="250" y="382" text-anchor="middle" fill="#e7f3ec"
+  <text x="250" y="382" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="31" font-weight="800">进了决赛就够格</text>
 
   <text x="650" y="110" text-anchor="middle" fill="#9fb4aa"
@@ -1834,10 +1846,10 @@ _SE_BOOKS_DIAGRAM = """
   <line x1="520" y1="282" x2="780" y2="282" stroke="rgba(159,180,170,.4)" stroke-width="2"/>
   <text x="650" y="330" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">靠这个定义兜住</text>
-  <text x="650" y="382" text-anchor="middle" fill="#e7f3ec"
+  <text x="650" y="382" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="31" font-weight="800">开始或恢复一场比赛</text>
 
-  <text x="450" y="484" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="484" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="30" font-weight="800">两场决赛分属两个协会，条文不能混着讲</text>
 </svg>
 """
@@ -1846,31 +1858,31 @@ _SE_BOOKS_DIAGRAM = """
 #: 「一小时」——一段倒计时拍不出来。**两条按同一把尺子画**：赛事那头准备两天
 #: （48 小时 = 576px，12px/小时），球员这头只有 1 小时 = 12px。那道细缝就是论点，
 #: 所以不许为了「看得清」把它画粗——那样就成了「条形图上写字」那一类的谎。
-_SE_HOUR_DIAGRAM = """
+_SE_HOUR_DIAGRAM = f"""
 <svg viewBox="0 0 900 502" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">那头准备两天，你这头只有一小时</text>
   <text x="450" y="88" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">两条按同一把尺子画</text>
 
   <text x="60" y="162" fill="#9fb4aa" font-size="27" font-weight="700">赛事那头</text>
   <rect x="60" y="182" width="576" height="60" rx="10" fill="rgba(231,243,236,.28)"/>
-  <text x="656" y="224" fill="#e7f3ec" font-size="36" font-weight="800">48 小时</text>
+  <text x="656" y="224" fill="{_SUBTITLE_FG}" font-size="36" font-weight="800">48 小时</text>
   <text x="60" y="284" fill="#9fb4aa" font-size="26" font-weight="700">周三、周四列名单，监督挨个联系</text>
 
-  <text x="60" y="376" fill="#c6f65a" font-size="27" font-weight="800">你这头</text>
-  <rect x="60" y="396" width="12" height="60" rx="3" fill="#c6f65a"/>
+  <text x="60" y="376" fill="{_PRIMARY}" font-size="27" font-weight="800">你这头</text>
+  <rect x="60" y="396" width="12" height="60" rx="3" fill="{_PRIMARY}"/>
   <path d="M82 426 L640 426" stroke="rgba(198,246,90,.45)" stroke-width="2"
         fill="none" stroke-dasharray="8 8"/>
-  <text x="656" y="420" fill="#c6f65a" font-size="36" font-weight="800">1 小时</text>
+  <text x="656" y="420" fill="{_PRIMARY}" font-size="36" font-weight="800">1 小时</text>
   <text x="60" y="498" fill="#9fb4aa" font-size="26" font-weight="700">赢下那场决定性的球之后</text>
 </svg>
 """
 
 
-_ACADEMY_COUNT_DIAGRAM = """
+_ACADEMY_COUNT_DIAGRAM = f"""
 <svg viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">同时进前一百的学院球员</text>
   <text x="450" y="88" text-anchor="middle" fill="#9fb4aa"
         font-size="26" font-weight="700">一格＝一个人　亮的那格＝八月三日新增</text>
@@ -1884,7 +1896,7 @@ _ACADEMY_COUNT_DIAGRAM = """
     <rect x="572" y="140" width="60" height="44" rx="8"/>
     <rect x="640" y="140" width="60" height="44" rx="8"/>
   </g>
-  <text x="740" y="172" fill="#e7f3ec" font-size="32" font-weight="800">6</text>
+  <text x="740" y="172" fill="{_SUBTITLE_FG}" font-size="32" font-weight="800">6</text>
   <text x="300" y="212" fill="#9fb4aa" font-size="26" font-weight="700">学院发公告：史上第一次</text>
 
   <line x1="300" y1="266" x2="820" y2="266" stroke="rgba(231,243,236,.18)" stroke-width="2"/>
@@ -1898,9 +1910,9 @@ _ACADEMY_COUNT_DIAGRAM = """
     <rect x="572" y="308" width="60" height="44" rx="8"/>
     <rect x="640" y="308" width="60" height="44" rx="8"/>
   </g>
-  <rect x="708" y="308" width="60" height="44" rx="8" fill="#c6f65a"/>
-  <text x="800" y="340" fill="#c6f65a" font-size="32" font-weight="800">7</text>
-  <text x="300" y="390" fill="#e7f3ec" font-size="26" font-weight="700">黄泽林进前一百　八周之后</text>
+  <rect x="708" y="308" width="60" height="44" rx="8" fill="{_PRIMARY}"/>
+  <text x="800" y="340" fill="{_PRIMARY}" font-size="32" font-weight="800">7</text>
+  <text x="300" y="390" fill="{_SUBTITLE_FG}" font-size="26" font-weight="700">黄泽林进前一百　八周之后</text>
 
   <text x="450" y="444" text-anchor="middle" fill="#9fb4aa"
         font-size="24" font-weight="700">第七个是我们按学院自己的口径数的</text>
@@ -1970,19 +1982,19 @@ def _academy_span_diagram() -> str:
         art.append(
             f'<image href="{uri(key)}" x="{x-40}" y="{cy-40}" width="80" height="80" '
             f'preserveAspectRatio="xMidYMid slice" clip-path="url(#c{key})"/>'
-            f'<circle cx="{x}" cy="{cy}" r="40" fill="none" stroke="#c6f65a" stroke-width="3"/>'
-            f'<text x="{x}" y="{ny}" text-anchor="middle" fill="#e7f3ec" font-size="24" '
+            f'<circle cx="{x}" cy="{cy}" r="40" fill="none" stroke="{_PRIMARY}" stroke-width="3"/>'
+            f'<text x="{x}" y="{ny}" text-anchor="middle" fill="{_SUBTITLE_FG}" font-size="24" '
             f'font-weight="800">{name}</text>'
-            f'<text x="{x}" y="{my}" text-anchor="middle" fill="#c6f65a" font-size="21" '
+            f'<text x="{x}" y="{my}" text-anchor="middle" fill="{_PRIMARY}" font-size="21" '
             f'font-weight="800">{meta}</text>'
             f'<line x1="{x}" y1="{cy + (40 if up else -40)}" x2="{x}" '
             f'y2="{AXIS - 12 if up else AXIS + 12}" stroke="rgba(231,243,236,.22)" stroke-width="2"/>'
-            f'<circle cx="{x}" cy="{AXIS}" r="9" fill="#c6f65a"/>'
+            f'<circle cx="{x}" cy="{AXIS}" r="9" fill="{_PRIMARY}"/>'
         )
     return (
         '<svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">'
         + "<defs>" + "".join(defs) + "</defs>"
-        + '<text x="450" y="40" text-anchor="middle" fill="#e7f3ec" font-size="33" '
+        + f'<text x="450" y="40" text-anchor="middle" fill="{_SUBTITLE_FG}" font-size="33" '
           'font-weight="800">他们哪一年到的学院</text>'
         + f'<line x1="50" y1="{AXIS}" x2="860" y2="{AXIS}" '
           'stroke="rgba(231,243,236,.28)" stroke-width="3"/>'
@@ -1998,7 +2010,7 @@ def _academy_span_diagram() -> str:
           f'font-weight="800">{_zh("Alina Korneeva")}</text>'
         + '<text x="830" y="330" text-anchor="middle" fill="#9fb4aa" font-size="19" '
           'font-weight="700">没查到</text>'
-        + '<text x="450" y="452" text-anchor="middle" fill="#e7f3ec" font-size="27" '
+        + f'<text x="450" y="452" text-anchor="middle" fill="{_SUBTITLE_FG}" font-size="27" '
           'font-weight="800">同一年到的两个人，一个 13 岁，一个 19 岁</text>'
         + '<text x="450" y="486" text-anchor="middle" fill="#9fb4aa" font-size="23" '
           'font-weight="700">公告里都算「学院培养的」</text>'
@@ -2239,7 +2251,7 @@ AUTO_PUSH_SLUGS: frozenset[str] = frozenset({
 #: 所以封面就是那两个数本身：两根长度成 2.11 倍的条，不写百分比。
 #: （CLAUDE.md 那条「封面用真实照片」防的是拿视频抽帧凑数，
 #: 不是要求一个没有实拍可言的话题去硬找一张脸。）
-_PAY_COVER_DIAGRAM = """
+_PAY_COVER_DIAGRAM = f"""
 <svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg">
   <text x="450" y="52" text-anchor="middle" fill="#9fb4aa"
         font-size="30" font-weight="700">同一站比赛，第一轮就输</text>
@@ -2248,11 +2260,11 @@ _PAY_COVER_DIAGRAM = """
   <rect x="120" y="176" width="660" height="86" rx="14" fill="rgba(231,243,236,.62)"/>
   <text x="150" y="228" fill="#0f2a1c" font-size="52" font-weight="800">23760</text>
 
-  <text x="120" y="340" fill="#c6f65a" font-size="32" font-weight="700">女选手</text>
-  <rect x="120" y="366" width="313" height="86" rx="14" fill="#c6f65a"/>
+  <text x="120" y="340" fill="{_PRIMARY}" font-size="32" font-weight="700">女选手</text>
+  <rect x="120" y="366" width="313" height="86" rx="14" fill="{_PRIMARY}"/>
   <text x="150" y="428" fill="#0f2a1c" font-size="52" font-weight="800">11270</text>
 
-  <text x="450" y="516" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="516" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="34" font-weight="800">单位：美元</text>
 </svg>
 """
@@ -2262,9 +2274,9 @@ _PAY_COVER_DIAGRAM = """
 #: 走差得越多」，让线**往下掉**才和那句话同向。八格单调下降，脚本验过。
 #: WTA 那一列出自赛事官方页，ATP 那一列两处独立来源互印。
 #: 几何：y = 150 + (70 − 百分比) × 10，即纵轴一格 1% ＝ 10px。
-_PAY_ROUND_DIAGRAM = """
+_PAY_ROUND_DIAGRAM = f"""
 <svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">女子拿到男子的百分之多少</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="27" font-weight="700">同一站比赛，从冠军数到第一轮</text>
@@ -2275,20 +2287,20 @@ _PAY_ROUND_DIAGRAM = """
         stroke="rgba(231,243,236,.18)" stroke-width="2"/>
 
   <polyline points="120,181 218,195 316,230 414,285 512,301 610,306 708,334 806,376"
-            fill="none" stroke="#c6f65a" stroke-width="7"
+            fill="none" stroke="{_PRIMARY}" stroke-width="7"
             stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="120" cy="181" r="12" fill="#c6f65a"/>
-  <circle cx="218" cy="195" r="9" fill="#c6f65a"/>
-  <circle cx="316" cy="230" r="9" fill="#c6f65a"/>
-  <circle cx="414" cy="285" r="9" fill="#c6f65a"/>
-  <circle cx="512" cy="301" r="9" fill="#c6f65a"/>
-  <circle cx="610" cy="306" r="9" fill="#c6f65a"/>
-  <circle cx="708" cy="334" r="9" fill="#c6f65a"/>
-  <circle cx="806" cy="376" r="14" fill="#c6f65a"/>
+  <circle cx="120" cy="181" r="12" fill="{_PRIMARY}"/>
+  <circle cx="218" cy="195" r="9" fill="{_PRIMARY}"/>
+  <circle cx="316" cy="230" r="9" fill="{_PRIMARY}"/>
+  <circle cx="414" cy="285" r="9" fill="{_PRIMARY}"/>
+  <circle cx="512" cy="301" r="9" fill="{_PRIMARY}"/>
+  <circle cx="610" cy="306" r="9" fill="{_PRIMARY}"/>
+  <circle cx="708" cy="334" r="9" fill="{_PRIMARY}"/>
+  <circle cx="806" cy="376" r="14" fill="{_PRIMARY}"/>
 
-  <text x="120" y="152" text-anchor="middle" fill="#e7f3ec"
+  <text x="120" y="152" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="31" font-weight="800">66.9%</text>
-  <text x="806" y="422" text-anchor="middle" fill="#e7f3ec"
+  <text x="806" y="422" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="31" font-weight="800">47.4%</text>
 
   <text x="120" y="470" text-anchor="middle" fill="#9fb4aa"
@@ -2298,7 +2310,7 @@ _PAY_ROUND_DIAGRAM = """
   <text x="806" y="470" text-anchor="middle" fill="#9fb4aa"
         font-size="27" font-weight="700">第一轮</text>
 
-  <text x="450" y="516" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="516" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="30" font-weight="800">第一轮那一格，人最多</text>
 </svg>
 """
@@ -2307,9 +2319,9 @@ _PAY_ROUND_DIAGRAM = """
 #: 不摆它，整条片子就只是一句「应该同酬」的表态。
 #: 一屏一个强调色：给「奖金份额」那根，因为反常的是它（它高于收入份额）。
 #: 几何：0–100% 映射到 x 260–820，即 1% ＝ 5.6px。
-_PAY_SHARE_DIAGRAM = """
+_PAY_SHARE_DIAGRAM = f"""
 <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">女子这边占男子的几成</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="27" font-weight="700">左边是一整年的账，右边是一站比赛</text>
@@ -2319,17 +2331,17 @@ _PAY_SHARE_DIAGRAM = """
         fill="rgba(231,243,236,.12)"/>
   <rect x="260" y="180" width="272" height="52" rx="10"
         fill="rgba(231,243,236,.62)"/>
-  <text x="556" y="220" fill="#e7f3ec" font-size="32" font-weight="800">48.6%</text>
+  <text x="556" y="220" fill="{_SUBTITLE_FG}" font-size="32" font-weight="800">48.6%</text>
 
-  <text x="260" y="300" fill="#c6f65a" font-size="27" font-weight="700">这一站的奖金</text>
+  <text x="260" y="300" fill="{_PRIMARY}" font-size="27" font-weight="700">这一站的奖金</text>
   <rect x="260" y="316" width="560" height="52" rx="10"
         fill="rgba(231,243,236,.12)"/>
-  <rect x="260" y="316" width="314" height="52" rx="10" fill="#c6f65a"/>
-  <text x="598" y="356" fill="#e7f3ec" font-size="32" font-weight="800">56.0%</text>
+  <rect x="260" y="316" width="314" height="52" rx="10" fill="{_PRIMARY}"/>
+  <text x="598" y="356" fill="{_SUBTITLE_FG}" font-size="32" font-weight="800">56.0%</text>
 
-  <text x="450" y="440" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="440" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="31" font-weight="800">按「谁挣得多谁拿得多」算</text>
-  <text x="450" y="478" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="478" text-anchor="middle" fill="{_PRIMARY}"
         font-size="31" font-weight="800">女子现在拿的，反而偏多</text>
 </svg>
 """
@@ -2337,9 +2349,9 @@ _PAY_SHARE_DIAGRAM = """
 #: 第 ③ 屏。这条选题的思想内核：合并赛事没法按性别拆收入。
 #: 画的是**结构不是数据**——一块场地、一张票、一路转播信号，进来的钱是一笔。
 #: 没有任何照片能表达「这笔钱分不开」，而这正是全片的落点。
-_PAY_ONE_GATE_DIAGRAM = """
+_PAY_ONE_GATE_DIAGRAM = f"""
 <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">这笔钱，是谁挣的</text>
 
   <rect x="150" y="86" width="600" height="196" rx="18"
@@ -2348,23 +2360,23 @@ _PAY_ONE_GATE_DIAGRAM = """
         font-size="27" font-weight="700">同一周，同一块场地</text>
   <rect x="196" y="156" width="234" height="88" rx="12"
         fill="rgba(231,243,236,.14)"/>
-  <text x="313" y="210" text-anchor="middle" fill="#e7f3ec"
+  <text x="313" y="210" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="30" font-weight="800">男子比赛</text>
   <rect x="470" y="156" width="234" height="88" rx="12"
         fill="rgba(231,243,236,.14)"/>
-  <text x="587" y="210" text-anchor="middle" fill="#e7f3ec"
+  <text x="587" y="210" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="30" font-weight="800">女子比赛</text>
 
-  <path d="M450 282 L450 330" stroke="#c6f65a" stroke-width="6"
+  <path d="M450 282 L450 330" stroke="{_PRIMARY}" stroke-width="6"
         stroke-linecap="round"/>
-  <path d="M436 316 L450 332 L464 316" fill="none" stroke="#c6f65a"
+  <path d="M436 316 L450 332 L464 316" fill="none" stroke="{_PRIMARY}"
         stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 
-  <rect x="228" y="342" width="444" height="66" rx="14" fill="#c6f65a"/>
+  <rect x="228" y="342" width="444" height="66" rx="14" fill="{_PRIMARY}"/>
   <text x="450" y="386" text-anchor="middle" fill="#0f2a1c"
         font-size="31" font-weight="800">一张票　一路转播信号</text>
 
-  <text x="450" y="456" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="456" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="32" font-weight="800">进来的钱是一笔</text>
   <text x="450" y="498" text-anchor="middle" fill="#9fb4aa"
         font-size="28" font-weight="700">两个巡回赛自己也没分明白</text>
@@ -2374,9 +2386,9 @@ _PAY_ONE_GATE_DIAGRAM = """
 #: 第 ④ 屏。路线图只有两个终点，中间什么都没有。
 #: **空白本身就是这一屏的内容**，所以中段刻意留空并写明「没有刻度」——
 #: 一份到 2033 年才验收、中途无从对表的承诺，是这条片子的收尾。
-_PAY_ROADMAP_DIAGRAM = """
+_PAY_ROADMAP_DIAGRAM = f"""
 <svg viewBox="0 0 900 460" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">这张时间表上只有两个点</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="27" font-weight="700">女子巡回赛 2023 年定下的路线图</text>
@@ -2390,16 +2402,16 @@ _PAY_ROADMAP_DIAGRAM = """
   <text x="150" y="262" text-anchor="middle" fill="#9fb4aa"
         font-size="25" font-weight="700">定下</text>
 
-  <circle cx="520" cy="212" r="14" fill="#c6f65a"/>
-  <text x="520" y="176" text-anchor="middle" fill="#c6f65a"
+  <circle cx="520" cy="212" r="14" fill="{_PRIMARY}"/>
+  <text x="520" y="176" text-anchor="middle" fill="{_PRIMARY}"
         font-size="30" font-weight="800">2027</text>
-  <text x="520" y="266" text-anchor="middle" fill="#e7f3ec"
+  <text x="520" y="266" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="27" font-weight="700">男女同场的站</text>
 
-  <circle cx="800" cy="212" r="14" fill="#c6f65a"/>
-  <text x="800" y="176" text-anchor="middle" fill="#c6f65a"
+  <circle cx="800" cy="212" r="14" fill="{_PRIMARY}"/>
+  <text x="800" y="176" text-anchor="middle" fill="{_PRIMARY}"
         font-size="30" font-weight="800">2033</text>
-  <text x="800" y="266" text-anchor="middle" fill="#e7f3ec"
+  <text x="800" y="266" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="27" font-weight="700">女子单独办的站</text>
 
   <text x="335" y="336" text-anchor="middle" fill="#9fb4aa"
@@ -2407,7 +2419,7 @@ _PAY_ROADMAP_DIAGRAM = """
   <text x="335" y="374" text-anchor="middle" fill="#9fb4aa"
         font-size="27" font-weight="700">没有分年目标</text>
 
-  <text x="450" y="432" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="432" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="31" font-weight="800">到点没到点，只能等 2033 年才知道</text>
 </svg>
 """
@@ -2415,24 +2427,24 @@ _PAY_ROADMAP_DIAGRAM = """
 #: 医疗暂停认哪几种情况——四行从「能给」到「不算治疗」依次列开，抽筋那一行
 #: 单独用琥珀色标出（它比非急性伤还要少一档：非急性伤好歹能在换边处理，
 #: 抽筋一样只能换边处理，但连「能不能算非急性伤」都要另外声明清楚）。
-_CRAMP_RULE_DIAGRAM = """
+_CRAMP_RULE_DIAGRAM = f"""
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="46" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="46" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="36" font-weight="800">医疗暂停，认哪几种情况</text>
   <text x="450" y="90" text-anchor="middle" fill="#9fb4aa"
         font-size="27" font-weight="700">绿色＝能给暂停　其余都不能</text>
 
-  <text x="270" y="180" text-anchor="end" fill="#c6f65a"
+  <text x="270" y="180" text-anchor="end" fill="{_PRIMARY}"
         font-size="30" font-weight="800">急性伤</text>
-  <rect x="300" y="146" width="530" height="68" rx="12" fill="#c6f65a"/>
+  <rect x="300" y="146" width="530" height="68" rx="12" fill="{_PRIMARY}"/>
   <text x="565" y="190" text-anchor="middle" fill="#0d2a1c"
         font-size="28" font-weight="800">医疗暂停，3 分钟</text>
 
-  <text x="270" y="280" text-anchor="end" fill="#e7f3ec"
+  <text x="270" y="280" text-anchor="end" fill="{_SUBTITLE_FG}"
         font-size="30" font-weight="800">非急性伤</text>
   <rect x="300" y="246" width="530" height="68" rx="12" fill="rgba(231,243,236,.10)"
         stroke="rgba(231,243,236,.34)" stroke-width="2"/>
-  <text x="565" y="290" text-anchor="middle" fill="#e7f3ec"
+  <text x="565" y="290" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="28" font-weight="800">只能换边／盘间处理</text>
 
   <text x="270" y="380" text-anchor="end" fill="#ffe08a"
@@ -2449,9 +2461,9 @@ _CRAMP_RULE_DIAGRAM = """
   <text x="565" y="490" text-anchor="middle" fill="#9fb4aa"
         font-size="28" font-weight="800">规则里不算治疗情况</text>
 
-  <text x="450" y="566" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="566" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="24" font-weight="700">ATP 规则书原话：Players may not receive a</text>
-  <text x="450" y="596" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="596" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="24" font-weight="700">medical time-out for muscle cramping</text>
 </svg>
 """
@@ -2460,95 +2472,95 @@ _CRAMP_RULE_DIAGRAM = """
 # （每 7 局 / 9 局）。两条同栏目，判据是「这一屏在回答哪个问题」：那条问
 # 「为什么要换」，这条问「为什么每站不一样」。⚠️ 末尾那一屏会提到 5/7 局，
 # 那是**因为伤病要改的新数字**，不是把那条的来龙去脉再铺一遍。
-_BALL_COUNT_DIAGRAM = """
+_BALL_COUNT_DIAGRAM = f"""
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="52" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="38" font-weight="800">一年里，球换过多少种</text>
-  <text x="450" y="96" text-anchor="middle" fill="#a9bcb2"
+  <text x="450" y="96" text-anchor="middle" fill="{_SUBTLE_FG}"
         font-size="26" font-weight="700">2023 赛季 · 女子巡回赛</text>
 
-  <text x="150" y="192" text-anchor="middle" fill="#a9bcb2"
+  <text x="150" y="192" text-anchor="middle" fill="{_SUBTLE_FG}"
         font-size="27" font-weight="700">品牌</text>
-  <text x="150" y="268" text-anchor="middle" fill="#e7f3ec"
+  <text x="150" y="268" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="86" font-weight="800">10</text>
 
-  <text x="450" y="192" text-anchor="middle" fill="#a9bcb2"
+  <text x="450" y="192" text-anchor="middle" fill="{_SUBTLE_FG}"
         font-size="27" font-weight="700">型号</text>
-  <text x="450" y="268" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="268" text-anchor="middle" fill="{_PRIMARY}"
         font-size="86" font-weight="800">19</text>
 
-  <text x="750" y="192" text-anchor="middle" fill="#a9bcb2"
+  <text x="750" y="192" text-anchor="middle" fill="{_SUBTLE_FG}"
         font-size="27" font-weight="700">美网前四周</text>
-  <text x="750" y="268" text-anchor="middle" fill="#e7f3ec"
+  <text x="750" y="268" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="86" font-weight="800">4</text>
 
   <line x1="70" y1="330" x2="830" y2="330"
         stroke="rgba(231,243,236,.20)" stroke-width="2"/>
 
-  <text x="70" y="400" fill="#a9bcb2" font-size="26" font-weight="700">
+  <text x="70" y="400" fill="{_SUBTLE_FG}" font-size="26" font-weight="700">
     男子巡回赛的数字与此相仿</text>
-  <text x="70" y="452" fill="#e7f3ec" font-size="29" font-weight="800">
+  <text x="70" y="452" fill="{_SUBTITLE_FG}" font-size="29" font-weight="800">
     选哪一家的球，由每站赛事自己决定</text>
-  <text x="70" y="504" fill="#e7f3ec" font-size="29" font-weight="800">
+  <text x="70" y="504" fill="{_SUBTITLE_FG}" font-size="29" font-weight="800">
     那是赞助合同的一部分，不是技术标准</text>
 </svg>
 """
 
 
-_BALL_LOAD_DIAGRAM = """
+_BALL_LOAD_DIAGRAM = f"""
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="52" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="38" font-weight="800">球变重之后，力去了哪里</text>
-  <text x="450" y="96" text-anchor="middle" fill="#a9bcb2"
+  <text x="450" y="96" text-anchor="middle" fill="{_SUBTLE_FG}"
         font-size="26" font-weight="700">同样的球速与旋转，代价换了个地方付</text>
 
   <rect x="60" y="150" width="230" height="96" rx="14"
         fill="rgba(231,243,236,.10)" stroke="rgba(231,243,236,.30)" stroke-width="2"/>
-  <text x="175" y="196" text-anchor="middle" fill="#e7f3ec"
+  <text x="175" y="196" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="28" font-weight="800">打上十几局</text>
-  <text x="175" y="230" text-anchor="middle" fill="#a9bcb2"
+  <text x="175" y="230" text-anchor="middle" fill="{_SUBTLE_FG}"
         font-size="25" font-weight="700">气压往下掉</text>
 
-  <text x="312" y="208" text-anchor="middle" fill="#a9bcb2"
+  <text x="312" y="208" text-anchor="middle" fill="{_SUBTLE_FG}"
         font-size="34" font-weight="800">&#8594;</text>
 
   <rect x="335" y="150" width="230" height="96" rx="14"
         fill="rgba(231,243,236,.10)" stroke="rgba(231,243,236,.30)" stroke-width="2"/>
-  <text x="450" y="196" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="196" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="28" font-weight="800">球变软、变重</text>
-  <text x="450" y="230" text-anchor="middle" fill="#a9bcb2"
+  <text x="450" y="230" text-anchor="middle" fill="{_SUBTLE_FG}"
         font-size="25" font-weight="700">同样挥拍，球更慢</text>
 
-  <text x="587" y="208" text-anchor="middle" fill="#a9bcb2"
+  <text x="587" y="208" text-anchor="middle" fill="{_SUBTLE_FG}"
         font-size="34" font-weight="800">&#8594;</text>
 
-  <rect x="610" y="150" width="230" height="96" rx="14" fill="#c6f65a"/>
+  <rect x="610" y="150" width="230" height="96" rx="14" fill="{_PRIMARY}"/>
   <text x="725" y="196" text-anchor="middle" fill="#0d2a1c"
         font-size="28" font-weight="800">球员自己加力</text>
   <text x="725" y="230" text-anchor="middle" fill="#0d2a1c"
         font-size="25" font-weight="700">补回那份速度</text>
 
-  <text x="450" y="322" text-anchor="middle" fill="#a9bcb2"
+  <text x="450" y="322" text-anchor="middle" fill="{_SUBTLE_FG}"
         font-size="26" font-weight="700">加出来的那一份力，落在这四个地方</text>
 
   <rect x="70" y="356" width="180" height="74" rx="12"
-        fill="rgba(198,246,90,.16)" stroke="#c6f65a" stroke-width="2"/>
-  <text x="160" y="403" text-anchor="middle" fill="#c6f65a"
+        fill="rgba(198,246,90,.16)" stroke="{_PRIMARY}" stroke-width="2"/>
+  <text x="160" y="403" text-anchor="middle" fill="{_PRIMARY}"
         font-size="30" font-weight="800">手腕</text>
   <rect x="273" y="356" width="180" height="74" rx="12"
-        fill="rgba(198,246,90,.16)" stroke="#c6f65a" stroke-width="2"/>
-  <text x="363" y="403" text-anchor="middle" fill="#c6f65a"
+        fill="rgba(198,246,90,.16)" stroke="{_PRIMARY}" stroke-width="2"/>
+  <text x="363" y="403" text-anchor="middle" fill="{_PRIMARY}"
         font-size="30" font-weight="800">肘</text>
   <rect x="476" y="356" width="180" height="74" rx="12"
-        fill="rgba(198,246,90,.16)" stroke="#c6f65a" stroke-width="2"/>
-  <text x="566" y="403" text-anchor="middle" fill="#c6f65a"
+        fill="rgba(198,246,90,.16)" stroke="{_PRIMARY}" stroke-width="2"/>
+  <text x="566" y="403" text-anchor="middle" fill="{_PRIMARY}"
         font-size="30" font-weight="800">前臂</text>
   <rect x="679" y="356" width="151" height="74" rx="12"
-        fill="rgba(198,246,90,.16)" stroke="#c6f65a" stroke-width="2"/>
-  <text x="754" y="403" text-anchor="middle" fill="#c6f65a"
+        fill="rgba(198,246,90,.16)" stroke="{_PRIMARY}" stroke-width="2"/>
+  <text x="754" y="403" text-anchor="middle" fill="{_PRIMARY}"
         font-size="30" font-weight="800">肩</text>
 
-  <text x="450" y="500" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="500" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="28" font-weight="800">而下一站换了牌子，这条链子要重走一遍</text>
 </svg>
 """
@@ -2558,74 +2570,74 @@ _BALL_LOAD_DIAGRAM = """
 # 的照片正好把这一屏说反。这是「示意图的触发条件是照片讲不清，不是照片
 # 找不到」那条的标准实例（保护排名那条的「代价」屏同理）。⚠️ 这一屏把四个
 # 人摆在一起，靠的正是照片给不了的东西：同一个赛季里的时间跨度。
-_BALL_HURT_DIAGRAM = """
+_BALL_HURT_DIAGRAM = f"""
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="52" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="38" font-weight="800">2026 赛季，手臂上的伤</text>
-  <text x="450" y="96" text-anchor="middle" fill="#a9bcb2"
+  <text x="450" y="96" text-anchor="middle" fill="{_SUBTLE_FG}"
         font-size="26" font-weight="700">没有人证明过这些伤和球有因果</text>
 
   <rect x="60" y="140" width="780" height="112" rx="14"
-        fill="rgba(198,246,90,.14)" stroke="#c6f65a" stroke-width="2"/>
-  <text x="86" y="182" fill="#c6f65a" font-size="30" font-weight="800">阿尔卡拉斯</text>
-  <text x="86" y="212" fill="#e7f3ec" font-size="27" font-weight="700">
+        fill="rgba(198,246,90,.14)" stroke="{_PRIMARY}" stroke-width="2"/>
+  <text x="86" y="182" fill="{_PRIMARY}" font-size="30" font-weight="800">阿尔卡拉斯</text>
+  <text x="86" y="212" fill="{_SUBTITLE_FG}" font-size="27" font-weight="700">
     4 月 14 日巴塞罗那首轮赛后伤腕，诊断腱鞘炎</text>
-  <text x="814" y="182" text-anchor="end" fill="#c6f65a"
+  <text x="814" y="182" text-anchor="end" fill="{_PRIMARY}"
         font-size="27" font-weight="800">缺席 法网 · 女王 · 温网</text>
-  <text x="814" y="222" text-anchor="end" fill="#a9bcb2"
+  <text x="814" y="222" text-anchor="end" fill="{_SUBTLE_FG}"
         font-size="25" font-weight="700">2020 打职业以来第一次缺温网</text>
 
   <rect x="60" y="276" width="780" height="72" rx="12"
         fill="rgba(231,243,236,.08)" stroke="rgba(231,243,236,.26)" stroke-width="2"/>
-  <text x="86" y="308" fill="#e7f3ec" font-size="29" font-weight="800">德约科维奇</text>
-  <text x="814" y="322" text-anchor="end" fill="#a9bcb2"
+  <text x="86" y="308" fill="{_SUBTITLE_FG}" font-size="29" font-weight="800">德约科维奇</text>
+  <text x="814" y="322" text-anchor="end" fill="{_SUBTLE_FG}"
         font-size="27" font-weight="700">右手腕</text>
 
   <rect x="60" y="364" width="780" height="72" rx="12"
         fill="rgba(231,243,236,.08)" stroke="rgba(231,243,236,.26)" stroke-width="2"/>
-  <text x="86" y="410" fill="#e7f3ec" font-size="29" font-weight="800">诺里</text>
-  <text x="814" y="410" text-anchor="end" fill="#a9bcb2"
+  <text x="86" y="410" fill="{_SUBTITLE_FG}" font-size="29" font-weight="800">诺里</text>
+  <text x="814" y="410" text-anchor="end" fill="{_SUBTLE_FG}"
         font-size="27" font-weight="700">手腕</text>
 
   <rect x="60" y="452" width="780" height="72" rx="12"
         fill="rgba(231,243,236,.08)" stroke="rgba(231,243,236,.26)" stroke-width="2"/>
-  <text x="86" y="498" fill="#e7f3ec" font-size="29" font-weight="800">弗里茨</text>
-  <text x="814" y="498" text-anchor="end" fill="#a9bcb2"
+  <text x="86" y="498" fill="{_SUBTITLE_FG}" font-size="29" font-weight="800">弗里茨</text>
+  <text x="814" y="498" text-anchor="end" fill="{_SUBTLE_FG}"
         font-size="27" font-weight="700">前臂</text>
 
-  <text x="450" y="566" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="566" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="28" font-weight="800">能确定的只有一件：说这话的人越来越多</text>
 </svg>
 """
 
 
-_BALL_FIX_DIAGRAM = """
+_BALL_FIX_DIAGRAM = f"""
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#e7f3ec"
+  <text x="450" y="52" text-anchor="middle" fill="{_SUBTITLE_FG}"
         font-size="38" font-weight="800">两年里，真正动过的两刀</text>
-  <text x="450" y="96" text-anchor="middle" fill="#a9bcb2"
+  <text x="450" y="96" text-anchor="middle" fill="{_SUBTLE_FG}"
         font-size="26" font-weight="700">绿色＝已经落地　灰色＝当时只是承诺</text>
 
   <line x1="118" y1="170" x2="118" y2="520"
         stroke="rgba(231,243,236,.22)" stroke-width="3"/>
 
   <circle cx="118" cy="196" r="13" fill="rgba(231,243,236,.34)"/>
-  <text x="166" y="188" fill="#a9bcb2" font-size="26" font-weight="700">2024 澳网开赛前</text>
-  <text x="166" y="228" fill="#e7f3ec" font-size="30" font-weight="800">
+  <text x="166" y="188" fill="{_SUBTLE_FG}" font-size="26" font-weight="700">2024 澳网开赛前</text>
+  <text x="166" y="228" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">
     宣布对网球做一次战略评估</text>
-  <text x="166" y="266" fill="#a9bcb2" font-size="25" font-weight="700">
+  <text x="166" y="266" fill="{_SUBTLE_FG}" font-size="25" font-weight="700">
     同时说明：2025 年之前不会有变化</text>
 
-  <circle cx="118" cy="336" r="13" fill="#c6f65a"/>
-  <text x="166" y="328" fill="#c6f65a" font-size="26" font-weight="700">2025</text>
-  <text x="166" y="368" fill="#e7f3ec" font-size="30" font-weight="800">
+  <circle cx="118" cy="336" r="13" fill="{_PRIMARY}"/>
+  <text x="166" y="328" fill="{_PRIMARY}" font-size="26" font-weight="700">2025</text>
+  <text x="166" y="368" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">
     选球厂的权力从赛事手里收上来</text>
-  <text x="166" y="406" fill="#a9bcb2" font-size="25" font-weight="700">
+  <text x="166" y="406" fill="{_SUBTLE_FG}" font-size="25" font-weight="700">
     改成统一指定供应商</text>
 
-  <circle cx="118" cy="472" r="13" fill="#c6f65a"/>
-  <text x="166" y="464" fill="#c6f65a" font-size="26" font-weight="700">挑战赛试行中</text>
-  <text x="166" y="504" fill="#e7f3ec" font-size="30" font-weight="800">
+  <circle cx="118" cy="472" r="13" fill="{_PRIMARY}"/>
+  <text x="166" y="464" fill="{_PRIMARY}" font-size="26" font-weight="700">挑战赛试行中</text>
+  <text x="166" y="504" fill="{_SUBTITLE_FG}" font-size="30" font-weight="800">
     首次换球提前到第 5 局，之后每 7 局</text>
 </svg>
 """
@@ -2670,14 +2682,14 @@ from .rulebook_cards import (
     word_in_the_book,
 )
 
-_GAUFF_RIGHT_COCO_TIMELINE = """
+_GAUFF_RIGHT_COCO_TIMELINE = f"""
 <svg viewBox="0 0 900 660" xmlns="http://www.w3.org/2000/svg">
   <rect x="52" y="42" width="796" height="572" rx="34"
         fill="rgba(5,27,19,.88)" stroke="rgba(55,226,154,.35)" stroke-width="3"/>
-  <line x1="154" y1="142" x2="154" y2="516" stroke="#37e29a" stroke-width="5"/>
+  <line x1="154" y1="142" x2="154" y2="516" stroke="{_BAR_MINT}" stroke-width="5"/>
   <g font-family="Noto Sans CJK SC, sans-serif">
-    <circle cx="154" cy="152" r="18" fill="#c6f65a"/>
-    <text x="212" y="137" fill="#c6f65a" font-size="28" font-weight="800">2023.09</text>
+    <circle cx="154" cy="152" r="18" fill="{_PRIMARY}"/>
+    <text x="212" y="137" fill="{_PRIMARY}" font-size="28" font-weight="800">2023.09</text>
     <text x="212" y="180" fill="#eef7f1" font-size="34" font-weight="850">高芙已解释过歌词原意</text>
     <text x="212" y="217" fill="#a8bbb1" font-size="25" font-weight="650">“CoCo”并不是在唱她的名字</text>
 
@@ -2686,42 +2698,42 @@ _GAUFF_RIGHT_COCO_TIMELINE = """
     <text x="212" y="360" fill="#eef7f1" font-size="34" font-weight="850">克耶高斯事件进入新闻</text>
     <text x="212" y="397" fill="#a8bbb1" font-size="25" font-weight="650">这是一条独立发生的新闻线</text>
 
-    <circle cx="154" cy="512" r="18" fill="#37e29a"/>
-    <text x="212" y="497" fill="#37e29a" font-size="28" font-weight="800">2026.08.22</text>
+    <circle cx="154" cy="512" r="18" fill="{_BAR_MINT}"/>
+    <text x="212" y="497" fill="{_BAR_MINT}" font-size="28" font-weight="800">2026.08.22</text>
     <text x="212" y="540" fill="#eef7f1" font-size="34" font-weight="850">“right Coco”出现在采访</text>
     <text x="212" y="577" fill="#a8bbb1" font-size="25" font-weight="650">网友把两条线连在一起</text>
   </g>
   <rect x="552" y="76" width="242" height="58" rx="29" fill="rgba(198,246,90,.12)"
-        stroke="#c6f65a" stroke-width="2"/>
-  <text x="673" y="114" text-anchor="middle" fill="#c6f65a" font-size="27"
+        stroke="{_PRIMARY}" stroke-width="2"/>
+  <text x="673" y="114" text-anchor="middle" fill="{_PRIMARY}" font-size="27"
         font-weight="850" font-family="Noto Sans CJK SC, sans-serif">相邻 ≠ 指向</text>
 </svg>
 """
 
-_GAUFF_PUBLIC_SOCIAL_AUDIT = """
+_GAUFF_PUBLIC_SOCIAL_AUDIT = f"""
 <svg viewBox="0 0 900 660" xmlns="http://www.w3.org/2000/svg">
   <rect x="52" y="42" width="796" height="572" rx="34"
         fill="rgba(5,27,19,.9)" stroke="rgba(55,226,154,.35)" stroke-width="3"/>
   <g font-family="Noto Sans CJK SC, sans-serif">
-    <text x="450" y="105" text-anchor="middle" fill="#c6f65a" font-size="27"
+    <text x="450" y="105" text-anchor="middle" fill="{_PRIMARY}" font-size="27"
           font-weight="800">截至 2026.08.22 · 可公开核查范围</text>
     <g transform="translate(105 145)">
       <rect width="690" height="92" rx="22" fill="rgba(255,255,255,.055)"/>
       <text x="34" y="58" fill="#eef7f1" font-size="34" font-weight="900">X</text>
       <text x="126" y="55" fill="#eef7f1" font-size="28" font-weight="760">未见针对该事件的公开表态</text>
-      <circle cx="646" cy="46" r="14" fill="#37e29a"/>
+      <circle cx="646" cy="46" r="14" fill="{_BAR_MINT}"/>
     </g>
     <g transform="translate(105 258)">
       <rect width="690" height="92" rx="22" fill="rgba(255,255,255,.055)"/>
       <text x="34" y="57" fill="#eef7f1" font-size="31" font-weight="900">Instagram</text>
       <text x="240" y="55" fill="#eef7f1" font-size="27" font-weight="760">公开主页未见相关发帖</text>
-      <circle cx="646" cy="46" r="14" fill="#37e29a"/>
+      <circle cx="646" cy="46" r="14" fill="{_BAR_MINT}"/>
     </g>
     <g transform="translate(105 371)">
       <rect width="690" height="92" rx="22" fill="rgba(255,255,255,.055)"/>
       <text x="34" y="57" fill="#eef7f1" font-size="31" font-weight="900">Threads</text>
       <text x="210" y="55" fill="#eef7f1" font-size="27" font-weight="760">当天活动与该事件无关</text>
-      <circle cx="646" cy="46" r="14" fill="#37e29a"/>
+      <circle cx="646" cy="46" r="14" fill="{_BAR_MINT}"/>
     </g>
     <text x="450" y="524" text-anchor="middle" fill="#eef7f1" font-size="29"
           font-weight="850">准确口径：未发现可核实的直接表态</text>
@@ -2736,70 +2748,70 @@ _GAUFF_PUBLIC_SOCIAL_AUDIT = """
 # （空着的那一格）给品牌绿，八个拿到的人一律中性——这一屏的内容是那个空位。
 # ⚠️ 名单照抄美网官方两篇稿子（8/18 七张 ＋ 8/22 第八张），不删不改，
 # 「五个美国年轻人」是主办方的常规做法，如实摆出来让人自己看。
-_WAWRINKA_EIGHT_WC_DIAGRAM = """
+_WAWRINKA_EIGHT_WC_DIAGRAM = f"""
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="40" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="40" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="36" font-weight="800">美网男单正赛，八张外卡</text>
-  <text x="450" y="76" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="76" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="22" font-weight="700">8 月 18 日公布七张，8 月 22 日补上第八张</text>
-  <text x="450" y="108" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="108" text-anchor="middle" fill="{_PRIMARY}"
         font-size="23" font-weight="800">其中两张是换来的，美网自己能给的只有六张</text>
 
   <rect x="48" y="132" width="804" height="152" rx="14"
         fill="rgba(207,230,216,.07)" stroke="rgba(207,230,216,.30)" stroke-width="2"/>
-  <text x="72" y="166" fill="#cfe6d8" font-size="22" font-weight="700">交换名额 · 不是美网挑的</text>
-  <text x="72" y="200" fill="#f4fbf7" font-size="27" font-weight="800">孟菲尔斯（法国）</text>
-  <text x="392" y="200" fill="#cfe6d8" font-size="23" font-weight="700">← 和法网互换</text>
-  <text x="72" y="246" fill="#f4fbf7" font-size="27" font-weight="800">波皮林（澳大利亚）</text>
-  <text x="392" y="246" fill="#cfe6d8" font-size="23" font-weight="700">← 和澳网互换</text>
-  <text x="72" y="274" fill="#cfe6d8" font-size="20" font-weight="700">美网让出这两张，换回美国人打法网、澳网的名额</text>
+  <text x="72" y="166" fill="{_MUTED_FG}" font-size="22" font-weight="700">交换名额 · 不是美网挑的</text>
+  <text x="72" y="200" fill="{_FOREGROUND}" font-size="27" font-weight="800">孟菲尔斯（法国）</text>
+  <text x="392" y="200" fill="{_MUTED_FG}" font-size="23" font-weight="700">← 和法网互换</text>
+  <text x="72" y="246" fill="{_FOREGROUND}" font-size="27" font-weight="800">波皮林（澳大利亚）</text>
+  <text x="392" y="246" fill="{_MUTED_FG}" font-size="23" font-weight="700">← 和澳网互换</text>
+  <text x="72" y="274" fill="{_MUTED_FG}" font-size="20" font-weight="700">美网让出这两张，换回美国人打法网、澳网的名额</text>
 
   <rect x="48" y="300" width="804" height="150" rx="14" fill="rgba(143,214,168,.16)"/>
-  <text x="72" y="334" fill="#cfe6d8" font-size="22" font-weight="700">美网自己的六张</text>
-  <text x="72" y="376" fill="#f4fbf7" font-size="27" font-weight="800">迈克尔·郑　马丁·达姆　肯尼迪</text>
-  <text x="72" y="414" fill="#f4fbf7" font-size="27" font-weight="800">戈尔兹尼　沃尔夫　基普森</text>
-  <text x="72" y="440" fill="#c6f65a" font-size="21" font-weight="800">六张，全是美国人</text>
+  <text x="72" y="334" fill="{_MUTED_FG}" font-size="22" font-weight="700">美网自己的六张</text>
+  <text x="72" y="376" fill="{_FOREGROUND}" font-size="27" font-weight="800">迈克尔·郑　马丁·达姆　肯尼迪</text>
+  <text x="72" y="414" fill="{_FOREGROUND}" font-size="27" font-weight="800">戈尔兹尼　沃尔夫　基普森</text>
+  <text x="72" y="440" fill="{_PRIMARY}" font-size="21" font-weight="800">六张，全是美国人</text>
 
   <rect x="48" y="466" width="804" height="100" rx="14"
-        fill="rgba(198,246,90,.10)" stroke="#c6f65a" stroke-width="2" stroke-dasharray="8 6"/>
-  <text x="450" y="506" text-anchor="middle" fill="#c6f65a" font-size="27" font-weight="800">
+        fill="rgba(198,246,90,.10)" stroke="{_PRIMARY}" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="450" y="506" text-anchor="middle" fill="{_PRIMARY}" font-size="27" font-weight="800">
     瑞士没有这种交换协议
   </text>
-  <text x="450" y="544" text-anchor="middle" fill="#f4fbf7" font-size="24" font-weight="700">
+  <text x="450" y="544" text-anchor="middle" fill="{_FOREGROUND}" font-size="24" font-weight="700">
     2016 年在这块场地夺冠的那个人，一条通道都不在
   </text>
 </svg>
 """
 
 
-_WAWRINKA_THREE_DAYS_DIAGRAM = """
+_WAWRINKA_THREE_DAYS_DIAGRAM = f"""
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="40" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="40" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="36" font-weight="800">八天，名单上换了一个名字</text>
-  <text x="450" y="76" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="76" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="22" font-weight="700">瓦林卡没报资格赛，外卡是唯一一条路</text>
-  <text x="450" y="110" text-anchor="middle" fill="#c6f65a"
+  <text x="450" y="110" text-anchor="middle" fill="{_PRIMARY}"
         font-size="24" font-weight="800">不是名单选中了他，是名单空出了一格</text>
 
   <line x1="112" y1="142" x2="112" y2="536" stroke="rgba(207,230,216,.22)" stroke-width="4"/>
 
   <circle cx="112" cy="168" r="13" fill="rgba(207,230,216,.28)"/>
-  <text x="156" y="160" fill="#f4fbf7" font-size="27" font-weight="800">8 月 18 日</text>
-  <text x="156" y="194" fill="#cfe6d8" font-size="24" font-weight="700">先公布七张，没有他</text>
+  <text x="156" y="160" fill="{_FOREGROUND}" font-size="27" font-weight="800">8 月 18 日</text>
+  <text x="156" y="194" fill="{_MUTED_FG}" font-size="24" font-weight="700">先公布七张，没有他</text>
 
   <circle cx="112" cy="262" r="13" fill="rgba(207,230,216,.28)"/>
-  <text x="156" y="254" fill="#f4fbf7" font-size="27" font-weight="800">8 月 22 日</text>
-  <text x="156" y="288" fill="#cfe6d8" font-size="24" font-weight="700">第八张给了基普森，还是没有他</text>
-  <text x="156" y="318" fill="#ffd166" font-size="23" font-weight="800">网上开始有人质疑这个决定</text>
+  <text x="156" y="254" fill="{_FOREGROUND}" font-size="27" font-weight="800">8 月 22 日</text>
+  <text x="156" y="288" fill="{_MUTED_FG}" font-size="24" font-weight="700">第八张给了基普森，还是没有他</text>
+  <text x="156" y="318" fill="{_WARNING}" font-size="23" font-weight="800">网上开始有人质疑这个决定</text>
 
   <circle cx="112" cy="386" r="13" fill="rgba(207,230,216,.28)"/>
-  <text x="156" y="378" fill="#f4fbf7" font-size="27" font-weight="800">8 月 25 日</text>
-  <text x="156" y="412" fill="#cfe6d8" font-size="24" font-weight="700">他自己发长文告别纽约</text>
-  <text x="156" y="442" fill="#cfe6d8" font-size="23" font-weight="700">「永远感激，永远纽约」</text>
+  <text x="156" y="378" fill="{_FOREGROUND}" font-size="27" font-weight="800">8 月 25 日</text>
+  <text x="156" y="412" fill="{_MUTED_FG}" font-size="24" font-weight="700">他自己发长文告别纽约</text>
+  <text x="156" y="442" fill="{_MUTED_FG}" font-size="23" font-weight="700">「永远感激，永远纽约」</text>
 
-  <circle cx="112" cy="512" r="15" fill="#c6f65a"/>
-  <text x="156" y="504" fill="#c6f65a" font-size="27" font-weight="800">8 月 26 日</text>
-  <text x="156" y="516" fill="#f4fbf7" font-size="24" font-weight="700">基普森因伤退赛，位置转给他</text>
+  <circle cx="112" cy="512" r="15" fill="{_PRIMARY}"/>
+  <text x="156" y="504" fill="{_PRIMARY}" font-size="27" font-weight="800">8 月 26 日</text>
+  <text x="156" y="516" fill="{_FOREGROUND}" font-size="24" font-weight="700">基普森因伤退赛，位置转给他</text>
 </svg>
 """
 
@@ -2827,14 +2839,14 @@ _WAWRINKA_THREE_DAYS_DIAGRAM = """
 # ⚠️ 注脚的落点钉在 y=572（实际像素 920×572/900 ＝ 585px）——再往下就撞进
 # 「④ 三座奖杯」那颗序号药丸，本文件「viewBox 的高度也有上限」记过这个坑，
 # 这一轮我又踩了一次（先写成 600 ＝ 613px，渲出来注脚被药丸盖住半句）。
-_WAWRINKA_FINALS_DIAGRAM = """
+_WAWRINKA_FINALS_DIAGRAM = f"""
 <svg viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="44" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="44" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="36" font-weight="800">四次大满贯决赛，赢下三次</text>
-  <text x="450" y="82" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="82" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="22" font-weight="700">赢下的那三次，对面站着的都是当时的世界第一</text>
 
-  <g fill="#cfe6d8" font-size="22" font-weight="700">
+  <g fill="{_MUTED_FG}" font-size="22" font-weight="700">
     <text x="60"  y="124">哪一年，哪一站</text>
     <text x="392" y="124">决赛对手</text>
     <text x="700" y="124">对手当时排名</text>
@@ -2842,31 +2854,31 @@ _WAWRINKA_FINALS_DIAGRAM = """
   <line x1="60" y1="140" x2="840" y2="140" stroke="rgba(207,230,216,.22)" stroke-width="2"/>
 
   <rect x="60" y="162" width="780" height="80" rx="12" fill="rgba(143,214,168,.16)"/>
-  <text x="80"  y="200" fill="#f4fbf7" font-size="30" font-weight="800">2014 澳网</text>
-  <text x="80"  y="228" fill="#cfe6d8" font-size="21" font-weight="700">墨尔本 · 夺冠</text>
-  <text x="392" y="212" fill="#f4fbf7" font-size="30" font-weight="800">纳达尔</text>
-  <text x="700" y="212" fill="#c6f65a" font-size="34" font-weight="800">世界第 1</text>
+  <text x="80"  y="200" fill="{_FOREGROUND}" font-size="30" font-weight="800">2014 澳网</text>
+  <text x="80"  y="228" fill="{_MUTED_FG}" font-size="21" font-weight="700">墨尔本 · 夺冠</text>
+  <text x="392" y="212" fill="{_FOREGROUND}" font-size="30" font-weight="800">纳达尔</text>
+  <text x="700" y="212" fill="{_PRIMARY}" font-size="34" font-weight="800">世界第 1</text>
 
   <rect x="60" y="258" width="780" height="80" rx="12" fill="rgba(143,214,168,.16)"/>
-  <text x="80"  y="296" fill="#f4fbf7" font-size="30" font-weight="800">2015 法网</text>
-  <text x="80"  y="324" fill="#cfe6d8" font-size="21" font-weight="700">巴黎 · 夺冠</text>
-  <text x="392" y="308" fill="#f4fbf7" font-size="30" font-weight="800">德约科维奇</text>
-  <text x="700" y="308" fill="#c6f65a" font-size="34" font-weight="800">世界第 1</text>
+  <text x="80"  y="296" fill="{_FOREGROUND}" font-size="30" font-weight="800">2015 法网</text>
+  <text x="80"  y="324" fill="{_MUTED_FG}" font-size="21" font-weight="700">巴黎 · 夺冠</text>
+  <text x="392" y="308" fill="{_FOREGROUND}" font-size="30" font-weight="800">德约科维奇</text>
+  <text x="700" y="308" fill="{_PRIMARY}" font-size="34" font-weight="800">世界第 1</text>
 
   <rect x="60" y="354" width="780" height="80" rx="12" fill="rgba(143,214,168,.16)"/>
-  <text x="80"  y="392" fill="#f4fbf7" font-size="30" font-weight="800">2016 美网</text>
-  <text x="80"  y="420" fill="#cfe6d8" font-size="21" font-weight="700">纽约 · 夺冠</text>
-  <text x="392" y="404" fill="#f4fbf7" font-size="30" font-weight="800">德约科维奇</text>
-  <text x="700" y="404" fill="#c6f65a" font-size="34" font-weight="800">世界第 1</text>
+  <text x="80"  y="392" fill="{_FOREGROUND}" font-size="30" font-weight="800">2016 美网</text>
+  <text x="80"  y="420" fill="{_MUTED_FG}" font-size="21" font-weight="700">纽约 · 夺冠</text>
+  <text x="392" y="404" fill="{_FOREGROUND}" font-size="30" font-weight="800">德约科维奇</text>
+  <text x="700" y="404" fill="{_PRIMARY}" font-size="34" font-weight="800">世界第 1</text>
 
   <rect x="60" y="450" width="780" height="80" rx="12" fill="rgba(207,230,216,.07)"
         stroke="rgba(207,230,216,.22)" stroke-width="2"/>
-  <text x="80"  y="488" fill="#cfe6d8" font-size="30" font-weight="800">2017 法网</text>
-  <text x="80"  y="516" fill="#cfe6d8" font-size="21" font-weight="700">巴黎 · 负</text>
-  <text x="392" y="500" fill="#cfe6d8" font-size="30" font-weight="800">纳达尔</text>
-  <text x="700" y="500" fill="#cfe6d8" font-size="34" font-weight="800">世界第 4</text>
+  <text x="80"  y="488" fill="{_MUTED_FG}" font-size="30" font-weight="800">2017 法网</text>
+  <text x="80"  y="516" fill="{_MUTED_FG}" font-size="21" font-weight="700">巴黎 · 负</text>
+  <text x="392" y="500" fill="{_MUTED_FG}" font-size="30" font-weight="800">纳达尔</text>
+  <text x="700" y="500" fill="{_MUTED_FG}" font-size="34" font-weight="800">世界第 4</text>
 
-  <text x="450" y="572" text-anchor="middle" fill="#cfe6d8" font-size="24" font-weight="700">
+  <text x="450" y="572" text-anchor="middle" fill="{_MUTED_FG}" font-size="24" font-weight="700">
     四巨头最强的那些年，他把头号种子拉下来三次
   </text>
 </svg>
@@ -2877,103 +2889,103 @@ _WAWRINKA_FINALS_DIAGRAM = """
 # 照片讲不清「那一年的世界什么样」——这一屏要的正好是两列可以逐行对读的
 # 事实，所以画。四个年龄都是按出生日期算的（纳达尔 1986-06-03、德约
 # 1987-05-22），不是抄来的。
-_BIG3_THEN_NOW_DIAGRAM = """
+_BIG3_THEN_NOW_DIAGRAM = f"""
 <svg viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="40" text-anchor="middle" font-size="34" font-weight="700" fill="#f4fbf7">上一次前十没有他们仨</text>
-  <text x="450" y="76" text-anchor="middle" font-size="26" fill="#cfe6d8">中间隔了二十四年</text>
+  <text x="450" y="40" text-anchor="middle" font-size="34" font-weight="700" fill="{_FOREGROUND}">上一次前十没有他们仨</text>
+  <text x="450" y="76" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">中间隔了二十四年</text>
 
-  <rect x="286" y="100" width="258" height="330" rx="12" fill="#8fd6a8" fill-opacity="0.07"/>
-  <rect x="576" y="100" width="258" height="330" rx="12" fill="#c6f65a" fill-opacity="0.10"/>
+  <rect x="286" y="100" width="258" height="330" rx="12" fill="{_FILL}" fill-opacity="0.07"/>
+  <rect x="576" y="100" width="258" height="330" rx="12" fill="{_PRIMARY}" fill-opacity="0.10"/>
 
-  <text x="415" y="140" text-anchor="middle" font-size="27" font-weight="700" fill="#cfe6d8">2002 年 10 月</text>
-  <text x="705" y="140" text-anchor="middle" font-size="27" font-weight="700" fill="#c6f65a">2026 年 9 月</text>
+  <text x="415" y="140" text-anchor="middle" font-size="27" font-weight="700" fill="{_MUTED_FG}">2002 年 10 月</text>
+  <text x="705" y="140" text-anchor="middle" font-size="27" font-weight="700" fill="{_PRIMARY}">2026 年 9 月</text>
 
-  <text x="66" y="202" font-size="27" fill="#cfe6d8">世界第一</text>
-  <text x="415" y="202" text-anchor="middle" font-size="28" fill="#f4fbf7">休伊特</text>
-  <text x="705" y="202" text-anchor="middle" font-size="28" fill="#f4fbf7">辛纳</text>
+  <text x="66" y="202" font-size="27" fill="{_MUTED_FG}">世界第一</text>
+  <text x="415" y="202" text-anchor="middle" font-size="28" fill="{_FOREGROUND}">休伊特</text>
+  <text x="705" y="202" text-anchor="middle" font-size="28" fill="{_FOREGROUND}">辛纳</text>
 
-  <text x="66" y="264" font-size="27" fill="#cfe6d8">费德勒</text>
-  <text x="415" y="264" text-anchor="middle" font-size="28" fill="#f4fbf7">刚进前十</text>
-  <text x="705" y="264" text-anchor="middle" font-size="28" fill="#f4fbf7">退役四年</text>
+  <text x="66" y="264" font-size="27" fill="{_MUTED_FG}">费德勒</text>
+  <text x="415" y="264" text-anchor="middle" font-size="28" fill="{_FOREGROUND}">刚进前十</text>
+  <text x="705" y="264" text-anchor="middle" font-size="28" fill="{_FOREGROUND}">退役四年</text>
 
-  <text x="66" y="326" font-size="27" fill="#cfe6d8">纳达尔</text>
-  <text x="415" y="326" text-anchor="middle" font-size="28" fill="#f4fbf7">十六岁</text>
-  <text x="705" y="326" text-anchor="middle" font-size="28" fill="#f4fbf7">退役两年</text>
+  <text x="66" y="326" font-size="27" fill="{_MUTED_FG}">纳达尔</text>
+  <text x="415" y="326" text-anchor="middle" font-size="28" fill="{_FOREGROUND}">十六岁</text>
+  <text x="705" y="326" text-anchor="middle" font-size="28" fill="{_FOREGROUND}">退役两年</text>
 
-  <text x="66" y="388" font-size="27" fill="#cfe6d8">德约科维奇</text>
-  <text x="415" y="388" text-anchor="middle" font-size="28" fill="#f4fbf7">十五岁</text>
-  <text x="705" y="388" text-anchor="middle" font-size="28" font-weight="700" fill="#c6f65a">第 12</text>
+  <text x="66" y="388" font-size="27" fill="{_MUTED_FG}">德约科维奇</text>
+  <text x="415" y="388" text-anchor="middle" font-size="28" fill="{_FOREGROUND}">十五岁</text>
+  <text x="705" y="388" text-anchor="middle" font-size="28" font-weight="700" fill="{_PRIMARY}">第 12</text>
 
-  <line x1="66" y1="466" x2="834" y2="466" stroke="#8fd6a8" stroke-width="2" stroke-opacity="0.45"/>
-  <text x="450" y="516" text-anchor="middle" font-size="28" fill="#f4fbf7">那年的世界第一休伊特，儿子今年十七岁</text>
-  <text x="450" y="560" text-anchor="middle" font-size="26" fill="#c6f65a">克鲁兹·休伊特已经在打职业巡回赛</text>
+  <line x1="66" y1="466" x2="834" y2="466" stroke="{_FILL}" stroke-width="2" stroke-opacity="0.45"/>
+  <text x="450" y="516" text-anchor="middle" font-size="28" fill="{_FOREGROUND}">那年的世界第一休伊特，儿子今年十七岁</text>
+  <text x="450" y="560" text-anchor="middle" font-size="26" fill="{_PRIMARY}">克鲁兹·休伊特已经在打职业巡回赛</text>
 </svg>
 """
 
 # 三个人各自的纪录。条长按周数线性，**条上不写字**，数字右对齐钉在右边——
 # 左对齐排出去会顶出 900 的画布。副标题那句「不是一张排行榜」不能省：
 # 三个数来自三套不同的算法，摆在一起容易被读成名次。
-_BIG3_REIGN_DIAGRAM = """
+_BIG3_REIGN_DIAGRAM = f"""
 <svg viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="40" text-anchor="middle" font-size="34" font-weight="700" fill="#f4fbf7">他们在顶上待了多久</text>
-  <text x="450" y="76" text-anchor="middle" font-size="26" fill="#cfe6d8">三种不同的纪录，不是一张排行榜</text>
+  <text x="450" y="40" text-anchor="middle" font-size="34" font-weight="700" fill="{_FOREGROUND}">他们在顶上待了多久</text>
+  <text x="450" y="76" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">三种不同的纪录，不是一张排行榜</text>
 
-  <text x="66" y="142" font-size="27" fill="#cfe6d8">纳达尔 · 连续待在前十</text>
-  <rect x="66" y="158" width="600" height="48" rx="8" fill="#8fd6a8"/>
-  <text x="834" y="196" text-anchor="end" font-size="34" font-weight="700" fill="#c6f65a">912 周</text>
+  <text x="66" y="142" font-size="27" fill="{_MUTED_FG}">纳达尔 · 连续待在前十</text>
+  <rect x="66" y="158" width="600" height="48" rx="8" fill="{_FILL}"/>
+  <text x="834" y="196" text-anchor="end" font-size="34" font-weight="700" fill="{_PRIMARY}">912 周</text>
 
-  <text x="66" y="272" font-size="27" fill="#cfe6d8">德约科维奇 · 累计世界第一</text>
-  <rect x="66" y="288" width="282" height="48" rx="8" fill="#8fd6a8" fill-opacity="0.72"/>
-  <text x="834" y="326" text-anchor="end" font-size="34" font-weight="700" fill="#f4fbf7">428 周</text>
+  <text x="66" y="272" font-size="27" fill="{_MUTED_FG}">德约科维奇 · 累计世界第一</text>
+  <rect x="66" y="288" width="282" height="48" rx="8" fill="{_FILL}" fill-opacity="0.72"/>
+  <text x="834" y="326" text-anchor="end" font-size="34" font-weight="700" fill="{_FOREGROUND}">428 周</text>
 
-  <text x="66" y="402" font-size="27" fill="#cfe6d8">费德勒 · 连续世界第一</text>
-  <rect x="66" y="418" width="156" height="48" rx="8" fill="#8fd6a8" fill-opacity="0.72"/>
-  <text x="834" y="456" text-anchor="end" font-size="34" font-weight="700" fill="#f4fbf7">237 周</text>
+  <text x="66" y="402" font-size="27" fill="{_MUTED_FG}">费德勒 · 连续世界第一</text>
+  <rect x="66" y="418" width="156" height="48" rx="8" fill="{_FILL}" fill-opacity="0.72"/>
+  <text x="834" y="456" text-anchor="end" font-size="34" font-weight="700" fill="{_FOREGROUND}">237 周</text>
 
-  <line x1="66" y1="512" x2="834" y2="512" stroke="#8fd6a8" stroke-width="2" stroke-opacity="0.45"/>
-  <text x="450" y="560" text-anchor="middle" font-size="26" fill="#cfe6d8">纳达尔那一段从 2005 年 4 月到 2023 年 3 月</text>
+  <line x1="66" y1="512" x2="834" y2="512" stroke="{_FILL}" stroke-width="2" stroke-opacity="0.45"/>
+  <text x="450" y="560" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">纳达尔那一段从 2005 年 4 月到 2023 年 3 月</text>
 </svg>
 """
 
 # 收尾那一屏：把今天的前十整份列出来，德约单独排在框外。
 # 「名单上没有他们」这件事，任何一张照片都表达不了，只有名单本身能。
-_BIG3_TODAY_TEN_DIAGRAM = """
+_BIG3_TODAY_TEN_DIAGRAM = f"""
 <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="36" text-anchor="middle" font-size="34" font-weight="700" fill="#f4fbf7">2026 年 9 月 14 日 · ATP 前十</text>
-  <text x="450" y="70" text-anchor="middle" font-size="26" fill="#cfe6d8">这份名单上，三巨头一个都没有</text>
+  <text x="450" y="36" text-anchor="middle" font-size="34" font-weight="700" fill="{_FOREGROUND}">2026 年 9 月 14 日 · ATP 前十</text>
+  <text x="450" y="70" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">这份名单上，三巨头一个都没有</text>
 
-  <rect x="56" y="90" width="788" height="268" rx="14" fill="#8fd6a8" fill-opacity="0.07" stroke="#8fd6a8" stroke-width="3"/>
+  <rect x="56" y="90" width="788" height="268" rx="14" fill="{_FILL}" fill-opacity="0.07" stroke="{_FILL}" stroke-width="3"/>
 
-  <text x="128" y="134" text-anchor="end" font-size="26" fill="#cfe6d8">1</text>
-  <text x="152" y="134" font-size="28" fill="#f4fbf7">辛纳</text>
-  <text x="528" y="134" text-anchor="end" font-size="26" fill="#cfe6d8">6</text>
-  <text x="552" y="134" font-size="28" fill="#f4fbf7">梅德韦德夫</text>
+  <text x="128" y="134" text-anchor="end" font-size="26" fill="{_MUTED_FG}">1</text>
+  <text x="152" y="134" font-size="28" fill="{_FOREGROUND}">辛纳</text>
+  <text x="528" y="134" text-anchor="end" font-size="26" fill="{_MUTED_FG}">6</text>
+  <text x="552" y="134" font-size="28" fill="{_FOREGROUND}">梅德韦德夫</text>
 
-  <text x="128" y="178" text-anchor="end" font-size="26" fill="#cfe6d8">2</text>
-  <text x="152" y="178" font-size="28" fill="#f4fbf7">兹维列夫</text>
-  <text x="528" y="178" text-anchor="end" font-size="26" fill="#cfe6d8">7</text>
-  <text x="552" y="178" font-size="28" fill="#f4fbf7">科博利</text>
+  <text x="128" y="178" text-anchor="end" font-size="26" fill="{_MUTED_FG}">2</text>
+  <text x="152" y="178" font-size="28" fill="{_FOREGROUND}">兹维列夫</text>
+  <text x="528" y="178" text-anchor="end" font-size="26" fill="{_MUTED_FG}">7</text>
+  <text x="552" y="178" font-size="28" fill="{_FOREGROUND}">科博利</text>
 
-  <text x="128" y="222" text-anchor="end" font-size="26" fill="#cfe6d8">3</text>
-  <text x="152" y="222" font-size="28" fill="#f4fbf7">阿尔卡拉斯</text>
-  <text x="528" y="222" text-anchor="end" font-size="26" fill="#cfe6d8">8</text>
-  <text x="552" y="222" font-size="28" fill="#f4fbf7">蒂亚福</text>
+  <text x="128" y="222" text-anchor="end" font-size="26" fill="{_MUTED_FG}">3</text>
+  <text x="152" y="222" font-size="28" fill="{_FOREGROUND}">阿尔卡拉斯</text>
+  <text x="528" y="222" text-anchor="end" font-size="26" fill="{_MUTED_FG}">8</text>
+  <text x="552" y="222" font-size="28" fill="{_FOREGROUND}">蒂亚福</text>
 
-  <text x="128" y="266" text-anchor="end" font-size="26" fill="#cfe6d8">4</text>
-  <text x="152" y="266" font-size="28" fill="#f4fbf7">谢尔顿</text>
-  <text x="528" y="266" text-anchor="end" font-size="26" fill="#cfe6d8">9</text>
-  <text x="552" y="266" font-size="28" fill="#f4fbf7">德米纳尔</text>
+  <text x="128" y="266" text-anchor="end" font-size="26" fill="{_MUTED_FG}">4</text>
+  <text x="152" y="266" font-size="28" fill="{_FOREGROUND}">谢尔顿</text>
+  <text x="528" y="266" text-anchor="end" font-size="26" fill="{_MUTED_FG}">9</text>
+  <text x="552" y="266" font-size="28" fill="{_FOREGROUND}">德米纳尔</text>
 
-  <text x="128" y="310" text-anchor="end" font-size="26" fill="#cfe6d8">5</text>
-  <text x="152" y="310" font-size="28" fill="#f4fbf7">阿利亚西姆</text>
-  <text x="528" y="310" text-anchor="end" font-size="26" fill="#cfe6d8">10</text>
-  <text x="552" y="310" font-size="28" fill="#f4fbf7">弗里茨</text>
+  <text x="128" y="310" text-anchor="end" font-size="26" fill="{_MUTED_FG}">5</text>
+  <text x="152" y="310" font-size="28" fill="{_FOREGROUND}">阿利亚西姆</text>
+  <text x="528" y="310" text-anchor="end" font-size="26" fill="{_MUTED_FG}">10</text>
+  <text x="552" y="310" font-size="28" fill="{_FOREGROUND}">弗里茨</text>
 
-  <text x="128" y="420" text-anchor="end" font-size="30" font-weight="700" fill="#c6f65a">12</text>
-  <text x="152" y="420" font-size="32" font-weight="700" fill="#c6f65a">德约科维奇</text>
-  <text x="834" y="420" text-anchor="end" font-size="26" fill="#cfe6d8">24 个大满贯</text>
+  <text x="128" y="420" text-anchor="end" font-size="30" font-weight="700" fill="{_PRIMARY}">12</text>
+  <text x="152" y="420" font-size="32" font-weight="700" fill="{_PRIMARY}">德约科维奇</text>
+  <text x="834" y="420" text-anchor="end" font-size="26" fill="{_MUTED_FG}">24 个大满贯</text>
 
-  <text x="450" y="476" text-anchor="middle" font-size="26" fill="#cfe6d8">辛纳和阿尔卡拉斯今年都因伤缺席过大满贯</text>
+  <text x="450" y="476" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">辛纳和阿尔卡拉斯今年都因伤缺席过大满贯</text>
 </svg>
 """
 
@@ -2991,31 +3003,31 @@ _BIG3_TODAY_TEN_DIAGRAM = """
 # 全套出处在 research/wta-finals-venues-2026.md，改之前先读那份。
 
 # 开场的证据：近八届落在七座城市。**它是后果，不是原因**——原因在 B 和 C。
-_FINALS_CITIES_DIAGRAM = """
+_FINALS_CITIES_DIAGRAM = f"""
 <svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="40" text-anchor="middle" font-size="34" font-weight="700" fill="#f4fbf7">2019 年以来，7 座城市</text>
-  <text x="450" y="76" text-anchor="middle" font-size="26" fill="#cfe6d8">2020 年因疫情停办</text>
+  <text x="450" y="40" text-anchor="middle" font-size="34" font-weight="700" fill="{_FOREGROUND}">2019 年以来，7 座城市</text>
+  <text x="450" y="76" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">2020 年因疫情停办</text>
 
-  <text x="190" y="150" text-anchor="end" font-size="26" fill="#cfe6d8">2019</text>
-  <text x="212" y="150" font-size="30" fill="#c6f65a">深圳</text>
-  <text x="190" y="214" text-anchor="end" font-size="26" fill="#cfe6d8">2021</text>
-  <text x="212" y="214" font-size="30" fill="#f4fbf7">瓜达拉哈拉</text>
-  <text x="190" y="278" text-anchor="end" font-size="26" fill="#cfe6d8">2022</text>
-  <text x="212" y="278" font-size="30" fill="#f4fbf7">沃斯堡</text>
-  <text x="190" y="342" text-anchor="end" font-size="26" fill="#cfe6d8">2023</text>
-  <text x="212" y="342" font-size="30" fill="#f4fbf7">坎昆</text>
+  <text x="190" y="150" text-anchor="end" font-size="26" fill="{_MUTED_FG}">2019</text>
+  <text x="212" y="150" font-size="30" fill="{_PRIMARY}">深圳</text>
+  <text x="190" y="214" text-anchor="end" font-size="26" fill="{_MUTED_FG}">2021</text>
+  <text x="212" y="214" font-size="30" fill="{_FOREGROUND}">瓜达拉哈拉</text>
+  <text x="190" y="278" text-anchor="end" font-size="26" fill="{_MUTED_FG}">2022</text>
+  <text x="212" y="278" font-size="30" fill="{_FOREGROUND}">沃斯堡</text>
+  <text x="190" y="342" text-anchor="end" font-size="26" fill="{_MUTED_FG}">2023</text>
+  <text x="212" y="342" font-size="30" fill="{_FOREGROUND}">坎昆</text>
 
-  <text x="608" y="150" text-anchor="end" font-size="26" fill="#cfe6d8">2024</text>
-  <text x="630" y="150" font-size="30" fill="#f4fbf7">利雅得</text>
-  <text x="608" y="214" text-anchor="end" font-size="26" fill="#cfe6d8">2025</text>
-  <text x="630" y="214" font-size="30" fill="#f4fbf7">利雅得</text>
-  <text x="608" y="278" text-anchor="end" font-size="26" fill="#cfe6d8">2026</text>
-  <text x="630" y="278" font-size="30" fill="#f4fbf7">印第安维尔斯</text>
-  <text x="608" y="342" text-anchor="end" font-size="26" fill="#cfe6d8">2027</text>
-  <text x="630" y="342" font-size="30" fill="#c6f65a">夏洛特</text>
+  <text x="608" y="150" text-anchor="end" font-size="26" fill="{_MUTED_FG}">2024</text>
+  <text x="630" y="150" font-size="30" fill="{_FOREGROUND}">利雅得</text>
+  <text x="608" y="214" text-anchor="end" font-size="26" fill="{_MUTED_FG}">2025</text>
+  <text x="630" y="214" font-size="30" fill="{_FOREGROUND}">利雅得</text>
+  <text x="608" y="278" text-anchor="end" font-size="26" fill="{_MUTED_FG}">2026</text>
+  <text x="630" y="278" font-size="30" fill="{_FOREGROUND}">印第安维尔斯</text>
+  <text x="608" y="342" text-anchor="end" font-size="26" fill="{_MUTED_FG}">2027</text>
+  <text x="630" y="342" font-size="30" fill="{_PRIMARY}">夏洛特</text>
 
-  <line x1="66" y1="404" x2="834" y2="404" stroke="#8fd6a8" stroke-width="2" stroke-opacity="0.45"/>
-  <text x="450" y="456" text-anchor="middle" font-size="26" fill="#cfe6d8">而在这之前，新加坡连办了 5 年</text>
+  <line x1="66" y1="404" x2="834" y2="404" stroke="{_FILL}" stroke-width="2" stroke-opacity="0.45"/>
+  <text x="450" y="456" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">而在这之前，新加坡连办了 5 年</text>
 </svg>
 """
 
@@ -3030,54 +3042,54 @@ _FINALS_CITIES_DIAGRAM = """
 
 # 第二层：标书第一条是钱，所以奖金每换一个东家就跳一次。
 # ⚠️ 条上不写字（CLAUDE.md「条形图上不要写字」），数字一律摆在条右边。
-_FINALS_PRIZE_DIAGRAM = """
+_FINALS_PRIZE_DIAGRAM = f"""
 <svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="40" text-anchor="middle" font-size="34" font-weight="700" fill="#f4fbf7">谁撑得起奖金，谁拿走这一周</text>
-  <text x="450" y="76" text-anchor="middle" font-size="26" fill="#cfe6d8">总奖金，单位：万美元</text>
+  <text x="450" y="40" text-anchor="middle" font-size="34" font-weight="700" fill="{_FOREGROUND}">谁撑得起奖金，谁拿走这一周</text>
+  <text x="450" y="76" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">总奖金，单位：万美元</text>
 
-  <text x="66" y="150" font-size="28" fill="#cfe6d8">新加坡</text>
-  <rect x="240" y="128" width="212" height="30" rx="6" fill="#8fd6a8" fill-opacity="0.72"/>
-  <text x="834" y="150" text-anchor="end" font-size="28" fill="#f4fbf7">700</text>
+  <text x="66" y="150" font-size="28" fill="{_MUTED_FG}">新加坡</text>
+  <rect x="240" y="128" width="212" height="30" rx="6" fill="{_FILL}" fill-opacity="0.72"/>
+  <text x="834" y="150" text-anchor="end" font-size="28" fill="{_FOREGROUND}">700</text>
 
-  <text x="66" y="212" font-size="28" fill="#cfe6d8">深圳</text>
-  <rect x="240" y="190" width="424" height="30" rx="6" fill="#8fd6a8"/>
-  <text x="834" y="212" text-anchor="end" font-size="28" fill="#f4fbf7">1400</text>
+  <text x="66" y="212" font-size="28" fill="{_MUTED_FG}">深圳</text>
+  <rect x="240" y="190" width="424" height="30" rx="6" fill="{_FILL}"/>
+  <text x="834" y="212" text-anchor="end" font-size="28" fill="{_FOREGROUND}">1400</text>
 
-  <text x="66" y="274" font-size="28" fill="#cfe6d8">瓜达拉哈拉</text>
-  <rect x="240" y="252" width="152" height="30" rx="6" fill="#8fd6a8" fill-opacity="0.72"/>
-  <text x="834" y="274" text-anchor="end" font-size="28" fill="#c6f65a">500</text>
+  <text x="66" y="274" font-size="28" fill="{_MUTED_FG}">瓜达拉哈拉</text>
+  <rect x="240" y="252" width="152" height="30" rx="6" fill="{_FILL}" fill-opacity="0.72"/>
+  <text x="834" y="274" text-anchor="end" font-size="28" fill="{_PRIMARY}">500</text>
 
-  <text x="66" y="336" font-size="28" fill="#cfe6d8">沃斯堡</text>
-  <rect x="240" y="314" width="152" height="30" rx="6" fill="#8fd6a8" fill-opacity="0.72"/>
-  <text x="834" y="336" text-anchor="end" font-size="28" fill="#c6f65a">500</text>
+  <text x="66" y="336" font-size="28" fill="{_MUTED_FG}">沃斯堡</text>
+  <rect x="240" y="314" width="152" height="30" rx="6" fill="{_FILL}" fill-opacity="0.72"/>
+  <text x="834" y="336" text-anchor="end" font-size="28" fill="{_PRIMARY}">500</text>
 
-  <text x="66" y="398" font-size="28" fill="#cfe6d8">坎昆</text>
-  <rect x="240" y="376" width="273" height="30" rx="6" fill="#8fd6a8" fill-opacity="0.72"/>
-  <text x="834" y="398" text-anchor="end" font-size="28" fill="#f4fbf7">900</text>
+  <text x="66" y="398" font-size="28" fill="{_MUTED_FG}">坎昆</text>
+  <rect x="240" y="376" width="273" height="30" rx="6" fill="{_FILL}" fill-opacity="0.72"/>
+  <text x="834" y="398" text-anchor="end" font-size="28" fill="{_FOREGROUND}">900</text>
 
-  <text x="66" y="460" font-size="28" fill="#cfe6d8">利雅得</text>
-  <rect x="240" y="438" width="462" height="30" rx="6" fill="#8fd6a8"/>
-  <text x="834" y="460" text-anchor="end" font-size="28" fill="#f4fbf7">1525</text>
+  <text x="66" y="460" font-size="28" fill="{_MUTED_FG}">利雅得</text>
+  <rect x="240" y="438" width="462" height="30" rx="6" fill="{_FILL}"/>
+  <text x="834" y="460" text-anchor="end" font-size="28" fill="{_FOREGROUND}">1525</text>
 
-  <text x="450" y="524" text-anchor="middle" font-size="26" fill="#cfe6d8">招标第一条：有没有能力出资办一场世界级赛事</text>
+  <text x="450" y="524" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">招标第一条：有没有能力出资办一场世界级赛事</text>
 </svg>
 """
 
 # 后果那一屏。⚠️ 引语一字不许改：萨巴伦卡的原话是
 # 「another level of disrespect」，出处见 research 那份第三节。
-_FINALS_CANCUN_DIAGRAM = """
+_FINALS_CANCUN_DIAGRAM = f"""
 <svg viewBox="0 0 900 550" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="40" text-anchor="middle" font-size="34" font-weight="700" fill="#f4fbf7">2023 年，坎昆</text>
-  <text x="450" y="76" text-anchor="middle" font-size="26" fill="#cfe6d8">球场是临时搭在一家酒店的场地上</text>
+  <text x="450" y="40" text-anchor="middle" font-size="34" font-weight="700" fill="{_FOREGROUND}">2023 年，坎昆</text>
+  <text x="450" y="76" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">球场是临时搭在一家酒店的场地上</text>
 
-  <text x="90" y="166" font-size="30" fill="#f4fbf7">4300 个座位，这项赛事史上最小</text>
-  <text x="90" y="238" font-size="30" fill="#f4fbf7">看台和场地，开赛前几天才完工</text>
-  <text x="90" y="310" font-size="30" fill="#f4fbf7">风雨不断，决赛被推到了周一</text>
+  <text x="90" y="166" font-size="30" fill="{_FOREGROUND}">4300 个座位，这项赛事史上最小</text>
+  <text x="90" y="238" font-size="30" fill="{_FOREGROUND}">看台和场地，开赛前几天才完工</text>
+  <text x="90" y="310" font-size="30" fill="{_FOREGROUND}">风雨不断，决赛被推到了周一</text>
 
-  <line x1="66" y1="368" x2="834" y2="368" stroke="#8fd6a8" stroke-width="2" stroke-opacity="0.45"/>
+  <line x1="66" y1="368" x2="834" y2="368" stroke="{_FILL}" stroke-width="2" stroke-opacity="0.45"/>
 
-  <text x="450" y="436" text-anchor="middle" font-size="32" font-weight="700" fill="#c6f65a">「另一个层级的不尊重」</text>
-  <text x="450" y="486" text-anchor="middle" font-size="26" fill="#cfe6d8">——萨巴伦卡，当时的世界第一</text>
+  <text x="450" y="436" text-anchor="middle" font-size="32" font-weight="700" fill="{_PRIMARY}">「另一个层级的不尊重」</text>
+  <text x="450" y="486" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">——萨巴伦卡，当时的世界第一</text>
 </svg>
 """
 
@@ -3091,26 +3103,26 @@ _FINALS_CANCUN_DIAGRAM = """
 # III.C.2.a.i（48/56 签的 1000 强制赛 4 张外卡）、V.A.4 那张表（56 签配 32 签
 # 两轮资格赛、出 8 个）、V.A.4.a.vii（每站 1 个特殊豁免）。43 是减出来的，
 # 而武网官方公布的「43 个直接入围名额」与它逐字对上——两个独立源。
-_WUHAN_DRAW_DIAGRAM = """
+_WUHAN_DRAW_DIAGRAM = f"""
 <svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="42" text-anchor="middle" font-size="34" font-weight="700" fill="#f4fbf7">武网正赛 56 个签位</text>
-  <text x="450" y="78" text-anchor="middle" font-size="26" fill="#cfe6d8">按排名直接入围的，只有 43 个</text>
+  <text x="450" y="42" text-anchor="middle" font-size="34" font-weight="700" fill="{_FOREGROUND}">武网正赛 56 个签位</text>
+  <text x="450" y="78" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">按排名直接入围的，只有 43 个</text>
 
-  <text x="66" y="146" font-size="27" fill="#cfe6d8">按排名直接入围</text>
-  <rect x="66" y="162" width="600" height="46" rx="8" fill="#8fd6a8"/>
-  <text x="834" y="199" text-anchor="end" font-size="34" font-weight="700" fill="#f4fbf7">43</text>
+  <text x="66" y="146" font-size="27" fill="{_MUTED_FG}">按排名直接入围</text>
+  <rect x="66" y="162" width="600" height="46" rx="8" fill="{_FILL}"/>
+  <text x="834" y="199" text-anchor="end" font-size="34" font-weight="700" fill="{_FOREGROUND}">43</text>
 
-  <text x="66" y="262" font-size="27" fill="#cfe6d8">资格赛打上来</text>
-  <rect x="66" y="278" width="112" height="46" rx="8" fill="#8fd6a8" fill-opacity="0.72"/>
-  <text x="834" y="315" text-anchor="end" font-size="34" font-weight="700" fill="#f4fbf7">8</text>
+  <text x="66" y="262" font-size="27" fill="{_MUTED_FG}">资格赛打上来</text>
+  <rect x="66" y="278" width="112" height="46" rx="8" fill="{_FILL}" fill-opacity="0.72"/>
+  <text x="834" y="315" text-anchor="end" font-size="34" font-weight="700" fill="{_FOREGROUND}">8</text>
 
-  <text x="66" y="378" font-size="27" fill="#cfe6d8">外卡</text>
-  <rect x="66" y="394" width="56" height="46" rx="8" fill="#8fd6a8" fill-opacity="0.72"/>
-  <text x="834" y="431" text-anchor="end" font-size="34" font-weight="700" fill="#f4fbf7">4</text>
+  <text x="66" y="378" font-size="27" fill="{_MUTED_FG}">外卡</text>
+  <rect x="66" y="394" width="56" height="46" rx="8" fill="{_FILL}" fill-opacity="0.72"/>
+  <text x="834" y="431" text-anchor="end" font-size="34" font-weight="700" fill="{_FOREGROUND}">4</text>
 
-  <text x="66" y="482" font-size="27" fill="#cfe6d8">特殊豁免</text>
-  <rect x="66" y="486" width="14" height="46" rx="6" fill="#8fd6a8" fill-opacity="0.72"/>
-  <text x="834" y="523" text-anchor="end" font-size="34" font-weight="700" fill="#c6f65a">1</text>
+  <text x="66" y="482" font-size="27" fill="{_MUTED_FG}">特殊豁免</text>
+  <rect x="66" y="486" width="14" height="46" rx="6" fill="{_FILL}" fill-opacity="0.72"/>
+  <text x="834" y="523" text-anchor="end" font-size="34" font-weight="700" fill="{_PRIMARY}">1</text>
 </svg>
 """
 
@@ -3118,73 +3130,73 @@ _WUHAN_DRAW_DIAGRAM = """
 # 写字，一个字都别写」），数字一律收在右端条外。
 # 2024=17 人、2025=10 人（其中 8 人退在资格赛之前、2 人的空位补的是幸运落败者）
 # 逐行数自维基 2024/2025 Wuhan Open – Singles 的 Withdrawals 表。
-_WUHAN_WITHDRAWALS_DIAGRAM = """
+_WUHAN_WITHDRAWALS_DIAGRAM = f"""
 <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="42" text-anchor="middle" font-size="34" font-weight="700" fill="#f4fbf7">武网赛前退赛，这两年的真实数字</text>
-  <text x="450" y="78" text-anchor="middle" font-size="26" fill="#cfe6d8">她需要 7 个，去年那一档是 8 个</text>
+  <text x="450" y="42" text-anchor="middle" font-size="34" font-weight="700" fill="{_FOREGROUND}">武网赛前退赛，这两年的真实数字</text>
+  <text x="450" y="78" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">她需要 7 个，去年那一档是 8 个</text>
 
-  <text x="66" y="150" font-size="27" fill="#cfe6d8">2024 年 · 全部退赛</text>
-  <rect x="66" y="166" width="612" height="44" rx="8" fill="#8fd6a8" fill-opacity="0.72"/>
-  <text x="834" y="202" text-anchor="end" font-size="34" font-weight="700" fill="#f4fbf7">17</text>
+  <text x="66" y="150" font-size="27" fill="{_MUTED_FG}">2024 年 · 全部退赛</text>
+  <rect x="66" y="166" width="612" height="44" rx="8" fill="{_FILL}" fill-opacity="0.72"/>
+  <text x="834" y="202" text-anchor="end" font-size="34" font-weight="700" fill="{_FOREGROUND}">17</text>
 
-  <text x="66" y="266" font-size="27" fill="#cfe6d8">2025 年 · 全部退赛</text>
-  <rect x="66" y="282" width="360" height="44" rx="8" fill="#8fd6a8" fill-opacity="0.72"/>
-  <text x="834" y="318" text-anchor="end" font-size="34" font-weight="700" fill="#f4fbf7">10</text>
+  <text x="66" y="266" font-size="27" fill="{_MUTED_FG}">2025 年 · 全部退赛</text>
+  <rect x="66" y="282" width="360" height="44" rx="8" fill="{_FILL}" fill-opacity="0.72"/>
+  <text x="834" y="318" text-anchor="end" font-size="34" font-weight="700" fill="{_FOREGROUND}">10</text>
 
-  <text x="66" y="382" font-size="27" fill="#cfe6d8">其中 退在资格赛开打之前</text>
-  <rect x="66" y="398" width="288" height="44" rx="8" fill="#8fd6a8"/>
-  <text x="834" y="434" text-anchor="end" font-size="34" font-weight="700" fill="#c6f65a">8</text>
+  <text x="66" y="382" font-size="27" fill="{_MUTED_FG}">其中 退在资格赛开打之前</text>
+  <rect x="66" y="398" width="288" height="44" rx="8" fill="{_FILL}"/>
+  <text x="834" y="434" text-anchor="end" font-size="34" font-weight="700" fill="{_PRIMARY}">8</text>
 
-  <line x1="66" y1="466" x2="834" y2="466" stroke="#8fd6a8" stroke-width="2" stroke-opacity="0.45"/>
-  <text x="450" y="504" text-anchor="middle" font-size="26" fill="#cfe6d8">去年那张退赛表上，有一行写着郑钦文</text>
+  <line x1="66" y1="466" x2="834" y2="466" stroke="{_FILL}" stroke-width="2" stroke-opacity="0.45"/>
+  <text x="450" y="504" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">去年那张退赛表上，有一行写着郑钦文</text>
 </svg>
 """
 
 # 两站日程咬在一起——特殊豁免那条路的全部前提。日期来自 WTA 官方赛历
 # （中网 9/30–10/11、武网 10/12–18）与武网官方公告（资格赛 10/10–11）。
-_WUHAN_CLASH_DIAGRAM = """
+_WUHAN_CLASH_DIAGRAM = f"""
 <svg viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="42" text-anchor="middle" font-size="34" font-weight="700" fill="#f4fbf7">两站咬在一起的那两天</text>
-  <text x="450" y="78" text-anchor="middle" font-size="26" fill="#cfe6d8">中网还没打完，武网资格赛已经开打</text>
+  <text x="450" y="42" text-anchor="middle" font-size="34" font-weight="700" fill="{_FOREGROUND}">两站咬在一起的那两天</text>
+  <text x="450" y="78" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">中网还没打完，武网资格赛已经开打</text>
 
-  <text x="66" y="150" font-size="27" fill="#cfe6d8">中网正赛</text>
-  <rect x="66" y="166" width="560" height="44" rx="8" fill="#8fd6a8" fill-opacity="0.72"/>
-  <text x="66" y="238" font-size="26" fill="#cfe6d8">9 月 30 日</text>
-  <text x="626" y="238" text-anchor="end" font-size="26" fill="#cfe6d8">10 月 11 日</text>
+  <text x="66" y="150" font-size="27" fill="{_MUTED_FG}">中网正赛</text>
+  <rect x="66" y="166" width="560" height="44" rx="8" fill="{_FILL}" fill-opacity="0.72"/>
+  <text x="66" y="238" font-size="26" fill="{_MUTED_FG}">9 月 30 日</text>
+  <text x="626" y="238" text-anchor="end" font-size="26" fill="{_MUTED_FG}">10 月 11 日</text>
 
-  <text x="66" y="308" font-size="27" fill="#cfe6d8">武网资格赛</text>
-  <rect x="540" y="324" width="86" height="44" rx="8" fill="#c6f65a"/>
-  <text x="583" y="396" text-anchor="middle" font-size="26" fill="#c6f65a">10 月 10、11 日</text>
+  <text x="66" y="308" font-size="27" fill="{_MUTED_FG}">武网资格赛</text>
+  <rect x="540" y="324" width="86" height="44" rx="8" fill="{_PRIMARY}"/>
+  <text x="583" y="396" text-anchor="middle" font-size="26" fill="{_PRIMARY}">10 月 10、11 日</text>
 
-  <line x1="66" y1="428" x2="834" y2="428" stroke="#8fd6a8" stroke-width="2" stroke-opacity="0.45"/>
-  <text x="450" y="464" text-anchor="middle" font-size="26" fill="#cfe6d8">打进中网四强，才会压到这两天</text>
+  <line x1="66" y1="428" x2="834" y2="428" stroke="{_FILL}" stroke-width="2" stroke-opacity="0.45"/>
+  <text x="450" y="464" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">打进中网四强，才会压到这两天</text>
 </svg>
 """
 
 # 规则书那句话的主语，以及晚退赛罚款按排名分的档。
 # 原文：2026 WTA 规则书 Section II.A（Player Commitment）与 IV.A.3.b.ii（罚款表）。
-_WUHAN_COMMITMENT_DIAGRAM = """
+_WUHAN_COMMITMENT_DIAGRAM = f"""
 <svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="42" text-anchor="middle" font-size="34" font-weight="700" fill="#f4fbf7">强制参赛，管的是谁</text>
+  <text x="450" y="42" text-anchor="middle" font-size="34" font-weight="700" fill="{_FOREGROUND}">强制参赛，管的是谁</text>
 
-  <rect x="56" y="70" width="788" height="126" rx="14" fill="#8fd6a8" fill-opacity="0.07" stroke="#8fd6a8" stroke-width="3"/>
-  <text x="450" y="108" text-anchor="middle" font-size="26" fill="#cfe6d8">2026 WTA 规则书 第二章 A 节</text>
-  <text x="450" y="146" text-anchor="middle" font-size="28" fill="#f4fbf7">报名截止那天够得上直接进正赛的人</text>
-  <text x="450" y="184" text-anchor="middle" font-size="28" font-weight="700" fill="#c6f65a">必须参赛，缺席记 0 分</text>
+  <rect x="56" y="70" width="788" height="126" rx="14" fill="{_FILL}" fill-opacity="0.07" stroke="{_FILL}" stroke-width="3"/>
+  <text x="450" y="108" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">2026 WTA 规则书 第二章 A 节</text>
+  <text x="450" y="146" text-anchor="middle" font-size="28" fill="{_FOREGROUND}">报名截止那天够得上直接进正赛的人</text>
+  <text x="450" y="184" text-anchor="middle" font-size="28" font-weight="700" fill="{_PRIMARY}">必须参赛，缺席记 0 分</text>
 
-  <text x="450" y="248" text-anchor="middle" font-size="27" fill="#cfe6d8">她那天排在替补第 7，这一条管不着她</text>
+  <text x="450" y="248" text-anchor="middle" font-size="27" fill="{_MUTED_FG}">她那天排在替补第 7，这一条管不着她</text>
 
-  <line x1="66" y1="278" x2="834" y2="278" stroke="#8fd6a8" stroke-width="2" stroke-opacity="0.45"/>
-  <text x="450" y="318" text-anchor="middle" font-size="28" fill="#f4fbf7">但同一条写着 5 个身份都必须打</text>
-  <text x="450" y="354" text-anchor="middle" font-size="26" fill="#cfe6d8">直接入围 · 资格赛出线 · 特殊豁免</text>
-  <text x="450" y="388" text-anchor="middle" font-size="26" fill="#cfe6d8">幸运落败者 · 特殊排名</text>
+  <line x1="66" y1="278" x2="834" y2="278" stroke="{_FILL}" stroke-width="2" stroke-opacity="0.45"/>
+  <text x="450" y="318" text-anchor="middle" font-size="28" fill="{_FOREGROUND}">但同一条写着 5 个身份都必须打</text>
+  <text x="450" y="354" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">直接入围 · 资格赛出线 · 特殊豁免</text>
+  <text x="450" y="388" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">幸运落败者 · 特殊排名</text>
 
-  <line x1="66" y1="418" x2="834" y2="418" stroke="#8fd6a8" stroke-width="2" stroke-opacity="0.45"/>
-  <text x="450" y="454" text-anchor="middle" font-size="26" fill="#cfe6d8">进去之后再退，罚款按报名截止那天的排名</text>
-  <text x="170" y="506" font-size="28" fill="#f4fbf7">第 1 到 10</text>
-  <text x="730" y="506" text-anchor="end" font-size="28" font-weight="700" fill="#f4fbf7">20000 美元</text>
-  <text x="170" y="546" font-size="28" fill="#f4fbf7">第 51 到 100</text>
-  <text x="730" y="546" text-anchor="end" font-size="28" font-weight="700" fill="#c6f65a">2500 美元</text>
+  <line x1="66" y1="418" x2="834" y2="418" stroke="{_FILL}" stroke-width="2" stroke-opacity="0.45"/>
+  <text x="450" y="454" text-anchor="middle" font-size="26" fill="{_MUTED_FG}">进去之后再退，罚款按报名截止那天的排名</text>
+  <text x="170" y="506" font-size="28" fill="{_FOREGROUND}">第 1 到 10</text>
+  <text x="730" y="506" text-anchor="end" font-size="28" font-weight="700" fill="{_FOREGROUND}">20000 美元</text>
+  <text x="170" y="546" font-size="28" fill="{_FOREGROUND}">第 51 到 100</text>
+  <text x="730" y="546" text-anchor="end" font-size="28" font-weight="700" fill="{_PRIMARY}">2500 美元</text>
 </svg>
 """
 
@@ -3195,242 +3207,242 @@ _WUHAN_COMMITMENT_DIAGRAM = """
 # 不是照片找不到」）。两张实拍留给「人」那两屏，其余六屏靠图说话。
 # 调色和 `ranking-math` 那两张对齐，每屏只有一处 #c6f65a 强调色。
 
-_APLUS_DRAW_DIAGRAM = """\
+_APLUS_DRAW_DIAGRAM = f"""\
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="52" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="38" font-weight="800">中网男单正赛，一共 32 个位置</text>
-  <text x="450" y="100" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="100" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="28" font-weight="700">ATP 500 的签表怎么分，规则书里写死了</text>
 
-  <rect x="101" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="145" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="189" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="233" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="277" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="321" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="365" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="409" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="453" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="497" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="541" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="585" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="629" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="673" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="717" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="761" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="101" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="145" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="189" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="233" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="277" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="321" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="365" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="409" y="214" width="38" height="46" rx="7" fill="#8fd6a8" opacity="0.5"/>
-  <rect x="453" y="214" width="38" height="46" rx="7" fill="#8fd6a8" opacity="0.5"/>
-  <rect x="497" y="214" width="38" height="46" rx="7" fill="#8fd6a8" opacity="0.5"/>
-  <rect x="541" y="214" width="38" height="46" rx="7" fill="#8fd6a8" opacity="0.5"/>
+  <rect x="101" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="145" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="189" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="233" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="277" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="321" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="365" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="409" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="453" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="497" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="541" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="585" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="629" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="673" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="717" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="761" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="101" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="145" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="189" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="233" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="277" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="321" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="365" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="409" y="214" width="38" height="46" rx="7" fill="{_FILL}" opacity="0.5"/>
+  <rect x="453" y="214" width="38" height="46" rx="7" fill="{_FILL}" opacity="0.5"/>
+  <rect x="497" y="214" width="38" height="46" rx="7" fill="{_FILL}" opacity="0.5"/>
+  <rect x="541" y="214" width="38" height="46" rx="7" fill="{_FILL}" opacity="0.5"/>
   <rect x="585" y="214" width="38" height="46" rx="7" fill="none" stroke="rgba(244,251,247,.38)" stroke-width="2.5"/>
   <rect x="629" y="214" width="38" height="46" rx="7" fill="none" stroke="rgba(244,251,247,.38)" stroke-width="2.5"/>
   <rect x="673" y="214" width="38" height="46" rx="7" fill="none" stroke="rgba(244,251,247,.38)" stroke-width="2.5"/>
-  <rect x="717" y="214" width="38" height="46" rx="7" fill="#c6f65a"/>
-  <rect x="761" y="214" width="38" height="46" rx="7" fill="#8fd6a8" opacity="0.22"/>
-  <rect x="101" y="316" width="32" height="32" rx="6" fill="#8fd6a8"/>
-  <text x="153" y="341" fill="#cfe6d8" font-size="27" font-weight="700">直接入围 23-25 个（按排名）</text>
-  <rect x="101" y="368" width="32" height="32" rx="6" fill="#8fd6a8" opacity="0.5"/>
-  <text x="153" y="393" fill="#cfe6d8" font-size="27" font-weight="700">资格赛 4 个</text>
+  <rect x="717" y="214" width="38" height="46" rx="7" fill="{_PRIMARY}"/>
+  <rect x="761" y="214" width="38" height="46" rx="7" fill="{_FILL}" opacity="0.22"/>
+  <rect x="101" y="316" width="32" height="32" rx="6" fill="{_FILL}"/>
+  <text x="153" y="341" fill="{_MUTED_FG}" font-size="27" font-weight="700">直接入围 23-25 个（按排名）</text>
+  <rect x="101" y="368" width="32" height="32" rx="6" fill="{_FILL}" opacity="0.5"/>
+  <text x="153" y="393" fill="{_MUTED_FG}" font-size="27" font-weight="700">资格赛 4 个</text>
   <rect x="101" y="420" width="32" height="32" rx="6" fill="none" stroke="rgba(244,251,247,.38)" stroke-width="2.5"/>
-  <text x="153" y="445" fill="#cfe6d8" font-size="27" font-weight="700">赛事自己的外卡 3 张</text>
-  <rect x="101" y="472" width="32" height="32" rx="6" fill="#c6f65a"/>
-  <text x="153" y="497" fill="#cfe6d8" font-size="27" font-weight="700">额外那 1 张：只能给 A+ 球员</text>
-  <rect x="101" y="524" width="32" height="32" rx="6" fill="#8fd6a8" opacity="0.22"/>
-  <text x="153" y="549" fill="#cfe6d8" font-size="27" font-weight="700">特殊豁免 0-1 个</text>
+  <text x="153" y="445" fill="{_MUTED_FG}" font-size="27" font-weight="700">赛事自己的外卡 3 张</text>
+  <rect x="101" y="472" width="32" height="32" rx="6" fill="{_PRIMARY}"/>
+  <text x="153" y="497" fill="{_MUTED_FG}" font-size="27" font-weight="700">额外那 1 张：只能给 A+ 球员</text>
+  <rect x="101" y="524" width="32" height="32" rx="6" fill="{_FILL}" opacity="0.22"/>
+  <text x="153" y="549" fill="{_MUTED_FG}" font-size="27" font-weight="700">特殊豁免 0-1 个</text>
 </svg>
 """
 
-_APLUS_CARDS_DIAGRAM = """\
+_APLUS_CARDS_DIAGRAM = f"""\
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="52" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="38" font-weight="800">男单 4 张外卡，3 张归中国球员</text>
-  <text x="450" y="100" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="100" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="28" font-weight="700">第 4 张走的是另一条规则，不占那 3 张</text>
 
-  <rect x="60" y="160" width="190" height="230" rx="16" fill="#8fd6a8" opacity="0.14" stroke="#8fd6a8" stroke-width="2.5"/>
-  <text x="155" y="252" text-anchor="middle" fill="#f4fbf7" font-size="30" font-weight="800">布云朝克特</text>
-  <text x="155" y="316" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">赛事外卡</text>
-  <rect x="270" y="160" width="190" height="230" rx="16" fill="#8fd6a8" opacity="0.14" stroke="#8fd6a8" stroke-width="2.5"/>
-  <text x="365" y="252" text-anchor="middle" fill="#f4fbf7" font-size="34" font-weight="800">张之臻</text>
-  <text x="365" y="316" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">赛事外卡</text>
-  <rect x="480" y="160" width="190" height="230" rx="16" fill="#8fd6a8" opacity="0.14" stroke="#8fd6a8" stroke-width="2.5"/>
-  <text x="575" y="252" text-anchor="middle" fill="#f4fbf7" font-size="34" font-weight="800">商竣程</text>
-  <text x="575" y="316" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">赛事外卡</text>
-  <rect x="690" y="160" width="190" height="230" rx="16" fill="#c6f65a" opacity="0.16" stroke="#c6f65a" stroke-width="3"/>
-  <text x="785" y="252" text-anchor="middle" fill="#c6f65a" font-size="34" font-weight="800">勒纳·钱</text>
-  <text x="785" y="316" text-anchor="middle" fill="#c6f65a" font-size="27" font-weight="700">A+ 外卡</text>
-  <text x="450" y="452" text-anchor="middle" fill="#cfe6d8" font-size="29" font-weight="700">这 3 张一张没少，全给了中国球员</text>
-  <text x="450" y="506" text-anchor="middle" fill="#c6f65a" font-size="29" font-weight="800">第 4 张在规则上只能给 A+ 球员</text>
+  <rect x="60" y="160" width="190" height="230" rx="16" fill="{_FILL}" opacity="0.14" stroke="{_FILL}" stroke-width="2.5"/>
+  <text x="155" y="252" text-anchor="middle" fill="{_FOREGROUND}" font-size="30" font-weight="800">布云朝克特</text>
+  <text x="155" y="316" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">赛事外卡</text>
+  <rect x="270" y="160" width="190" height="230" rx="16" fill="{_FILL}" opacity="0.14" stroke="{_FILL}" stroke-width="2.5"/>
+  <text x="365" y="252" text-anchor="middle" fill="{_FOREGROUND}" font-size="34" font-weight="800">张之臻</text>
+  <text x="365" y="316" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">赛事外卡</text>
+  <rect x="480" y="160" width="190" height="230" rx="16" fill="{_FILL}" opacity="0.14" stroke="{_FILL}" stroke-width="2.5"/>
+  <text x="575" y="252" text-anchor="middle" fill="{_FOREGROUND}" font-size="34" font-weight="800">商竣程</text>
+  <text x="575" y="316" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">赛事外卡</text>
+  <rect x="690" y="160" width="190" height="230" rx="16" fill="{_PRIMARY}" opacity="0.16" stroke="{_PRIMARY}" stroke-width="3"/>
+  <text x="785" y="252" text-anchor="middle" fill="{_PRIMARY}" font-size="34" font-weight="800">勒纳·钱</text>
+  <text x="785" y="316" text-anchor="middle" fill="{_PRIMARY}" font-size="27" font-weight="700">A+ 外卡</text>
+  <text x="450" y="452" text-anchor="middle" fill="{_MUTED_FG}" font-size="29" font-weight="700">这 3 张一张没少，全给了中国球员</text>
+  <text x="450" y="506" text-anchor="middle" fill="{_PRIMARY}" font-size="29" font-weight="800">第 4 张在规则上只能给 A+ 球员</text>
 </svg>
 """
 
-_APLUS_ENTRY_DIAGRAM = """\
+_APLUS_ENTRY_DIAGRAM = f"""\
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="52" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="38" font-weight="800">9 月 1 日的参赛名单，23 个人</text>
-  <text x="450" y="100" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="100" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="28" font-weight="700">名单按赛事周周一往前推约 28 天的排名生成</text>
 
-  <rect x="148" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="192" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="236" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="280" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="324" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="368" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="412" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="456" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="500" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="544" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="588" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="632" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="676" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="720" y="158" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="148" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="192" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="236" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="280" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="324" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="368" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="412" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="456" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <rect x="500" y="214" width="38" height="46" rx="7" fill="#8fd6a8"/>
-  <text x="450" y="322" text-anchor="middle" fill="#cfe6d8" font-size="28" font-weight="700">辛纳、兹维列夫、德约科维奇都在上面</text>
+  <rect x="148" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="192" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="236" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="280" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="324" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="368" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="412" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="456" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="500" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="544" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="588" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="632" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="676" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="720" y="158" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="148" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="192" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="236" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="280" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="324" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="368" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="412" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="456" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <rect x="500" y="214" width="38" height="46" rx="7" fill="{_FILL}"/>
+  <text x="450" y="322" text-anchor="middle" fill="{_MUTED_FG}" font-size="28" font-weight="700">辛纳、兹维列夫、德约科维奇都在上面</text>
   <rect x="250" y="368" width="400" height="96" rx="14" fill="none" stroke="rgba(244,251,247,.38)" stroke-width="2.5"/>
-  <text x="450" y="416" text-anchor="middle" fill="#c6f65a" font-size="34" font-weight="800">名单上没有勒纳·钱</text>
-  <text x="450" y="450" text-anchor="middle" fill="#cfe6d8" font-size="26" font-weight="700">他当时世界第 13</text>
-  <text x="450" y="524" text-anchor="middle" fill="#cfe6d8" font-size="28" font-weight="700">规则：承诺球员报了名，就自动进 500 赛正赛</text>
+  <text x="450" y="416" text-anchor="middle" fill="{_PRIMARY}" font-size="34" font-weight="800">名单上没有勒纳·钱</text>
+  <text x="450" y="450" text-anchor="middle" fill="{_MUTED_FG}" font-size="26" font-weight="700">他当时世界第 13</text>
+  <text x="450" y="524" text-anchor="middle" fill="{_MUTED_FG}" font-size="28" font-weight="700">规则：承诺球员报了名，就自动进 500 赛正赛</text>
 </svg>
 """
 
-_APLUS_TIER_DIAGRAM = """\
+_APLUS_TIER_DIAGRAM = f"""\
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="52" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="38" font-weight="800">A+ 的资格，写死在规则书末尾</text>
-  <text x="450" y="100" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="100" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="28" font-weight="700">「顶级球员规程」，全书只此一处定义</text>
 
-  <rect x="60" y="152" width="370" height="170" rx="16" fill="#8fd6a8" opacity="0.14" stroke="#8fd6a8" stroke-width="2.5"/>
-  <text x="245" y="218" text-anchor="middle" fill="#cfe6d8" font-size="28" font-weight="700">上一年年终排名</text>
-  <text x="245" y="268" text-anchor="middle" fill="#f4fbf7" font-size="33" font-weight="800">前 30 的承诺球员</text>
-  <rect x="470" y="152" width="370" height="170" rx="16" fill="#8fd6a8" opacity="0.14" stroke="#8fd6a8" stroke-width="2.5"/>
-  <text x="655" y="218" text-anchor="middle" fill="#cfe6d8" font-size="28" font-weight="700">当下持有</text>
-  <text x="655" y="268" text-anchor="middle" fill="#f4fbf7" font-size="33" font-weight="800">前 10 的保护排名</text>
-  <text x="450" y="372" text-anchor="middle" fill="#cfe6d8" font-size="28" font-weight="700">两条占一条就行</text>
-  <rect x="212" y="404" width="476" height="112" rx="16" fill="#c6f65a" opacity="0.16" stroke="#c6f65a" stroke-width="3"/>
-  <text x="450" y="452" text-anchor="middle" fill="#c6f65a" font-size="34" font-weight="800">勒纳·钱 2025 年终第 28</text>
-  <text x="450" y="494" text-anchor="middle" fill="#cfe6d8" font-size="26" font-weight="700">压在线里面，够得上第一条</text>
+  <rect x="60" y="152" width="370" height="170" rx="16" fill="{_FILL}" opacity="0.14" stroke="{_FILL}" stroke-width="2.5"/>
+  <text x="245" y="218" text-anchor="middle" fill="{_MUTED_FG}" font-size="28" font-weight="700">上一年年终排名</text>
+  <text x="245" y="268" text-anchor="middle" fill="{_FOREGROUND}" font-size="33" font-weight="800">前 30 的承诺球员</text>
+  <rect x="470" y="152" width="370" height="170" rx="16" fill="{_FILL}" opacity="0.14" stroke="{_FILL}" stroke-width="2.5"/>
+  <text x="655" y="218" text-anchor="middle" fill="{_MUTED_FG}" font-size="28" font-weight="700">当下持有</text>
+  <text x="655" y="268" text-anchor="middle" fill="{_FOREGROUND}" font-size="33" font-weight="800">前 10 的保护排名</text>
+  <text x="450" y="372" text-anchor="middle" fill="{_MUTED_FG}" font-size="28" font-weight="700">两条占一条就行</text>
+  <rect x="212" y="404" width="476" height="112" rx="16" fill="{_PRIMARY}" opacity="0.16" stroke="{_PRIMARY}" stroke-width="3"/>
+  <text x="450" y="452" text-anchor="middle" fill="{_PRIMARY}" font-size="34" font-weight="800">勒纳·钱 2025 年终第 28</text>
+  <text x="450" y="494" text-anchor="middle" fill="{_MUTED_FG}" font-size="26" font-weight="700">压在线里面，够得上第一条</text>
 </svg>
 """
 
-_APLUS_SLOT_DIAGRAM = """\
+_APLUS_SLOT_DIAGRAM = f"""\
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="52" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="38" font-weight="800">第 4 张外卡，占的是谁的位置</text>
-  <text x="450" y="100" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="100" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="28" font-weight="700">它从「直接入围」那一栏让出来，不是从外卡那栏</text>
 
-  <text x="230" y="176" text-anchor="middle" fill="#cfe6d8" font-size="28" font-weight="700">用了这张卡</text>
-  <text x="670" y="176" text-anchor="middle" fill="#cfe6d8" font-size="28" font-weight="700">不用这张卡</text>
-  <rect x="60" y="208" width="340" height="80" rx="14" fill="#8fd6a8" opacity="0.12" stroke="#8fd6a8" stroke-width="2.5"/>
-  <text x="90" y="260" fill="#f4fbf7" font-size="30" font-weight="800">直接入围</text>
-  <text x="370" y="260" text-anchor="end" fill="#f4fbf7" font-size="34" font-weight="800">24</text>
-  <rect x="60" y="304" width="340" height="80" rx="14" fill="#c6f65a" opacity="0.16" stroke="#c6f65a" stroke-width="3"/>
-  <text x="90" y="356" fill="#f4fbf7" font-size="30" font-weight="800">外卡</text>
-  <text x="370" y="356" text-anchor="end" fill="#c6f65a" font-size="34" font-weight="800">4</text>
-  <rect x="500" y="208" width="340" height="80" rx="14" fill="#8fd6a8" opacity="0.12" stroke="#8fd6a8" stroke-width="2.5"/>
-  <text x="530" y="260" fill="#f4fbf7" font-size="30" font-weight="800">直接入围</text>
-  <text x="810" y="260" text-anchor="end" fill="#f4fbf7" font-size="34" font-weight="800">25</text>
-  <rect x="500" y="304" width="340" height="80" rx="14" fill="#8fd6a8" opacity="0.12" stroke="#8fd6a8" stroke-width="2.5"/>
-  <text x="530" y="356" fill="#f4fbf7" font-size="30" font-weight="800">外卡</text>
-  <text x="810" y="356" text-anchor="end" fill="#f4fbf7" font-size="34" font-weight="800">3</text>
-  <text x="450" y="452" text-anchor="middle" fill="#cfe6d8" font-size="28" font-weight="700">赛事不用它，位置回到入围名单</text>
-  <text x="450" y="508" text-anchor="middle" fill="#f4fbf7" font-size="30" font-weight="800">回到名单，不是变成第 4 张外卡</text>
+  <text x="230" y="176" text-anchor="middle" fill="{_MUTED_FG}" font-size="28" font-weight="700">用了这张卡</text>
+  <text x="670" y="176" text-anchor="middle" fill="{_MUTED_FG}" font-size="28" font-weight="700">不用这张卡</text>
+  <rect x="60" y="208" width="340" height="80" rx="14" fill="{_FILL}" opacity="0.12" stroke="{_FILL}" stroke-width="2.5"/>
+  <text x="90" y="260" fill="{_FOREGROUND}" font-size="30" font-weight="800">直接入围</text>
+  <text x="370" y="260" text-anchor="end" fill="{_FOREGROUND}" font-size="34" font-weight="800">24</text>
+  <rect x="60" y="304" width="340" height="80" rx="14" fill="{_PRIMARY}" opacity="0.16" stroke="{_PRIMARY}" stroke-width="3"/>
+  <text x="90" y="356" fill="{_FOREGROUND}" font-size="30" font-weight="800">外卡</text>
+  <text x="370" y="356" text-anchor="end" fill="{_PRIMARY}" font-size="34" font-weight="800">4</text>
+  <rect x="500" y="208" width="340" height="80" rx="14" fill="{_FILL}" opacity="0.12" stroke="{_FILL}" stroke-width="2.5"/>
+  <text x="530" y="260" fill="{_FOREGROUND}" font-size="30" font-weight="800">直接入围</text>
+  <text x="810" y="260" text-anchor="end" fill="{_FOREGROUND}" font-size="34" font-weight="800">25</text>
+  <rect x="500" y="304" width="340" height="80" rx="14" fill="{_FILL}" opacity="0.12" stroke="{_FILL}" stroke-width="2.5"/>
+  <text x="530" y="356" fill="{_FOREGROUND}" font-size="30" font-weight="800">外卡</text>
+  <text x="810" y="356" text-anchor="end" fill="{_FOREGROUND}" font-size="34" font-weight="800">3</text>
+  <text x="450" y="452" text-anchor="middle" fill="{_MUTED_FG}" font-size="28" font-weight="700">赛事不用它，位置回到入围名单</text>
+  <text x="450" y="508" text-anchor="middle" fill="{_FOREGROUND}" font-size="30" font-weight="800">回到名单，不是变成第 4 张外卡</text>
 </svg>
 """
 
-_APLUS_CLOCK_DIAGRAM = """\
+_APLUS_CLOCK_DIAGRAM = f"""\
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="52" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="38" font-weight="800">两张外卡，两个截止时间</text>
-  <text x="450" y="100" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="100" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="28" font-weight="700">晚出来的那扇窗，是规则自己留的</text>
 
   <line x1="90" y1="250" x2="810" y2="250" stroke="rgba(244,251,247,.30)" stroke-width="3"/>
-  <circle cx="170" cy="250" r="14" fill="#8fd6a8"/>
-  <text x="170" y="206" text-anchor="middle" fill="#f4fbf7" font-size="29" font-weight="800">报名名单</text>
-  <text x="170" y="304" text-anchor="middle" fill="#cfe6d8" font-size="26" font-weight="700">赛事周前约 28 天</text>
-  <circle cx="450" cy="250" r="14" fill="#8fd6a8"/>
-  <text x="450" y="206" text-anchor="middle" fill="#f4fbf7" font-size="29" font-weight="800">抽签日</text>
-  <text x="450" y="304" text-anchor="middle" fill="#cfe6d8" font-size="26" font-weight="700">常规外卡必须报名字</text>
-  <circle cx="730" cy="250" r="14" fill="#c6f65a"/>
-  <text x="730" y="206" text-anchor="middle" fill="#c6f65a" font-size="29" font-weight="800">赛事周前的周五</text>
-  <text x="730" y="304" text-anchor="middle" fill="#cfe6d8" font-size="26" font-weight="700">上午 10 点（美东）</text>
-  <text x="450" y="400" text-anchor="middle" fill="#c6f65a" font-size="31" font-weight="800">A+ 外卡的截止，比常规外卡晚一大截</text>
-  <text x="450" y="466" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">星号里那句「来自该区域」——</text>
-  <text x="450" y="514" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">「区域」在规则书里从没为这张卡定义过</text>
+  <circle cx="170" cy="250" r="14" fill="{_FILL}"/>
+  <text x="170" y="206" text-anchor="middle" fill="{_FOREGROUND}" font-size="29" font-weight="800">报名名单</text>
+  <text x="170" y="304" text-anchor="middle" fill="{_MUTED_FG}" font-size="26" font-weight="700">赛事周前约 28 天</text>
+  <circle cx="450" cy="250" r="14" fill="{_FILL}"/>
+  <text x="450" y="206" text-anchor="middle" fill="{_FOREGROUND}" font-size="29" font-weight="800">抽签日</text>
+  <text x="450" y="304" text-anchor="middle" fill="{_MUTED_FG}" font-size="26" font-weight="700">常规外卡必须报名字</text>
+  <circle cx="730" cy="250" r="14" fill="{_PRIMARY}"/>
+  <text x="730" y="206" text-anchor="middle" fill="{_PRIMARY}" font-size="29" font-weight="800">赛事周前的周五</text>
+  <text x="730" y="304" text-anchor="middle" fill="{_MUTED_FG}" font-size="26" font-weight="700">上午 10 点（美东）</text>
+  <text x="450" y="400" text-anchor="middle" fill="{_PRIMARY}" font-size="31" font-weight="800">A+ 外卡的截止，比常规外卡晚一大截</text>
+  <text x="450" y="466" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">星号里那句「来自该区域」——</text>
+  <text x="450" y="514" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">「区域」在规则书里从没为这张卡定义过</text>
 </svg>
 """
 
-_APLUS_CALENDAR_DIAGRAM = """\
+_APLUS_CALENDAR_DIAGRAM = f"""\
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="52" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="38" font-weight="800">报名截止那天，他日程上有什么</text>
-  <text x="450" y="100" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="100" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="28" font-weight="700">布拉格、伦敦、北京，3 周跨 2 块大陆</text>
   <line x1="100" y1="268" x2="800" y2="268" stroke="rgba(244,251,247,.30)" stroke-width="3"/>
-  <circle cx="170" cy="268" r="15" fill="#8fd6a8"/>
-  <text x="170" y="196" text-anchor="middle" fill="#f4fbf7" font-size="31" font-weight="800">9 / 18</text>
-  <text x="170" y="236" text-anchor="middle" fill="#f4fbf7" font-size="29" font-weight="800">布拉格</text>
-  <text x="170" y="324" text-anchor="middle" fill="#cfe6d8" font-size="26" font-weight="700">戴维斯杯资格赛</text>
-  <circle cx="450" cy="268" r="15" fill="#8fd6a8"/>
-  <text x="450" y="196" text-anchor="middle" fill="#f4fbf7" font-size="31" font-weight="800">9 / 25-27</text>
-  <text x="450" y="236" text-anchor="middle" fill="#f4fbf7" font-size="29" font-weight="800">伦敦</text>
-  <text x="450" y="324" text-anchor="middle" fill="#cfe6d8" font-size="26" font-weight="700">拉沃杯（首次入选）</text>
-  <circle cx="740" cy="268" r="15" fill="#c6f65a"/>
-  <text x="740" y="196" text-anchor="middle" fill="#c6f65a" font-size="31" font-weight="800">9 / 30</text>
-  <text x="740" y="236" text-anchor="middle" fill="#f4fbf7" font-size="29" font-weight="800">北京</text>
-  <text x="740" y="324" text-anchor="middle" fill="#cfe6d8" font-size="26" font-weight="700">中网开打</text>
-  <text x="450" y="416" text-anchor="middle" fill="#cfe6d8" font-size="28" font-weight="700">拉沃杯名单 6 月 25 日就公布了</text>
-  <text x="450" y="462" text-anchor="middle" fill="#cfe6d8" font-size="28" font-weight="700">比中网报名截止早了两个多月</text>
-  <text x="450" y="524" text-anchor="middle" fill="#f4fbf7" font-size="27" font-weight="800">⚠️ 这是日程，不是他给的理由——双方都没说过</text>
+  <circle cx="170" cy="268" r="15" fill="{_FILL}"/>
+  <text x="170" y="196" text-anchor="middle" fill="{_FOREGROUND}" font-size="31" font-weight="800">9 / 18</text>
+  <text x="170" y="236" text-anchor="middle" fill="{_FOREGROUND}" font-size="29" font-weight="800">布拉格</text>
+  <text x="170" y="324" text-anchor="middle" fill="{_MUTED_FG}" font-size="26" font-weight="700">戴维斯杯资格赛</text>
+  <circle cx="450" cy="268" r="15" fill="{_FILL}"/>
+  <text x="450" y="196" text-anchor="middle" fill="{_FOREGROUND}" font-size="31" font-weight="800">9 / 25-27</text>
+  <text x="450" y="236" text-anchor="middle" fill="{_FOREGROUND}" font-size="29" font-weight="800">伦敦</text>
+  <text x="450" y="324" text-anchor="middle" fill="{_MUTED_FG}" font-size="26" font-weight="700">拉沃杯（首次入选）</text>
+  <circle cx="740" cy="268" r="15" fill="{_PRIMARY}"/>
+  <text x="740" y="196" text-anchor="middle" fill="{_PRIMARY}" font-size="31" font-weight="800">9 / 30</text>
+  <text x="740" y="236" text-anchor="middle" fill="{_FOREGROUND}" font-size="29" font-weight="800">北京</text>
+  <text x="740" y="324" text-anchor="middle" fill="{_MUTED_FG}" font-size="26" font-weight="700">中网开打</text>
+  <text x="450" y="416" text-anchor="middle" fill="{_MUTED_FG}" font-size="28" font-weight="700">拉沃杯名单 6 月 25 日就公布了</text>
+  <text x="450" y="462" text-anchor="middle" fill="{_MUTED_FG}" font-size="28" font-weight="700">比中网报名截止早了两个多月</text>
+  <text x="450" y="524" text-anchor="middle" fill="{_FOREGROUND}" font-size="27" font-weight="800">⚠️ 这是日程，不是他给的理由——双方都没说过</text>
 </svg>
 """
 
-_APLUS_QUEUE_DIAGRAM = """\
+_APLUS_QUEUE_DIAGRAM = f"""\
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="52" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="38" font-weight="800">这张卡作废，正赛会少一个人吗</text>
-  <text x="450" y="100" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="100" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="28" font-weight="700">不会——线下面一直排着队</text>
-  <text x="215" y="170" text-anchor="middle" fill="#f4fbf7" font-size="30" font-weight="800">入围名单</text>
-  <rect x="120" y="194" width="190" height="26" rx="6" fill="#8fd6a8" opacity="0.85"/>
-  <rect x="120" y="228" width="190" height="26" rx="6" fill="#8fd6a8" opacity="0.85"/>
-  <rect x="120" y="262" width="190" height="26" rx="6" fill="#8fd6a8" opacity="0.85"/>
-  <rect x="120" y="296" width="190" height="26" rx="6" fill="#8fd6a8" opacity="0.85"/>
-  <rect x="120" y="330" width="190" height="26" rx="6" fill="#8fd6a8" opacity="0.85"/>
-  <rect x="120" y="364" width="190" height="26" rx="6" fill="#8fd6a8" opacity="0.85"/>
-  <line x1="106" y1="400" x2="324" y2="400" stroke="#c6f65a" stroke-width="3" stroke-dasharray="9 7"/>
-  <text x="336" y="408" fill="#c6f65a" font-size="25" font-weight="800">正赛线</text>
+  <text x="215" y="170" text-anchor="middle" fill="{_FOREGROUND}" font-size="30" font-weight="800">入围名单</text>
+  <rect x="120" y="194" width="190" height="26" rx="6" fill="{_FILL}" opacity="0.85"/>
+  <rect x="120" y="228" width="190" height="26" rx="6" fill="{_FILL}" opacity="0.85"/>
+  <rect x="120" y="262" width="190" height="26" rx="6" fill="{_FILL}" opacity="0.85"/>
+  <rect x="120" y="296" width="190" height="26" rx="6" fill="{_FILL}" opacity="0.85"/>
+  <rect x="120" y="330" width="190" height="26" rx="6" fill="{_FILL}" opacity="0.85"/>
+  <rect x="120" y="364" width="190" height="26" rx="6" fill="{_FILL}" opacity="0.85"/>
+  <line x1="106" y1="400" x2="324" y2="400" stroke="{_PRIMARY}" stroke-width="3" stroke-dasharray="9 7"/>
+  <text x="336" y="408" fill="{_PRIMARY}" font-size="25" font-weight="800">正赛线</text>
   <rect x="120" y="410" width="190" height="26" rx="6" fill="none" stroke="rgba(244,251,247,.38)" stroke-width="2.5"/>
   <rect x="120" y="444" width="190" height="26" rx="6" fill="none" stroke="rgba(244,251,247,.38)" stroke-width="2.5"/>
   <rect x="120" y="478" width="190" height="26" rx="6" fill="none" stroke="rgba(244,251,247,.38)" stroke-width="2.5"/>
   <rect x="120" y="512" width="190" height="26" rx="6" fill="none" stroke="rgba(244,251,247,.38)" stroke-width="2.5"/>
-  <text x="215" y="568" text-anchor="middle" fill="#cfe6d8" font-size="25" font-weight="700">线下面还排着队</text>
-  <rect x="430" y="186" width="380" height="104" rx="14" fill="#8fd6a8" opacity="0.12" stroke="#8fd6a8" stroke-width="2.5"/>
-  <text x="620" y="230" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">资格赛还没开打</text>
-  <text x="620" y="270" text-anchor="middle" fill="#f4fbf7" font-size="30" font-weight="800">名单往下顺延一个</text>
-  <rect x="430" y="314" width="380" height="104" rx="14" fill="#8fd6a8" opacity="0.12" stroke="#8fd6a8" stroke-width="2.5"/>
-  <text x="620" y="358" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">资格赛已经开打</text>
-  <text x="620" y="398" text-anchor="middle" fill="#f4fbf7" font-size="30" font-weight="800">补一个幸运落败者</text>
-  <text x="620" y="470" text-anchor="middle" fill="#cfe6d8" font-size="26" font-weight="700">2025 年中网就有一例：</text>
-  <text x="620" y="508" text-anchor="middle" fill="#cfe6d8" font-size="26" font-weight="700">埃切维里伤退 → 林德克内希递补</text>
+  <text x="215" y="568" text-anchor="middle" fill="{_MUTED_FG}" font-size="25" font-weight="700">线下面还排着队</text>
+  <rect x="430" y="186" width="380" height="104" rx="14" fill="{_FILL}" opacity="0.12" stroke="{_FILL}" stroke-width="2.5"/>
+  <text x="620" y="230" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">资格赛还没开打</text>
+  <text x="620" y="270" text-anchor="middle" fill="{_FOREGROUND}" font-size="30" font-weight="800">名单往下顺延一个</text>
+  <rect x="430" y="314" width="380" height="104" rx="14" fill="{_FILL}" opacity="0.12" stroke="{_FILL}" stroke-width="2.5"/>
+  <text x="620" y="358" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">资格赛已经开打</text>
+  <text x="620" y="398" text-anchor="middle" fill="{_FOREGROUND}" font-size="30" font-weight="800">补一个幸运落败者</text>
+  <text x="620" y="470" text-anchor="middle" fill="{_MUTED_FG}" font-size="26" font-weight="700">2025 年中网就有一例：</text>
+  <text x="620" y="508" text-anchor="middle" fill="{_MUTED_FG}" font-size="26" font-weight="700">埃切维里伤退 → 林德克内希递补</text>
 </svg>
 """
 
@@ -3439,180 +3451,180 @@ _APLUS_QUEUE_DIAGRAM = """\
 # 全套出处写在 `_SCRIPTS["fils-tokyo-qualifying"]` 开头那段注释里：
 # 名单与排名抄东京官网参赛名单原件（排名截至 2026-08-31），规则抄 2026 ATP
 # 规则书第七章原文。⚠️ 图里的排名都是**那份名单上印着的数**，不是今天的排名。
-_FILS_LIST_DIAGRAM = """\
+_FILS_LIST_DIAGRAM = f"""\
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="52" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="38" font-weight="800">东京站正赛名单，24 个直接入围</text>
-  <text x="450" y="98" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="98" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="28" font-weight="700">排名按 8 月 31 日那一期</text>
 
-  <rect x="150" y="128" width="600" height="46" rx="10" fill="#8fd6a8" opacity="0.12"/>
-  <text x="180" y="160" fill="#f4fbf7" font-size="28" font-weight="800">1　阿尔卡拉斯</text>
-  <text x="720" y="160" text-anchor="end" fill="#f4fbf7" font-size="28" font-weight="800">第 3</text>
-  <rect x="150" y="182" width="600" height="46" rx="10" fill="#8fd6a8" opacity="0.12"/>
-  <text x="180" y="214" fill="#f4fbf7" font-size="28" font-weight="800">2　弗里茨</text>
-  <text x="720" y="214" text-anchor="end" fill="#f4fbf7" font-size="28" font-weight="800">第 10</text>
-  <rect x="150" y="236" width="600" height="46" rx="10" fill="none" stroke="#c6f65a" stroke-width="3" stroke-dasharray="10 8"/>
-  <text x="180" y="268" fill="#c6f65a" font-size="28" font-weight="800">菲斯 不在名单上</text>
-  <text x="720" y="268" text-anchor="end" fill="#c6f65a" font-size="28" font-weight="800">第 11</text>
-  <rect x="150" y="290" width="600" height="46" rx="10" fill="#8fd6a8" opacity="0.12"/>
-  <text x="180" y="322" fill="#f4fbf7" font-size="28" font-weight="800">3　蒂亚福</text>
-  <text x="720" y="322" text-anchor="end" fill="#f4fbf7" font-size="28" font-weight="800">第 12</text>
-  <text x="450" y="366" text-anchor="middle" fill="#cfe6d8" font-size="28" font-weight="700">……</text>
-  <rect x="150" y="384" width="600" height="46" rx="10" fill="#8fd6a8" opacity="0.12"/>
-  <text x="180" y="416" fill="#f4fbf7" font-size="28" font-weight="800">22　米切尔森</text>
-  <text x="720" y="416" text-anchor="end" fill="#f4fbf7" font-size="28" font-weight="800">第 46</text>
-  <rect x="150" y="438" width="600" height="46" rx="10" fill="#8fd6a8" opacity="0.12"/>
-  <text x="180" y="470" fill="#f4fbf7" font-size="28" font-weight="800">24　鲁内（承诺球员）</text>
-  <text x="720" y="470" text-anchor="end" fill="#f4fbf7" font-size="28" font-weight="800">第 133</text>
-  <text x="450" y="540" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">剩下 8 个位置：外卡 3 · 资格赛 4 · 特殊豁免 1</text>
+  <rect x="150" y="128" width="600" height="46" rx="10" fill="{_FILL}" opacity="0.12"/>
+  <text x="180" y="160" fill="{_FOREGROUND}" font-size="28" font-weight="800">1　阿尔卡拉斯</text>
+  <text x="720" y="160" text-anchor="end" fill="{_FOREGROUND}" font-size="28" font-weight="800">第 3</text>
+  <rect x="150" y="182" width="600" height="46" rx="10" fill="{_FILL}" opacity="0.12"/>
+  <text x="180" y="214" fill="{_FOREGROUND}" font-size="28" font-weight="800">2　弗里茨</text>
+  <text x="720" y="214" text-anchor="end" fill="{_FOREGROUND}" font-size="28" font-weight="800">第 10</text>
+  <rect x="150" y="236" width="600" height="46" rx="10" fill="none" stroke="{_PRIMARY}" stroke-width="3" stroke-dasharray="10 8"/>
+  <text x="180" y="268" fill="{_PRIMARY}" font-size="28" font-weight="800">菲斯 不在名单上</text>
+  <text x="720" y="268" text-anchor="end" fill="{_PRIMARY}" font-size="28" font-weight="800">第 11</text>
+  <rect x="150" y="290" width="600" height="46" rx="10" fill="{_FILL}" opacity="0.12"/>
+  <text x="180" y="322" fill="{_FOREGROUND}" font-size="28" font-weight="800">3　蒂亚福</text>
+  <text x="720" y="322" text-anchor="end" fill="{_FOREGROUND}" font-size="28" font-weight="800">第 12</text>
+  <text x="450" y="366" text-anchor="middle" fill="{_MUTED_FG}" font-size="28" font-weight="700">……</text>
+  <rect x="150" y="384" width="600" height="46" rx="10" fill="{_FILL}" opacity="0.12"/>
+  <text x="180" y="416" fill="{_FOREGROUND}" font-size="28" font-weight="800">22　米切尔森</text>
+  <text x="720" y="416" text-anchor="end" fill="{_FOREGROUND}" font-size="28" font-weight="800">第 46</text>
+  <rect x="150" y="438" width="600" height="46" rx="10" fill="{_FILL}" opacity="0.12"/>
+  <text x="180" y="470" fill="{_FOREGROUND}" font-size="28" font-weight="800">24　鲁内（承诺球员）</text>
+  <text x="720" y="470" text-anchor="end" fill="{_FOREGROUND}" font-size="28" font-weight="800">第 133</text>
+  <text x="450" y="540" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">剩下 8 个位置：外卡 3 · 资格赛 4 · 特殊豁免 1</text>
 </svg>
 """
 
-_FILS_DEADLINE_DIAGRAM = """\
+_FILS_DEADLINE_DIAGRAM = f"""\
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="52" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="38" font-weight="800">东京站的几个截止时间</text>
-  <text x="450" y="98" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="98" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="28" font-weight="700">都按美东时间，从赛事周周一 9 月 28 日倒推</text>
 
   <line x1="200" y1="140" x2="200" y2="552" stroke="rgba(244,251,247,.38)" stroke-width="3"/>
-  <circle cx="200" cy="160" r="10" fill="#8fd6a8"/>
-  <text x="90" y="170" fill="#cfe6d8" font-size="28" font-weight="700">8/23</text>
-  <text x="236" y="170" fill="#f4fbf7" font-size="28" font-weight="700">他拿下辛辛那提冠军</text>
-  <circle cx="200" cy="236" r="14" fill="#c6f65a"/>
-  <text x="90" y="246" fill="#c6f65a" font-size="28" font-weight="800">8/31</text>
-  <text x="236" y="246" fill="#c6f65a" font-size="30" font-weight="800">正赛报名截止（前 28 天中午）</text>
-  <circle cx="200" cy="312" r="10" fill="#8fd6a8"/>
-  <text x="90" y="322" fill="#cfe6d8" font-size="28" font-weight="700">9/7</text>
-  <text x="236" y="322" fill="#f4fbf7" font-size="28" font-weight="700">资格赛报名截止（前 21 天）</text>
-  <circle cx="200" cy="388" r="10" fill="#8fd6a8"/>
-  <text x="90" y="398" fill="#cfe6d8" font-size="28" font-weight="700">9/25</text>
-  <text x="236" y="398" fill="#f4fbf7" font-size="28" font-weight="700">额外那张 A+ 外卡截止</text>
-  <circle cx="200" cy="464" r="10" fill="#8fd6a8"/>
-  <text x="90" y="474" fill="#cfe6d8" font-size="28" font-weight="700">9/28</text>
-  <text x="236" y="474" fill="#f4fbf7" font-size="28" font-weight="700">资格赛开打，两天打完</text>
-  <circle cx="200" cy="540" r="10" fill="#8fd6a8"/>
-  <text x="90" y="550" fill="#cfe6d8" font-size="28" font-weight="700">9/30</text>
-  <text x="236" y="550" fill="#f4fbf7" font-size="28" font-weight="700">正赛开打</text>
+  <circle cx="200" cy="160" r="10" fill="{_FILL}"/>
+  <text x="90" y="170" fill="{_MUTED_FG}" font-size="28" font-weight="700">8/23</text>
+  <text x="236" y="170" fill="{_FOREGROUND}" font-size="28" font-weight="700">他拿下辛辛那提冠军</text>
+  <circle cx="200" cy="236" r="14" fill="{_PRIMARY}"/>
+  <text x="90" y="246" fill="{_PRIMARY}" font-size="28" font-weight="800">8/31</text>
+  <text x="236" y="246" fill="{_PRIMARY}" font-size="30" font-weight="800">正赛报名截止（前 28 天中午）</text>
+  <circle cx="200" cy="312" r="10" fill="{_FILL}"/>
+  <text x="90" y="322" fill="{_MUTED_FG}" font-size="28" font-weight="700">9/7</text>
+  <text x="236" y="322" fill="{_FOREGROUND}" font-size="28" font-weight="700">资格赛报名截止（前 21 天）</text>
+  <circle cx="200" cy="388" r="10" fill="{_FILL}"/>
+  <text x="90" y="398" fill="{_MUTED_FG}" font-size="28" font-weight="700">9/25</text>
+  <text x="236" y="398" fill="{_FOREGROUND}" font-size="28" font-weight="700">额外那张 A+ 外卡截止</text>
+  <circle cx="200" cy="464" r="10" fill="{_FILL}"/>
+  <text x="90" y="474" fill="{_MUTED_FG}" font-size="28" font-weight="700">9/28</text>
+  <text x="236" y="474" fill="{_FOREGROUND}" font-size="28" font-weight="700">资格赛开打，两天打完</text>
+  <circle cx="200" cy="540" r="10" fill="{_FILL}"/>
+  <text x="90" y="550" fill="{_MUTED_FG}" font-size="28" font-weight="700">9/30</text>
+  <text x="236" y="550" fill="{_FOREGROUND}" font-size="28" font-weight="700">正赛开打</text>
 </svg>
 """
 
-_FILS_DOORS_DIAGRAM = """\
+_FILS_DOORS_DIAGRAM = f"""\
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="52" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="38" font-weight="800">截止之后才报名，只剩 3 种身份</text>
-  <text x="450" y="98" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="98" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="28" font-weight="700">ATP 规则书 7.03 A.6「晚报名」，原文就这一句</text>
 
-  <rect x="60" y="150" width="240" height="260" rx="18" fill="#8fd6a8" opacity="0.12" stroke="#8fd6a8" stroke-width="2.5"/>
-  <text x="180" y="236" text-anchor="middle" fill="#f4fbf7" font-size="38" font-weight="800">外卡</text>
-  <text x="180" y="300" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">赛事说了算</text>
-  <rect x="330" y="150" width="240" height="260" rx="18" fill="#c6f65a" opacity="0.14" stroke="#c6f65a" stroke-width="3"/>
-  <text x="450" y="236" text-anchor="middle" fill="#c6f65a" font-size="38" font-weight="800">资格赛</text>
-  <text x="450" y="300" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">自己打进去</text>
-  <rect x="600" y="150" width="240" height="260" rx="18" fill="#8fd6a8" opacity="0.12" stroke="#8fd6a8" stroke-width="2.5"/>
-  <text x="720" y="236" text-anchor="middle" fill="#f4fbf7" font-size="38" font-weight="800">特殊豁免</text>
-  <text x="720" y="300" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">要够条件</text>
-  <text x="450" y="484" text-anchor="middle" fill="#f4fbf7" font-size="30" font-weight="800">没有第 4 种</text>
-  <text x="450" y="530" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">排名再高，也补不回那份名单</text>
+  <rect x="60" y="150" width="240" height="260" rx="18" fill="{_FILL}" opacity="0.12" stroke="{_FILL}" stroke-width="2.5"/>
+  <text x="180" y="236" text-anchor="middle" fill="{_FOREGROUND}" font-size="38" font-weight="800">外卡</text>
+  <text x="180" y="300" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">赛事说了算</text>
+  <rect x="330" y="150" width="240" height="260" rx="18" fill="{_PRIMARY}" opacity="0.14" stroke="{_PRIMARY}" stroke-width="3"/>
+  <text x="450" y="236" text-anchor="middle" fill="{_PRIMARY}" font-size="38" font-weight="800">资格赛</text>
+  <text x="450" y="300" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">自己打进去</text>
+  <rect x="600" y="150" width="240" height="260" rx="18" fill="{_FILL}" opacity="0.12" stroke="{_FILL}" stroke-width="2.5"/>
+  <text x="720" y="236" text-anchor="middle" fill="{_FOREGROUND}" font-size="38" font-weight="800">特殊豁免</text>
+  <text x="720" y="300" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">要够条件</text>
+  <text x="450" y="484" text-anchor="middle" fill="{_FOREGROUND}" font-size="30" font-weight="800">没有第 4 种</text>
+  <text x="450" y="530" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">排名再高，也补不回那份名单</text>
 </svg>
 """
 
-_FILS_WILDCARD_DIAGRAM = """\
+_FILS_WILDCARD_DIAGRAM = f"""\
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="52" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="38" font-weight="800">东京的外卡，一张也轮不到他</text>
-  <text x="450" y="98" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="98" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="28" font-weight="700">3 张常规外卡 ＋ 1 张额外的 A+ 外卡</text>
 
-  <text x="200" y="164" text-anchor="middle" fill="#cfe6d8" font-size="28" font-weight="700">常规 3 张：赛事定</text>
-  <rect x="60" y="186" width="280" height="62" rx="12" fill="#8fd6a8" opacity="0.12"/>
-  <text x="84" y="228" fill="#f4fbf7" font-size="28" font-weight="800">岛袋将</text>
-  <text x="316" y="228" text-anchor="end" fill="#cfe6d8" font-size="27" font-weight="700">第 88</text>
-  <rect x="60" y="258" width="280" height="62" rx="12" fill="#8fd6a8" opacity="0.12"/>
-  <text x="84" y="300" fill="#f4fbf7" font-size="28" font-weight="800">坂本怜</text>
-  <text x="316" y="300" text-anchor="end" fill="#cfe6d8" font-size="27" font-weight="700">第 157</text>
-  <rect x="60" y="330" width="280" height="62" rx="12" fill="#8fd6a8" opacity="0.12"/>
-  <text x="84" y="372" fill="#f4fbf7" font-size="28" font-weight="800">锦织圭</text>
-  <text x="316" y="372" text-anchor="end" fill="#cfe6d8" font-size="27" font-weight="700">第 481</text>
+  <text x="200" y="164" text-anchor="middle" fill="{_MUTED_FG}" font-size="28" font-weight="700">常规 3 张：赛事定</text>
+  <rect x="60" y="186" width="280" height="62" rx="12" fill="{_FILL}" opacity="0.12"/>
+  <text x="84" y="228" fill="{_FOREGROUND}" font-size="28" font-weight="800">岛袋将</text>
+  <text x="316" y="228" text-anchor="end" fill="{_MUTED_FG}" font-size="27" font-weight="700">第 88</text>
+  <rect x="60" y="258" width="280" height="62" rx="12" fill="{_FILL}" opacity="0.12"/>
+  <text x="84" y="300" fill="{_FOREGROUND}" font-size="28" font-weight="800">坂本怜</text>
+  <text x="316" y="300" text-anchor="end" fill="{_MUTED_FG}" font-size="27" font-weight="700">第 157</text>
+  <rect x="60" y="330" width="280" height="62" rx="12" fill="{_FILL}" opacity="0.12"/>
+  <text x="84" y="372" fill="{_FOREGROUND}" font-size="28" font-weight="800">锦织圭</text>
+  <text x="316" y="372" text-anchor="end" fill="{_MUTED_FG}" font-size="27" font-weight="700">第 481</text>
 
-  <text x="630" y="164" text-anchor="middle" fill="#cfe6d8" font-size="28" font-weight="700">A+ 那张：看去年年终排名</text>
+  <text x="630" y="164" text-anchor="middle" fill="{_MUTED_FG}" font-size="28" font-weight="700">A+ 那张：看去年年终排名</text>
   <line x1="420" y1="300" x2="840" y2="300" stroke="rgba(244,251,247,.6)" stroke-width="3" stroke-dasharray="10 8"/>
-  <text x="836" y="288" text-anchor="end" fill="#f4fbf7" font-size="27" font-weight="800">前 30 这条线</text>
-  <rect x="420" y="200" width="300" height="62" rx="12" fill="#8fd6a8" opacity="0.12"/>
-  <text x="444" y="242" fill="#f4fbf7" font-size="28" font-weight="800">勒纳·钱 第 28</text>
-  <rect x="420" y="330" width="300" height="62" rx="12" fill="#c6f65a" opacity="0.16" stroke="#c6f65a" stroke-width="3"/>
-  <text x="444" y="372" fill="#c6f65a" font-size="28" font-weight="800">菲斯 第 39</text>
+  <text x="836" y="288" text-anchor="end" fill="{_FOREGROUND}" font-size="27" font-weight="800">前 30 这条线</text>
+  <rect x="420" y="200" width="300" height="62" rx="12" fill="{_FILL}" opacity="0.12"/>
+  <text x="444" y="242" fill="{_FOREGROUND}" font-size="28" font-weight="800">勒纳·钱 第 28</text>
+  <rect x="420" y="330" width="300" height="62" rx="12" fill="{_PRIMARY}" opacity="0.16" stroke="{_PRIMARY}" stroke-width="3"/>
+  <text x="444" y="372" fill="{_PRIMARY}" font-size="28" font-weight="800">菲斯 第 39</text>
 
-  <text x="450" y="468" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">勒纳·钱同一周在北京就是拿这张卡进的正赛</text>
-  <text x="450" y="516" text-anchor="middle" fill="#f4fbf7" font-size="29" font-weight="800">菲斯 2025 背伤，年终掉到第 39</text>
+  <text x="450" y="468" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">勒纳·钱同一周在北京就是拿这张卡进的正赛</text>
+  <text x="450" y="516" text-anchor="middle" fill="{_FOREGROUND}" font-size="29" font-weight="800">菲斯 2025 背伤，年终掉到第 39</text>
 </svg>
 """
 
-_FILS_EXEMPT_DIAGRAM = """\
+_FILS_EXEMPT_DIAGRAM = f"""\
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="52" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="38" font-weight="800">特殊豁免，只救排名不够的人</text>
-  <text x="450" y="98" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="98" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="28" font-weight="700">ATP 规则书 7.10，两个条件要同时满足</text>
 
-  <rect x="80" y="146" width="740" height="120" rx="16" fill="#8fd6a8" opacity="0.12" stroke="#8fd6a8" stroke-width="2.5"/>
-  <text x="120" y="198" fill="#cfe6d8" font-size="28" font-weight="700">条件一</text>
-  <text x="120" y="244" fill="#f4fbf7" font-size="30" font-weight="800">上一周还在别的比赛里，赶不上资格赛</text>
-  <rect x="80" y="290" width="740" height="120" rx="16" fill="#c6f65a" opacity="0.14" stroke="#c6f65a" stroke-width="3"/>
-  <text x="120" y="342" fill="#cfe6d8" font-size="28" font-weight="700">条件二</text>
-  <text x="120" y="388" fill="#c6f65a" font-size="30" font-weight="800">截止那天的排名，本来够不上直接入围</text>
-  <text x="450" y="476" text-anchor="middle" fill="#cfe6d8" font-size="28" font-weight="700">东京靠排名直接进的最后一个：第 46</text>
-  <text x="450" y="526" text-anchor="middle" fill="#f4fbf7" font-size="30" font-weight="800">菲斯第 11，第二条就不成立</text>
+  <rect x="80" y="146" width="740" height="120" rx="16" fill="{_FILL}" opacity="0.12" stroke="{_FILL}" stroke-width="2.5"/>
+  <text x="120" y="198" fill="{_MUTED_FG}" font-size="28" font-weight="700">条件一</text>
+  <text x="120" y="244" fill="{_FOREGROUND}" font-size="30" font-weight="800">上一周还在别的比赛里，赶不上资格赛</text>
+  <rect x="80" y="290" width="740" height="120" rx="16" fill="{_PRIMARY}" opacity="0.14" stroke="{_PRIMARY}" stroke-width="3"/>
+  <text x="120" y="342" fill="{_MUTED_FG}" font-size="28" font-weight="700">条件二</text>
+  <text x="120" y="388" fill="{_PRIMARY}" font-size="30" font-weight="800">截止那天的排名，本来够不上直接入围</text>
+  <text x="450" y="476" text-anchor="middle" fill="{_MUTED_FG}" font-size="28" font-weight="700">东京靠排名直接进的最后一个：第 46</text>
+  <text x="450" y="526" text-anchor="middle" fill="{_FOREGROUND}" font-size="30" font-weight="800">菲斯第 11，第二条就不成立</text>
 </svg>
 """
 
-_FILS_QUALIFYING_DIAGRAM = """\
+_FILS_QUALIFYING_DIAGRAM = f"""\
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="52" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="38" font-weight="800">资格赛：连赢 2 场才进正赛</text>
-  <text x="450" y="98" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="98" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="28" font-weight="700">东京的资格赛，4 个正赛名额</text>
 
-  <rect x="60" y="160" width="220" height="130" rx="16" fill="#8fd6a8" opacity="0.12" stroke="#8fd6a8" stroke-width="2.5"/>
-  <text x="170" y="214" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">9 月 28 日</text>
-  <text x="170" y="262" text-anchor="middle" fill="#f4fbf7" font-size="32" font-weight="800">第一轮</text>
-  <text x="315" y="238" text-anchor="middle" fill="#cfe6d8" font-size="40" font-weight="800">→</text>
-  <rect x="350" y="160" width="220" height="130" rx="16" fill="#8fd6a8" opacity="0.12" stroke="#8fd6a8" stroke-width="2.5"/>
-  <text x="460" y="214" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">9 月 29 日</text>
-  <text x="460" y="262" text-anchor="middle" fill="#f4fbf7" font-size="32" font-weight="800">第二轮</text>
-  <text x="605" y="238" text-anchor="middle" fill="#cfe6d8" font-size="40" font-weight="800">→</text>
-  <rect x="640" y="160" width="200" height="130" rx="16" fill="#c6f65a" opacity="0.14" stroke="#c6f65a" stroke-width="3"/>
-  <text x="740" y="214" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">9 月 30 日</text>
-  <text x="740" y="262" text-anchor="middle" fill="#c6f65a" font-size="32" font-weight="800">正赛</text>
+  <rect x="60" y="160" width="220" height="130" rx="16" fill="{_FILL}" opacity="0.12" stroke="{_FILL}" stroke-width="2.5"/>
+  <text x="170" y="214" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">9 月 28 日</text>
+  <text x="170" y="262" text-anchor="middle" fill="{_FOREGROUND}" font-size="32" font-weight="800">第一轮</text>
+  <text x="315" y="238" text-anchor="middle" fill="{_MUTED_FG}" font-size="40" font-weight="800">→</text>
+  <rect x="350" y="160" width="220" height="130" rx="16" fill="{_FILL}" opacity="0.12" stroke="{_FILL}" stroke-width="2.5"/>
+  <text x="460" y="214" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">9 月 29 日</text>
+  <text x="460" y="262" text-anchor="middle" fill="{_FOREGROUND}" font-size="32" font-weight="800">第二轮</text>
+  <text x="605" y="238" text-anchor="middle" fill="{_MUTED_FG}" font-size="40" font-weight="800">→</text>
+  <rect x="640" y="160" width="200" height="130" rx="16" fill="{_PRIMARY}" opacity="0.14" stroke="{_PRIMARY}" stroke-width="3"/>
+  <text x="740" y="214" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">9 月 30 日</text>
+  <text x="740" y="262" text-anchor="middle" fill="{_PRIMARY}" font-size="32" font-weight="800">正赛</text>
 
   <rect x="110" y="346" width="680" height="96" rx="14" fill="none" stroke="rgba(244,251,247,.38)" stroke-width="2.5"/>
-  <text x="450" y="390" text-anchor="middle" fill="#f4fbf7" font-size="29" font-weight="800">资格赛第一个球打出去之后</text>
-  <text x="450" y="428" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">这一周他不能再接受任何外卡（7.12）</text>
-  <text x="450" y="516" text-anchor="middle" fill="#cfe6d8" font-size="27" font-weight="700">资格赛报名截止在赛事周前 21 天，比正赛晚一周</text>
+  <text x="450" y="390" text-anchor="middle" fill="{_FOREGROUND}" font-size="29" font-weight="800">资格赛第一个球打出去之后</text>
+  <text x="450" y="428" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">这一周他不能再接受任何外卡（7.12）</text>
+  <text x="450" y="516" text-anchor="middle" fill="{_MUTED_FG}" font-size="27" font-weight="700">资格赛报名截止在赛事周前 21 天，比正赛晚一周</text>
 </svg>
 """
 
 
-_FILS_PRECEDENT_DIAGRAM = """\
+_FILS_PRECEDENT_DIAGRAM = f"""\
 <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-  <text x="450" y="52" text-anchor="middle" fill="#f4fbf7"
+  <text x="450" y="52" text-anchor="middle" fill="{_FOREGROUND}"
         font-size="38" font-weight="800">前 20 打资格赛，以前有过</text>
-  <text x="450" y="98" text-anchor="middle" fill="#cfe6d8"
+  <text x="450" y="98" text-anchor="middle" fill="{_MUTED_FG}"
         font-size="28" font-weight="700">两次都是资格赛头号种子</text>
 
-  <rect x="60" y="134" width="780" height="104" rx="14" fill="#8fd6a8" opacity="0.12"/>
-  <text x="90" y="178" fill="#cfe6d8" font-size="27" font-weight="700">2018 伊斯特本</text>
-  <text x="90" y="220" fill="#f4fbf7" font-size="30" font-weight="800">索克：资格赛第一轮就输了</text>
-  <rect x="60" y="254" width="780" height="150" rx="14" fill="#8fd6a8" opacity="0.12"/>
-  <text x="90" y="298" fill="#cfe6d8" font-size="27" font-weight="700">2023 女王杯</text>
-  <text x="90" y="340" fill="#f4fbf7" font-size="30" font-weight="800">保罗：连赢 2 场，打进正赛</text>
-  <text x="90" y="382" fill="#cfe6d8" font-size="27" font-weight="700">同一张签表的 4 号种子：19 岁的菲斯</text>
-  <rect x="60" y="420" width="780" height="104" rx="14" fill="#c6f65a" opacity="0.14" stroke="#c6f65a" stroke-width="3"/>
-  <text x="90" y="464" fill="#cfe6d8" font-size="27" font-weight="700">2026 东京</text>
-  <text x="90" y="506" fill="#c6f65a" font-size="30" font-weight="800">菲斯：世界第 11</text>
-  <text x="450" y="566" text-anchor="middle" fill="#cfe6d8" font-size="26" font-weight="700">TennisTemple：2007 年以来排名最高的一次</text>
+  <rect x="60" y="134" width="780" height="104" rx="14" fill="{_FILL}" opacity="0.12"/>
+  <text x="90" y="178" fill="{_MUTED_FG}" font-size="27" font-weight="700">2018 伊斯特本</text>
+  <text x="90" y="220" fill="{_FOREGROUND}" font-size="30" font-weight="800">索克：资格赛第一轮就输了</text>
+  <rect x="60" y="254" width="780" height="150" rx="14" fill="{_FILL}" opacity="0.12"/>
+  <text x="90" y="298" fill="{_MUTED_FG}" font-size="27" font-weight="700">2023 女王杯</text>
+  <text x="90" y="340" fill="{_FOREGROUND}" font-size="30" font-weight="800">保罗：连赢 2 场，打进正赛</text>
+  <text x="90" y="382" fill="{_MUTED_FG}" font-size="27" font-weight="700">同一张签表的 4 号种子：19 岁的菲斯</text>
+  <rect x="60" y="420" width="780" height="104" rx="14" fill="{_PRIMARY}" opacity="0.14" stroke="{_PRIMARY}" stroke-width="3"/>
+  <text x="90" y="464" fill="{_MUTED_FG}" font-size="27" font-weight="700">2026 东京</text>
+  <text x="90" y="506" fill="{_PRIMARY}" font-size="30" font-weight="800">菲斯：世界第 11</text>
+  <text x="450" y="566" text-anchor="middle" fill="{_MUTED_FG}" font-size="26" font-weight="700">TennisTemple：2007 年以来排名最高的一次</text>
 </svg>
 """
 

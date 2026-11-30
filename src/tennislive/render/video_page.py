@@ -4,6 +4,14 @@ from __future__ import annotations
 
 import html
 
+from ..design_tokens import DARK as _DARK, SCORE as _SCORE
+
+# 落地页的颜色出处（P4 WP5 旁支）：值来自 design_tokens，不在本文件写字面色。
+_BG = _DARK["background"]
+_FG = _DARK["foreground"]
+_PRIMARY = _DARK["primary"]
+_INK = _SCORE["ink"]
+
 
 def video_page(*, title: str, video_url: str, poster_url: str) -> str:
     """Use the rendered cover itself; never reconstruct its typography here."""
@@ -14,16 +22,16 @@ def video_page(*, title: str, video_url: str, poster_url: str) -> str:
 <title>{title} · 网球时差</title>
 <meta property="og:title" content="{title}">
 <meta property="og:image" content="{poster_url}">
-<meta name="theme-color" content="#080e1d">
+<meta name="theme-color" content="{_BG}">
 <style>
-*{{box-sizing:border-box}}html,body{{margin:0;background:#080e1d;color:#f4fbf7}}
+*{{box-sizing:border-box}}html,body{{margin:0;background:{_BG};color:{_FG}}}
 body{{font-family:-apple-system,'PingFang SC',sans-serif}}
 main{{width:min(100%,680px);margin:auto}}.player{{position:relative}}[hidden]{{display:none!important}}
-video{{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#080e1d}}
-.cover{{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#080e1d;cursor:pointer}}
+video{{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:{_BG}}}
+.cover{{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:{_BG};cursor:pointer}}
 .cover img{{display:block;width:100%;height:100%;object-fit:contain}}
-.play{{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#080e1d70;backdrop-filter:blur(8px);border:1px solid #ffffff70;color:white}}
-.cover:focus-visible{{outline:3px solid #c6f65a;outline-offset:-3px}}
+.play{{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:{_BG}70;backdrop-filter:blur(8px);border:1px solid {_INK}70;color:white}}
+.cover:focus-visible{{outline:3px solid {_PRIMARY};outline-offset:-3px}}
 nav{{display:flex;justify-content:center;padding:20px 16px max(24px,env(safe-area-inset-bottom))}}
 a{{color:#d3ddcf;font-size:14px;text-underline-offset:4px}}
 </style></head><body><main><div class="player">

@@ -10,7 +10,7 @@
 | 竖版剪辑（用真实比赛画面） | 同上，`tools/build_match_reel.py` 直接调 `subtitle_cues` |
 | 视频本地化 | `video/pipeline.py` 的 `render_ass` |
 | 大满贯竖版 v2 | `tools/build_grand_slam_v2.py` |
-| 赛后开麦（采访片） | `tools/build_interview_clip.py` 自己写 `Dialogue:` 行——⚠️ **还没接这儿**：中文行至今不去标点（评审 2026-09-27 量到存量 24 条 spec、972 行带全角标点），归 UI/VI 的 WP3 修 |
+| 赛后开麦（采访片） | `tools/build_interview_clip.py` 的 `write_ass` 已接这儿：中文行走 `drop_punctuation`（函数级 import），只留 ？！（2026-11-30 P4 核对代码 L2296–2309 后改正本表——此前表里写「还没接」是文档陈旧） |
 
 同一个模块里还有 `same_line_as_printed`：**念的那句和画面上印着的大字是不是同一句**
 ——是同一句就不另排字幕（大字已经印着了）。赛场之上的封面（钩子）、网球有故事字卡的

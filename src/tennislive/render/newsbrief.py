@@ -23,9 +23,10 @@ from __future__ import annotations
 import html as _html
 from datetime import date
 
+from ..design_tokens import LIGHT as _LIGHT
 from ..research.brief import Brief, Story
 
-GREEN = "#087747"
+GREEN = _LIGHT["success"]  # P4：与 LIGHT success 同值，换出处（值不变）
 GREY = "#7a8580"
 INK = "#20302a"
 PANEL = "#f4f8f6"
@@ -65,7 +66,7 @@ def _known_block(story: Story) -> str:
     if known is None:
         return ""
     done = (
-        f'<span style="color:#c0392b;font-size:12px;">· 做过（{_esc(story.known_done_on)}）</span>'
+        f'<span style="color:{_LIGHT["destructive"]};font-size:12px;">· 做过（{_esc(story.known_done_on)}）</span>'
         if story.known_done_on
         else ""
     )
