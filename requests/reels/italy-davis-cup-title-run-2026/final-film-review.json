@@ -1,0 +1,222 @@
+{
+  "status": "final_movie_inspected_and_native_QC_passed",
+  "reviewed_at": "2026-11-30T03:31:12.494636+00:00",
+  "native_render_run": "https://github.com/robertyang87/tennislive/actions/runs/46345763170",
+  "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-italy-davis-cup-title-run-2026/italy-davis-cup-title-run-2026.mp4",
+  "film_sha256": "f51ad910ea9b4308189ef8688aa3561e6aa865df7897feb3e678dde862465995",
+  "film_bytes": 170933913,
+  "format": {
+    "width": 1080,
+    "height": 1440,
+    "fps": "25/1",
+    "seconds": 397.56
+  },
+  "spec_sha256": "93bd0c573b1539d6cce8bebb225d224d134bf23be73a86ffd413781cb1a29885",
+  "native_qc_attestation_sha256": "b366951cc732b064894ae4c992125853229670befb926935ccaa9b1cbff9bb57",
+  "native_voice_auto_review_sha256": "92316ad24572a14d2caec4933c1d5d0b025e80e3beb6de8c35febb52c0239340",
+  "strict_davis_mask_audit": {
+    "status": "pass",
+    "method": "check_reel_landed.scoreboard_geometry_problem with newly required calibrated Davis band evidence",
+    "scoreboard_qc_sha256": "d979258da3446887fe9390a02b707ef2f3bafa5c2fff912c1a75b66fb53022ce",
+    "verified_native_mask_files": 8
+  },
+  "sample_manifest": [
+    {
+      "name": "cold",
+      "film_time": 5,
+      "file": "00-cold.jpg",
+      "sha256": "fe74af29987d2e81ddf2901e22917e419e92916043422cc4d1e63e6a53748e70"
+    },
+    {
+      "name": "opening",
+      "film_time": 14,
+      "file": "01-opening.jpg",
+      "sha256": "5044a61ed9a5a7f39b6345b8a5d7b21756e8049110009e983270afa2d57197c6"
+    },
+    {
+      "name": "qf-context",
+      "film_time": 27,
+      "file": "02-qf-context.jpg",
+      "sha256": "740a7558887253a157b4aa1db654106e5b9f0479de648e68c166fd6f059d2bb6"
+    },
+    {
+      "name": "qf-serve",
+      "film_time": 46.6,
+      "file": "03-qf-serve.jpg",
+      "sha256": "e95b319ee9d7ead92f2afe5deba71adca1b718c2757228877d0db06936e79f23"
+    },
+    {
+      "name": "qf-winner",
+      "film_time": 54,
+      "file": "04-qf-winner.jpg",
+      "sha256": "4b7c6c34c2180d2604739cc3bedc0719ab3cfb1fcaee053f286c7d9dcbf15df3"
+    },
+    {
+      "name": "sf-context",
+      "film_time": 88,
+      "file": "05-sf-context.jpg",
+      "sha256": "381ec3bcc182224bdb40e7fe961ed77d5f16a3e7b5b93cdabde8048b17f047b2"
+    },
+    {
+      "name": "sf-serve",
+      "film_time": 98.2,
+      "file": "06-sf-serve.jpg",
+      "sha256": "8fc60e9526311a51a3f44934367e77e7519f08a93bbf78486935260f647f727a"
+    },
+    {
+      "name": "sf-winner",
+      "film_time": 104.2,
+      "file": "07-sf-winner.jpg",
+      "sha256": "7a40420e52dad2f59b9d6b577b11b3f4f0fd20f8ef64c6db2264f943ec86a63d"
+    },
+    {
+      "name": "mus-context",
+      "film_time": 120,
+      "file": "08-mus-context.jpg",
+      "sha256": "029f5a9293cd95934327af32f5f8c33532486adc1d76e6bd31ab936d58c4c02a"
+    },
+    {
+      "name": "mus-serve",
+      "film_time": 136.8,
+      "file": "09-mus-serve.jpg",
+      "sha256": "ad0448d531b715357a688fb1bb21ec64981e2e694aff6d866e63dc7f2760e073"
+    },
+    {
+      "name": "mus-winner",
+      "film_time": 141,
+      "file": "10-mus-winner.jpg",
+      "sha256": "7ff7c9e18132ab9b3bbbdbe0397241f78184d0088876e7874adf0c14463b0734"
+    },
+    {
+      "name": "alc-serve",
+      "film_time": 186.6,
+      "file": "11-alc-serve.jpg",
+      "sha256": "0d396f3b1f27be19b187e8609f7f069176eb77b60e801eea5a618cb9cc794352"
+    },
+    {
+      "name": "gran-context",
+      "film_time": 204,
+      "file": "12-gran-context.jpg",
+      "sha256": "c76ed8dec99fb25f16039e54db34d304e8b45294aab026eef6efd88677fc0589"
+    },
+    {
+      "name": "gran-serve",
+      "film_time": 215.1,
+      "file": "13-gran-serve.jpg",
+      "sha256": "1c2d65ec5040a6e1d2e9dde595d2273c294f584c570dfc3c715490592267313b"
+    },
+    {
+      "name": "gran-winner",
+      "film_time": 223.4,
+      "file": "14-gran-winner.jpg",
+      "sha256": "dbaa2a38d73233f267ba6c3a0bf2098637a33b81be1b7564bcd5cd82409f5808"
+    },
+    {
+      "name": "break-context",
+      "film_time": 235,
+      "file": "15-break-context.jpg",
+      "sha256": "296e5210e0ee9f2ad74034e3b2a8c041150f50bcc3442de6e82b05788dc7a883"
+    },
+    {
+      "name": "break-serve",
+      "film_time": 247.2,
+      "file": "16-break-serve.jpg",
+      "sha256": "d0d9323b1d36ed4de55e6de0f4788a09453b4d3c03d3ff4304b4e7cca9a19f64"
+    },
+    {
+      "name": "break-winner",
+      "film_time": 253,
+      "file": "17-break-winner.jpg",
+      "sha256": "a56abe5486f8ff46ff40293e5300f757916a2b7d21d00d7b091760f80a0c2c32"
+    },
+    {
+      "name": "bp-context",
+      "film_time": 267,
+      "file": "18-bp-context.jpg",
+      "sha256": "b93a5a3fd68f0b5065fdb582479ad9fa0810ad4c737c5a31559adcc6ee9b2514"
+    },
+    {
+      "name": "bp-serve",
+      "film_time": 274.9,
+      "file": "19-bp-serve.jpg",
+      "sha256": "ddebc8a60549f9052ffd95c5ba11f81dd11d2da71606df5ffffc5028d67df56a"
+    },
+    {
+      "name": "bp-collision",
+      "film_time": 282.5,
+      "file": "20-bp-collision.jpg",
+      "sha256": "e3f0031b710a21d93ced0c6052b310e3c5f33e35474b752d5d3b7002219aac0a"
+    },
+    {
+      "name": "bp-replay",
+      "film_time": 300,
+      "file": "21-bp-replay.jpg",
+      "sha256": "fa17604d1df428560fa1366ea45ba73ca1d8866e6597b5cb25fa4d17a321c062"
+    },
+    {
+      "name": "cp-context",
+      "film_time": 313,
+      "file": "22-cp-context.jpg",
+      "sha256": "2c41cc66f4f1d3e0cf7e9455ea86a7b70045a5b4ab08aca0a1183ded3cb7f250"
+    },
+    {
+      "name": "champ-serve",
+      "film_time": 322.2,
+      "file": "23-champ-serve.jpg",
+      "sha256": "4db77881a03c63da2e174de9397fe5d9571803eb0f0385acc716080a129bc41d"
+    },
+    {
+      "name": "champ-win",
+      "film_time": 324.4,
+      "file": "24-champ-win.jpg",
+      "sha256": "45b391e1203a84a161c10b3f85ca9223c7c88a3c72bba88042aad354facd5756"
+    },
+    {
+      "name": "champ-reaction",
+      "film_time": 331,
+      "file": "25-champ-reaction.jpg",
+      "sha256": "ab5a456ec3b352f406d3691357f079fdc77375bc0b0acdf7dce4f6e30c5778db"
+    },
+    {
+      "name": "team-card",
+      "film_time": 348,
+      "file": "26-team-card.jpg",
+      "sha256": "92251fed57a3f538c639cf7eca203ec5214bfcbd826db96df6ad2233fcae4c30"
+    },
+    {
+      "name": "trophy",
+      "film_time": 369.2,
+      "file": "27-trophy.jpg",
+      "sha256": "70bcab767f08bbd5a89e8afa7bf000b53601b01863125e211fc2c593499fd1e7"
+    },
+    {
+      "name": "trophy-close",
+      "film_time": 380,
+      "file": "28-trophy-close.jpg",
+      "sha256": "cb884c90e86051344721de8894d9240addae3fc4aed2877932a30c4315e563e9"
+    },
+    {
+      "name": "stats",
+      "film_time": 388,
+      "file": "29-stats.jpg",
+      "sha256": "ba170aec551adacc7ef39524e34e8effd477917c5109a1d7c3ad163abf165057"
+    },
+    {
+      "name": "outro",
+      "film_time": 395,
+      "file": "30-outro.jpg",
+      "sha256": "004b6da06d188e938e9a3437ef604e9eb171c3f013e92761211f4e2582250f58"
+    }
+  ],
+  "visual_observations": [
+    "逐轮真实比赛、完整发球到赛点得分和真实反应均按当前窗口核对；1/4决赛按已获授权使用720p，其余实际1080p。",
+    "新增40–30保发点回合与格拉诺列尔斯追到平分对应，随后卡片按赛报交代救盘点，不再用30–0画面冒充。",
+    "5–5的40–30破发点、6–5的30–40救破发点、首个冠军点外角发球及两人倒地／全队冲入均实际可见。",
+    "逐轮顶栏、动态原生比分板和英中字幕可读；球场固定居中，图片区铺满，无拼贴。",
+    "同届2026 WORLD CHAMPIONS捧杯和原生栏目品牌片尾均在最终编码文件中。",
+    "统计卡保留其余核实数据，按用户明确授权省去Winners/UE，未充零。"
+  ],
+  "human_listening_claimed": false,
+  "voice_method": "automated_voice_suite v2; source utterances cross-checked ASR; no human hearing claim",
+  "publication": "not_yet_sent; repository CI contains pre-existing failures and one exact-omission inventory expectation was repaired and locally verified"
+}

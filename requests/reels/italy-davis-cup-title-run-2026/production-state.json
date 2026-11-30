@@ -1,5 +1,5 @@
 {
-  "status": "authorized_corrected_sequence_ready_for_render",
+  "status": "rendered_qc_passed_waiting_publication_gate",
   "slug": "italy-davis-cup-title-run-2026",
   "ready": {
     "official_same_2026_sources": 5,
@@ -12,13 +12,14 @@
     "scoreboard_regression_tests": "87 passed"
   },
   "not_completed": [
-    "final_video_render",
-    "actual_video_QC",
-    "native_production_voice_approval",
     "publication",
     "PushPlus delivery"
   ],
   "source_quality_approval_registered": true,
   "statistics_omission_approval_registered": true,
-  "frozen_tts_bundle_sha256": "4e7614cb832f42a7b10639ca2ed0a2e0bee730f4d96114d5e2787cbaf0033c8e"
+  "frozen_tts_bundle_sha256": "4e7614cb832f42a7b10639ca2ed0a2e0bee730f4d96114d5e2787cbaf0033c8e",
+  "native_render_run": "https://github.com/robertyang87/tennislive/actions/runs/46345763170",
+  "film_sha256": "f51ad910ea9b4308189ef8688aa3561e6aa865df7897feb3e678dde862465995",
+  "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-italy-davis-cup-title-run-2026/italy-davis-cup-title-run-2026.mp4",
+  "CI": "17 failures on prior tested head: 16 existing content/workflow findings; the added omission-registry expectation has now been corrected and its14 tests plus54 subtests passed. Current source is not claimed globally green."
 }
