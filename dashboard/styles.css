@@ -7,7 +7,7 @@
    - 字阶最小 12、字重只用 400/500/600、数字等宽
    - 品牌黄绿（primary）只给界面装饰和主按钮；薄荷（success）只表示状态
    - hover 只写在 (hover:hover) and (pointer:fine) 里（微信里是触屏，:hover 会粘住）
-   - 按压 scale(.97) 120ms；焦点一律 :focus-visible 描边；不写 transition: all */
+   - 按压 scale(.96) 150ms；焦点一律 :focus-visible 描边；不写 transition: all */
 
 * { box-sizing: border-box; }
 html { background: var(--tl-background); }
@@ -80,7 +80,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .refresh.is-loading .refresh-label { visibility: hidden; }
 
 .btn:active, .stage:is(a):active, .row:is(a):active, .fail-item:is(a):active, .segmented button:active {
-  transform: scale(.97);
+  transform: scale(.96);
 }
 
 /* ── 过期提醒 ─────────────────────────────────────────────── */
