@@ -4267,7 +4267,7 @@ _REAL_FIELDS: dict[str, tuple[str, ...]] = {
              "slug", "source_audio", "source_fallbacks", "source_url",
              "original_audio_mode", "owner_approval", "audio_effects_review", "preserve_source_audio", "track",
              "source_quality_exceptions", "sources", "stats",
-             "subtitle_scrim", "subtitle_top", "title_card_handle_bottom", "topbar", "topbar_by_source", "tts_backend", "voice",
+             "subtitle_scrim", "subtitle_top", "title_card_full_canvas", "title_card_handle_bottom", "topbar", "topbar_by_source", "tts_backend", "voice",
              "editorial", "narration_audio_recipe", "scene_edl_recipe", "scoreboard_profile"),
     "cover": ("approved_image", "event_badge", "eyebrow", "hook", "hook_accent", "hook_accent_color", "hook_align", "layout", "matchup", "meta",
               "narration", "portrait", "portrait_above", "result", "round",
@@ -4466,6 +4466,14 @@ def _normalize_stat_card_segments(spec: dict) -> None:
         s["image"] = STAT_CARD_PLACEHOLDER
 
 
+def _title_card_size(spec: dict, layout: str | None) -> tuple[int, int]:
+    full_canvas = spec.get("title_card_full_canvas", False)
+    if type(full_canvas) is not bool:
+        raise ReelError("title_card_full_canvas 必须是布尔值")
+    height = BAND_PIC_H if layout == "band" and not full_canvas else VIDEO_H
+    return VIDEO_W, height
+
+
 def _normalize_title_card_segments(spec: dict) -> None:
     """`{"title_card": "一句话", "seconds": N}` 段就地补上 `image: <title_card>{…}`。
 
@@ -4474,6 +4482,7 @@ def _normalize_title_card_segments(spec: dict) -> None:
     （QC 的数字静音闸 1 秒就红；账号所有者定过「卡要有配音」），要真的只留
     现场声就显式写 `"narration": ""` 并按 image 段的规矩自己担哑场。
     """
+    size = _title_card_size(spec, spec.get("layout"))
     for i, s in enumerate(spec.get("segments") or []):
         if isinstance(s, dict) and "transition_card" in s and not s.get("title_card"):
             raise ReelError(f"第 {i + 1} 段 transition_card 只能用于 title_card")
@@ -4509,13 +4518,11 @@ def _normalize_title_card_segments(spec: dict) -> None:
         card = {"text": text, "kicker": str(s.get("kicker") or "").strip()}
         if "title_card_story_label" in s:
             from render_title_card import story_label_problem  # noqa: PLC0415
-            size = (VIDEO_W, BAND_PIC_H) if spec.get("layout") == "band" else (VIDEO_W, VIDEO_H)
             if problem := story_label_problem(s["title_card_story_label"], text=text, size=size):
                 raise ReelError(f"第 {i + 1} 段 title_card_story_label：{problem}")
             card["story_label"] = dict(s["title_card_story_label"])
         if "transition_card" in s:
             from tennislive.video.transition_cards import plan as transition_plan
-            size = (VIDEO_W, BAND_PIC_H) if spec.get("layout") == "band" else (VIDEO_W, VIDEO_H)
             try:
                 prepared = transition_plan(text, s["transition_card"], size=size, kicker=card["kicker"])
             except ValueError as exc:
@@ -10682,7 +10689,8 @@ def _materialize_title_cards(spec: dict, segments: list[Segment], outdir: Path,
         if animated:
             from tennislive.video.transition_cards import render_clip
             renderer = render_clip
-        size = (VIDEO_W, BAND_PIC_H) if LAYOUT == "band" else (VIDEO_W, VIDEO_H)
+        size = _title_card_size(spec, LAYOUT)
+        full_canvas = spec.get("title_card_full_canvas", False)
         # 品牌默认距底 HANDLE_BOTTOM_PX（28）。字幕保留自己的锚，不拿默认
         # 上锚把品牌抬到标题中间。spec 写了 `title_card_handle_bottom` 时沿用
         # 那个底边，并把字卡字幕改成下锚：上锚两行中文仍会盖住已经下移的品牌。
@@ -10719,8 +10727,8 @@ def _materialize_title_cards(spec: dict, segments: list[Segment], outdir: Path,
             print(f"[章节卡] 第 {i + 1} 段「{card['text']}」→ {out.name}（{size[0]}×{size[1]}）")
             # full_bleed：这张是按画面区设计的整幅页，`still_canvas_for_layout`
             # 铺满不缩（渲出来是 2×，按尺寸认不出来，所以在这儿认领）
-            landed = replace(s, image=str(out), full_bleed=True)
-            if handle_bottom is not None and (
+            landed = replace(s, image=str(out), full_bleed=True, full_canvas=full_canvas)
+            if (full_canvas or handle_bottom is not None) and (
                     str(s.narration or "").strip() or s.quote) and s.subtitle_bottom is None:
                 landed = replace(landed, subtitle_bottom=TITLE_CARD_SUBTITLE_BOTTOM)
             out_segments.append(landed)
