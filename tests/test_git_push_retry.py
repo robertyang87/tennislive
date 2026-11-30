@@ -24,9 +24,8 @@ SCRIPT = Path("tools/git_push_retry.sh")
 # 判据在 test_orchestrate）和 match-reel.yml / interview-clip.yml（各有
 # 自己钉过判据的「重取远端重放修改」循环，见 test_match_reel / test_interview_clip）。
 CONVERTED = [
-    "auto-push-reel.yml",
-    "auto-push-interview.yml",
-    "auto-push-explainer.yml",
+    # P3 批 4（2026-11-30）：三条 auto-push-* 已并入 auto-push.yml（一文件三 job）。
+    "auto-push.yml",
     "interview-auto-render.yml",
     "oncourt-interviews.yml",
     "reel-auto-ready.yml",

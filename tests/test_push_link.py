@@ -131,10 +131,11 @@ def test_三条线的推送步骤都把流水号传到记账那一步():
     反过来：只要有一条线没接上，那条线推完 pushed.json 里就没有 message_url，
     会话就给不出链接——赛场之上和解说片在 2026-09-27 之前正是这样。
     """
-    for workflow, sender in (("auto-push-reel.yml", "tools/push_reel.py"),
+    # P3 批 4（2026-11-30）：三条 auto-push-* 已并入 auto-push.yml（一文件三 job，
+    # _run_scripts 整文提取，三条线的推送/记账步都在同一份 runs 里验）。
+    for workflow, sender in (("auto-push.yml", "tools/push_reel.py"),
                              ("match-reel.yml", "tools/push_reel.py"),
-                             ("auto-push-explainer.yml", "tennislive publish pushplus"),
-                             ("auto-push-interview.yml", "tools/push_reel.py")):
+                             ("auto-push.yml", "tennislive publish pushplus")):
         runs = _run_scripts(workflow)
         # 真发的那一次调用：跳过 `--stage page/check` 这些不发消息的
         calls = [c for c in _calls(runs, re.escape(sender)) if "--stage" not in c]
@@ -153,8 +154,7 @@ def test_三条线的推送步骤都把流水号传到记账那一步():
 
 def test_摘要那一步挂了也不许挡住记账():
     """它排在微信已发之后、pushed.json 提交之前：崩了就是「消息发了、标记没落库」。"""
-    for workflow in ("auto-push-reel.yml", "match-reel.yml", "auto-push-explainer.yml",
-                     "auto-push-interview.yml", "push-existing.yml"):
+    for workflow in ("auto-push.yml", "match-reel.yml", "pipeline-health.yml"):
         runs = _run_scripts(workflow)
         for m in re.finditer(r"python tools/push_link\.py[^\n]*\\\n[^\n]*\\\n\s*\|\|", runs):
             break

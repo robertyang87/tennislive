@@ -68,7 +68,7 @@ _REMOVED_TOOLS = (
 # 留下来的那几个，判据要**同时**钉住——只钉「删掉的没回来」的话，
 # 一次手抖把活的一起删了，这条测试照样绿。
 _MUST_STAY_WORKFLOWS = (
-    "push-existing",   # 赛程包唯一的发布出口，test_match_reel 钉着
+    "pipeline-health",   # 原 push-existing（赛程包唯一的发布出口）已并入它的 tool-resend 模式（P3 批 4，2026-11-30）
     "match-reel",
     "interview-clip",
     "explainer",
@@ -107,7 +107,7 @@ def test_写死在已发片子上的一次性脚本不许长回来():
 def test_这条判据自己不是恒真的():
     """删干净了 ≠ 判据有效——活的那些必须还在，否则一次误删照样全绿。
 
-    反向验证过：把 `push-existing.yml` 拿掉，这条当场红。
+    反向验证过：把承接件（原 `push-existing.yml`，现 pipeline-health.yml）拿掉，这条当场红。
     """
     for name in _MUST_STAY_WORKFLOWS:
         assert Path(f".github/workflows/{name}.yml").is_file(), (

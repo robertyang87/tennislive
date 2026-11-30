@@ -30,7 +30,9 @@ HOSTS = {
                         "interview-auto-render.yml"],
     "reel-auto-ready.yml": ["orchestrate.yml", "pipeline-health.yml", "reel-cover-upgrade.yml",
                             "interview-auto-render.yml"],
-    "official-social-images.yml": ["orchestrate.yml", "reel-auto-ready.yml"],
+    # P3 批 4（2026-11-30）：official-social-images 已并入 orchestrate.yml 的
+    # social-images job，不再是独立班次；它自带的 nudge 步随 job 一起搬进
+    # orchestrate（宿主已在册），本表不再单列。
     "pipeline-health.yml": ["orchestrate.yml", "reel-auto-ready.yml"],
     "oncourt-interviews.yml": ["orchestrate.yml", "reel-auto-ready.yml"],
     "interview-auto-render.yml": ["orchestrate.yml", "reel-auto-ready.yml", "pipeline-health.yml"],
@@ -137,7 +139,6 @@ def test_挨饿的定时班次要互相叫醒():
 #: 叫醒它、GitHub 又在丢 schedule 事件——而当时没有一条判据会问「谁来叫醒它」。
 NOT_NUDGED = {
     "ci.yml": "每日全量是补充跨产线回归，不即时出片或发消息；漏班由次日或人工 full 补，不占生产宿主的时效并发位",
-    "official-social-images.yml": "发现类采集，漏一班下一班照样捞到，不卡出片",
     "oncourt-interviews.yml": "场上采访采集，漏一班下一班补；出片那一段由 interview-auto-render 接",
     "source-health.yml": "6 小时一班的源健康检查，晚一班只是晚报",
 }

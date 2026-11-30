@@ -133,9 +133,22 @@ def test_CI签名扫描的文本产物必须在sparse_checkout中():
     workflow = (ROOT / ".github/workflows/ci.yml").read_text("utf-8")
     lines = workflow.splitlines()
     marks = [i for i, l in enumerate(lines) if l.strip() == "sparse-checkout: |"]
-    assert len(marks) == 1, "ci.yml 的 sparse-checkout 块缺失或不唯一"
+    # P3 批 4（2026-11-30）：ci.yml 并入 queue/research/verify 后有多个 sparse 块；
+    # 签名扫描跑在 test job 里，判据改认「带 /output/**/*.json 的那一块」且只许一块。
+    def _block_patterns(i):
+        indent0 = len(lines[i]) - len(lines[i].lstrip())
+        pats = set()
+        for line in lines[i + 1:]:
+            if not line.strip():
+                continue
+            if len(line) - len(line.lstrip()) <= indent0:
+                break
+            pats.add(line.strip())
+        return pats
+    owners = [i for i in marks if "/output/**/*.json" in _block_patterns(i)]
+    assert len(owners) == 1, "ci.yml 里带 output 文本产物的 sparse-checkout 块缺失或不唯一"
 
-    start = marks[0]
+    start = owners[0]
     indent = len(lines[start]) - len(lines[start].lstrip())
     sparse_patterns: set[str] = set()
     for line in lines[start + 1:]:

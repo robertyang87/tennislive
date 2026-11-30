@@ -190,6 +190,11 @@ def test_点Pages那几条不许再多要别的权限():
     """
     允许 = {"contents", "actions"}
     for path in sorted(WORKFLOWS.glob("*.yml")):
+        if path.name == "pages.yml":
+            # 本文件 docstring 已声明 pages.yml 不在这张网里（它是被点的那一条，
+            # 顶层块本就带 pages/id-token）。P3 批 4（2026-11-30）自检 job 并入后
+            # 它开始含 job 级 actions: write，预筛会误捞进来，故按原意显式排除。
+            continue
         body = _yaml_only(path.read_text(encoding="utf-8"))
         if not re.search(r"^\s*actions:\s*write", body, re.M):
             continue
