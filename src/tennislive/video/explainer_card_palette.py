@@ -10,14 +10,15 @@
 **最大差 = 0**（不是均差——均差会把局部改色稀释掉，见
 `tools/design_compare_sheet.py` 的 docstring）。
 
-⚠️ **有四个值 token 里没有，照原值留在这儿**，同一行写了 `token-exempt` 的理由：
+⚠️ **有四个值 token 里没有，照原值留在这儿**，同一行写了 `token-exempt` 的理由
+（其中 TOPIC / TAIL 已于 2026-12-01 定版并入 token，下表两行改记定版结果）：
 
 | 名字 | 值 | 为什么不直接换成 token |
 |---|---|---|
 | `SLIDE_INK` | #061c14 | 评审把它登记成 `card`（#0c1d16）的合并对象——那是**改值**，整张卡的底和 scrim 都会变亮一档，要重渲量过、账号所有者点头才合 |
 | `HERO_DEEP` | #0b3a2a | 示意图径向渐变的中段，token 里只有两头（`hero-glow` / 底） |
-| `TOPIC` | #dcefe4 | 台头副标题；评审表里 `muted-foreground` 的合并对象写着「待验证」 |
-| `TAIL` | #dff3e8 | `.tail` / `.fixture .when`，同上 |
+| `TOPIC` | → `muted-foreground` | 台头副标题；2026-12-01 灰绿家族定版并入（原 #dcefe4；对比图量过：差异仅 topic 行、最大差 20 / 有差像素 0.35%） |
+| `TAIL` | → `muted-foreground` | `.tail` / `.fixture .when`；同批定版并入（原 #dff3e8） |
 
 **一屏只留一个强调色**（账号所有者 2026-09-27 Q1：黄绿 #c6f65a 是唯一品牌色，
 薄荷只表示「这一方赢了」）：字卡上带颜色的只有 `PRIMARY` 这一支——要点前面的
@@ -60,10 +61,11 @@ SLIDE_INK = DARK["background"]
 #: 示意图径向渐变的中段。
 HERO_DEEP = DARK["card"]
 BACKGROUND = CARD_BACKGROUND_CSS
-#: 台头副标题（`.topic`）。
-TOPIC = "#dcefe4"  # token-exempt: 评审里 muted-foreground 的合并对象「待验证」
+#: 台头副标题（`.topic`）。2026-12-01 灰绿家族定版：原 #dcefe4 并入 muted-foreground。
+TOPIC = DARK["muted-foreground"]
 #: 封面收尾那行、赛前片小字的时间行（`.tail` / `.fixture .when`）。
-TAIL = "#dff3e8"  # token-exempt: 同上，合并前要量
+#: 2026-12-01 同批定版：原 #dff3e8 并入 muted-foreground。
+TAIL = DARK["muted-foreground"]
 
 #: 顶部四色彩条（账号所有者锁定，照原值）。
 BRAND_BAR = BRAND_BAR_CSS
