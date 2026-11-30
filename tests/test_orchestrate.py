@@ -58,9 +58,10 @@ def test_candidates跳过进行中的比赛():
 def test_工作流映射按栏目对上生产线():
     o = _tool()
     assert o._workflow_for("reel") == "match-reel.yml"
-    assert o._workflow_for("preview") == "preview-reel.yml", (
-        "开球之前要独立管线（08-08 定了单独走），别混进 match-reel，"
-        "也别走 explainer 的卡片视频")
+    assert o._workflow_for("preview") == "match-reel.yml", (
+        "P3 批 4（2026-11-30，SUN-2026-105）解耦后 preview 落点改指 match-reel："
+        "preview 只报不 dispatch、旧映射从未真派发过，preview-reel.yml 已退场；"
+        "别再指回那条独立管线，也别走 explainer 的卡片视频")
 
 
 def test_slug取姓拼横杠():

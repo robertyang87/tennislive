@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 import auto_push_gate as gate  # noqa: E402
 
-WORKFLOW = Path(".github/workflows/auto-push-reel.yml")
+WORKFLOW = Path(".github/workflows/auto-push.yml")  # P3 批 4：原 auto-push-reel.yml 并入此件 push-reel job
 MATCH_REEL = Path(".github/workflows/match-reel.yml")
 
 
@@ -32,6 +32,17 @@ def _yaml_only(text: str) -> str:
     """
     return "\n".join(
         line for line in text.splitlines() if not line.lstrip().startswith("#"))
+
+
+def _job_body(body: str, job: str) -> str:
+    """P3 批 4（2026-11-30）：三条 auto-push-* 已并入 auto-push.yml，本 helper
+    按 job 头把整文切回单 job 的原文，job 级判据照旧只看自己那一格。"""
+    lines = body.splitlines(keepends=True)
+    start = next(i for i, l in enumerate(lines) if l.rstrip() == f"  {job}:")
+    end = next((i for i in range(start + 1, len(lines))
+                if lines[i].startswith("  ") and not lines[i].startswith("   ")
+                and lines[i].strip()), len(lines))
+    return "".join(lines[start:end])
 
 
 def _git(repo: Path, *args: str) -> None:
@@ -377,7 +388,7 @@ def test_工作流的diff要滤掉删除项():
     """第一层在 workflow：`--diff-filter=AM`。没有它，删除的 render.json
     一样进 changed 列表——闸挡得住，但一趟 run 会红着结束，真该发的那条
     要等人来查。"""
-    body = Path(".github/workflows/auto-push-reel.yml").read_text(
+    body = Path(".github/workflows/auto-push.yml").read_text(
         encoding="utf-8")
     line = next(l for l in body.splitlines()
                 if "git diff" in l and "render.json" in l and "#" not in l.split("git diff")[0])
@@ -406,16 +417,20 @@ def test_自动推送只在main上跑():
     body = _yaml_only(WORKFLOW.read_text(encoding="utf-8"))
     trigger = body.split("permissions:")[0]
     assert "branches: [main]" in trigger, "没限定 main"
-    assert "workflow_dispatch" not in trigger, (
-        "别再给它开手动入口——手动推送走 match-reel mode=push，"
+    # P3 批 4（2026-11-30）：文件级 dispatch 是采访线的（只带 slug 输入）；
+    # reel 线没有手动入口这一点改钉 changes 分流——dispatch 时 reel 恒 false。
+    changes = _job_body(body, "changes")
+    assert 'echo "reel=false" >> "$GITHUB_OUTPUT"' in changes, (
+        "dispatch 时 reel 线被放行了——手动推送走 match-reel mode=push，"
         "那条路有完整的预检和参数")
+    assert "slug:" in trigger and "render_json" not in trigger
 
 
 def test_自动推送不许取消正在跑的():
     """取消一个已经发出 POST 的 run，只会让「发没发出去」变成未知，
     而 `pushed.json` 那一笔可能没记上——下一次触发就会再发一遍。
     """
-    body = _yaml_only(WORKFLOW.read_text(encoding="utf-8"))
+    body = _yaml_only(_job_body(WORKFLOW.read_text(encoding="utf-8"), "push-reel"))
     assert re.search(r"cancel-in-progress:\s*false", body), (
         "自动推送不许 cancel-in-progress: true")
 
@@ -424,7 +439,7 @@ def test_自动推送这条路不装出片那一堆():
     """它不下源片、不合语音、不编码——装 ffmpeg / Chromium / 抠图模型
     就是白等三分钟，而这条路的全部意义就是那 43 秒。
     """
-    body = _yaml_only(WORKFLOW.read_text(encoding="utf-8"))
+    body = _yaml_only(_job_body(WORKFLOW.read_text(encoding="utf-8"), "push-reel"))
     for heavy in ("ffmpeg", "playwright", "chromium", "rembg", "yt-dlp"):
         assert heavy not in body.lower(), f"自动推送这条路不该出现 {heavy}"
 
@@ -434,7 +449,7 @@ def test_发完要把已推送记进仓库():
     读不到——同一个毛病在复制页上踩过两次（日志印着链接、步骤 success、
     人点开是 404）。
     """
-    body = _yaml_only(WORKFLOW.read_text(encoding="utf-8"))
+    body = _yaml_only(_job_body(WORKFLOW.read_text(encoding="utf-8"), "push-reel"))
     record = body[body.index("--record"):]
     # push 走共享重试脚本（tools/git_push_retry.sh，2026-08-26 收的）：
     # 裸 push 撞上别的自动任务刚推过 main 就红，而这一步红掉的样子是
@@ -447,7 +462,7 @@ def test_记已推送要排在发微信之后():
     """反过来（先记后发）的话，推送失败会留下一个「已经发过」的假标记，
     这条片子从此再也发不出去，而且不吭声。
     """
-    body = _yaml_only(WORKFLOW.read_text(encoding="utf-8"))
+    body = _yaml_only(_job_body(WORKFLOW.read_text(encoding="utf-8"), "push-reel"))
     assert body.index("--stage page") < body.index("--record")
     send = body.index("TENNISLIVE_ASSET_REV")
     assert send < body.index("--record"), "记已推送排到了发微信前面"
@@ -466,10 +481,8 @@ def test_自动推送的超时盖得住Pages最坏而且被掐也要告警():
       恰恰是「等满预算被掐」这种最该告警的失败静默溜走。
     """
     reel = WORKFLOW.read_text(encoding="utf-8")
-    reel_body = _yaml_only(reel)
-    expl = Path(".github/workflows/auto-push-explainer.yml").read_text(
-        encoding="utf-8")
-    expl_body = _yaml_only(expl)
+    reel_body = _yaml_only(_job_body(reel, "push-reel"))
+    expl_body = _yaml_only(_job_body(reel, "push-explainer"))
 
     # ① 超时下限（只许更宽，不许悄悄缩回去）
     reel_timeout = int(re.search(r"timeout-minutes: (\d+)", reel_body).group(1))

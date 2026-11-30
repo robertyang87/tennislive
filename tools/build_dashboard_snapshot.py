@@ -63,13 +63,12 @@ REPO = "robertyang87/tennislive"
 #: 它红了既不上看板也不推微信。
 #: 出片那三条的 run 按 mode 另认阶段（`MODE_STAGES`），这里写的是认不出 mode 时的默认。
 WORKFLOW_GROUPS = [
-    ("发现", ["oncourt-interviews", "official-social-images", "source-health"]),
+    ("发现", ["oncourt-interviews", "source-health"]),
     ("编排", ["orchestrate"]),
     ("Spec", ["reel-auto-ready"]),
     ("渲染", ["match-reel", "interview-auto-render", "interview-clip", "explainer"]),
     ("质检", ["match-reel", "interview-auto-render", "interview-clip", "explainer"]),
-    ("推送", ["auto-push-reel", "auto-push-interview", "auto-push-explainer",
-            "auto-push-vibetennis"]),
+    ("推送", ["auto-push", "vibetennis"]),
     ("监控", ["pipeline-health"]),
 ]
 #: 只由 workflow_dispatch 触发、`run-name` 是我们自己写死的出片工作流：标题按「 · 」

@@ -94,7 +94,10 @@ def test_official_photo_checkout_has_inputs_and_output_without_media(tmp_path):
     """用实际 git sparse-checkout 验匹配语义，防根文件或产物格静默漏检出。"""
     import subprocess
 
-    step = next(s for s in _steps('official-social-images.yml')
+    # P3 批 4（2026-11-30）：official-social-images 已并入 orchestrate.yml 的
+    # social-images job，稀疏清单逐字未动，改从该 job 取 checkout 步。
+    _orc = yaml.safe_load((ROOT / '.github/workflows/orchestrate.yml').read_text())
+    step = next(s for s in _orc['jobs']['social-images']['steps']
                 if s.get('uses', '').startswith('actions/checkout@'))
     assert step['with']['sparse-checkout-cone-mode'] is False
     keep = ['pyproject.toml', 'README.md', 'src/tennislive/__init__.py',

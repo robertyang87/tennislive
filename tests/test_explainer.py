@@ -3936,7 +3936,9 @@ def test_验证Pages那条路要够得着而且不发微信():
     消息发出去收不回来。于是这个修复在仓库里躺了一整天，状态是「写了，
     没跑过」，而它看起来和「修好了」一模一样。
 
-    `pages-selftest.yml` 把验证从发布里拆出来。三头都要钉：
+    `pages-selftest.yml`（P3 批 4，2026-11-30 起并入 `pages.yml` 的 selftest
+    job，dispatch 时带 `selftest=true` 才跑、deploy 同趟让行）把验证从发布里
+    拆出来。三头都要钉：
 
     - **入口够得着**（工作流在，手动能跑）
     - **那条路真的短**——不出片、不发微信。只钉入口的话，有人把它写成一趟
@@ -3946,18 +3948,22 @@ def test_验证Pages那条路要够得着而且不发微信():
     """
     import yaml
 
-    path = Path(".github/workflows/pages-selftest.yml")
+    path = Path(".github/workflows/pages.yml")
     assert path.exists(), (
         "验证 Pages 触发的入口没了——那条修复又只能等真推送才验得了")
     spec = yaml.safe_load(path.read_text(encoding="utf-8"))
     # YAML 1.1 把裸的 `on:` 读成布尔 True
     triggers = spec.get("on") or spec.get(True) or {}
     assert "workflow_dispatch" in triggers, "手动入口没了，这条就跑不起来"
-    assert (spec.get("permissions") or {}).get("actions") == "write", (
+    assert "selftest" in ((triggers.get("workflow_dispatch") or {}).get("inputs") or {}), (
+        "pages.yml 的 selftest 开关没了——自检 job 没有入口")
+    selftest = (spec.get("jobs") or {}).get("selftest") or {}
+    assert selftest, "pages.yml 里 selftest job 没了"
+    assert (selftest.get("permissions") or {}).get("actions") == "write", (
         "没有 `actions: write` 就点不动 pages.yml——这条自检自己会失败")
 
     runs, envs = [], {}
-    for job in (spec.get("jobs") or {}).values():
+    for job in [selftest]:
         for step in job.get("steps") or []:
             runs.append("\n".join(
                 line for line in str(step.get("run") or "").splitlines()
@@ -3970,7 +3976,7 @@ def test_验证Pages那条路要够得着而且不发微信():
     for banned in ("push_reel.py", "tennislive publish", "ffmpeg",
                    "playwright", "yt-dlp"):
         assert banned not in body, (
-            f"pages-selftest 里出现了 {banned}——这条路只该点一下 Pages，"
+            f"pages 自检里出现了 {banned}——这条路只该点一下 Pages，"
             "不出片也不发微信。它一旦变长，就又没人愿意跑它了")
 
     tool = Path("tools/check_pages_trigger.py").read_text(encoding="utf-8")

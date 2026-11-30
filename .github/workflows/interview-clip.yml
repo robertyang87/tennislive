@@ -1413,12 +1413,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SLUG: ${{ github.event.inputs.slug }}
         run: |
-          if gh workflow run auto-push-interview.yml --ref main -f "slug=$SLUG"; then
-            echo "[自动推送] 已叫醒 auto-push-interview（slug=$SLUG）——"
+          if gh workflow run auto-push.yml --ref main -f "slug=$SLUG"; then
+            echo "[自动推送] 已叫醒 auto-push（采访线，slug=$SLUG）——"
             echo "  ⚠️ 204 只是信号：真发没发出去要看那条 run 自己的日志。"
           else
-            echo "::warning::叫不醒 auto-push-interview——成片已落库，"
-            echo "::warning::请手动 dispatch 一次 auto-push-interview（slug=$SLUG）。"
+            echo "::warning::叫不醒 auto-push——成片已落库，"
+            echo "::warning::请手动 dispatch 一次 auto-push（slug=$SLUG）。"
           fi
 
       - name: 推送前通过 L0/L2/幂等门禁

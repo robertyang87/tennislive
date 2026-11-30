@@ -1,9 +1,50 @@
 name: pipeline-health
 
+# P3 批 4（2026-11-30）工具箱化：pushplus-selftest / player-name-sync /
+# openai-editorial-check / push-existing / publish-transcripts 五条并入为 dispatch
+# 工具模式（tool=…），定时只跑 health job。
+
 on:
   schedule:
     - cron: "47 * * * *"
   workflow_dispatch:
+    inputs:
+      tool:
+        description: "none=健康巡检（定时同款，默认）；selftest=PushPlus 自检；name-sync=译名同步；editorial-check=OpenAI 编辑检查；resend=补发已有包；publish-transcripts=梅德韦杰夫转写发布"
+        required: true
+        type: choice
+        options: [none, selftest, name-sync, editorial-check, resend, publish-transcripts]
+        default: none
+      note:
+        description: "selftest：写进消息里的备注（留空就只有时间戳）"
+        required: false
+        default: ""
+      slug:
+        description: "selftest 的 C 路 / resend（scope=explainer）：选题 slug"
+        required: false
+        default: ""
+      asset_rev:
+        description: "selftest C 路：图片 URL 钉哪个 commit（留空＝@main）"
+        required: false
+        default: ""
+      input_path:
+        description: "editorial-check：仓库文本/spec 路径；留空跑虚构冒烟"
+        required: false
+        type: string
+      model:
+        description: "editorial-check：OpenAI 模型"
+        default: gpt-6-luna
+        type: string
+      date:
+        description: "resend：内容日期（YYYY-MM-DD）"
+        required: false
+        default: ""
+      scope:
+        description: "resend：要补发的包"
+        required: true
+        type: choice
+        options: [grand-slam, explainer]
+        default: grand-slam
 
 permissions:
   contents: read
@@ -20,6 +61,7 @@ concurrency:
 
 jobs:
   health:
+    if: github.event_name == 'schedule' || inputs.tool == 'none'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -117,3 +159,386 @@ jobs:
           source tools/nudge_stale_ticks.sh
           nudge_if_stale orchestrate.yml 20 -f apply=true
           nudge_if_stale reel-auto-ready.yml 20
+
+  # ── 原 pushplus-selftest.yml（P3 批 4 收编，tool=selftest）──
+  tool-selftest:
+    if: github.event_name == 'workflow_dispatch' && inputs.tool == 'selftest'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # 只要源码，`output/` 一 GB 多，这条一个产物都不读。
+          sparse-checkout: |
+            src
+            tools
+            specs
+            pyproject.toml
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: 装依赖
+        run: pip install -q -e .
+
+      - name: 打上这一趟的标记
+        id: stamp
+        run: |
+          STAMP="$(TZ=Asia/Shanghai date '+%m-%d %H:%M')"
+          NOTE="${{ github.event.inputs.note }}"
+          [ -n "$NOTE" ] && STAMP="$STAMP · $NOTE"
+          echo "stamp=$STAMP" >> "$GITHUB_OUTPUT"
+          echo "这一趟的标记：$STAMP"
+
+      # ── A：裸 curl，不带 channel（告警那条路） ──────────────────────────
+      - name: A · 裸 curl（不带 channel）
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          STAMP: ${{ steps.stamp.outputs.stamp }}
+        run: |
+          if [ -z "$PUSHPLUS_TOKEN" ]; then
+            echo "::error::没有 PUSHPLUS_TOKEN，这条自检什么都验不了"; exit 1
+          fi
+          BODY=$(jq -nc --arg token "$PUSHPLUS_TOKEN" \
+            --arg title "推送自检 A · 裸curl · $STAMP" \
+            --arg content "A 路：裸 curl，不带 channel 参数。告警（pipeline-health / source-health / orchestrate）走的就是这条。<br>标记 $STAMP" \
+            '{token:$token,title:$title,content:$content,template:"html"}')
+          # ⚠️ 不带 `--fail`：4xx/5xx 的返回体本身就是诊断（余额、token 错、
+          # 限流全写在里面），`--fail` 会把它吞成一个裸状态码。
+          # ⚠️ 也不带 `--retry`：撞限额时重试只会把请求次数再乘几倍，把自己
+          # 推得更深（CLAUDE.md「只重试『没送到』」那条的同一个道理）。
+          RESP=$(curl -sS -m 20 -X POST https://www.pushplus.plus/send \
+            -H "Content-Type: application/json" -d "$BODY")
+          echo "A 路返回：$RESP"
+          echo "$RESP" | jq -e '.code == 200' >/dev/null || {
+            echo "::error::A 路被 PushPlus 明确拒绝——返回体就是答案"; exit 1; }
+          echo "A 路流水号：$(echo "$RESP" | jq -r '.data // "(返回体里没有)"')"
+
+      # ── B：pushplus.push()，显式 channel=wechat（发片那条路） ───────────
+      # ⚠️ 用生产那个函数，不在这儿另写一份 POST——「一个数写两处必分叉」，
+      # 而分叉的样子会是「自检说通了，发片那条路照样不通」。
+      # ⚠️ `if: always()`：A 路失败（比如被限流拒了）时 B 路更要跑一次——
+      # 两条都拒才说明是账号级的，只拒一条是另一回事。
+      - name: B · pushplus.push()（显式 channel=wechat）
+        if: always()
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          STAMP: ${{ steps.stamp.outputs.stamp }}
+        run: |
+          python - <<'PY'
+          import os
+          from tennislive.publish.pushplus import push
+
+          stamp = os.environ["STAMP"]
+          # ⚠️ 内容和 A 路不一样，别撞上「相同内容 1 小时 3 条」那条限制。
+          receipt = push(
+              f"推送自检 B · push() · {stamp}",
+              "B 路：<code>pushplus.push()</code>，显式 channel=wechat。"
+              "赛场之上 / 赛后开麦 / 解说片发片走的就是这条。<br>"
+              f"标记 {stamp}",
+          )
+          print(f"B 路流水号：{receipt}")
+          PY
+
+      # ── C：拿一条真 spec 的**推送体原样**发一次 ─────────────────────────
+      # A/B 是纯文本、零图、零链接；一条真片子是几千字 HTML ＋ 两张 jsDelivr 图
+      # ＋ 四个外链。**三样同时不一样，所以 A/B 都到了也分不出是哪一样坏的**
+      # ——这一路把那三样一次全带上：到了说明那一次是偶发，没到说明是这条
+      # 消息本身，再去二分图片／链接／长度。
+      #
+      # ⚠️ **调的是生产那条 `push_reel.py --stage push`，不在这儿重组一份。**
+      # 自己拼会漏掉 `copy_text = f"{title}\n\n{copy_text}"` 这类只在 main 里
+      # 发生的步骤（第一次写就漏了），而漏掉的样子是「自检发的和真发的差一点，
+      # 却看不出差在哪」——那正好毁掉这一路唯一的意义。
+      # 唯一的差别是 `--title-prefix` 给标题加了「推送自检 C」。
+      #
+      # ⚠️ **不写复制页**（`--stage push` 本来就不写）、**不提交、不碰台账**：
+      # 这一路只是再发一次同样的内容，**不是重发这条片子**。真要重发走
+      # `match-reel mode=push`，那条路有它自己「先把 pushed.json 删掉」的显式闸。
+      - name: C · 真实推送体原样发一次
+        if: always() && github.event.inputs.slug != ''
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          STAMP: ${{ steps.stamp.outputs.stamp }}
+          SLUG: ${{ github.event.inputs.slug }}
+          # ⚠️ 光有 `actions: write` 不够：`trigger_pages_build()` **环境里没有
+          # token 就直接跳过**（不报错）。生产那条 push 步给的也是这个。
+          GITHUB_TOKEN: ${{ github.token }}
+          # 图片 URL 钉哪个 commit。留空＝@main；要和当初那趟逐字节一样就填
+          # 那趟的 head_sha——微信的图片缓存按**路径**算，换个 rev 就是另一个
+          # 资源，实验就不等价了。
+          TENNISLIVE_ASSET_REV: ${{ github.event.inputs.asset_rev }}
+        run: |
+          # ⚠️ 按 slug 反查产物目录，**别按今天的日期拼**——`mode=push` 为这个
+          # 栽过一次（渲的那天和推的那天不是同一天）。渲过不止一次取最晚那份。
+          # ⚠️ 用 `git ls-files` 不用 `test -f`：稀疏检出下 `output/` 不在工作区，
+          # 而索引里认得（`auto_push_gate` 早为这个栽过）。
+          RENDER=$(git ls-files -- "output/*/reel/$SLUG/render.json" | sort | tail -1)
+          if [ -z "$RENDER" ]; then
+            echo "::error::仓库里找不到 output/*/reel/$SLUG/render.json——slug 写错了？"
+            exit 1
+          fi
+          OUTDIR=$(dirname "$RENDER")
+          echo "产物目录：$OUTDIR"
+          git sparse-checkout add "$OUTDIR"
+          python tools/push_reel.py \
+            --outdir "$OUTDIR" \
+            --copy "specs/reels/$SLUG.xhs.txt" \
+            --title-prefix "推送自检 C · $STAMP ｜ "
+
+      - name: 怎么读这一趟
+        if: always()
+        run: |
+          cat <<'EOF'
+          ────────────────────────────────────────────────
+          run 变绿只说明 PushPlus 每一路都返回了 code=200。
+          **产物是你微信里收到几条**，去看一眼：
+
+          【A/B：token 这一层还通不通】
+            两条都到    → token／关注／额度／渠道全好，问题在那一条真消息上
+            两条都不到  → 先去「pushplus 推送加」公众号发「请求次数」；
+                          再发「解封时间」。撞限额时接口照样返回 200，
+                          官方文档原话：「超出的请求将不再推送」
+            一到一不到  → 意外（两条本该同渠道），把两边返回体贴出来
+
+          【C：那一条真消息本身有没有问题】（给了 slug 才有）
+            A/B 到了、C 也到  → 那一次是**偶发**，直接重发那条片子就行
+                                （走 match-reel mode=push，先删 pushed.json）
+            A/B 到了、C 没到  → 就是**这条消息的内容**。接着二分：
+                                图片（2 张 jsDelivr）／外链（Release + Pages）／
+                                长度（几千字 HTML）——三样里是哪一样
+
+          日额度：实名 200 次／天，会员 2000 次／天。
+          错误的请求也算次数——「请求次数不等于接收到消息的条数」。
+          ────────────────────────────────────────────────
+          EOF
+
+  # ── 原 player-name-sync.yml（P3 批 4 收编，tool=name-sync）──
+  tool-name-sync:
+    if: github.event_name == 'workflow_dispatch' && inputs.tool == 'name-sync'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # **原来这儿写着 `fetch-depth: 0`**，也就是把 1.77 GiB 的完整历史
+          # （每一条成片的每一个版本）全拉下来。而这条工作流里唯一的 git 读操作
+          # 是 `git diff --quiet -- <两个被跟踪的文件>`——那是**工作区对 HEAD**
+          # 的比较，一条历史都不需要。提交和推送在浅克隆上照样能做，别的工作流
+          # 一直是这么跑的。
+          #
+          # 顺带把 output/ 也挡在外面：HEAD 上它就有 1.36 GB，而这条一个字节
+          # 都不碰它。cone 模式下根目录的文件总是带上。
+          sparse-checkout: |
+            assets
+            data
+            docs
+            specs
+            src
+            tests
+            tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: 安装同步依赖
+        run: pip install -q -e ".[dev]"
+      - name: 同步 ATP/WTA 前 500 中文名
+        run: python tools/update_player_names.py
+      - name: 校验 1000/1000 覆盖率与译名入口
+        run: |
+          python tools/update_player_names.py --check
+          pytest -q tests/test_player_names.py
+      - name: 提交更新
+        shell: bash
+        run: |
+          if git diff --quiet -- src/tennislive/zh/player_names_top500.json data/player_name_review_queue.json; then
+            echo "排名与译名快照无变化"
+            exit 0
+          fi
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add src/tennislive/zh/player_names_top500.json data/player_name_review_queue.json
+          python tools/check_staged_file_sizes.py
+          git commit -m "data: sync top-500 Chinese player names [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+  # ── 原 openai-editorial-check.yml（P3 批 4 收编，tool=editorial-check；其 codex 分支 push 触发随收编退场）──
+  tool-editorial:
+    if: github.event_name == 'workflow_dispatch' && inputs.tool == 'editorial-check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            tools
+            specs
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate input and call OpenAI once
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          REVIEW_INPUT: ${{ inputs.input_path }}
+          REVIEW_MODEL: ${{ inputs.model || 'gpt-6-luna' }}
+        run: |
+          python - <<'PY'
+          import os
+          import pathlib
+          import subprocess
+          import sys
+          cmd = [sys.executable, "tools/openai_editorial_check.py", "--model", os.environ["REVIEW_MODEL"]]
+          value = os.environ.get("REVIEW_INPUT", "").strip()
+          if value:
+              root = pathlib.Path("specs").resolve()
+              path = pathlib.Path(value).resolve()
+              if not path.is_relative_to(root) or not path.is_file():
+                  raise SystemExit("input_path must be an existing file under specs/")
+              cmd += ["--input", str(path)]
+          subprocess.run(cmd, check=True)
+          PY
+      - name: Upload review and token usage
+        uses: actions/upload-artifact@v4
+        with:
+          name: openai-editorial-review
+          path: openai-review/
+          if-no-files-found: error
+          retention-days: 7
+
+  # ── 原 push-existing.yml（P3 批 4 收编，tool=resend）：补发语义（scope+slug+date）原样保留；其钉死单个请求文件的 push 触发随收编退场 ──
+  tool-resend:
+    # An uncertain POST must not be retried by rerunning the same request.
+    if: github.event_name == 'workflow_dispatch' && inputs.tool == 'resend' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # **别把 output/ 拉下来**（1.36 GB）。这条只读——从仓库里已有的包
+          # 发微信，不生成也不提交——所以只要把它这次要读的那一格 add 回来。
+          sparse-checkout: |
+            data
+            src
+            tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install package
+        run: pip install -q -e .
+      - name: Push existing package
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_SCOPE: ${{ inputs.scope }}
+          INPUT_SLUG: ${{ inputs.slug }}
+          # Fresh GitHub Pages assets can take several minutes to propagate.
+          TENNISLIVE_PUSHPLUS_IMAGE_SETTLE_SECONDS: '20'
+          TENNISLIVE_PUSHPLUS_IMAGE_ATTEMPTS: '20'
+          TENNISLIVE_PUSHPLUS_IMAGE_RETRY_SECONDS: '15'
+        run: |
+          DATE="${INPUT_DATE:-$(TZ=Asia/Shanghai date +%F)}"
+          SCOPE="${INPUT_SCOPE:-grand-slam}"
+          if [ "$SCOPE" = "grand-slam" ]; then
+            OUT_DIR="output/grand-slam-vertical-v2"
+          elif [ "$SCOPE" = "explainer" ]; then
+            # **只发，不重渲。** 解说片那条线生成和推送在同一趟 run 里，
+            # 想补发一次（比如上一次复制按钮没等到 Pages）就得整条重跑：
+            # 三分钟重渲一遍一模一样的片子，还往仓库里再塞一个 mp4 blob。
+            # 而重跑还会**新起一个提交**，把正在跑的 Pages 构建取消掉重来——
+            # 等于把好不容易发布好的复制页又推远一个构建周期。
+            #
+            # 这条路一个字节都不生成、不提交，所以 Pages 上已经发布好的那份
+            # copy.html 原样可用，`drop_dead_copy_button` 第一次探就中。
+            # 形状照抄 match-reel 的 `push-reel`（CLAUDE.md「拆成两条线」那节）。
+            if [ -z "$INPUT_SLUG" ]; then
+              echo "::error::scope=explainer 要给 slug（如 pr-allowance）"; exit 1
+            fi
+            OUT_DIR="output/$DATE/explainer/$INPUT_SLUG"
+          else
+            echo "::error::认不出来的 scope「$SCOPE」。日报和每日知识已于"
+            echo "::error::2026-07-31 停产，main / knowledge 两个 scope 已删。"
+            exit 1
+          fi
+          git sparse-checkout add "${OUT_DIR}"
+          test -s "${OUT_DIR}/push.html"
+          test -s "${OUT_DIR}/xiaohongshu.txt"
+          test -n "${PUSHPLUS_TOKEN}"
+          export TENNISLIVE_ASSET_REV="$(git rev-parse HEAD)"
+          tennislive publish pushplus --dir "${OUT_DIR}" --receipt-out "$RUNNER_TEMP/pushplus-receipt.json"
+          python tools/push_link.py --receipt-file "$RUNNER_TEMP/pushplus-receipt.json" \
+            --slug "${INPUT_SLUG:-$SCOPE}" --summary "$GITHUB_STEP_SUMMARY" \
+            || echo "::warning::推送网页链接没写进摘要（消息已发，不影响记账）"
+
+  # ── 原 publish-transcripts.yml（P3 批 4 收编，tool=publish-transcripts）──
+  tool-publish-transcripts:
+    if: github.event_name == 'workflow_dispatch' && inputs.tool == 'publish-transcripts'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            workspace/medvedev-story
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore apt cache
+        id: apt_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: apt-pkgs-${{ runner.os }}-24.04-publish-transcripts-v1-${{ github.run_id }}
+          restore-keys: |
+            apt-pkgs-${{ runner.os }}-24.04-publish-transcripts-v1-
+      - name: Install ffmpeg
+        timeout-minutes: 15
+        run: |
+          source tools/ci_apt_install.sh
+          ensure_ffmpeg
+      - name: Save apt cache
+        if: env.APT_CACHE_DIRTY == '1' && steps.apt_cache.outputs.cache-primary-key != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: ${{ steps.apt_cache.outputs.cache-primary-key }}
+      - name: Install whisper
+        timeout-minutes: 10
+        run: python -m pip install -q openai-whisper
+      - name: Transcribe and save to repo
+        run: |
+          mkdir -p /tmp/transcripts
+          for f in workspace/medvedev-story/audio-check/*.m4a; do
+            base=$(basename "$f" .m4a)
+            python -m whisper "$f" --model base --output_format txt --output_dir /tmp/transcripts 2>/dev/null
+          done
+          ls -la /tmp/transcripts/
+          cat /tmp/transcripts/*.txt
+      - name: Commit transcripts
+        run: |
+          mkdir -p workspace/medvedev-story/transcripts
+          cp /tmp/transcripts/*.txt workspace/medvedev-story/transcripts/
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add workspace/medvedev-story/transcripts/
+          python3 tools/check_staged_file_sizes.py
+          git diff --cached --quiet || git commit -m "Add profanity check transcripts"
+          git push

@@ -13,12 +13,13 @@ on:
     paths-ignore:
       - "output/**"
       - "*.md"
-  # queue 文件只是一份严格 schema 的一次性 dispatch 请求；它由下面专门的
-  # reel-queue-ci 在约一分钟内验。为这种纯数据改动跑 2300+ 个测试，实测要
-  # 12~17 分钟，还会占住渲染并发位。若同一个 PR 同时改了代码，仍会跑本 CI。
+  # queue 文件只是一份严格 schema 的一次性 dispatch 请求；原来由专门的
+  # reel-queue-ci 在约一分钟内验，P3 批 4（2026-11-30）收编为本文件的
+  # queue-contract job：`pull_request` 不再 paths-ignore 它，改由 changes
+  # job 按 diff 分流——纯 queue 改动只跑 queue-contract（约一分钟），
+  # 不拖回全量测试（12~17 分钟、占渲染并发位）；同一 PR 还改了代码，
+  # test job 照样跑。
   pull_request:
-    paths-ignore:
-      - "data/reel-dispatch-queue/**"
   # Daily and explicitly requested regressions always retain full coverage.
   schedule:
     - cron: "23 3 * * *"
@@ -53,7 +54,68 @@ permissions:
   contents: read
 
 jobs:
+  # ── 分流（P3 批 4 收编的触发面隔离全靠这一格）──────────────────────
+  # 三条被收编工作流原来的触发面：queue-contract 只认 queue 面改动、
+  # research-probe 只认 tactical_research 改动（或手动 dispatch）、
+  # verify-names 只认手动 dispatch（它在 verify job 的 if 上，不经这格）。
+  # 非 PR 事件（push main / 定时 / 手动）一律 code=true 保全量覆盖。
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+      queue: ${{ steps.diff.outputs.queue }}
+      research: ${{ steps.diff.outputs.research }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 按改动面分流
+        id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENT" != "pull_request" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            echo "queue=false" >> "$GITHUB_OUTPUT"
+            if [ "$EVENT" = "workflow_dispatch" ]; then
+              echo "research=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "research=false" >> "$GITHUB_OUTPUT"
+            fi
+            exit 0
+          fi
+          if ! git fetch --no-tags --depth=1 origin "$BASE" "$HEAD"; then
+            # 分流算不出来就全跑（fail-open 到全量），不许静默跳过测试。
+            echo "::warning::取不到 PR 两端 sha，分流降级为全量"
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            echo "queue=true" >> "$GITHUB_OUTPUT"
+            echo "research=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          FILES=$(git diff --name-only "$BASE" "$HEAD")
+          echo "$FILES"
+          code=false; queue=false; research=false
+          while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            case "$f" in
+              data/reel-dispatch-queue/*) queue=true ;;
+              *) code=true ;;
+            esac
+            case "$f" in
+              data/reel-dispatch-queue/*|specs/reels/*|tools/dispatch_reel_queue.py|tests/test_dispatch_reel_queue.py|.github/workflows/ci.yml) queue=true ;;
+            esac
+            case "$f" in
+              tools/tactical_research.py|.github/workflows/ci.yml) research=true ;;
+            esac
+          done <<< "$FILES"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "queue=$queue" >> "$GITHUB_OUTPUT"
+          echo "research=$research" >> "$GITHUB_OUTPUT"
+
   test:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     # ⚠️ **2026-08-19：15 分钟这道job级的天花板，被这条 PR 自己的另一处改动
     # 顶穿了。** 装字体/ffmpeg那步（`apt_install_cached`）缓存没命中时的最坏
@@ -467,3 +529,93 @@ jobs:
           compression-level: 0
           retention-days: 14
           if-no-files-found: error
+
+  # ── 原 reel-queue-ci.yml（P3 批 4 收编）：queue 合约校验，触发面见 changes.queue ──
+  queue-contract:
+    needs: changes
+    if: needs.changes.outputs.queue == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            data/reel-dispatch-queue
+            specs/reels
+            src
+            tests
+            tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: 安装 queue 校验依赖
+        run: pip install -q -e . pytest pyyaml
+      - name: 校验 dispatch queue 合约
+        run: pytest -q tests/test_dispatch_reel_queue.py
+
+  # ── 原 production-research-check.yml（P3 批 4 收编）：固定来源只读探针，触发面见 changes.research ──
+  research-probe:
+    needs: changes
+    if: needs.changes.outputs.research == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -q -e .
+      - name: 实测固定来源读取与超时回退
+        run: |
+          python tools/tactical_research.py --home 'Aryna Sabalenka' --away 'Linda Noskova' --event 'US Open' --year 2026 --out /tmp/tactical-probe.json
+          python - <<'PY'
+          import json, os
+          d = json.load(open('/tmp/tactical-probe.json'))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write('```json\n' + json.dumps(d, ensure_ascii=False, indent=2) + '\n```\n')
+          assert d['elapsed_seconds'] < 40
+          if d['status'] != 'ready':
+              print('::warning::实际来源未读到；查看 source_status，不把回退成功称为资料获取成功')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tactical-source-probe
+          path: /tmp/tactical-probe.json
+
+  # ── 原 verify-names.yml（P3 批 4 收编）：只在手动 dispatch 时跑（原文件即 dispatch-only）──
+  verify-names:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # **别把 output/ 拉下来。** HEAD 上它就有 1.36 GB（.git 1.77 GiB），
+          # checkout 因此每次要一分半上下（daily 那条量到 1:31，match-reel 2:44），
+          # 而**这条工作流一个字节都不碰 output/**。稀疏检出把它挡在外面，
+          # 剩下的全部加起来 161 MB。cone 模式下根目录的文件总是带上。
+          #
+          # ⚠️ 这里没有 `git sparse-checkout add`——因为它不写产物。会写
+          # `output/` 的那几条要在算出目录之后把自己那一格 add 回来，
+          # 见 match-reel.yml。照抄这一段之前先确认你这条真的不写产物。
+          sparse-checkout: |
+            assets
+            data
+            docs
+            specs
+            src
+            tests
+            tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests zhconv
+      - run: python tools/verify_names.py

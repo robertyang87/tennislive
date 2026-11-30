@@ -68,7 +68,7 @@ def load(video_id: str, root: Path = ROOT) -> tuple[dict[str, dict], str]:
     for model in MODELS:
         path = asr_dir(video_id, root) / f"{model}.json"
         if not path.is_file():
-            raise SystemExit(f"没有 {path}——先跑 source-asr.yml（probe 用上 Release 存档时会自动派发）")
+            raise SystemExit(f"没有 {path}——先跑 source-health.yml 的 mode=asr（原 source-asr.yml，probe 用上 Release 存档时会自动派发）")
         docs[model] = json.loads(path.read_text(encoding="utf-8"))
     shas = {d.get("source_sha256") for d in docs.values()}
     if len(shas) != 1:

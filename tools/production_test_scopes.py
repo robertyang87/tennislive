@@ -23,9 +23,9 @@ PREFIXES = {
 }
 WORKFLOWS = {
     'match-reel.yml': 'reel', 'compose-native-reel.yml': 'reel',
-    'auto-push-reel.yml': 'reel', 'reel-queue-ci.yml': 'reel',
+    'auto-push.yml': ('reel', 'interview', 'explainer'),
     'interview-clip.yml': 'interview', 'interview-auto-render.yml': 'interview',
-    'auto-push-interview.yml': 'interview', 'explainer.yml': 'explainer',
+    'explainer.yml': 'explainer',
 }
 FULL_PATHS = {
     '.github/workflows/ci.yml', 'tools/production_test_scopes.py', CATALOG,
@@ -257,7 +257,8 @@ def select(root: Path, rows: list[tuple[str, str]], catalog: dict, owners: dict[
                        'explainer': 'explainer', 'explainers': 'explainer', 'news': 'news'}
             matched.update(aliases[p] for p in parts[1:3] if p in aliases)
         if path.startswith('.github/workflows/') and PurePosixPath(path).name in WORKFLOWS:
-            matched.add(WORKFLOWS[PurePosixPath(path).name])
+            lines = WORKFLOWS[PurePosixPath(path).name]
+            matched.update(lines if isinstance(lines, tuple) else (lines,))
         if matched:
             scopes.update(matched)
             explanations[path] = sorted(matched)

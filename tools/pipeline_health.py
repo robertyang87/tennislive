@@ -33,9 +33,8 @@ DEFAULT_WORKFLOWS = (
     "interview-auto-render.yml",
     "interview-clip.yml",
     "match-reel.yml",
-    "auto-push-interview.yml",
-    "auto-push-reel.yml",
-    "auto-push-explainer.yml",
+    # P3 批 4（2026-11-30）：三条 auto-push-* 已并入 auto-push.yml（一文件三 job）。
+    "auto-push.yml",
     # 解说片那条线原来整个不在监控里：`explainer.yml` 是它唯一的出片入口。
     # ⚠️ 这儿原来还有一条 `knowledge-adhoc.yml`（图文知识帖，全库唯一的定时
     # 产出线）——**那条线 2026-09-15 随瘦身停产、工作流文件删掉了，而这份名单

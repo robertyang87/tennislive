@@ -1183,7 +1183,7 @@ jobs:
         run: |
           echo "url=$(python3 tools/release_source.py --url "$URL" --repo "$GITHUB_REPOSITORY")" >> "$GITHUB_OUTPUT"
 
-      # 原声审听要的两档英文转写**跟 probe 并行**跑（source-asr.yml，约 10 分钟）：只在用上
+      # 原声审听要的两档英文转写**跟 probe 并行**跑（source-health.yml mode=asr，原 source-asr.yml，P3 批 4 收编，约 10 分钟）：只在用上
       # Release 存档时派发（那条工作流只认直链），仓库里已有这条源片的转写就不重跑。
       # 派不出去不让 probe 红——转写是备料，不是 probe 的一环。判据 tests/test_source_asr.py
       - name: probe — 并行派发解说转写
@@ -1203,9 +1203,9 @@ jobs:
             echo "data/source_asr/$KEY 已有转写，不重跑"
             exit 0
           fi
-          gh workflow run source-asr.yml --ref "${{ github.ref_name }}" \
-            -f url="$URL" -f clip_from="$FROM" -f clip_to="$TO"
-          echo "[dispatch] source-asr $KEY → data/source_asr/$KEY/（分支 ${{ github.ref_name }}）"
+          gh workflow run source-health.yml --ref "${{ github.ref_name }}" \
+            -f mode=asr -f url="$URL" -f clip_from="$FROM" -f clip_to="$TO"
+          echo "[dispatch] source-health mode=asr $KEY → data/source_asr/$KEY/（分支 ${{ github.ref_name }}）"
 
       - name: probe — 下载 + 缩略图墙
         if: github.event.inputs.mode == 'probe'
