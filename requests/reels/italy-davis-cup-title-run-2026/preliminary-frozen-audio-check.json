@@ -1,9 +1,136 @@
 {
   "schema": "tennislive.preliminary-frozen-audio-check.v1",
   "status": "preliminary_only_not_publication_approval",
-  "unchanged_exact_audio_checks_reused": 12,
-  "bundle_sha256": "593811c8d1d9d71434680cf68e041075f7451511d5e6762599cbe784b947b222",
+  "unchanged_exact_audio_checks_reused": 13,
+  "bundle_sha256": "4e7614cb832f42a7b10639ca2ed0a2e0bee730f4d96114d5e2787cbaf0033c8e",
   "rows": [
+    {
+      "audio_sha256": "601da3d1b95ff71a507d1f8bedb756d9481eed6887090aba64949baf9b16b409",
+      "request": {
+        "backend": "edge",
+        "cache_key": "9e9689b63ee8e32526e273c48ff5d70e",
+        "lead_pause": 0.0,
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "style": "",
+        "styledegree": "",
+        "text": "六比五，瓦瓦索里发球。一度十五比四十，两个破发点。第一个救回了，三十比四十，还有一个破发点。",
+        "voice": "zh-CN-YunjianNeural"
+      },
+      "asr": "6比5,瓦瓦索里发敲,1度15比40,两个破发点,第一个就回了,30比40,还有一个破发点。",
+      "checks": {
+        "completeness": true,
+        "pauses": true,
+        "speed": true,
+        "polyphones": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 39,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.026,
+        "longest_deletion": 0,
+        "transcript": "6比5,瓦瓦索里发敲,1度15比40,两个破发点,第一个就回了,30比40,还有一个破发点。"
+      },
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 39,
+        "speech_s": 9.175,
+        "cps": 4.25,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "六比五 ｜ 瓦瓦索里 ｜ 发球 ｜ 一度 ｜ 十五比四十 ｜ 两个 ｜ 破发 ｜ 点 ｜ 第一个 ｜ 救 ｜ 回 ｜ 了 ｜ 三十比四十 ｜ 还有 ｜ 一个 ｜ 破发 ｜ 点"
+      },
+      "polyphones": [
+        {
+          "index": 8,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.712,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 22,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.601,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 38,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.634,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        },
+        {
+          "index": 43,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.627,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ]
+    },
     {
       "audio_sha256": "76baa98334ea123218bf23e2cac4e17de7862477b29f7919b70d6963e3643951",
       "request": {
@@ -358,104 +485,6 @@
       "polyphones": []
     },
     {
-      "audio_sha256": "a2f3556db6f915134586eee2a28d67434f3c2605f87b473f60bb74bfd7bcf0e7",
-      "request": {
-        "backend": "edge",
-        "cache_key": "7765cecb3ec9c87778d4fd41c42998ef",
-        "lead_pause": 0.0,
-        "pitch": "+0Hz",
-        "rate": "+6%",
-        "style": "",
-        "styledegree": "",
-        "text": "盘点救回，五比五。下一局，瓦瓦索里正手接发球直接得分，意大利六比五，将为冠军发球。",
-        "voice": "zh-CN-YunjianNeural"
-      },
-      "asr": "盘点就回5比5。下一局,瓦瓦索里正手接发球,直接得分,意大利6比5将为冠军发球。",
-      "checks": {
-        "completeness": true,
-        "pauses": true,
-        "speed": true,
-        "polyphones": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 35,
-        "deleted": 0,
-        "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
-        "longest_deletion": 0,
-        "transcript": "盘点就回5比5。下一局,瓦瓦索里正手接发球,直接得分,意大利6比5将为冠军发球。"
-      },
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 35,
-        "speech_s": 8.031,
-        "cps": 4.36,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "盘点 ｜ 救 ｜ 回 ｜ 五比五 ｜ 下 ｜ 一 ｜ 局 ｜ 瓦瓦索里 ｜ 正手 ｜ 接 ｜ 发球 ｜ 直接 ｜ 得分 ｜ 意大利 ｜ 六比五 ｜ 将 ｜ 为 ｜ 冠军 ｜ 发球"
-      },
-      "polyphones": [
-        {
-          "index": 20,
-          "char": "发",
-          "word": "发球",
-          "intended": "fa1",
-          "wrong": [
-            "fa4"
-          ],
-          "tier": "B",
-          "verdict": "correct",
-          "runs": [
-            {
-              "wrong": "fa4",
-              "verdict": "correct",
-              "score": 0.319,
-              "confidence": "low",
-              "near": null
-            }
-          ],
-          "ok_refs": "彂沷発"
-        },
-        {
-          "index": 24,
-          "char": "得",
-          "word": "得",
-          "intended": "de2",
-          "wrong": [
-            "dei3"
-          ],
-          "tier": "B",
-          "verdict": "unmeasurable",
-          "runs": [],
-          "ok_refs": "德锝"
-        },
-        {
-          "index": 38,
-          "char": "发",
-          "word": "发球",
-          "intended": "fa1",
-          "wrong": [
-            "fa4"
-          ],
-          "tier": "B",
-          "verdict": "correct",
-          "runs": [
-            {
-              "wrong": "fa4",
-              "verdict": "correct",
-              "score": 0.504,
-              "confidence": "low",
-              "near": null
-            }
-          ],
-          "ok_refs": "彂沷発"
-        }
-      ]
-    },
-    {
       "audio_sha256": "b7bee734de12017e1d2777f820dd5686e6c13b1083d21696c733a722170aa11c",
       "request": {
         "backend": "edge",
@@ -647,70 +676,6 @@
       ]
     },
     {
-      "audio_sha256": "9b5cc512d9e3e7004f23eb35dca1388639cc72920bf652f21ee825e6e557249a",
-      "request": {
-        "backend": "edge",
-        "cache_key": "a2e0a5c60fb147c7e9bdd0bc8943fb37",
-        "lead_pause": 0.0,
-        "pitch": "+0Hz",
-        "rate": "+6%",
-        "style": "",
-        "styledegree": "",
-        "text": "穆塞蒂和瓦瓦索里，对上阿尔卡拉斯和格拉诺列尔斯。意大利六比二拿下首盘，但第二盘四比五，穆塞蒂的发球局，西班牙拿到了盘点。",
-        "voice": "zh-CN-YunjianNeural"
-      },
-      "asr": "穆塞蒂和娃娃索里,对上阿尔卡拉斯和格拉诺利尔斯。意大利6比2拿下手盘,但第二盘4比5穆塞蒂的发球局,西班牙拿到了盘点。",
-      "checks": {
-        "completeness": true,
-        "pauses": true,
-        "speed": true,
-        "polyphones": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 54,
-        "deleted": 0,
-        "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.019,
-        "longest_deletion": 0,
-        "transcript": "穆塞蒂和娃娃索里,对上阿尔卡拉斯和格拉诺利尔斯。意大利6比2拿下手盘,但第二盘4比5穆塞蒂的发球局,西班牙拿到了盘点。"
-      },
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 54,
-        "speech_s": 10.448,
-        "cps": 5.17,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "穆塞蒂 ｜ 和 ｜ 瓦瓦索里 ｜ 对 ｜ 上 ｜ 阿尔卡拉 ｜ 斯 ｜ 和 ｜ 格拉诺 ｜ 列尔斯 ｜ 意大利 ｜ 六比二 ｜ 拿下 ｜ 首盘 ｜ 但 ｜ 第二盘 ｜ 四比五 ｜ 穆塞蒂 ｜ 的 ｜ 发球 ｜ 局 ｜ 西班牙 ｜ 拿 ｜ 到 ｜ 了 ｜ 盘点"
-      },
-      "polyphones": [
-        {
-          "index": 47,
-          "char": "发",
-          "word": "发球",
-          "intended": "fa1",
-          "wrong": [
-            "fa4"
-          ],
-          "tier": "B",
-          "verdict": "correct",
-          "runs": [
-            {
-              "wrong": "fa4",
-              "verdict": "correct",
-              "score": 0.966,
-              "confidence": "low",
-              "near": "intended"
-            }
-          ],
-          "ok_refs": "彂沷発"
-        }
-      ]
-    },
-    {
       "audio_sha256": "93e5ca4613da0b14a47db396f6c13c546009833c103f9d7cb6590c2d95a80f50",
       "request": {
         "backend": "edge",
@@ -783,19 +748,19 @@
       ]
     },
     {
-      "audio_sha256": "601da3d1b95ff71a507d1f8bedb756d9481eed6887090aba64949baf9b16b409",
+      "audio_sha256": "ba1cbb1e5b414458ada34bd66ebe6682338336c871d667cbe45822f40d41068c",
       "request": {
         "backend": "edge",
-        "cache_key": "9e9689b63ee8e32526e273c48ff5d70e",
+        "cache_key": "2a4fe521733a245694fcd00008e894e6",
         "lead_pause": 0.0,
         "pitch": "+0Hz",
         "rate": "+6%",
         "style": "",
         "styledegree": "",
-        "text": "六比五，瓦瓦索里发球。一度十五比四十，两个破发点。第一个救回了，三十比四十，还有一个破发点。",
+        "text": "穆塞蒂和瓦瓦索里，对上阿尔卡拉斯和格拉诺列尔斯。意大利六比二拿下首盘。第二盘四比五，穆塞蒂发球，四十比三十，只差一分保发。",
         "voice": "zh-CN-YunjianNeural"
       },
-      "asr": "6比5,瓦瓦索里发敲,1度15比40,两个破发点,第一个就回了,30比40,还有一个破发点。",
+      "asr": "穆塞蒂和瓦瓦索里,对上阿尔卡拉斯和格拉诺利尔斯。意大利6比2拿下手盘。第二盘4比5,穆塞蒂发球,40比30,只差1分爆发。",
       "checks": {
         "completeness": true,
         "pauses": true,
@@ -804,27 +769,27 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 39,
+        "ref_syllables": 54,
         "deleted": 0,
         "inserted": 0,
         "substituted": 1,
-        "sub_ratio": 0.026,
+        "sub_ratio": 0.019,
         "longest_deletion": 0,
-        "transcript": "6比5,瓦瓦索里发敲,1度15比40,两个破发点,第一个就回了,30比40,还有一个破发点。"
+        "transcript": "穆塞蒂和瓦瓦索里,对上阿尔卡拉斯和格拉诺利尔斯。意大利6比2拿下手盘。第二盘4比5,穆塞蒂发球,40比30,只差1分爆发。"
       },
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 39,
-        "speech_s": 9.175,
-        "cps": 4.25,
+        "chars": 54,
+        "speech_s": 11.509,
+        "cps": 4.69,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "六比五 ｜ 瓦瓦索里 ｜ 发球 ｜ 一度 ｜ 十五比四十 ｜ 两个 ｜ 破发 ｜ 点 ｜ 第一个 ｜ 救 ｜ 回 ｜ 了 ｜ 三十比四十 ｜ 还有 ｜ 一个 ｜ 破发 ｜ 点"
+        "tokens": "穆塞蒂 ｜ 和 ｜ 瓦瓦索里 ｜ 对 ｜ 上 ｜ 阿尔卡拉 ｜ 斯 ｜ 和 ｜ 格拉诺 ｜ 列尔斯 ｜ 意大利 ｜ 六比二 ｜ 拿下 ｜ 首盘 ｜ 第二盘 ｜ 四比五 ｜ 穆塞蒂 ｜ 发球 ｜ 四十比三十 ｜ 只 ｜ 差 ｜ 一 ｜ 分 ｜ 保 ｜ 发"
       },
       "polyphones": [
         {
-          "index": 8,
+          "index": 45,
           "char": "发",
           "word": "发球",
           "intended": "fa1",
@@ -837,7 +802,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.712,
+              "score": 0.331,
               "confidence": "low",
               "near": null
             }
@@ -845,7 +810,92 @@
           "ok_refs": "彂沷発"
         },
         {
-          "index": 22,
+          "index": 59,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.677,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ]
+    },
+    {
+      "audio_sha256": "66d18971bb275f091fd24a72b3ce6cb69e16a95381de343748e75c49460ecdcb",
+      "request": {
+        "backend": "edge",
+        "cache_key": "0289f447851ce276345580af7acf35ba",
+        "lead_pause": 0.0,
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "style": "",
+        "styledegree": "",
+        "text": "格拉诺列尔斯追到平分。意大利随后救回一个盘点，艰难保发。五比五，双方又回到同一起跑线。下一局，轮到意大利拿到破发点。",
+        "voice": "zh-CN-YunjianNeural"
+      },
+      "asr": "格拉诺列尔斯追倒平分,意大利随后就回一个盘点,艰难爆发。5比5,双方又回到同一气跑线。下一局,轮到意大利,拿到破发点。",
+      "checks": {
+        "completeness": true,
+        "pauses": true,
+        "speed": true,
+        "polyphones": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 51,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "格拉诺列尔斯追倒平分,意大利随后就回一个盘点,艰难爆发。5比5,双方又回到同一气跑线。下一局,轮到意大利,拿到破发点。"
+      },
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 51,
+        "speech_s": 11.958,
+        "cps": 4.27,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "格拉诺 ｜ 列尔斯 ｜ 追 ｜ 到 ｜ 平分 ｜ 意大利 ｜ 随后 ｜ 救 ｜ 回 ｜ 一个 ｜ 盘点 ｜ 艰难 ｜ 保 ｜ 发 ｜ 五比五 ｜ 双方 ｜ 又 ｜ 回到 ｜ 同一 ｜ 起跑线 ｜ 下 ｜ 一 ｜ 局 ｜ 轮 ｜ 到 ｜ 意大利 ｜ 拿 ｜ 到 ｜ 破发 ｜ 点"
+      },
+      "polyphones": [
+        {
+          "index": 26,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.755,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 55,
           "char": "发",
           "word": "发点",
           "intended": "fa1",
@@ -858,49 +908,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.601,
-              "confidence": "low",
-              "near": null
-            }
-          ],
-          "ok_refs": "彂沷発"
-        },
-        {
-          "index": 38,
-          "char": "还",
-          "word": "还",
-          "intended": "hai2",
-          "wrong": [
-            "huan2"
-          ],
-          "tier": "B",
-          "verdict": "correct",
-          "runs": [
-            {
-              "wrong": "huan2",
-              "verdict": "correct",
-              "score": 0.634,
-              "confidence": "medium",
-              "near": null
-            }
-          ],
-          "ok_refs": "孩骸"
-        },
-        {
-          "index": 43,
-          "char": "发",
-          "word": "发点",
-          "intended": "fa1",
-          "wrong": [
-            "fa4"
-          ],
-          "tier": "B",
-          "verdict": "correct",
-          "runs": [
-            {
-              "wrong": "fa4",
-              "verdict": "correct",
-              "score": 0.627,
+              "score": 0.244,
               "confidence": "low",
               "near": null
             }

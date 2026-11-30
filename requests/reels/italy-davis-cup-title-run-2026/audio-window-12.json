@@ -4,27 +4,21 @@
   "method": "asr_cross_checked",
   "reviewer": "current assistant: small.en and medium.en actual-source transcripts, word-timed boundary and visible match identity review; no human listening claimed",
   "status": "complete",
-  "reviewed_at": "2026-11-30T02:29:50.225928+00:00",
-  "reviewed_from": 297.3,
-  "reviewed_to": 310.2,
+  "reviewed_at": "2026-11-30T03:11:28.841116+00:00",
+  "reviewed_from": 310.0,
+  "reviewed_to": 326.9,
   "foreground_english": [
     {
-      "start": 303.8,
-      "end": 305.2,
-      "en": "Oh!",
-      "zh": "噢！"
+      "start": 319.76,
+      "end": 321.64,
+      "en": "That is exceptional.",
+      "zh": "这一分太精彩了。"
     },
     {
-      "start": 305.2,
-      "end": 306.74,
-      "en": "So well disguised.",
-      "zh": "掩饰得太好了。"
-    },
-    {
-      "start": 306.74,
-      "end": 309.92,
-      "en": "Granollers committing.",
-      "zh": "格拉诺列尔斯先动了。"
+      "start": 321.64,
+      "end": 326.64,
+      "en": "And perhaps the best point that Granollers has played all match.",
+      "zh": "也许是格拉诺列尔斯本场最佳一分。"
     }
   ],
   "uncertain_spans": [],
@@ -32,11 +26,11 @@
     "requests/reels/italy-davis-cup-title-run-2026/source-transcripts/final_d-small.en.json",
     "requests/reels/italy-davis-cup-title-run-2026/source-transcripts/final_d-medium.en.json"
   ],
-  "review_basis": "Compared complete selected windows and two actual-source English ASR passes. Source proper names normalized against verified same-match identities. For collision replay, medium omits the quieter exchange; both independent small passes from the official website and native YouTube source agree on its words, retained with explicit word times. No human hearing or external visual-model approval claimed. Routine chair scores and nonlexical shouts are exempt, not invented as dialogue.",
+  "review_basis": "Selected actual 40–30 point, complete Granollers winner and deuce. Two native-source ASR passes agree on the utterance, with proper surname normalized against the visible same-match player. The previous 30–0 clip was wrongly labelled as a saved set point and has been withdrawn; this replacement makes no such claim. No human listening claimed.",
   "routine_score_call_exclusions": [
     {
-      "start": 297.3,
-      "end": 310.2,
+      "start": 310.0,
+      "end": 326.9,
       "reason": "Routine chair scores and nonlexical crowd/player shouts only; all substantive English commentary is separately recorded and translated."
     }
   ]

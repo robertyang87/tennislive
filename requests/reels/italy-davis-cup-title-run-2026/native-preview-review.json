@@ -1,0 +1,68 @@
+{
+  "status": "superseded_by_corrected_final_sequence",
+  "reviewed_at": "2026-11-30T03:07:09.146999+00:00",
+  "spec_sha256": "b612d626c40ccb437ab5eedef34a32e77090cb588ab11d074db59e2c0b318954",
+  "preview_manifest_sha256": "bafbb11b447182dd9fc2a7c8a8b90e7a5512016960fa2ad11cb39f1b5d399f85",
+  "samples": [
+    {
+      "file": "caption-01.png",
+      "sha256": "fde9f685654f5151118371e28aa889b8911dbcf4edf1532c41e961515bf3e6d9"
+    },
+    {
+      "file": "caption-02.png",
+      "sha256": "5cee0b2131510dcdd11cab4082750ff68f23ab03d80b5688155e12ad48a3a456"
+    },
+    {
+      "file": "caption-03.png",
+      "sha256": "020b09b3c5a53b6c744ee2e694003a6e42b26beabb4a3a209ea66494b1fea3a5"
+    },
+    {
+      "file": "caption-04.png",
+      "sha256": "32e70cade2ac3920a61b05f11461a33e07276d6efff4dcde7ed85f12bdceaa1b"
+    },
+    {
+      "file": "caption-05.png",
+      "sha256": "cc70231f6e6cc82ed47bd8bef800536df619c8296e127d06244a4a5e9c03f096"
+    },
+    {
+      "file": "caption-06.png",
+      "sha256": "3e9aa7adfd40fd0d52f9f4afa4649168140e6e0d2d46f6beac8f1797387def2d"
+    },
+    {
+      "file": "caption-07.png",
+      "sha256": "470946510fa0f1ef521aa601a4ef7298f86f5918d8dd6ac1695d0e45cbb730ac"
+    },
+    {
+      "file": "caption-08.png",
+      "sha256": "7fe0d7607cbc1bf053f0973cbc3c20d636c5edd2faa1ec9bf6385fbc9855adf9"
+    },
+    {
+      "file": "caption-09.png",
+      "sha256": "343106f4d4f331fc6ea05d90980bfab88856b4ef677b6fdd3f2fb67fc8d330d6"
+    },
+    {
+      "file": "caption-10.png",
+      "sha256": "ddae5a3d7c9d94583890b59a07893cec95ae13c0999d75f45ffda34d50f5bba0"
+    },
+    {
+      "file": "caption-11.png",
+      "sha256": "eb34aa96a8b7a733fd09e917db81b8a714cc279a5541187b2e4a562b38790189"
+    },
+    {
+      "file": "caption-12.png",
+      "sha256": "edbf9cf48ac03781ba1e2f90a3472afda30c085f92e0ee9d0c5b5a1d88e9759b"
+    }
+  ],
+  "observations": [
+    "实际1080×1440原生预览，既有1080×960图片区均铺满，球场固定居中。",
+    "逐轮顶栏正确区分1/4决赛、决赛首场／第二场单打与决赛双打，没有将决赛比分套给此前轮次。",
+    "英中原声字幕、较长英文换行与中文字幕均可读，字幕位于图片区下方，无遮挡球路。",
+    "本届捧杯实际画面含2026 WORLD CHAMPIONS字样、白外套和绿绶带，确认非2025旧片。",
+    "动态透明比分板保留两国名称及分数，退出转播图形的镜头不补造数据。"
+  ],
+  "limitations": [
+    "静态预览不能证明最终视频溶解、完整发球动作、全片声音或最终H.264压缩；仍须检查实际成片。"
+  ],
+  "human_listening_claimed": false,
+  "superseded_reason": "40–30 Spain winner replaces wrongly labelled30–0 set-point segment; two corresponding card narrations changed. All other native geometry samples remain observations only."
+}
