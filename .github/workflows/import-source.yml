@@ -1,0 +1,393 @@
+name: import-source
+run-name: "import-source · ${{ inputs.mode }} · ${{ inputs.asset_id }}"
+
+# 参数化单集源导入（P3 批 5 收编：import-* 单集源导入族 21 条 → 本条 1 条）。
+#
+# ── 与 import-approved.yml 的分工边界（不得互相吞并）──────────────────
+# import-approved：已批准母带导入。由 data/approved_*_imports/**/request.json
+#   与 data/approved_reel_imports/registry.json 驱动，跑 tools/import_approved.py，
+#   产物是已批准的成片母带，有发布台账守卫（防重复发布）。
+# import-source（本条）：单集原始源归档。把外部源（YouTube / Tennis TV /
+#   Brightcove / 仓内暂存文件）抓取或搬运进 `source-<id>` Release 作唯一正本，
+#   供 build_match_reel 取数、source-asr / probe_claims 认领。判据：资产进
+#   `source-*` Release 且是原始源/源存档 → 本条；已批准母带 + registry 行
+#   驱动 → import-approved。本条不读 registry、不查发布台账。
+#
+# ── 参数面 ────────────────────────────────────────────────────────────
+# mode（必填）：
+#   youtube     yt-dlp 客户端阶梯下载（存量 import-zv-sources /
+#               import-slot8-sources 的合并形态）；url 为 tennistv.com 时
+#               自动走 zv 的 Tennis TV 解析分支（同文件内 if 分流）。
+#   direct      单次 yt-dlp 直取任意 URL（存量 import-bucsa-source 形态，
+#               如 Brightcove 播放器页），不走阶梯、无重试。
+#   staged      仓内暂存单文件 → Release（存量 import-pdn-anims /
+#               import-zv-anims 形态）：staging_path 指文件，asset_id 作
+#               资产名 <asset_id>.mp4。
+#   staged-dir  仓内暂存目录逐文件各建一个 Release（存量
+#               import-china-anims / walkover 动画族形态）：staging_path
+#               指目录，asset_ids 给空格分隔的 id 列表（留空 = 目录内
+#               全部 *.mp4 的 basename），每件 tag = source-<id>。
+#   rehost      从既有 Release 下载资产再转存（存量 import-ao20-clips-std
+#               形态）；配 pre_step=probe-claims 时为同 tag 改名流
+#               （存量 import-sun-cvetkovic-source-rename 形态）。
+# pre_step（默认 none）：
+#   none          无前置处理。
+#   add-silent-aac
+#                 给无音轨文件补一条静音 AAC 轨（anullsrc 48kHz，视频流
+#                 copy）——walkover 族文件头记载的本地预暂存归整口径
+#                 （source-asr 的 PyAV 解码需要音轨存在）；已有音轨则跳过
+#                 （幂等）。仅 staged / staged-dir / youtube / direct 可用。
+#   rename        仅 rehost：下载的资产改名为 <asset_id>.mp4 后转存新
+#                 Release（ao20-clips-std 的 mv 语义）。
+#   probe-claims  仅 rehost：把同 tag 资产改名为 probe_claims 的
+#                 _REL_HASHED 认领形 `<asset_id>-<sha8>.mp4`（asset_id
+#                 此时为数字 id），先传新名并验可下载、再删旧附件
+#                 （sun-cvetkovic-source-rename 全流程）。
+# registry_row：可选，一集一行的配置记录（对齐 import-approved 的
+#   registry 模式）；非空时写入本趟 Step Summary 留痕，本条不据此改行为。
+#
+# ── 存量 21 条 → 本条参数映射（退场凭据）────────────────────────────
+# 批 2 已删 16 条（使命完成，产物 Release 为唯一正本）；本批删活跃 5 条。
+# | 旧文件 | mode / 关键参数 |
+# | import-zv-sources.yml（活跃） | youtube；asset_id=<vid>，url=<官方 URL>；notes="archived source for zverev-no1-story-2026"；Tennis TV 自动分支 |
+# | import-slot8-sources.yml（活跃） | youtube；asset_id=<vid>，url=<YouTube URL>，use_cookies=true；notes="archived source for wta-finals-slot8-2026" |
+# | import-pdn-anims.yml（活跃） | staged；asset_id=<aid>，staging_path=<暂存文件>；notes="paris-decisive-night-2026 animation" |
+# | import-china-anims.yml（活跃） | staged-dir；staging_path=research/china-season-review-2026/anim-src，asset_ids="china26map1 china26wall"；notes="《中国赛季回顾》china-season-review-2026 自制动画源存档：{asset}（本地代码绘制，含静音 AAC 轨）。"，release_title 留空（逐件 tag 作标题） |
+# | import-bucsa-source.yml（活跃） | direct；asset_id=6406166508112，url=<Brightcove 播放器 URL>；release_tag=source-6406166508112，release_title=source-6406166508112，notes 见该集 Release |
+# | import-zv-anims.yml（批 2 删） | staged；notes="zverev-no1-story-2026 animation" |
+# | import-walkover-anim-sources.yml（批 2 删） | staged-dir；staging_path=research/walkover-story-2026/anim-src，asset_ids="wo26horse01 wo26notat01 wo26ledger1 wo26timeln1 wo26sunpr01"；pre_step=add-silent-aac（存量为本地预暂存完成） |
+# | import-walkover-anim-ext.yml（批 2 删） | staged-dir；asset_ids="wo26horse02"，余同上 |
+# | import-walkover-v2-sources.yml（批 2 删） | staged-dir；余同 walkover 动画族 |
+# | import-walkover-aligned-sources.yml（批 2 删） | staged-dir；余同 walkover 动画族 |
+# | import-walkover-tlm-sources.yml（批 2 删） | staged-dir；余同 walkover 动画族 |
+# | import-walkover-tlm-c03.yml（批 2 删） | staged-dir；余同 walkover 动画族 |
+# | import-ao20-clips-std.yml（批 2 删） | rehost；source_tag=source-wQBlMkVI8F8-clips，source_asset=wQBlMkVI8F8-clips.mp4，asset_id=AO20ThiemNa，pre_step=rename |
+# | import-sun-cvetkovic-source-rename.yml（批 2 删） | rehost + pre_step=probe-claims；source_tag=source-staylive663661，source_asset=staylive663661.mp4，asset_id=663661 |
+# | import-ao20-thiem-nadal-clips.yml / -clips2.yml（批 2 删） | youtube 阶梯下载族（逐段剪辑属单集生产逻辑，不在本条范围；其下载骨架与 youtube 模式同构） |
+# | import-rg89-chang-lendl-source.yml（批 2 删） | youtube 阶梯下载族（同上） |
+# | import-title-run-source.yml / -v2.yml（批 2 删） | direct/youtube 下载族（Staylive 解析 + 下载骨架同构） |
+# | import-wawrinka-basel-sources.yml（批 2 删） | youtube 阶梯下载族（同构） |
+# | import-sun-cvetkovic-source.yml（批 2 删） | 单集定制剪辑生产件（锚点表剪 13 段拼接），非通用导入骨架，不收编、使命完成已删 |
+#
+# 稀疏检出：staged / staged-dir 只检出 staging_path 本身（cone-mode false，
+# 存量逐字）；youtube 仅 Tennis TV 分支检出 src + pyproject.toml +
+# README.md（解析器 tennislive.video.official 在 src 内、pip install -e .
+# 需要 pyproject.toml）；其余模式不检出（gh 靠 GH_REPO env 定位仓库，
+# 存量 zv/bucsa/china/pdn 的 job 级 GH_REPO 口径）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "youtube | direct | staged | staged-dir | rehost"
+        required: true
+        default: youtube
+        type: choice
+        options: [youtube, direct, staged, staged-dir, rehost]
+      asset_id:
+        description: "资产 id（tag = source-<asset_id>，资产 = <asset_id>.mp4）；staged-dir 不用；rehost+probe-claims 时为数字 id"
+        required: false
+        type: string
+      url:
+        description: "youtube / direct 模式的源 URL"
+        required: false
+        type: string
+      staging_path:
+        description: "staged：仓内暂存文件路径；staged-dir：仓内暂存目录路径"
+        required: false
+        type: string
+      asset_ids:
+        description: "staged-dir：空格分隔的 id 列表（留空 = 目录内全部 *.mp4）"
+        required: false
+        type: string
+      release_tag:
+        description: "Release tag（留空 = source-<asset_id>；staged-dir 逐件 source-<id> 不受此项影响）"
+        required: false
+        type: string
+      release_title:
+        description: "Release 标题（留空 = source · <asset_id>；staged-dir 留空 = 逐件 tag，{asset} 占位符替换为该件 id）"
+        required: false
+        type: string
+      notes:
+        description: "Release 说明（留空 = archived source；staged-dir 支持 {asset} 占位符）"
+        required: false
+        type: string
+      use_cookies:
+        description: "youtube 模式：写 YT_COOKIES_TXT secret 到临时文件并在阶梯里使用（slot8 口径）"
+        required: false
+        default: false
+        type: boolean
+      pre_step:
+        description: "前置处理：none | add-silent-aac | rename（仅 rehost） | probe-claims（仅 rehost）"
+        required: true
+        default: none
+        type: choice
+        options: [none, add-silent-aac, rename, probe-claims]
+      source_tag:
+        description: "rehost：既有 Release tag"
+        required: false
+        type: string
+      source_asset:
+        description: "rehost：既有资产文件名"
+        required: false
+        type: string
+      registry_row:
+        description: "可选：一集一行配置记录（写入 Step Summary 留痕，不改行为）"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-source-${{ inputs.asset_id || inputs.mode }}
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        if: inputs.mode == 'staged' || inputs.mode == 'staged-dir'
+        with:
+          sparse-checkout: ${{ inputs.staging_path }}
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/checkout@v4
+        if: inputs.mode == 'youtube' && startsWith(inputs.url, 'https://www.tennistv.com/')
+        with:
+          sparse-checkout: |
+            src
+            pyproject.toml
+            README.md
+      - uses: actions/setup-python@v5
+        if: inputs.mode == 'youtube' && startsWith(inputs.url, 'https://www.tennistv.com/')
+        with:
+          python-version: '3.11'
+      - name: Install public Tennis TV resolver
+        if: inputs.mode == 'youtube' && startsWith(inputs.url, 'https://www.tennistv.com/')
+        run: pip install -q -e .
+
+      - name: cookies (same secret as match-reel)
+        if: inputs.mode == 'youtube' && inputs.use_cookies
+        env:
+          YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
+        run: |
+          if [ -n "$YT_COOKIES_TXT" ]; then
+            printf '%s' "$YT_COOKIES_TXT" > "$RUNNER_TEMP/yt-cookies.txt"
+            echo "cookies written: $(wc -l < "$RUNNER_TEMP/yt-cookies.txt") lines"
+          else
+            echo "::warning::YT_COOKIES_TXT not configured"
+          fi
+
+      - name: Download (client ladder, same recipe as probe)
+        if: inputs.mode == 'youtube'
+        env:
+          VID: ${{ inputs.asset_id }}
+          URL: ${{ inputs.url }}
+        run: |
+          set -uo pipefail
+          pip install -q "yt-dlp[default]" imageio-ffmpeg
+          SOURCE_FFMPEG=$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+          test -x "$SOURCE_FFMPEG"
+          "$SOURCE_FFMPEG" -version
+          mkdir -p dl
+          # Free Tennis TV HLS entitlements expire after roughly one minute.
+          # Queue the stable official page, then resolve immediately on runner.
+          if [[ "$URL" == https://www.tennistv.com/* ]]; then
+            URL=$(python - "$URL" <<'PY'
+          import sys
+          from tennislive.video.official import OfficialVideoCandidate, fetch_tennistv_video_metadata
+          metadata = fetch_tennistv_video_metadata(
+              OfficialVideoCandidate(title='', url=sys.argv[1], tour='ATP'), jwt_token='')
+          print(metadata.playback_url)
+          PY
+            )
+            yt-dlp --socket-timeout 30 --no-warnings --ffmpeg-location "$SOURCE_FFMPEG" \
+              -f "bv*[height>=1080]+ba/b[height>=1080]" \
+              --merge-output-format mp4 -o "dl/$VID.mp4" "$URL"
+            test -s "dl/$VID.mp4"
+            exit 0
+          fi
+          ok=0
+          for client in "" "android_vr" "tv_simply" "web_embedded" "android,ios"; do
+            args=(--js-runtimes node --socket-timeout 30 --no-warnings
+                  --ffmpeg-location "$SOURCE_FFMPEG"
+                  -f "bv*[height<=1080]+ba/b[height<=1080]/bv*+ba/b"
+                  -S "res:1080,fps,vcodec:h264,acodec:m4a"
+                  --merge-output-format mp4 -o "dl/$VID.mp4")
+            if [ -s "$RUNNER_TEMP/yt-cookies.txt" ]; then
+              args+=(--cookies "$RUNNER_TEMP/yt-cookies.txt")
+            fi
+            if [ -n "$client" ]; then
+              args+=(--extractor-args "youtube:player_client=$client")
+            fi
+            echo "== attempt client='${client:-default}'"
+            if timeout 1500 yt-dlp "${args[@]}" "$URL" && [ -s "dl/$VID.mp4" ]; then
+              ok=1; break
+            fi
+            rm -f "dl/$VID.mp4"
+          done
+          [ "$ok" = 1 ] || { echo "::error::all clients failed"; exit 1; }
+          ffprobe -v error -show_entries stream=width,height,codec_name -of csv "dl/$VID.mp4" || true
+          ls -la dl/
+
+      - name: Download (direct, single attempt)
+        if: inputs.mode == 'direct'
+        env:
+          VID: ${{ inputs.asset_id }}
+          URL: ${{ inputs.url }}
+        run: |
+          set -euo pipefail
+          pip install -q "yt-dlp[default]"
+          mkdir -p dl
+          yt-dlp --merge-output-format mp4 -o "dl/$VID.mp4" "$URL"
+          ls -la dl
+          sha256sum "dl/$VID.mp4"
+
+      - name: Stage file
+        if: inputs.mode == 'staged'
+        env:
+          AID: ${{ inputs.asset_id }}
+          P: ${{ inputs.staging_path }}
+        run: |
+          set -euo pipefail
+          cp "$P" "$AID.mp4"
+          ls -la "$AID.mp4"
+
+      - name: Download existing asset (rehost)
+        if: inputs.mode == 'rehost'
+        env:
+          SOURCE_TAG: ${{ inputs.source_tag }}
+          SOURCE_ASSET: ${{ inputs.source_asset }}
+        run: |
+          set -euo pipefail
+          mkdir -p dl
+          gh release download "$SOURCE_TAG" -p "$SOURCE_ASSET" -D dl --clobber
+          ls -la dl/
+
+      - name: 前置处理 add-silent-aac（无音轨才补，已有音轨跳过）
+        if: inputs.pre_step == 'add-silent-aac' && inputs.mode != 'rehost'
+        env:
+          MODE: ${{ inputs.mode }}
+          VID: ${{ inputs.asset_id }}
+          STAGING_PATH: ${{ inputs.staging_path }}
+        run: |
+          set -euo pipefail
+          case "$MODE" in
+            youtube|direct) targets=("dl/$VID.mp4") ;;
+            staged) targets=("$VID.mp4") ;;
+            staged-dir) targets=("$STAGING_PATH"/*.mp4) ;;
+          esac
+          for f in "${targets[@]}"; do
+            if ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$f" | grep -q .; then
+              echo "$f 已有音轨，跳过"
+              continue
+            fi
+            ffmpeg -hide_banner -loglevel error -i "$f" \
+              -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=48000 \
+              -c:v copy -c:a aac -shortest "${f%.mp4}.aac.mp4" -y
+            mv "${f%.mp4}.aac.mp4" "$f"
+            echo "$f 已补静音 AAC 轨"
+          done
+
+      - name: 前置处理 rename（rehost 改名）
+        if: inputs.mode == 'rehost' && inputs.pre_step == 'rename'
+        env:
+          AID: ${{ inputs.asset_id }}
+          SOURCE_ASSET: ${{ inputs.source_asset }}
+        run: |
+          set -euo pipefail
+          mv "dl/$SOURCE_ASSET" "dl/$AID.mp4"
+          ls -la "dl/$AID.mp4"
+
+      - name: Upload to Release
+        if: inputs.mode != 'staged-dir' && inputs.pre_step != 'probe-claims'
+        env:
+          MODE: ${{ inputs.mode }}
+          AID: ${{ inputs.asset_id }}
+          SOURCE_ASSET: ${{ inputs.source_asset }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_TITLE: ${{ inputs.release_title }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          set -euo pipefail
+          TAG="${RELEASE_TAG:-source-$AID}"
+          TITLE="${RELEASE_TITLE:-source · $AID}"
+          NOTES="${NOTES:-archived source}"
+          case "$MODE" in
+            youtube|direct) FILE="dl/$AID.mp4" ;;
+            staged) FILE="$AID.mp4" ;;
+            rehost) FILE="dl/$AID.mp4" ;;
+          esac
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TITLE" --notes "$NOTES"
+          gh release upload "$TAG" "$FILE" --clobber
+          gh release view "$TAG" --json assets --jq '.assets[] | "\(.name) \(.size)"'
+          echo "uploaded: https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$(basename "$FILE")"
+
+      - name: 逐条建 Release 并上传（staged-dir）
+        if: inputs.mode == 'staged-dir'
+        env:
+          STAGING_PATH: ${{ inputs.staging_path }}
+          ASSET_IDS: ${{ inputs.asset_ids }}
+          RELEASE_TITLE: ${{ inputs.release_title }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          set -euo pipefail
+          cd "$STAGING_PATH"
+          sha256sum *.mp4
+          if [ -n "$ASSET_IDS" ]; then
+            ids=($ASSET_IDS)
+          else
+            ids=()
+            for p in *.mp4; do ids+=("${p%.mp4}"); done
+          fi
+          for f in "${ids[@]}"; do
+            tag="source-$f"
+            title="${RELEASE_TITLE//\{asset\}/$f}"
+            title="${title:-$tag}"
+            notes="${NOTES//\{asset\}/$f}"
+            notes="${notes:-archived source}"
+            gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "$title" --notes "$notes"
+            gh release upload "$tag" "$f.mp4" --clobber
+            gh release view "$tag" --json assets --jq '.assets[] | "\(.name) \(.size)"'
+          done
+
+      - name: probe-claims 改名流（传新名 → 验可下载 → 删旧附件）
+        if: inputs.mode == 'rehost' && inputs.pre_step == 'probe-claims'
+        env:
+          TAG: ${{ inputs.source_tag }}
+          OLD: ${{ inputs.source_asset }}
+          NUMID: ${{ inputs.asset_id }}
+        run: |
+          set -euo pipefail
+          SHA8=$(sha256sum "dl/$OLD" | cut -c1-8)
+          NEW="${NUMID}-${SHA8}.mp4"
+          mv "dl/$OLD" "dl/$NEW"
+          echo "new=$NEW" >> "$GITHUB_OUTPUT"
+          gh release upload "$TAG" "dl/$NEW" --clobber
+          echo "已上传 $NEW"
+          URL="https://github.com/${{ github.repository }}/releases/download/$TAG/$NEW"
+          curl -sSL --fail -o /dev/null -r 0-1023 "$URL"
+          echo "新附件可下载：$URL"
+          AID=$(gh release view "$TAG" --json assets -q ".assets[] | select(.name==\"$OLD\") | .id")
+          test -n "$AID" || { echo "旧附件已不在，无需删除"; exit 0; }
+          gh release delete-asset "$AID" -y
+          echo "已删旧附件 $OLD (id=$AID)"
+
+      - name: 记录 registry_row（留痕）
+        if: inputs.registry_row != ''
+        env:
+          REGISTRY_ROW: ${{ inputs.registry_row }}
+        run: |
+          {
+            echo "## import-source registry_row"
+            echo ""
+            echo '```'
+            echo "$REGISTRY_ROW"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
