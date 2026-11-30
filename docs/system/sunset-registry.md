@@ -92,3 +92,22 @@ import-hangzhou-masters / publish-medvedev24-approved 4 条）；
 | SUN-2026-060 | `tools/render_transition_card.py` | 转场卡渲染（全站转场卡设计文档提及） | 孤儿核查 C 批 | 2026-11-30 | 2027-05-31 | 观察一期无新引用则删除 | 登记观察（代码三路零引用、操作性文档有提及） |
 
 **销账注**：SUN-2026-034（audit_zheng_presser_minimax）与 SUN-2026-050（review_zheng_rebuild）的登记对象已于 2026-10-12 提交 82e2c595 删除、现行 main 不存在，两行就此销账，到期巡检勿再报。
+
+## 增补登记（2026-11-30，import 家族收官批）
+
+| id | 对象 | 用途 | 关联 slug/事件 | 登记日 | 退场日 | 退场动作 | 备注 |
+|---|---|---|---|---|---|---|---|
+| SUN-2026-061 | `tools/import_approved_money.py` | 已批准素材导入工具（与同名 workflow 成套） | tennis-money-story-2026 | 2026-11-30 | 2026-11-30 | 参数化收敛后删除（06 §3.4） | main 新增补登，随本批删除销账 |
+| SUN-2026-062 | `.github/workflows/import-approved-money-story.yml` | 已批准素材导入通道 | tennis-money-story-2026 | 2026-11-30 | 2026-11-30 | 参数化收敛后删除（06 §3.4） | main 新增补登，随本批删除销账 |
+| SUN-2026-063 | `tools/import_approved_no1.py` | 已批准素材导入工具（与同名 workflow 成套） | no1-vs-top10-story-2026 | 2026-11-30 | 2026-11-30 | 参数化收敛后删除（06 §3.4） | main 新增补登，随本批删除销账 |
+| SUN-2026-064 | `.github/workflows/import-approved-no1-top10.yml` | 已批准素材导入通道 | no1-vs-top10-story-2026 | 2026-11-30 | 2026-11-30 | 参数化收敛后删除（06 §3.4） | main 新增补登，随本批删除销账 |
+| SUN-2026-065 | `tools/import_approved_rybakina_almaty.py` | 已批准素材导入工具（与同名 workflow 成套） | rybakina-almaty-story-2026 | 2026-11-30 | 2026-11-30 | 参数化收敛后删除（06 §3.4） | main 新增补登，随本批删除销账 |
+| SUN-2026-066 | `.github/workflows/import-approved-rybakina-almaty.yml` | 已批准素材导入通道 | rybakina-almaty-story-2026 | 2026-11-30 | 2026-11-30 | 参数化收敛后删除（06 §3.4） | main 新增补登，随本批删除销账 |
+| SUN-2026-067 | `tools/import_approved_sabalenka.py` | 已批准素材导入工具（与同名 workflow 成套） | sabalenka-swiatek-era-2026 | 2026-11-30 | 2026-11-30 | 参数化收敛后删除（06 §3.4） | main 新增补登，随本批删除销账 |
+| SUN-2026-068 | `.github/workflows/import-approved-sabalenka.yml` | 已批准素材导入通道 | sabalenka-swiatek-era-2026 | 2026-11-30 | 2026-11-30 | 参数化收敛后删除（06 §3.4） | main 新增补登，随本批删除销账 |
+| SUN-2026-069 | `tools/import_approved_bergs_alcaraz_shanghai.py` | 已批准素材导入工具（与同名 workflow 成套） | bergs-alcaraz-shanghai-2026-r3 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | main 新增补登；待配套测试改写后同批删除（pending） |
+| SUN-2026-070 | `.github/workflows/import-approved-bergs-alcaraz-shanghai.yml` | 已批准素材导入通道 | bergs-alcaraz-shanghai-2026-r3 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | main 新增补登；待配套测试改写后同批删除（pending） |
+| SUN-2026-071 | `tools/import_approved_eala_shi.py` | 已批准素材导入工具（与同名 workflow 成套） | eala-shi | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | main 新增补登；待配套测试改写后同批删除（pending） |
+| SUN-2026-072 | `.github/workflows/import-approved-eala-shi.yml` | 已批准素材导入通道 | eala-shi | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（06 §3.4） | main 新增补登；待配套测试改写后同批删除（pending） |
+
+**销账注（import 家族删除批）**：SUN-2026-001、002、003、007、008、009、010、011、012、013、014、015、016、024、025、030、031、032、033 共 19 行的登记对象已随本批删除提交退场，状态改为「已退场」；pending 的 SUN-004、005、006、026、027、028、029 与暂缓的 SUN-021 不动。
