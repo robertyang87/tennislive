@@ -621,11 +621,14 @@ def mark_dispatched(state: dict, dispatched: list[dict]) -> None:
 
 
 def _workflow_for(column: str) -> str:
-    # 赛场之上（reel）走 match-reel.yml；开球之前（preview）走**独立的**
-    # preview-reel.yml——账号所有者 08-08 定了「单独走一条管线」，不和
-    # match-reel（赛场之上那条）混，也不走 explainer（卡片视频）。
-    # ⚠️ preview 目前只报不 dispatch（spec 还没自动生成），见 main() 的闸。
-    return {"reel": "match-reel.yml", "preview": "preview-reel.yml"}.get(
+    # 赛场之上（reel）走 match-reel.yml。开球之前（preview）原来走**独立的**
+    # preview-reel.yml（账号所有者 08-08 定），P3 批 4（2026-11-30，SUN-2026-105）
+    # 解耦退场：preview 候选在 main() 的闸上**只报不 dispatch**（spec 还没自动
+    # 生成），这张映射从来没有真派发过 preview——派发循环发的 inputs
+    # （mode=probe/slug/url）本就是 match-reel 的形状，preview-reel 根本不认。
+    # 故 preview 落点改指 match-reel.yml：将来真开自动 dispatch 时，先走
+    # match-reel 的 probe 备料，再谈独立管线；preview-reel.yml 不再回来。
+    return {"reel": "match-reel.yml", "preview": "match-reel.yml"}.get(
         column, "match-reel.yml")
 
 

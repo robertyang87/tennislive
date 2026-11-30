@@ -29,12 +29,23 @@ def test_same_slug_new_fingerprint_has_independent_idempotency_key(tmp_path: Pat
 
 
 def test_reel_and_explainer_reserve_before_irreversible_send():
-    reel = Path(".github/workflows/auto-push-reel.yml").read_text(encoding="utf-8")
+    # P3 批 4（2026-11-30）：两条线已并入 auto-push.yml，按 job 头切片各验各的。
+    text = Path(".github/workflows/auto-push.yml").read_text(encoding="utf-8")
+
+    def _job(job: str) -> str:
+        lines = text.splitlines(keepends=True)
+        start = next(i for i, l in enumerate(lines) if l.rstrip() == f"  {job}:")
+        end = next((i for i in range(start + 1, len(lines))
+                    if lines[i].startswith("  ") and not lines[i].startswith("   ")
+                    and lines[i].strip()), len(lines))
+        return "".join(lines[start:end])
+
+    reel = _job("push-reel")
     irreversible = reel.index("python tools/push_reel.py", reel.index("- name: 推送到微信"))
     assert reel.index("--reserve") < irreversible
     assert "--uncertain" in reel and "data/reel_publish_ledger" in reel
 
-    explainer = Path(".github/workflows/auto-push-explainer.yml").read_text(encoding="utf-8")
+    explainer = _job("push-explainer")
     assert explainer.index("--reserve") < explainer.index("tennislive publish pushplus")
     assert "--uncertain" in explainer and "data/explainer_publish_ledger" in explainer
 

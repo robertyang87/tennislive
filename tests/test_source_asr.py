@@ -24,7 +24,8 @@ def test_probe用上存档就并行派发转写_不在probe里跑模型():
     assert names.index("probe — 有 Release 存档就用存档") < at < names.index("probe — 下载 + 缩略图墙")
     step = steps[at]
     assert step.get("continue-on-error") is True, "派不出去不许让 probe 红"
-    assert "gh workflow run source-asr.yml" in step["run"]
+    # P3 批 4（2026-11-30）：转写已并入 source-health 的 mode=asr，派发目标随之改指。
+    assert "gh workflow run source-health.yml" in step["run"] and "mode=asr" in step["run"]
     assert "data/source_asr/$KEY/medium.en.json" in step["run"], "已有转写不重跑"
     # 配音自动听审（2026-10-20）在 render 里转写的是**我们自己的配音**，不是源片解说，
     # 那一步单独认领；源片转写仍然不许回到 match-reel 里。
@@ -34,7 +35,7 @@ def test_probe用上存档就并行派发转写_不在probe里跑模型():
 
 
 def test_转写工作流两档都跑_按视频id落库():
-    run = "\n".join(s.get("run") or "" for s in _steps("source-asr.yml"))
+    run = "\n".join(s.get("run") or "" for s in _steps("source-health.yml"))
     assert "small.en medium.en" in run
     assert 'OUT="data/source_asr/$KEY"' in run
     assert "push_with_rebase_retry" in run

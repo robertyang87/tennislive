@@ -225,11 +225,14 @@ def test_取TNNS要单独一条工作流不许接进出片流程():
     ⚠️ 判据钉两头：**入口够得着**（有这条工作流、能手动跑），
     **而且没混进 match-reel**——接进去就是每条片子白背半分钟。
     """
-    wf = Path(".github/workflows/tnns-stats.yml")
+    # P3 批 4（2026-11-30）：tnns-stats.yml 已并入 source-health.yml 的 tnns job
+    # （mode=tnns 独立模式，与出片流程互不相干，判据两头照旧）。
+    wf = Path(".github/workflows/source-health.yml")
     assert wf.is_file(), "工作流不在——工具写了却没有入口，等于没有"
     text = wf.read_text("utf-8")
     assert "workflow_dispatch" in text, "手动入口没了"
     assert "tools/tnns_stats.py fetch" in text, "没真的调那条命令"
+    assert "mode=tnns" in text or "tnns" in text, "tnns 模式不在了"
     # 出片那条线不许出现它
     reel = Path(".github/workflows/match-reel.yml").read_text("utf-8")
     lines = [ln for ln in reel.splitlines() if not ln.strip().startswith("#")]

@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import auto_push_gate as reel_gate  # noqa: E402
 import auto_push_interview_gate as gate  # noqa: E402
 
-WORKFLOW = Path(".github/workflows/auto-push-interview.yml")
+WORKFLOW = Path(".github/workflows/auto-push.yml")  # P3 批 4：原 auto-push-interview.yml 并入此件 push-interview job
 MANUAL_WORKFLOW = Path(".github/workflows/interview-clip.yml")
 
 
@@ -45,6 +45,17 @@ def _yaml_only(text: str) -> str:
     """
     return "\n".join(
         line for line in text.splitlines() if not line.lstrip().startswith("#"))
+
+
+def _job_body(body: str, job: str) -> str:
+    """P3 批 4（2026-11-30）：三条 auto-push-* 已并入 auto-push.yml，本 helper
+    按 job 头把整文切回单 job 的原文，job 级判据照旧只看自己那一格。"""
+    lines = body.splitlines(keepends=True)
+    start = next(i for i, l in enumerate(lines) if l.rstrip() == f"  {job}:")
+    end = next((i for i in range(start + 1, len(lines))
+                if lines[i].startswith("  ") and not lines[i].startswith("   ")
+                and lines[i].strip()), len(lines))
+    return "".join(lines[start:end])
 
 
 def _git(repo: Path, *args: str) -> None:
@@ -757,7 +768,7 @@ def test_工作流的diff要滤掉删除项():
     """第一层在 workflow：`--diff-filter=AM`。没有它，删除的 render.json
     一样进 changed 列表——闸挡得住，但一趟 run 会红着结束，真该发的那条
     要等人来查。"""
-    body = _yaml_only(WORKFLOW.read_text(encoding="utf-8")).replace("\\\n", " ")
+    body = _yaml_only(_job_body(WORKFLOW.read_text(encoding="utf-8"), "push-interview")).replace("\\\n", " ")
     line = next(l for l in body.splitlines()
                 if "git diff" in l and "render.json" in l)
     assert "--diff-filter=AM" in line, (
@@ -865,7 +876,7 @@ def test_标题日期算一次两处共用(tmp_path: Path, monkeypatch):
     assert written["date"] == gate.shanghai_today()
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", written["date"])
 
-    body = _yaml_only(WORKFLOW.read_text(encoding="utf-8"))
+    body = _yaml_only(_job_body(WORKFLOW.read_text(encoding="utf-8"), "push-interview"))
     dates = re.findall(r"--date [^\n]*", body)
     assert len(dates) == 2, f"写复制页和推送各要一次 --date，数到 {len(dates)} 次"
     for line in dates:
@@ -916,6 +927,7 @@ def test_自动推送只在main上跑():
         "dispatch 入口没了——render 的提交是 GITHUB_TOKEN 推的、触发不了 "
         "on:push，没有 dispatch 这条工作流对 render 是全死的")
     # dispatch 可以选分支，所以要有守卫：不在 main 上当场红，不许静静跑完
+    body = _yaml_only(_job_body(raw, "push-interview"))
     guard = re.search(
         r"github\.event_name == 'workflow_dispatch' &&\s*"
         r"github\.ref_name != 'main'", body)
@@ -930,7 +942,7 @@ def test_dispatch两条路都过工具里那套闸():
     交给 `auto_push_interview_gate.py`——闸写进 YAML 就测不了了。
     on:push 那条兜底路照旧拿 HEAD^ 比（浅克隆下 event.before 可能不在本地）。
     """
-    body = _yaml_only(WORKFLOW.read_text(encoding="utf-8"))
+    body = _yaml_only(_job_body(WORKFLOW.read_text(encoding="utf-8"), "push-interview"))
     gate_step = body[body.index("挑出该自动发的那一条"):body.index("把这一格放进稀疏范围")]
     assert "--slug" in gate_step, "点名那条路没接 --slug"
     assert "git ls-files 'output/interviews/*/render.json'" in gate_step, (
@@ -947,8 +959,8 @@ def test_render完要叫醒自动推送():
     """
     body = _yaml_only(
         Path(".github/workflows/interview-clip.yml").read_text(encoding="utf-8"))
-    m = re.search(r"gh workflow run auto-push-interview\.yml[^\n]*", body)
-    assert m, "interview-clip 渲完没有叫醒 auto-push-interview"
+    m = re.search(r"gh workflow run auto-push\.yml[^\n]*", body)
+    assert m, "interview-clip 渲完没有叫醒 auto-push（采访线）"
     line = m.group(0)
     assert "--ref main" in line, "要点名 main 上那份工作流文件"
     assert "slug=" in line, "叫醒时要把 slug 递过去，省一趟全库扫描"
@@ -1030,7 +1042,7 @@ def test_自动推送不许取消正在跑的():
     """取消一个已经发出 POST 的 run，只会让「发没发出去」变成未知，
     而 `pushed.json` 那一笔可能没记上——下一次触发就会再发一遍。
     """
-    body = _yaml_only(WORKFLOW.read_text(encoding="utf-8"))
+    body = _yaml_only(_job_body(WORKFLOW.read_text(encoding="utf-8"), "push-interview"))
     assert re.search(r"cancel-in-progress:\s*false", body), (
         "自动推送不许 cancel-in-progress: true")
 
@@ -1039,7 +1051,7 @@ def test_自动推送这条路不装出片那一堆():
     """它不下源片、不转写、不烧字幕、不编码——装那一堆就是白等几分钟，
     而这条路的全部意义就是省掉人的往返。
     """
-    body = _yaml_only(WORKFLOW.read_text(encoding="utf-8"))
+    body = _yaml_only(_job_body(WORKFLOW.read_text(encoding="utf-8"), "push-interview"))
     for heavy in ("ffmpeg", "playwright", "chromium", "rembg", "yt-dlp",
                   "faster-whisper", "edge-tts", "fonts-noto"):
         assert heavy not in body.lower(), f"自动推送这条路不该出现 {heavy}"
@@ -1050,7 +1062,7 @@ def test_发完要把已推送记进仓库():
     读不到——同一个毛病在复制页上踩过两次（日志印着链接、步骤 success、
     人点开是 404）。
     """
-    body = _yaml_only(WORKFLOW.read_text(encoding="utf-8"))
+    body = _yaml_only(_job_body(WORKFLOW.read_text(encoding="utf-8"), "push-interview"))
     record = body[body.index("--record"):]
     # push 走共享重试脚本（tools/git_push_retry.sh，2026-08-26 收的）：
     # 裸 push 撞上别的自动任务刚推过 main 就红，而这一步红掉的样子是
@@ -1066,6 +1078,8 @@ def test_自动和手动推送都必须保存回执且失败恢复按回执分�
     """两条入口都要能在“平台已接收、后续补账失败”时只补 accepted。"""
     for path in (WORKFLOW, MANUAL_WORKFLOW):
         body = _yaml_only(path.read_text(encoding="utf-8"))
+        if path == WORKFLOW:  # P3 批 4：只看 push-interview 那一格
+            body = _yaml_only(_job_body(path.read_text(encoding="utf-8"), "push-interview"))
         assert "--receipt-out" in body, f"{path} 推送成功后没有保存 PushPlus 流水号"
         assert "--receipt-file" in body, f"{path} 补账没有消费 PushPlus 流水号"
         assert "找到 PushPlus 流水号" in body and "--record" in body
@@ -1077,7 +1091,7 @@ def test_记已推送要排在发微信之后():
     """反过来（先记后发）的话，推送失败会留下一个「已经发过」的假标记，
     这条采访从此再也发不出去，而且不吭声。
     """
-    body = _yaml_only(WORKFLOW.read_text(encoding="utf-8"))
+    body = _yaml_only(_job_body(WORKFLOW.read_text(encoding="utf-8"), "push-interview"))
     assert body.index("--stage page") < body.index("--record"), (
         "复制页写在了记标记之后")
     send = body.index("TENNISLIVE_ASSET_REV")
@@ -1090,7 +1104,7 @@ def test_等复制页的窗口要装得进job的超时():
     小了的话等待还没走完 job 就被砍，**砍掉的时机正好在「复制页已提交、
     微信一个字没发」那一段**，而且没有任何「已发过」标记会记下这件事。
     """
-    body = _yaml_only(WORKFLOW.read_text(encoding="utf-8"))
+    body = _yaml_only(_job_body(WORKFLOW.read_text(encoding="utf-8"), "push-interview"))
     attempts = int(re.search(r'TENNISLIVE_COPYPAGE_ATTEMPTS:\s*"(\d+)"',
                              body).group(1))
     delay = int(re.search(r'TENNISLIVE_COPYPAGE_RETRY_SECONDS:\s*"(\d+)"',
@@ -1203,7 +1217,7 @@ def test_只add自己那一格():
     警告、退出码 0，然后 `git diff --cached --quiet` 说「没有变化」——
     `pushed.json` 静默丢掉，下一次触发就再发一遍。
     """
-    body = _yaml_only(WORKFLOW.read_text(encoding="utf-8")).replace("\\\n", " ")
+    body = _yaml_only(_job_body(WORKFLOW.read_text(encoding="utf-8"), "push-interview")).replace("\\\n", " ")
     adds = [l.strip() for l in body.splitlines() if l.strip().startswith("git add")]
     assert adds, "工作流里一句 git add 都没有？"
     for line in adds:

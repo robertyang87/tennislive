@@ -21,19 +21,18 @@ on:
       # ——原来写成文件名，它跑完从来没触发过部署。（probe.yml 是手动的数据源诊断，
       # 不是 Spec 那一步，看板不盯它；Spec 那一格盯的是 reel-auto-ready。）
       # 判据 test_看板阶段表点名的工作流文件都存在_pages按名字订阅它们
+      # P3 批 4（2026-11-30）：official-social-images 已并入 orchestrate（同名订阅已覆盖）；
+      # auto-push 三条与 auto-push-vibetennis 分别并入 auto-push / vibetennis，按新 name 订阅。
       - orchestrate
       - oncourt-interviews
-      - official-social-images
       - source-health
       - reel-auto-ready
       - match-reel
       - interview-auto-render
       - interview-clip
       - explainer-video
-      - auto-push-reel
-      - auto-push-interview
-      - auto-push-explainer
-      - auto-push-vibetennis
+      - auto-push
+      - vibetennis
       - pipeline-health
     types: [completed]
   workflow_dispatch:
@@ -43,6 +42,11 @@ on:
         required: false
         type: string
         default: ""
+      selftest:
+        description: "true = 只跑 Pages 触发自检 job（原 pages-selftest.yml），不部署"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -56,6 +60,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: inputs.selftest != true
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -126,3 +131,34 @@ jobs:
 
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  # ── 原 pages-selftest.yml（P3 批 4 收编）：dispatch 且 selftest=true 时才跑，部署 job 同趟让行 ──
+  selftest:
+    if: github.event_name == 'workflow_dispatch' && inputs.selftest == true
+    permissions:
+      contents: read
+      actions: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # 这条只读代码，一个产物都不碰。
+          sparse-checkout: |
+            src
+            tools
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 装依赖
+        # 只要 `requests`，它在主依赖里。不装 ffmpeg / Chromium / 字体——
+        # 这条路一帧画面都不渲。
+        run: pip install -q -e .
+
+      - name: 点一下 Pages，并确认它真的跑起来了
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/check_pages_trigger.py

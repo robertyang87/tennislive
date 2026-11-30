@@ -514,7 +514,7 @@ def winners_ue_problem(spec: dict) -> str | None:
         return None
     return ("数据图缺制胜分/非受迫失误，又没写 `stats._winners_ue_why`。**flashscore 没有 ≠ "
             "没有**——TNNS Live 这两行按场给（账号所有者 2026-08-16「tnns live 有啊」）：\n"
-            "    gh workflow run tnns-stats.yml -f who=<姓>,<姓>\n"
+            "    gh workflow run source-health.yml -f mode=tnns -f who=<姓>,<姓>\n"
             "拿到就填进 `stats.a/b` 的 `winners` / `ue`；五类源都查空才写一句 "
             "`stats._winners_ue_why` 记下来。")
 

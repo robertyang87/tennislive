@@ -44,8 +44,9 @@ def test_healthy_trend_does_not_alert():
 
 
 def test_health_monitor_covers_every_auto_publish_column():
-    assert {"auto-push-reel.yml", "auto-push-interview.yml",
-            "auto-push-explainer.yml"} <= set(DEFAULT_WORKFLOWS)
+    # P3 批 4（2026-11-30）：三条 auto-push-* 已并入 auto-push.yml（一文件三 job），
+    # 监控名单随之合一。
+    assert {"auto-push.yml"} <= set(DEFAULT_WORKFLOWS)
 
 
 def test_health_monitor_covers_the_explainer_line_and_the_only_cron_producer():

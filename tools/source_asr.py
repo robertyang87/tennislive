@@ -3,7 +3,7 @@
 
 来路（2026-10-12 `wangxiyu-wangxinyu-wuhan-2026-r1`）：原声审听闸要求每个保留窗口都有一份
 转写证据，那一条是在一个临时分支上手搓工作流跑出来的，等了 10 分钟——而那时源片
-probe 都已经跑完了。现在 `source-asr.yml` 跟 probe **并行**跑（probe 用上 Release 存档时
+probe 都已经跑完了。现在转写（source-health.yml 的 mode=asr，原 source-asr.yml）跟 probe **并行**跑（probe 用上 Release 存档时
 自动派发），会话写 spec 的时候两份转写已经在 `data/source_asr/<视频 id>/` 里了。
 
 ⚠️ 这只是**转写**，不是审听结论：哪句留、字幕怎么写、`foreground_english` 照旧由写 spec 的人

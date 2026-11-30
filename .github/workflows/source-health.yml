@@ -1,11 +1,98 @@
 name: source-health
 
+# P3 批 4（2026-11-30）收编：source-asr / probe / probe-blocked / tnns-stats 四条
+# 并入为 dispatch 模式（mode=asr/probe/probe-blocked/tnns），定时只跑 health 两 job。
+# match-reel 的 probe 派发转写已改指本文件 mode=asr（见 match-reel.yml 同步改动）。
+
 # 真实数据源是运行时依赖，不应让 PR 单测随外部网络抖动变红；但也不能用
 # `|| echo warning` 把所有来源同时失效伪装成成功。独立健康检查严格保留退出码。
 on:
   schedule:
     - cron: "17 */6 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "health=健康检查（定时同款，默认）；asr=源片两档转写；probe=数据源覆盖探测；probe-blocked=探被挡的源；tnns=TNNS 单场统计"
+        required: true
+        type: choice
+        options: [health, asr, probe, probe-blocked, tnns]
+        default: health
+      url:
+        description: "asr：源片地址：Release 存档直链（source-<id>/<id>.mp4）或其他直链"
+        required: false
+        type: string
+      clip_from:
+        description: "asr：只转写这一段（秒，可空）"
+        required: false
+        default: ""
+        type: string
+      clip_to:
+        description: "asr：只转写这一段（秒，可空）"
+        required: false
+        default: ""
+        type: string
+      want:
+        description: "probe-blocked：要在正文里找的词，逗号分隔"
+        required: false
+        default: "Coleman Wong,Brooksby"
+      urls:
+        description: "probe-blocked：http 模式自定义目标 URL，逗号分隔（给了就不探默认那五条）。图片会存成 artifact"
+        required: false
+        default: ""
+      grep:
+        description: "probe-blocked：http 模式正则，在原始正文里按顺序打出每一处匹配（多个用 ;; 分隔）"
+        required: false
+        default: ""
+      probe_mode:
+        description: "probe-blocked 子模式：http=urllib 探固定源；browser=Chromium 探 TNNS；captions=读取 urls 中原始 YouTube 字幕"
+        required: false
+        default: "http"
+      page_url:
+        description: "probe-blocked：browser 模式要加载的页面（默认 tnnslive.com 首页）"
+        required: false
+        default: ""
+      fetch:
+        description: "probe-blocked：browser 模式过了挑战之后在页面里 fetch 的接口，逗号分隔"
+        required: false
+        default: ""
+      dump:
+        description: "probe-blocked：browser 模式在 fetch 回来的 JSON 里找含这个词的对象"
+        required: false
+        default: ""
+      print_body:
+        description: "probe-blocked：browser 模式正文含这个串的响应，整份分段打进日志"
+        required: false
+        default: ""
+      link:
+        description: "probe-blocked：browser 模式把页面里含这个串的 href 列出来"
+        required: false
+        default: ""
+      top_keys:
+        description: "probe-blocked：browser 模式先把响应顶层的键和形状打出来，再决定往哪挖"
+        required: false
+        type: boolean
+        default: false
+      html_context:
+        description: "probe-blocked：browser 模式 --want 命中的词若出现在页面 HTML 里，把附近的文字打出来"
+        required: false
+        type: boolean
+        default: false
+      audio_url:
+        description: "probe-blocked：audio 模式验「观众声抬起来能不能标出死球」的片子链接"
+        required: false
+        default: ""
+      who:
+        description: "tnns：球员姓，逗号分隔（如 Zverev,Norrie）。给了 match_id 就不用"
+        required: false
+        default: ""
+      match_id:
+        description: "tnns：TNNS 的数字 id（如 73465930）。知道就直接给，省掉找那一跳"
+        required: false
+        default: ""
+      date:
+        description: "tnns：赛程日期 YYYY-MM-DD（跨日的比赛要给）"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -30,6 +117,7 @@ jobs:
   # 看板和 pages 的订阅都已经接着它；和比分源那个 job 互不影响（各红各的）。
   # 判据 tests/test_source_probe_robustness.py::test_cookie自检只有一份_定时派发走阻塞推送
   youtube-cookies:
+    if: github.event_name == 'schedule' || inputs.mode == 'health'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -45,6 +133,7 @@ jobs:
           echo "[dispatch] match-reel mode=cookies——红了由 pipeline-health 按阻塞推送"
 
   probe:
+    if: github.event_name == 'schedule' || inputs.mode == 'health'
     runs-on: ubuntu-latest
     # 常规四个源（ESPN/SofaScore/Flashscore/WtaLive）全灭时，fetch_day 会
     # 去试最后一道 TNNS——那一档要真开 Chromium 过 Cloudflare 挑战，
@@ -189,3 +278,467 @@ jobs:
               -d "$BODY" \
               || echo "::warning::数据源告警的 PushPlus 通知发送失败"
           fi
+
+  # ── 原 source-asr.yml（P3 批 4 收编，mode=asr）：源片两档英文转写 ──
+  asr:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'asr'
+    permissions:
+      contents: write
+    concurrency:
+      group: source-asr-${{ inputs.url }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            data/source_asr
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: tools/source_asr.py
+
+      - name: 模型缓存
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: faster-whisper-small.en-medium.en-v1
+
+      - name: 装 faster-whisper
+        timeout-minutes: 5
+        run: pip install -q faster-whisper
+
+      - name: 取源片
+        id: src
+        timeout-minutes: 5
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          set -euo pipefail
+          KEY=$(python3 -c "import sys; sys.path.insert(0, 'tools'); import probe_claims as p; print(p.video_key(sys.argv[1]) or '')" "$URL")
+          test -n "$KEY" || { echo "::error::认不出视频 id（只认 YouTube 地址或 download-video 的 Release 存档）：$URL"; exit 1; }
+          curl -sSL --fail --retry 3 -o "$RUNNER_TEMP/src.mp4" "$URL"
+          echo "key=$KEY" >> "$GITHUB_OUTPUT"
+          echo "源片 $(stat -c%s "$RUNNER_TEMP/src.mp4") 字节，id=$KEY"
+
+      - name: 两档转写
+        timeout-minutes: 25
+        env:
+          KEY: ${{ steps.src.outputs.key }}
+          FROM: ${{ inputs.clip_from }}
+          TO: ${{ inputs.clip_to }}
+        run: |
+          set -euo pipefail
+          OUT="data/source_asr/$KEY"
+          for MODEL in small.en medium.en; do
+            python tools/source_asr.py --source "$RUNNER_TEMP/src.mp4" --model "$MODEL" \
+              --out "$OUT/$MODEL.json" --from "${FROM:-0}" --to "${TO:-0}"
+          done
+
+      - name: 提交转写
+        timeout-minutes: 3
+        env:
+          KEY: ${{ steps.src.outputs.key }}
+        run: |
+          set -euo pipefail
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add -f "data/source_asr/$KEY"
+          if git diff --cached --quiet; then
+            echo "转写和仓库里已有的一样，不提交"
+            exit 0
+          fi
+          python3 tools/check_staged_file_sizes.py
+          git commit -m "asr: 源片 $KEY 两档英文转写（small.en / medium.en）"
+          source tools/git_push_retry.sh
+          push_with_rebase_retry "${{ github.ref_name }}" 5
+
+  # ── 原 probe.yml / probe-data-sources（P3 批 4 收编，mode=probe）：数据源与赛事覆盖探测 ──
+  probe-data:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'probe'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SPORTRADAR_API_KEY: ${{ secrets.SPORTRADAR_API_KEY }}
+      SPORTRADAR_ACCESS_LEVEL: ${{ vars.SPORTRADAR_ACCESS_LEVEL || 'trial' }}
+      RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # **别把 output/ 拉下来。** HEAD 上它就有 1.36 GB（.git 1.77 GiB），
+          # checkout 因此每次要一分半上下（daily 那条量到 1:31，match-reel 2:44），
+          # 而**这条工作流一个字节都不碰 output/**。稀疏检出把它挡在外面，
+          # 剩下的全部加起来 161 MB。cone 模式下根目录的文件总是带上。
+          #
+          # ⚠️ 这里没有 `git sparse-checkout add`——因为它不写产物。会写
+          # `output/` 的那几条要在算出目录之后把自己那一格 add 回来，
+          # 见 match-reel.yml。照抄这一段之前先确认你这条真的不写产物。
+          sparse-checkout: |
+            assets
+            data
+            docs
+            specs
+            src
+            tests
+            tools
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: 安装 tennislive
+        run: pip install -q -e .
+
+      - name: 探测 RapidAPI 网球数据源（临时）
+        shell: bash
+        run: python tools/probe_rapidapi_tennis.py
+
+      # 原来这一步是 `tennislive digest --no-cards`——**为了一张覆盖率报告，
+      # 跑一整套日报**。日报 2026-07-31 停产，覆盖率报告抽成了自己的命令。
+      - name: 出数据源与赛事覆盖报告
+        shell: bash
+        run: |
+          tennislive coverage --date today --outdir probe-output
+
+      - name: 上传探测报告
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-probe-${{ github.run_number }}
+          path: probe-output/**/coverage.txt
+
+  # ── 原 probe-blocked.yml captions job（P3 批 4 收编，mode=probe-blocked + probe_mode=captions）──
+  probe-blocked-captions:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'probe-blocked' && inputs.probe_mode == 'captions'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install native public-caption reader
+        run: pip install -q -e . "yt-dlp[default]"
+      - name: Read original YouTube captions without redownloading footage
+        env:
+          P_URLS: ${{ inputs.page_urls }}
+          YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
+        run: |
+          python - <<'PY'
+          import os, sys, tempfile
+          from pathlib import Path
+          sys.path.insert(0, 'tools')
+          from build_match_reel import fetch_captions
+          from probe_claims import video_key
+          cookies = os.environ.get('YT_COOKIES_TXT', '')
+          if cookies:
+              jar = Path(tempfile.gettempdir()) / 'caption-cookies.txt'
+              jar.write_text(cookies)
+              os.environ['YT_COOKIES'] = str(jar)
+          urls = [x.strip() for x in os.environ['P_URLS'].split(',') if x.strip()]
+          if not urls:
+              raise SystemExit('Supply original public YouTube URLs.')
+          for url in urls:
+              key = video_key(url)
+              if not key or not url.startswith(('https://www.youtube.com/watch?', 'https://youtu.be/')):
+                  raise SystemExit('Only original public YouTube URLs are accepted.')
+              out = Path('probe_out') / key
+              out.mkdir(parents=True, exist_ok=True)
+              captions = fetch_captions(url, out)
+              if captions is None:
+                  raise SystemExit(f'No source captions recovered for {key}; inspect diagnostics.')
+              print(f'=== SOURCE CAPTIONS {key} ===', flush=True)
+              print(captions.read_text(), flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-captions-${{ github.run_id }}
+          path: probe_out/
+          retention-days: 14
+          if-no-files-found: error
+
+  # ── 原 probe-blocked.yml probe job（P3 批 4 收编，mode=probe-blocked + probe_mode!=captions）──
+  probe-blocked:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'probe-blocked' && inputs.probe_mode != 'captions'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # **别把 output/ 拉下来。** HEAD 上它就有 1.36 GB（.git 1.77 GiB），
+          # checkout 因此每次要一分半上下（daily 那条量到 1:31，match-reel 2:44），
+          # 而**这条工作流一个字节都不碰 output/**。稀疏检出把它挡在外面，
+          # 剩下的全部加起来 161 MB。cone 模式下根目录的文件总是带上。
+          #
+          # ⚠️ 这里没有 `git sparse-checkout add`——因为它不写产物。会写
+          # `output/` 的那几条要在算出目录之后把自己那一格 add 回来，
+          # 见 match-reel.yml。照抄这一段之前先确认你这条真的不写产物。
+          sparse-checkout: |
+            assets
+            data
+            docs
+            specs
+            src
+            tests
+            tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # 图片这一档要解码才报得出真实尺寸——soft-404 会返回 200 加一张错误页，
+      # 只看状态码分不出来。
+      - name: 装 Pillow（http 模式探图要）
+        if: inputs.probe_mode != 'browser' && inputs.audio_url == ''
+        run: pip install -q pillow
+      # browser 模式要浏览器。**装在跑之前**，别等跑到一半才报
+      # ModuleNotFoundError——竖版剪辑那条线同一个毛病犯过三次。
+      - name: 装 Chromium（browser 模式才要）
+        if: inputs.probe_mode == 'browser'
+        # ⚠️ 这一步 run 里跑 `playwright install --with-deps`，**那个 `--with-deps`
+        # 会跑 apt**。原来它没有步骤级超时——判据看不见，因为 run 里当时不出现
+        # `apt-get` 这个字面量。2026-08-05 补等 dpkg 锁那段之后它才被照出来。
+        # 12 分钟 = 2×240 秒 + 60 秒等锁 + pip 那几行的余量。
+        timeout-minutes: 12
+        run: |
+          pip install -q playwright
+          # ⚠️ **`--with-deps` 会跑 apt，而这个仓库的 apt 会抽风。** CLAUDE.md 里那条
+          # 「一次静静烧了 13 分 42 秒」的教训当时只套在显式的 `apt-get` 步骤上，
+          # **漏了这一处**——而它既没超时也没重试，能一路烧到 job 的 15 分钟预算
+          # 用完（run 30973785219：卡在这一步 13 分钟，其余步骤全在 1 分钟内跑完）。
+          #
+          # 正常 5~60 秒（命中缓存时是空操作）。240 秒是 4~48 倍的余量，
+          # 只有真挂死才会两次都吃满。⚠️ **别把这个数调小**：第一版 apt 重试
+          # 写 3×100 秒当场把 CI 弄红了，因为 apt 一直在推进、只是慢——
+          # **把「慢」误判成「挂死」，重试就从救场变成三倍的浪费**。
+          # ⚠️ **第一次超时会毒死第二次，所以重试之前必须等 dpkg 锁松开。**
+          # `timeout` 杀掉的是 `playwright install` 那层壳，**它派生的 apt-get
+          # 活了下来并攥着 `/var/lib/dpkg/lock-frontend`**。run 31003290962 的
+          # 日志一清二楚：第 1 次 240 秒被杀，15 秒后第 2 次**两秒**就死在
+          # `held by process 4285 (apt-get)`——也就是说「重试」根本没重试成，
+          # 它只是第一次超时的一个必然后果。
+          #
+          # ⚠️ 用 `pgrep -x`（**按可执行名精确匹配**），不是 `pgrep -f`。
+          # CLAUDE.md 里那条「`until ! pgrep -f 'X'` 会匹配到它自己」说的就是
+          # `-f` 扫整条命令行；这个循环跑在 bash 里，名字对不上 apt-get/dpkg，
+          # 不会把自己数进去。也不用 fuser/lsof——runner 上不保证装着。
+          pw_wait_apt() {
+            for _ in $(seq 1 22); do
+              if ! pgrep -x apt-get >/dev/null && ! pgrep -x dpkg >/dev/null; then
+                return 0
+              fi
+              sleep 5
+            done
+            echo "::warning::等了 110 秒 dpkg 锁还没松开——下一次尝试八成会在两秒内死在 Could not get lock，不是 apt 装不上"
+            # ⚠️⚠️ 2026-08-19（run 32211814483，tnns-stats）：等满 110 秒，锁**仍然**
+            # 没松——被 `timeout` 杀掉的那层壳没能把信号传给它派生出来的
+            # apt-get（这正是上面那条注释说的「派生的 apt-get 活了下来」），
+            # 那个孤儿这次不是挂死，是在镜像上慢慢下一个字体包，110 秒不够它
+            # 下完。而这一层已经贴着步骤预算的上限（`test_等dpkg锁的预算够长
+            # 又不许撑爆步骤预算` 钉的 110~120 秒）——**再往上加等待时间不是
+            # 出路**：上一次从 60 秒加到 110 秒就是这么来的，这次撞上同一个
+            # 天花板，说明「多等一会」这条路已经走到头了。
+            #
+            # 我们不需要保住那个孤儿的进度：它已经下进
+            # `/var/cache/apt/archives` 的包，下一次重试照样会复用（ci.yml
+            # 那条注释早说过）。所以**主动结束它，不再指望它自己让开**——
+            # 这比继续加大等待预算快得多，也不会撞步骤超时。
+            sudo pkill -9 apt-get 2>/dev/null || true
+            sudo pkill -9 dpkg 2>/dev/null || true
+            sudo dpkg --configure -a 2>/dev/null || true
+          }
+          pw_retry() {
+            for i in 1 2; do
+              timeout 240 python -m playwright install --with-deps chromium && return 0
+              echo "::warning::装 Chromium 第 $i 次没跑完（多半卡在 --with-deps 的 apt）"
+              # 等锁，别拿 sleep 猜。顺带：被杀掉那次已经把一部分包下进了
+              # /var/cache/apt/archives，所以第 2 次是接着下，不是从头来。
+              pw_wait_apt
+            done
+            echo "::error::装 Chromium 两次都没成功"
+            return 1
+          }
+          pw_retry
+      # audio 模式：YouTube 要 cookie 才下得动（沙箱直接吃 bot 校验），
+      # 所以这一条只能在 runner 上跑。
+      - name: 落 cookies（audio 模式才要）
+        if: inputs.audio_url != ''
+        id: cookies
+        env:
+          YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
+        run: |
+          # numpy 是算能量包络要的；ffmpeg runner 自带。
+          # 「加能力要同时改三处」——这条线上漏依赖已经是第四次了。
+          # `[default]` 带 yt-dlp-ejs（解 n challenge 的那一环）。这条线正是
+          # 判「是不是被挡了」的，少了它会把「我装少了」误报成「片子被挡」。
+          pip install -q "yt-dlp[default]" numpy imageio-ffmpeg
+          if [ -n "$YT_COOKIES_TXT" ]; then
+            printf '%s' "$YT_COOKIES_TXT" > "$RUNNER_TEMP/yt-cookies.txt"
+            echo "path=$RUNNER_TEMP/yt-cookies.txt" >> "$GITHUB_OUTPUT"
+            echo "已写入 cookies（$(wc -l < "$RUNNER_TEMP/yt-cookies.txt") 行）"
+          else
+            echo "::warning::没有 YT_COOKIES_TXT，多半会被 bot 校验挡住"
+          fi
+
+      - name: 验观众声
+        if: inputs.audio_url != ''
+        run: |
+          A=""
+          [ -n "${{ steps.cookies.outputs.path }}" ] && A="--cookies ${{ steps.cookies.outputs.path }}"
+          python tools/check_crowd_rise.py --url "${{ inputs.audio_url }}" $A
+
+      - name: 探
+        if: inputs.audio_url == ''
+        # ⚠️ **不许再用 `${{ inputs.x }}` 拼进 run 脚本正文。** GitHub Actions
+        # 在 bash 解析之前就把表达式换成裸文本——`dump: '"p":['` 这种带引号的
+        # 值，换出来的脚本源码里引号会和模板本身的引号相撞，拼出一段完全不同
+        # 的 shell 语法（这次实测拼出的 `--dump` 实际值是 `p:[`，比对象里
+        # 真正的 `"p":[` 少了一个引号，于是一次探测全空跑）。而它**不报语法
+        # 错误**——`eval` 把错的那串照样跑了出去，日志看着一切正常。
+        # 正解是走 `env:`：变量的值由 GitHub Actions 安全地设进环境，
+        # bash 用 `"$VAR"` 取值时不会重新解释里面的引号，跟 `YT_COOKIES_TXT`
+        # 那条路是同一个道理。
+        env:
+          P_WANT: ${{ inputs.want }}
+          P_MODE: ${{ inputs.probe_mode }}
+          P_URL: ${{ inputs.page_url }}
+          P_DUMP: ${{ inputs.dump }}
+          P_PRINT_BODY: ${{ inputs.print_body }}
+          P_LINK: ${{ inputs.link }}
+          P_FETCH: ${{ inputs.fetch }}
+          P_URLS: ${{ inputs.page_urls }}
+          P_GREP: ${{ inputs.grep }}
+          P_TOP_KEYS: ${{ inputs.top_keys }}
+          P_HTML_CONTEXT: ${{ inputs.html_context }}
+        run: |
+          WANT_ARGS=()
+          IFS=',' read -ra WORDS <<< "$P_WANT"
+          for w in "${WORDS[@]}"; do [ -n "$w" ] && WANT_ARGS+=(--want "$w"); done
+          if [ "$P_MODE" = "browser" ]; then
+            EXTRA_ARGS=()
+            [ -n "$P_URL" ] && EXTRA_ARGS+=(--url "$P_URL")
+            [ -n "$P_DUMP" ] && EXTRA_ARGS+=(--dump "$P_DUMP")
+            [ -n "$P_PRINT_BODY" ] && EXTRA_ARGS+=(--print-body "$P_PRINT_BODY")
+            [ -n "$P_LINK" ] && EXTRA_ARGS+=(--link "$P_LINK")
+            [ "$P_TOP_KEYS" = "true" ] && EXTRA_ARGS+=(--top-keys)
+            [ "$P_HTML_CONTEXT" = "true" ] && EXTRA_ARGS+=(--html-context)
+            IFS=',' read -ra FS <<< "$P_FETCH"
+            for f in "${FS[@]}"; do [ -n "$f" ] && EXTRA_ARGS+=(--fetch "$f"); done
+            python tools/probe_tnns.py "${WANT_ARGS[@]}" "${EXTRA_ARGS[@]}"
+          else
+            URL_ARGS=()
+            IFS=',' read -ra URLS <<< "$P_URLS"
+            for u in "${URLS[@]}"; do [ -n "$u" ] && URL_ARGS+=(--url "$u"); done
+            GREP_ARGS=()
+            if [ -n "$P_GREP" ]; then
+              while IFS= read -r g; do [ -n "$g" ] && GREP_ARGS+=(--grep "$g"); done < <(printf '%s' "$P_GREP" | sed 's/;;/\n/g')
+            fi
+            python tools/probe_blocked_sources.py --save probe_out "${WANT_ARGS[@]}" "${URL_ARGS[@]}" "${GREP_ARGS[@]}"
+          fi
+      # 取到的图要能拿回来看——**光有日志里的尺寸没法过那四道闸门**，
+      # 精准/在比赛中/冲击力/清晰度全都得打开看。
+      - name: 把取到的图传出来
+        if: always() && inputs.probe_mode != 'browser' && inputs.audio_url == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe-images
+          path: probe_out/
+          if-no-files-found: ignore
+
+  # ── 原 tnns-stats.yml（P3 批 4 收编，mode=tnns）：TNNS 单场技术统计 ──
+  tnns:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'tnns'
+    concurrency:
+      group: tnns-stats-${{ inputs.match_id }}${{ inputs.who }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # ⚠️ **稀疏检出排除 output/**：这条一个产物都不碰，而 output/ 会让
+      # checkout 从几秒变成一分多钟（CLAUDE.md「不碰产物的工作流不许把
+      # output 拉下来」）。
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            src
+            pyproject.toml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 装 Chromium
+        # 10 而不是 9：等 dpkg 锁最多再花 110 秒，而 2×240 秒本来就贴着 9 分钟。
+        timeout-minutes: 10
+        run: |
+          python -m pip install -q playwright
+          # ⚠️ **`--with-deps` 会跑 apt，而这个仓库的 apt 会抽风**（CLAUDE.md
+          # 那条「一次静静烧了 13 分 42 秒」）。240 秒是 4~48 倍余量；
+          # **别调小**——apt 只是慢不是挂死，把「慢」误判成「挂死」，重试
+          # 就从救场变成三倍的浪费。
+          #
+          # ⚠️⚠️ **第一次超时会毒死第二次，所以重试之前必须等 dpkg 锁松开。**
+          # `timeout` 杀掉的是 `playwright install` 那层壳，**它派生的 apt-get
+          # 活了下来并攥着 `/var/lib/dpkg/lock-frontend`**——run 31003290962
+          # 的日志里第 2 次只活了两秒就死在 `Could not get lock`。
+          # 这一段是从 `match-reel.yml` 抄的，**连注释一起抄**：这个仓库的
+          # 注释就是教训的存放处，只抄结构会把坑再踩一遍（CLAUDE.md 明写）。
+          #
+          # ⚠️ 用 `pgrep -x`（按可执行名精确匹配），不是 `pgrep -f`——`-f`
+          # 扫整条命令行会把循环自己数进去（CLAUDE.md 那条经典）。
+          pw_wait_apt() {
+            for _ in $(seq 1 22); do
+              if ! pgrep -x apt-get >/dev/null && ! pgrep -x dpkg >/dev/null; then
+                return 0
+              fi
+              sleep 5
+            done
+            echo "::warning::等了 110 秒 dpkg 锁还没松开——下一次八成会在两秒内死在 Could not get lock，不是 apt 装不上"
+            # ⚠️⚠️ 2026-08-19（run 32211814483，tnns-stats）：等满 110 秒，锁**仍然**
+            # 没松——被 `timeout` 杀掉的那层壳没能把信号传给它派生出来的
+            # apt-get（这正是上面那条注释说的「派生的 apt-get 活了下来」），
+            # 那个孤儿这次不是挂死，是在镜像上慢慢下一个字体包，110 秒不够它
+            # 下完。而这一层已经贴着步骤预算的上限（`test_等dpkg锁的预算够长
+            # 又不许撑爆步骤预算` 钉的 110~120 秒）——**再往上加等待时间不是
+            # 出路**：上一次从 60 秒加到 110 秒就是这么来的，这次撞上同一个
+            # 天花板，说明「多等一会」这条路已经走到头了。
+            #
+            # 我们不需要保住那个孤儿的进度：它已经下进
+            # `/var/cache/apt/archives` 的包，下一次重试照样会复用（ci.yml
+            # 那条注释早说过）。所以**主动结束它，不再指望它自己让开**——
+            # 这比继续加大等待预算快得多，也不会撞步骤超时。
+            sudo pkill -9 apt-get 2>/dev/null || true
+            sudo pkill -9 dpkg 2>/dev/null || true
+            sudo dpkg --configure -a 2>/dev/null || true
+          }
+          for i in 1 2; do
+            timeout 240 python -m playwright install --with-deps chromium && break
+            echo "::warning::装 Chromium 第 $i 次没跑完（多半卡在 --with-deps 的 apt）"
+            pw_wait_apt
+          done
+
+      - name: 取这一场的统计
+        env:
+          T_WHO: ${{ github.event.inputs.who }}
+          T_MATCH_ID: ${{ github.event.inputs.match_id }}
+          T_DATE: ${{ github.event.inputs.date }}
+        # ⚠️ 值走 env + bash 数组，**不要把 `${{ }}` 直接拼进脚本正文**：
+        # 值里带引号会和模板的引号相撞，而 GitHub 在 bash 解析之前就替换掉了，
+        # 拼出来的脚本不报语法错、只是跑了另一条命令（CLAUDE.md 记过这个坑）。
+        run: |
+          ARGS=()
+          IFS=',' read -ra WS <<< "$T_WHO"
+          for w in "${WS[@]}"; do [ -n "$w" ] && ARGS+=(--who "$w"); done
+          [ -n "$T_MATCH_ID" ] && ARGS+=(--match-id "$T_MATCH_ID")
+          [ -n "$T_DATE" ] && ARGS+=(--date "$T_DATE")
+          python tools/tnns_stats.py fetch "${ARGS[@]}"
