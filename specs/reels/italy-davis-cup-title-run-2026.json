@@ -122,28 +122,9 @@
  },
  "segments": [
   {
-   "source": "final_d",
-   "start": 397.4,
-   "end": 400.4,
-   "cx": 0.5,
-   "track": false,
-   "fit": "crop",
-   "frame": "court",
-   "audio_tail": "silence",
-   "score_inset": true,
-   "point_end_ok": true,
-   "crosses_cut": false,
-   "_frame_why": "二期引子：冠军点本体（抛球397.4→发球→网前决胜→399.7双人倒地，4fps细探定界），段18窗口子段，01§3.6引子例外登记；现场声全量，不挂旁白",
-   "_id": "intro-championship-point",
-   "visual_end": 400.36,
-   "_visual_end_why": "同一真实末帧保持至溶解结束，不让下一分或下一句从段尾侵入。",
-   "_score_inset_why": "本届Final8绿底双行国家队比分板逐帧检测轮廓，比分像素来自原始源片；退场后不补造比分。",
-   "_ending_payoff_required": true
-  },
-  {
    "_id": "cold-open-four-peat",
    "source": "final_d",
-   "start": 401.0,
+   "start": 397.4,
    "end": 410.0,
    "cx": 0.5,
    "track": false,
@@ -151,17 +132,17 @@
    "frame": "court",
    "audio_tail": "silence",
    "narration": "",
-   "score_inset": false,
+   "score_inset": true,
    "visual_end": 409.96,
    "_visual_end_why": "同一真实末帧保持至溶解结束，不让下一分或下一句从段尾侵入。",
    "point_end_ok": "本届官方同场完整分与实际反应，入点和发球完整性在 point-entry-review.json 逐帧复核。",
    "crosses_cut": "同场官方机位或真实得分后的反应／重播，保持原始先后，不用其他回合补造。",
-   "_frame_why": "采用既有1080×960图片区，9:8固定球场中心等比裁切，cx0.5、track=false；完整填满图片区，四人双打不裁成窄横幅，无模糊底或拼贴。｜二期：加右上钩子角标『三轮都打到最后一场』，引子段已放冠军点本体、本段自401起为庆祝，角标show_after 0.4落位",
-   "_score_inset_why": "真实赛后庆祝或颁奖，无进行中比赛比分板。",
+   "_frame_why": "二期：段首前扩至397.4与段0合窗（397.4-410连续）：冠军点本体（抛球397.4→399.7双人倒地）＋全队冲场庆祝；与段18同窗子段属01§3.6引子例外登记，_ending_payoff_required=true（正文段18完整重放）；钩子角标show_after 2.8（落点后约0.5s落位）；quote时移+3.6绝对时不变；独立引子段因『无配音段须带双语字幕』闸并入本段",
+   "_score_inset_why": "本届Final8绿底双行国家队比分板逐帧检测轮廓，比分像素来自原始源片；退场后不补造比分。",
    "quote": [
     {
-     "at": 0.42,
-     "end": 5.9,
+     "at": 4.02,
+     "end": 9.5,
      "text": "Italy make it four in a row in Bologna!\n意大利在博洛尼亚完成四连冠！"
     }
    ],
@@ -175,7 +156,7 @@
     "width": 0.56,
     "pad": 0.048,
     "motion": "editorial",
-    "show_after": 0.4,
+    "show_after": 2.8,
     "show_for": 3.6,
     "label": {
      "topic": "三轮都打到最后一场",
@@ -1128,5 +1109,5 @@
  },
  "hook_formula": "F3",
  "closing_form": "留白",
- "_reedit_phase2": "2026-12-01 试点集二期重剪（REEDIT-PLAN）：11张旁白卡全换同场镜头底图＋右上字卡；统计卡段删除（stat_card在渲染器归一为image段且强制narration，无空闲文本可挂，保结尾留白型优先，偏差点名见RE-REVIEW）；同镜复用例外二处：引子397.4-400.4为段18窗口子段、回环404.8-414.3与段0同庆祝序列不同裁切；段16起点后移至372.8（第一分划归段15）；push.auto=false，本版不推送，交所有者决定是否替换发布。"
+ "_reedit_phase2": "2026-12-01 试点集二期重剪（REEDIT-PLAN）：11张旁白卡全换同场镜头底图＋右上字卡；统计卡段删除（stat_card在渲染器归一为image段且强制narration，无空闲文本可挂，保结尾留白型优先，偏差点名见RE-REVIEW）；同镜复用例外二处：段0前扩段397.4-401为段18窗口子段（引子）、回环404.8-414.3与段0同庆祝序列不同裁切；段16起点后移至372.8（第一分划归段15）；push.auto=false，本版不推送，交所有者决定是否替换发布。"
 }
