@@ -158,14 +158,13 @@ def test_取消的run不算阻塞_也不遮住后面的真失败(tmp_path):
     `pipeline_health.workflow_health`（#573）同一个口径：取消既不算失败，
     也不许把它前面那条真失败盖掉。"""
     root = _root(tmp_path)
-    # P3 批 4（2026-11-30）：三条 auto-push-* 并入 auto-push，run 的 name 随之变。
-    runs = [_run("auto-push", 1, "cancelled"), _run("auto-push", 20),
+    runs = [_run("auto-push-reel", 1, "cancelled"), _run("auto-push-reel", 20),
             _run("match-reel", 1, "cancelled"), _run("match-reel", 9, "failure")]
     data = _build(root, runs)
     assert [b["workflow"] for b in data["health"]["blocked"]] == ["match-reel"]
     push = next(s for s in data["stages"] if s["label"] == "推送")
     assert push["status"] == "success", push
-    row = next(w for w in data["workflows"] if w["workflow"] == "auto-push")
+    row = next(w for w in data["workflows"] if w["workflow"] == "auto-push-reel")
     assert (row["status"], row["status_label"]) == ("cancelled", "已取消"), "取消不许标成「失败」"
     # 超过 24 小时的失败不再算阻塞（和原来一样的窗口）
     old = [_run("match-reel", 25 * 60, "failure")]
@@ -200,7 +199,7 @@ def test_阻塞列出阶段_卡住的slug和run链接(tmp_path):
 def test_slug只认run标题里真写了的_不猜():
     slug_of = module.slug_of
     assert slug_of("match-reel · render · bu-majchrzak-hangzhou-2026-r2") == "bu-majchrzak-hangzhou-2026-r2"
-    assert slug_of("reel-auto-ready") is None, "三段的工作流名不是 slug"
+    assert slug_of("auto-push-reel") is None, "三段的工作流名不是 slug"
     assert slug_of("interview-auto-render") is None
     assert slug_of("赛后开麦 alcaraz-fritz：剪掉片尾板") is None, "两段的短名不够格"
     assert slug_of("x a-b-c-d a-b-c", known={"a-b-c"}) == "a-b-c", "仓库里真有的 slug 优先"
@@ -294,7 +293,7 @@ def test_样式字阶不小于12_字重只用400_500_600_数字等宽():
     assert "font-variant-numeric: tabular-nums" in body
 
 
-def test_hover只写在指针设备里_按压97_不写transition_all():
+def test_hover只写在指针设备里_按压96_不写transition_all():
     css = _css_no_comments()
     hover_media = "@media (hover: hover) and (pointer: fine)"
     inside = "".join(_blocks(css, hover_media))
@@ -304,7 +303,7 @@ def test_hover只写在指针设备里_按压97_不写transition_all():
         outside = outside.replace(block, "")
     assert ":hover" not in outside, "有 :hover 写在了指针设备媒体查询外面（触屏上会粘住）"
     assert not re.search(r"transition:\s*all\b", css)
-    assert "transform: scale(.97)" in css and "var(--tl-duration-press)" in css
+    assert "transform: scale(.96)" in css and "var(--tl-duration-press)" in css
     assert ":focus-visible" in css and "var(--tl-ring)" in css
 
 
@@ -543,13 +542,13 @@ def test_出片run按run_name段位读slug_两段的也认得出_mode决定阶�
             _run("explainer", 6, "failure", rid=6, name="explainer-video",
                  title="explainer-video · ranking-math"),
             _run("interview-clip", 4, "failure", rid=4, title="interview-clip · render · eala-zheng"),
-            _run("auto-push", 2, "failure", rid=2, title="reel: 预占推送 alcaraz-fritz")]
+            _run("auto-push-reel", 2, "failure", rid=2, title="reel: 预占推送 alcaraz-fritz")]
     got = {b["workflow"]: b for b in module.blocked_runs(runs)}  # 不给 known：pipeline_health 就是这么调的
     assert (got["match-reel"]["slug"], got["match-reel"]["mode"], got["match-reel"]["stages"]) == \
         ("zverev-sonego", "probe", ["Spec"])
     assert (got["explainer"]["slug"], got["explainer"]["stages"]) == ("ranking-math", ["渲染", "质检"])
     assert (got["interview-clip"]["slug"], got["interview-clip"]["stages"]) == ("eala-zheng", ["渲染", "质检"])
-    assert got["auto-push"]["slug"] is None, "不是我们写死的 run-name：照旧不猜两段的短名"
+    assert got["auto-push-reel"]["slug"] is None, "不是我们写死的 run-name：照旧不猜两段的短名"
     # 单段的老解说片 slug 也认（hawkeye / roof）；改 run-name 之前的老标题切不出东西
     one = _run("explainer", 1, "failure", name="explainer-video", title="explainer-video · hawkeye")
     assert module.blocked_runs([one])[0]["slug"] == "hawkeye"

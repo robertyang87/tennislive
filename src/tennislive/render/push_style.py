@@ -244,7 +244,7 @@ def _unconditional_decls(css: str) -> dict[str, str]:
 #: （判据 `test_复制页自己的样式只用token变量`）。
 #:
 #: - 按钮 44px 高（主操作 ≥44，评审 2.5；原来 42）、黄绿实底 + 墨色字（Q8，两个主题
-#:   都是）；按压 `scale(.97)` 走 `press`，焦点环 2px `ring`，「已复制」换成
+#:   都是）；按压 `scale(.96)` 走 `press`，焦点环 2px `ring`，「已复制」换成
 #:   `muted` 底 + 正文色（不借薄荷——薄荷只表示「赢」，Q1）。
 #: - toast **反色**：浅色是墨底白字，深色是近白底墨字（#f4fbf7 / #04120d）。原来深色
 #:   toast 的底和页面底一样（1.00:1）。位置让开 iPhone 底部的 home 条
@@ -274,7 +274,7 @@ button { min-height: 44px; min-width: 104px; padding: 0 16px; border: 0;
     background-color var(--tl-duration-quick) var(--tl-ease-out),
     color var(--tl-duration-quick) var(--tl-ease-out),
     box-shadow var(--tl-duration-quick) var(--tl-ease-out); }
-button:active { transform: scale(.97); }
+button:active { transform: scale(.96); }
 button.copied { background: var(--tl-muted); color: var(--tl-foreground); }
 button:focus-visible, textarea:focus-visible { outline: 2px solid var(--tl-ring);
   outline-offset: 2px; }

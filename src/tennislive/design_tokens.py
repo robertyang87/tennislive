@@ -269,7 +269,7 @@ TEXT_SHADOW_CHROME = "0 2px 10px rgba(0,0,0,.9),0 0 24px rgba(6,28,20,.8)"
 # ── 动效 ──────────────────────────────────────────────────────────────────
 #: 网页时长（毫秒）和缓动；视频溶解（秒）。
 #:
-#: - 按压 `scale(.97)` 用 `press_ms`；hover / 颜色 / 关闭用 `quick_ms`；打开、
+#: - 按压 `scale(.96)` 用 `press_ms`；hover / 颜色 / 关闭用 `quick_ms`；打开、
 #:   tab 指示条用 `fast_ms`——**关闭比打开快**。
 #: - `ease_out` 是默认；`ease_spring` 只用在入场（弹一下），视频里默认不用回弹。
 #: - 永远列出具体属性，不写 `transition: all`；hover 只写在
@@ -278,13 +278,13 @@ TEXT_SHADOW_CHROME = "0 2px 10px rgba(0,0,0,.9),0 0 24px rgba(6,28,20,.8)"
 #:   有**（账号所有者规则）。2026-10-27 从 0.18 秒改成 0.5 秒：账号所有者「现在的转场
 #:   过渡动画几乎没有，特别生硬」。
 MOTION: Mapping[str, int | float | str] = MappingProxyType({
-    "press_ms": 120,
+    "press_ms": 150,
     "quick_ms": 150,
     "fast_ms": 250,
     "medium_ms": 350,
     "slow_ms": 400,
     "emphasis_ms": 500,
-    "stagger_ms": 40,
+    "stagger_ms": 100,
     "ease_out": "cubic-bezier(0.22,1,0.36,1)",
     "ease_spring": "cubic-bezier(0.34,1.35,0.64,1)",
     "video_dissolve_s": 0.5,
