@@ -1,0 +1,590 @@
+{
+ "schema": 1,
+ "source": {
+  "file": "/tmp/p1b/repo/src/tennislive/render/tournament_story.py",
+  "segments": [
+   {
+    "factory": "story",
+    "lines": [
+     78,
+     1036
+    ],
+    "count": 22
+   },
+   {
+    "factory": "trivia",
+    "lines": [
+     1136,
+     4801
+    ],
+    "count": 54
+   }
+  ]
+ },
+ "image_forms": {
+  "ASSETS.parent": [
+   "djokovic-basel-wildcard-animation-2026",
+   "djokovic-basel-wildcard-2026",
+   "medvedev-beijing-default-2026",
+   "atp250-medvedev-hangzhou-2026"
+  ],
+  "ASSETS": [
+   "umag",
+   "washington",
+   "canada",
+   "cincinnati",
+   "usopen"
+  ],
+  "PLAYER_ASSETS": [
+   "zheng-qinwen",
+   "sinner",
+   "alcaraz",
+   "sabalenka",
+   "swiatek",
+   "gauff",
+   "djokovic",
+   "tsitsipas",
+   "yuan-yue",
+   "gao-xinyu",
+   "barbora-krejcikova"
+  ],
+  "parents[3]": [
+   "gauff-right-coco",
+   "kostyuk-champion-test"
+  ]
+ },
+ "stories": [
+  {
+   "slug": "djokovic-basel-wildcard-animation-2026",
+   "file": "djokovic-basel-wildcard-animation-2026.json",
+   "factory": "story",
+   "bytes": 1439,
+   "sha256": "c2570a0262df224ff9532af6291eca14b68e1a01647485c90ef7b135e63b69b4"
+  },
+  {
+   "slug": "djokovic-basel-wildcard-2026",
+   "file": "djokovic-basel-wildcard-2026.json",
+   "factory": "story",
+   "bytes": 1418,
+   "sha256": "2d4aa1fb76ff27b077be42565050b40c6f2e902845558299f41f22a5c7f519ca"
+  },
+  {
+   "slug": "medvedev-beijing-default-2026",
+   "file": "medvedev-beijing-default-2026.json",
+   "factory": "story",
+   "bytes": 1230,
+   "sha256": "5027ec6c01138ebeeb977ce741e321653a5c6703a5091bd3a02eb4daa2604f09"
+  },
+  {
+   "slug": "atp250-medvedev-hangzhou-2026",
+   "file": "atp250-medvedev-hangzhou-2026.json",
+   "factory": "story",
+   "bytes": 1243,
+   "sha256": "f332a843823e8b7bd4fabe04f566b68dc4d7b92fc01b6c70c82acf523b2cab42"
+  },
+  {
+   "slug": "umag",
+   "file": "umag.json",
+   "factory": "story",
+   "bytes": 1977,
+   "sha256": "4b3535cc26c4dd11a650b3f3c8536132d5fe63f15da41a8353c5a918262ab1d8"
+  },
+  {
+   "slug": "washington",
+   "file": "washington.json",
+   "factory": "story",
+   "bytes": 2065,
+   "sha256": "b424caf5d7a262ca8a02fdbcac36fca9807132b8302cb7e63af9ba56b52f23a7"
+  },
+  {
+   "slug": "canada",
+   "file": "canada.json",
+   "factory": "story",
+   "bytes": 2151,
+   "sha256": "2f2044be263867857d9f32886fddff29aa9dc414fda8b57f1f90e8c6480043ad"
+  },
+  {
+   "slug": "cincinnati",
+   "file": "cincinnati.json",
+   "factory": "story",
+   "bytes": 2060,
+   "sha256": "e9bd1cb0b9e18f5dbc89e75da49492a964ff72f1db32c6aeeecbdc068d8f828c"
+  },
+  {
+   "slug": "usopen",
+   "file": "usopen.json",
+   "factory": "story",
+   "bytes": 2124,
+   "sha256": "8d42432f63db9084f9936e8b05b0cb65f8bfa3637e3407efbdafce1749ce77fb"
+  },
+  {
+   "slug": "zheng-qinwen",
+   "file": "zheng-qinwen.json",
+   "factory": "story",
+   "bytes": 2242,
+   "sha256": "aae997c74dbea4acca6038e24352d830b1dbdd5a024a9afcbc92a49067ab7c92"
+  },
+  {
+   "slug": "sinner",
+   "file": "sinner.json",
+   "factory": "story",
+   "bytes": 1966,
+   "sha256": "bbaaa0096844930f22fe8e3b299c9838608167590f7e3d1015a6f3f1b2d253e2"
+  },
+  {
+   "slug": "alcaraz",
+   "file": "alcaraz.json",
+   "factory": "story",
+   "bytes": 2103,
+   "sha256": "e10825ca46e14f890297f9711fdde9cad9b8a35e9fa32c6ad9eda2bc7f94501a"
+  },
+  {
+   "slug": "sabalenka",
+   "file": "sabalenka.json",
+   "factory": "story",
+   "bytes": 2011,
+   "sha256": "52450bb43483d84dd6eb60f8c05afdf0aa94ef41d6127128680343e7361edcff"
+  },
+  {
+   "slug": "swiatek",
+   "file": "swiatek.json",
+   "factory": "story",
+   "bytes": 1996,
+   "sha256": "ef44cb2ac6040e523eb9897e846bfdd38007b32fcfc0afe2b254f6190fc69ad7"
+  },
+  {
+   "slug": "gauff",
+   "file": "gauff.json",
+   "factory": "story",
+   "bytes": 1983,
+   "sha256": "0ab91ade57f33e1995ed3686b7fe00b3401dd0faf0d4c51db15c44145f2a35dd"
+  },
+  {
+   "slug": "gauff-right-coco",
+   "file": "gauff-right-coco.json",
+   "factory": "story",
+   "bytes": 2336,
+   "sha256": "3da95489cee166bac1dcbf2560d7e85a0475c6dc2d3a30c9dc5d94932d1db55d"
+  },
+  {
+   "slug": "kostyuk-champion-test",
+   "file": "kostyuk-champion-test.json",
+   "factory": "story",
+   "bytes": 2700,
+   "sha256": "87c984ed4c14da08ef0274e4ce9c82aa7cd4594e02a62dda3a843e6b5cc9238c"
+  },
+  {
+   "slug": "djokovic",
+   "file": "djokovic.json",
+   "factory": "story",
+   "bytes": 2078,
+   "sha256": "4c19988a5a0b4f8d983bf7ab8ef796e349b95903a1f39673ba692a97348d6381"
+  },
+  {
+   "slug": "tsitsipas",
+   "file": "tsitsipas.json",
+   "factory": "story",
+   "bytes": 2028,
+   "sha256": "a0640163299edaef31769fee8b3352c10050c767b7bce55bc5a82c4ba8d3ac3b"
+  },
+  {
+   "slug": "yuan-yue",
+   "file": "yuan-yue.json",
+   "factory": "story",
+   "bytes": 1419,
+   "sha256": "bf36e66d8b952021fa4e88d8b7faad9a4fcbe928b896ffa6cb4582319da6a48e"
+  },
+  {
+   "slug": "gao-xinyu",
+   "file": "gao-xinyu.json",
+   "factory": "story",
+   "bytes": 1340,
+   "sha256": "1481267ed5d88581319776e22bfd071753b1819b759cc0a6d87e5e1bbf79ffad"
+  },
+  {
+   "slug": "barbora-krejcikova",
+   "file": "barbora-krejcikova.json",
+   "factory": "story",
+   "bytes": 1552,
+   "sha256": "8417eb36c04ce1c8aa1294bd23f229bfd4811b3076a01b50038e3fd12e876f1e"
+  },
+  {
+   "slug": "scoring-history",
+   "file": "scoring-history.json",
+   "factory": "trivia",
+   "bytes": 1789,
+   "sha256": "f0e0fc1507bb2ed8d37532aecb9334b49e2140fe161956c0510797678d1ac049"
+  },
+  {
+   "slug": "wildcard",
+   "file": "wildcard.json",
+   "factory": "trivia",
+   "bytes": 2957,
+   "sha256": "34d6d286b60bfe52e2a70f77ec8496f96eae2ae2d6c44ec1adb8cf69d449fae7"
+  },
+  {
+   "slug": "yellow-ball",
+   "file": "yellow-ball.json",
+   "factory": "trivia",
+   "bytes": 1657,
+   "sha256": "4f76b0d31ac5dd00df1259b792548da21cad32ac3f3430c183efa898cec5d1c1"
+  },
+  {
+   "slug": "equal-pay",
+   "file": "equal-pay.json",
+   "factory": "trivia",
+   "bytes": 3323,
+   "sha256": "a78d1bc1454d7ed56f2640d740e1d00713d282007b3c2b1193d992e750ea6052"
+  },
+  {
+   "slug": "nadal-academy",
+   "file": "nadal-academy.json",
+   "factory": "trivia",
+   "bytes": 3646,
+   "sha256": "285ac333c6075fab897af5be08b9200ead3a8afeca8a45547073c57556f386b5"
+  },
+  {
+   "slug": "special-exempt",
+   "file": "special-exempt.json",
+   "factory": "trivia",
+   "bytes": 3231,
+   "sha256": "3c7a0ddc5b3fae7fa305e15163cfee94f80f3859bdb8a68ab7d4bf77068e2404"
+  },
+  {
+   "slug": "pr-allowance",
+   "file": "pr-allowance.json",
+   "factory": "trivia",
+   "bytes": 3516,
+   "sha256": "81be4df0dc902281eb17fe5121ee124f312f59c2ae04fa65fd337fd4b85d8151"
+  },
+  {
+   "slug": "challenger-climb",
+   "file": "challenger-climb.json",
+   "factory": "trivia",
+   "bytes": 3107,
+   "sha256": "60761f005d67051ce09cfc925303e6e9d1bd192596b76dae852d15b60b321b89"
+  },
+  {
+   "slug": "entry-deadline",
+   "file": "entry-deadline.json",
+   "factory": "trivia",
+   "bytes": 2994,
+   "sha256": "fa49dee2e39c44c73662da009a5533dda32931dac67db8ed5b0ec1e693b34e18"
+  },
+  {
+   "slug": "wuhan-alternate",
+   "file": "wuhan-alternate.json",
+   "factory": "trivia",
+   "bytes": 3809,
+   "sha256": "8b07a8727f937712e3d438facb216a73436a406b27ca22898bf6ff81ab0fa31b"
+  },
+  {
+   "slug": "a-plus-wildcard",
+   "file": "a-plus-wildcard.json",
+   "factory": "trivia",
+   "bytes": 9589,
+   "sha256": "e53e723f95e13265af441675099405dc1f9eb18dc104d8bd807f21879bf4a16d"
+  },
+  {
+   "slug": "fils-tokyo-qualifying",
+   "file": "fils-tokyo-qualifying.json",
+   "factory": "trivia",
+   "bytes": 4978,
+   "sha256": "5a0944e47ccbda5340851651e8e8ac77d9933ce963968b603d68728cd8d5f9e0"
+  },
+  {
+   "slug": "ranking-math",
+   "file": "ranking-math.json",
+   "factory": "trivia",
+   "bytes": 5025,
+   "sha256": "88b2ec20b974c506ad07cb9eaf46a11665dd2c85be57116ce41d874b9fdf89d9"
+  },
+  {
+   "slug": "mandatory-1000",
+   "file": "mandatory-1000.json",
+   "factory": "trivia",
+   "bytes": 3836,
+   "sha256": "c316eeb8c97acd639bd7ba4fabaf5c9a5d9b591b848bcc6383ee6fa3169667bf"
+  },
+  {
+   "slug": "comeback-middle",
+   "file": "comeback-middle.json",
+   "factory": "trivia",
+   "bytes": 2729,
+   "sha256": "e42236f70a589caf07af2cd8ed0f3eb3333e53376bf82fd54afaaea869bfbfbc"
+  },
+  {
+   "slug": "protected-ranking",
+   "file": "protected-ranking.json",
+   "factory": "trivia",
+   "bytes": 2318,
+   "sha256": "eb0d9330918743b70bace4d56f2c80d7a63a5eb245284679011ba2d344a1f0a4"
+  },
+  {
+   "slug": "lucky-loser",
+   "file": "lucky-loser.json",
+   "factory": "trivia",
+   "bytes": 2526,
+   "sha256": "bc87aa172521e0f6dd2300c480450b626828cdd5a2bbdaa39c667dee5309a0aa"
+  },
+  {
+   "slug": "bu-lucky-loser",
+   "file": "bu-lucky-loser.json",
+   "factory": "trivia",
+   "bytes": 2153,
+   "sha256": "f9abda597b6f1a3f0ff8e427e38d633f8de41e99cd9326de01dba244b0d32b97"
+  },
+  {
+   "slug": "roof",
+   "file": "roof.json",
+   "factory": "trivia",
+   "bytes": 2173,
+   "sha256": "56afc0bb29aef41b337b5be0d73836d1dcd2f82529964c47578de1e084be4531"
+  },
+  {
+   "slug": "ten-champions",
+   "file": "ten-champions.json",
+   "factory": "trivia",
+   "bytes": 2270,
+   "sha256": "642436a5f33002568d287fa826fc794c8719240810ba19871a24e4e086730e4b"
+  },
+  {
+   "slug": "wawrinka-wildcard",
+   "file": "wawrinka-wildcard.json",
+   "factory": "trivia",
+   "bytes": 4360,
+   "sha256": "4108fa0d127b8457750944c2490b256224c266efaaa503c0ba376d1986753b4c"
+  },
+  {
+   "slug": "thiem-football",
+   "file": "thiem-football.json",
+   "factory": "trivia",
+   "bytes": 3189,
+   "sha256": "73670fd9b596ce1a15978e426a9a0b244ab304b3572abbb39334b17d4237218d"
+  },
+  {
+   "slug": "ball-pick",
+   "file": "ball-pick.json",
+   "factory": "trivia",
+   "bytes": 1978,
+   "sha256": "4da874d1c50879c31d594b7f459bfd5d73e7cdb120be6cc1a419cd3fe8e3f3d5"
+  },
+  {
+   "slug": "shot-clock",
+   "file": "shot-clock.json",
+   "factory": "trivia",
+   "bytes": 2447,
+   "sha256": "eca9fc31a0acca58599a2d7e00498c8af95f242b8b050471b95d79dfc9f2bbfc"
+  },
+  {
+   "slug": "promotional-fees",
+   "file": "promotional-fees.json",
+   "factory": "trivia",
+   "bytes": 4542,
+   "sha256": "351dace893fa30fe99254a0dbec0bdcacf356e1c03090136947fda7357904682"
+  },
+  {
+   "slug": "finals-venues",
+   "file": "finals-venues.json",
+   "factory": "trivia",
+   "bytes": 6540,
+   "sha256": "54f485be608c7c39675ebaaeb9a90535a4731f92a4b521cb84a92cdeceec099b"
+  },
+  {
+   "slug": "second-serve-clock",
+   "file": "second-serve-clock.json",
+   "factory": "trivia",
+   "bytes": 4399,
+   "sha256": "44a231d2c31bb54109a6fc8a213ca9818c25ae75fcc9fbe6eff4ba422317e921"
+  },
+  {
+   "slug": "zheng-eala",
+   "file": "zheng-eala.json",
+   "factory": "trivia",
+   "bytes": 2013,
+   "sha256": "4155e4f29782b37276310c35f70897a9c23f9b6df73e8073cc95cd961b2516cb"
+  },
+  {
+   "slug": "shang-nishikori",
+   "file": "shang-nishikori.json",
+   "factory": "trivia",
+   "bytes": 2164,
+   "sha256": "943cb116a1bd4e1ea19ba65e19968dcc90212afca5b746418f5519b625e9fcba"
+  },
+  {
+   "slug": "shang-rublev",
+   "file": "shang-rublev.json",
+   "factory": "trivia",
+   "bytes": 2193,
+   "sha256": "7d045b624d3e546c8d56472368b1bbd2732330a02f5471d19937b6e70abb4b63"
+  },
+  {
+   "slug": "eala-mcnally",
+   "file": "eala-mcnally.json",
+   "factory": "trivia",
+   "bytes": 2571,
+   "sha256": "3c636846de83cf070521643201ce9dbc35a3a071c946893b0f8a45efa07ae6d4"
+  },
+  {
+   "slug": "venus-potapova",
+   "file": "venus-potapova.json",
+   "factory": "trivia",
+   "bytes": 2079,
+   "sha256": "5cf7446445e7b87542b5c98b84466aaca03b9856999e39ea619632857980b48f"
+  },
+  {
+   "slug": "wong-lehecka",
+   "file": "wong-lehecka.json",
+   "factory": "trivia",
+   "bytes": 2643,
+   "sha256": "e99164b3962a6fbc96f53b0b2c7a5bded702a94064177e2a0b65a5a22329ac15"
+  },
+  {
+   "slug": "wang-sabalenka",
+   "file": "wang-sabalenka.json",
+   "factory": "trivia",
+   "bytes": 2701,
+   "sha256": "ad71442abe3bb1623763ec9edda6d599e906ebeb4c43e806ee7ad65a5d06c741"
+  },
+  {
+   "slug": "eala-anisimova",
+   "file": "eala-anisimova.json",
+   "factory": "trivia",
+   "bytes": 2561,
+   "sha256": "ad3b772f8c4c015f0af72d702241261d761f776000fa56c8a1346fe81d632558"
+  },
+  {
+   "slug": "fonseca-oconnell",
+   "file": "fonseca-oconnell.json",
+   "factory": "trivia",
+   "bytes": 2685,
+   "sha256": "c284aed17d06ead41836b76434b1f6e685ce24db0a8c6f00fc1c01fdded5ccda"
+  },
+  {
+   "slug": "masters-format",
+   "file": "masters-format.json",
+   "factory": "trivia",
+   "bytes": 1942,
+   "sha256": "517066a8ed35f86a388fe3a6771c925682f84354200464262d47127a00b68b7e"
+  },
+  {
+   "slug": "queue",
+   "file": "queue.json",
+   "factory": "trivia",
+   "bytes": 1854,
+   "sha256": "3f849169ae3e35af629a57bb9f946f09b25c38e47e6d7a25a38c5dd2dc5f5f7a"
+  },
+  {
+   "slug": "rufus",
+   "file": "rufus.json",
+   "factory": "trivia",
+   "bytes": 1863,
+   "sha256": "2db24e94e6df813df5d06e00ade4854f116296f1f89df065eb359e721bbe268f"
+  },
+  {
+   "slug": "wimbledon-whites",
+   "file": "wimbledon-whites.json",
+   "factory": "trivia",
+   "bytes": 1819,
+   "sha256": "2a7d8d8742ff8e3ca66614bb2cdd246fbefee72e39a48572445411e4dfc5489a"
+  },
+  {
+   "slug": "longest-match",
+   "file": "longest-match.json",
+   "factory": "trivia",
+   "bytes": 2307,
+   "sha256": "d550390cb4fafff00d27f378db9d0bcd0b0a510be96dbb8946f2ddfc0b33ce38"
+  },
+  {
+   "slug": "hawkeye",
+   "file": "hawkeye.json",
+   "factory": "trivia",
+   "bytes": 2722,
+   "sha256": "509893cbbeab21d8abf511d5908d684ccf76203251c084435c20a0f37afcd987"
+  },
+  {
+   "slug": "golden-slam",
+   "file": "golden-slam.json",
+   "factory": "trivia",
+   "bytes": 2497,
+   "sha256": "6c64466611f80247d5d479150f593ff8a835a93c1cd3ac7bfddb6ff1c8e346a6"
+  },
+  {
+   "slug": "surfaces",
+   "file": "surfaces.json",
+   "factory": "trivia",
+   "bytes": 1741,
+   "sha256": "1205d6d5fc356e5cf210eb32a4ce21e89c00faa37a208d4cbe89a67e8379a435"
+  },
+  {
+   "slug": "big-three",
+   "file": "big-three.json",
+   "factory": "trivia",
+   "bytes": 3351,
+   "sha256": "bad5882ed6c002dce7224e2229ef41e5270aa03b6c795f5bfef242977b316913"
+  },
+  {
+   "slug": "china-tennis",
+   "file": "china-tennis.json",
+   "factory": "trivia",
+   "bytes": 1870,
+   "sha256": "e8cb0d5a1483626b0baaf1d3e8cdd89dff30475863e53b89b7c3f2c7d54dcfd3"
+  },
+  {
+   "slug": "svitolina-handshake",
+   "file": "svitolina-handshake.json",
+   "factory": "trivia",
+   "bytes": 2957,
+   "sha256": "7ca12b603b2c1186cb2ae24d9450231f49e818c07c9e2ffece0dd2dbe2466705"
+  },
+  {
+   "slug": "weeks-at-no1",
+   "file": "weeks-at-no1.json",
+   "factory": "trivia",
+   "bytes": 5268,
+   "sha256": "6f276ce5cba1bd7c4318ef0033d48097efaa1ff7f0a3145035830c5261cb7845"
+  },
+  {
+   "slug": "qualifier-ceiling",
+   "file": "qualifier-ceiling.json",
+   "factory": "trivia",
+   "bytes": 6126,
+   "sha256": "fbadb3a78b7e9c27ac8ce53615096534f661863e398f130513aafcb0bfd0b435"
+  },
+  {
+   "slug": "gamesmanship",
+   "file": "gamesmanship.json",
+   "factory": "trivia",
+   "bytes": 6167,
+   "sha256": "c01566463b87d596c7ea4f779e4da146e3688a1da11c921b11df3bed25f35466"
+  },
+  {
+   "slug": "heat-rule",
+   "file": "heat-rule.json",
+   "factory": "trivia",
+   "bytes": 6696,
+   "sha256": "13a1844a43b790389cfcf841798cc914d61505b35f72f21657cc0cde5de21acd"
+  },
+  {
+   "slug": "golden-masters",
+   "file": "golden-masters.json",
+   "factory": "trivia",
+   "bytes": 5603,
+   "sha256": "cabb262854ec2429f0b9c90f4a3c4fa849e4a91a7914b52269b3eb7f6550a1ea"
+  },
+  {
+   "slug": "tour-balls",
+   "file": "tour-balls.json",
+   "factory": "trivia",
+   "bytes": 3415,
+   "sha256": "a9e3cd190233b0a9b4dc703b9bb455b251b3cadca0d858f2e8588f0ed8d6eb7e"
+  },
+  {
+   "slug": "cramp-timeout",
+   "file": "cramp-timeout.json",
+   "factory": "trivia",
+   "bytes": 3026,
+   "sha256": "c5ea7cd0ec17c6666602b02ecb44cf3d144c11f00c1723bb90d03b01c1622258"
+  }
+ ]
+}
