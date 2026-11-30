@@ -67,7 +67,8 @@
   "_heat_why": "用户点名意大利夺冠之路；本届戴维斯杯四连冠，决赛对阵含大满贯冠军阿尔卡拉斯。临时双打组合没有可填的单一ATP排名。",
   "approved_image": "assets/reel/italy-davis-cup-title-run-2026/cover-approved.png",
   "_approved_by_user": true,
-  "_hook_note_phase2": "成品封面（approved_image）图内为三行：穆塞蒂一日两胜／意大利四连冠／王朝，成立了？；spec hook 字段受 solo 版式校验上限只存后两行，图面以成品图为准。"
+  "_hook_note_phase2": "成品封面（approved_image）图内为三行：穆塞蒂一日两胜／意大利四连冠／王朝，成立了？；spec hook 字段受 solo 版式校验上限只存后两行，图面以成品图为准。",
+  "_hook_shape_why": "钩子第一行『意大利四连冠』已交代结果（谁夺冠、几连冠），新闻点即四连冠事件本身；第二行『王朝，成立了？』是F3钩子公式的讨论问句（把判断留给评论区），成品封面为所有者批准的真图版、三行文案以图为准。"
  },
  "stats": {
   "a": {
@@ -910,7 +911,8 @@
    "_id": "closing-question-loopback",
    "visual_end": 414.26,
    "_visual_end_why": "同一真实末帧保持至溶解结束，不让下一分或下一句从段尾侵入。",
-   "_score_inset_why": "真实赛后庆祝或颁奖，无进行中比赛比分板。"
+   "_score_inset_why": "真实赛后庆祝或颁奖，无进行中比赛比分板。",
+   "_ending_order_why": "方案定版的留白型回环收尾：正文时间最晚的捧杯段（段20，源477.8s）已先行放完并以欢呼＋定格收束，末段有意回到夺冠瞬间庆祝画面（同场、不同裁切，01§3.6回环例外登记）承载开放提问后接固定片尾页——是回环不是乱序，赢球后镜头没有被裁掉。"
   }
  ],
  "_match": {
