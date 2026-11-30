@@ -1,0 +1,655 @@
+{
+ "schema": 1,
+ "registry": "_OPENINGS",
+ "source": {
+  "file": "/tmp/p1c-orig/src/tennislive/video/explainer.py",
+  "lines": [
+   4298,
+   5311
+  ],
+  "span": 1014
+ },
+ "tuple_encoding": "tuple → {\"$tuple\": [...]}，list → 数组",
+ "excluded_runtime_slugs": [
+  "djokovic-basel-wildcard-2026",
+  "djokovic-basel-wildcard-animation-2026",
+  "medvedev-beijing-default-2026"
+ ],
+ "diagram_sources": {
+  "a-plus-wildcard": "const:_APLUS_DRAW_DIAGRAM",
+  "equal-pay": "const:_PAY_COVER_DIAGRAM",
+  "cramp-timeout": "const:_CRAMP_RULE_DIAGRAM",
+  "qualifier-ceiling": "const:_QUALIFIER_COVER_DIAGRAM",
+  "gamesmanship": "call:word_in_the_book()",
+  "tour-balls": "const:_BALL_COUNT_DIAGRAM"
+ },
+ "entries": {
+  "atp250-medvedev-hangzhou-2026": {
+   "topic": "世界前十，也打 ATP 250",
+   "question": "梅总来杭州夺冠\n大牌也能打小比赛？",
+   "narration": "世界第六的梅总，在杭州夺冠了。大牌球员，为什么能来打二百五十级别的比赛？",
+   "image": "assets/explainer/atp250-medvedev-hangzhou-2026/medvedev-hangzhou-r2.jpg",
+   "credit": "Tennis TV official / 2026-09-26 Hangzhou second round",
+   "gloss": "250 冠军积分 · 500 参赛任务",
+   "cards_why": "用户明确要求「最好用图片配合字卡的形式讲」「规则也可以用一些图表做展示」「多找几个案例啊」。案例用对应年份赛事实拍或原始签表信息，抽象的参赛任务与积分替换用原创图表。",
+   "canvas": "3:4"
+  },
+  "fils-tokyo-qualifying": {
+   "topic": "世界第 11，要从资格赛打起",
+   "question": "世界第 11\n为什么要打资格赛？",
+   "narration": "世界第十一，为什么要打资格赛？东京站下周开打，两年前在这里捧杯的菲斯，这次不在正赛名单上。他的排名一点问题都没有——卡住他的，是报名那一步。",
+   "gloss": "ATP 规则书里的「晚报名」",
+   "image": "assets/explainer/fils-tokyo-qualifying/fils_cincinnati_2026_trophy.jpg",
+   "credit": "辛辛那提公开赛官网官方图 · 2026 年 8 月 23 日，菲斯夺得辛辛那提男单冠军后抱着奖杯",
+   "tags": {
+    "$tuple": [
+     "网球",
+     "网球时差",
+     "菲斯",
+     "东京",
+     "网球冷知识"
+    ]
+   },
+   "cards_why": "账号所有者点名要字卡配图片；题材也是天然图表题材：讲的是ATP 规则书「晚报名只剩外卡、资格赛、特殊豁免三种身份」和三扇门各自的门槛、东京站的四个截止时间，是结构不是动作，而资格赛还没开打、没有比赛画面可剪；六张示意图承担主要信息，三张官方实拍负责让人看见当事人。"
+  },
+  "a-plus-wildcard": {
+   "topic": "ATP 500 的第 4 张外卡，只能给一种人",
+   "question": "中网外卡为什么给了美国人？",
+   "narration": "中网外卡为什么给了美国人？男单四张正赛外卡，前三张给了中国球员，第四张给了世界第十三的勒纳·钱。可这第四张，在 ATP 的规则书里本来就不在赛事自己那一栏——它有自己的门槛，也有自己的截止时间。",
+   "gloss": "规则书里的「A+ 外卡」",
+   "diagram": "<svg viewBox=\"0 0 900 600\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"450\" y=\"52\" text-anchor=\"middle\" fill=\"#f4fbf7\"\n        font-size=\"38\" font-weight=\"800\">中网男单正赛，一共 32 个位置</text>\n  <text x=\"450\" y=\"100\" text-anchor=\"middle\" fill=\"#cfe6d8\"\n        font-size=\"28\" font-weight=\"700\">ATP 500 的签表怎么分，规则书里写死了</text>\n\n  <rect x=\"101\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"145\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"189\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"233\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"277\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"321\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"365\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"409\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"453\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"497\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"541\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"585\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"629\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"673\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"717\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"761\" y=\"158\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"101\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"145\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"189\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"233\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"277\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"321\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"365\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"409\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\" opacity=\"0.5\"/>\n  <rect x=\"453\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\" opacity=\"0.5\"/>\n  <rect x=\"497\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\" opacity=\"0.5\"/>\n  <rect x=\"541\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\" opacity=\"0.5\"/>\n  <rect x=\"585\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"629\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"673\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"717\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#c6f65a\"/>\n  <rect x=\"761\" y=\"214\" width=\"38\" height=\"46\" rx=\"7\" fill=\"#8fd6a8\" opacity=\"0.22\"/>\n  <rect x=\"101\" y=\"316\" width=\"32\" height=\"32\" rx=\"6\" fill=\"#8fd6a8\"/>\n  <text x=\"153\" y=\"341\" fill=\"#cfe6d8\" font-size=\"27\" font-weight=\"700\">直接入围 23-25 个（按排名）</text>\n  <rect x=\"101\" y=\"368\" width=\"32\" height=\"32\" rx=\"6\" fill=\"#8fd6a8\" opacity=\"0.5\"/>\n  <text x=\"153\" y=\"393\" fill=\"#cfe6d8\" font-size=\"27\" font-weight=\"700\">资格赛 4 个</text>\n  <rect x=\"101\" y=\"420\" width=\"32\" height=\"32\" rx=\"6\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <text x=\"153\" y=\"445\" fill=\"#cfe6d8\" font-size=\"27\" font-weight=\"700\">赛事自己的外卡 3 张</text>\n  <rect x=\"101\" y=\"472\" width=\"32\" height=\"32\" rx=\"6\" fill=\"#c6f65a\"/>\n  <text x=\"153\" y=\"497\" fill=\"#cfe6d8\" font-size=\"27\" font-weight=\"700\">额外那 1 张：只能给 A+ 球员</text>\n  <rect x=\"101\" y=\"524\" width=\"32\" height=\"32\" rx=\"6\" fill=\"#8fd6a8\" opacity=\"0.22\"/>\n  <text x=\"153\" y=\"549\" fill=\"#cfe6d8\" font-size=\"27\" font-weight=\"700\">特殊豁免 0-1 个</text>\n</svg>\n",
+   "cards_why": "天然图表题材：讲的是 ATP 500 签表构成表的结构（32 ＝ 直入 23-25 ＋ 资格赛 4 ＋ 外卡 3-4 ＋ 特殊豁免 0-1）、A+ 的两条资格门槛、额外那张外卡的位置来去，以及两个相差三周的截止时间，是结构不是动作，比赛画面拍不出来；六张示意图承担主要信息，两张实拍只负责让人看见当事人。"
+  },
+  "ranking-math": {
+   "topic": "积分不是加法：打得多，不等于算得多",
+   "question": "打了一年，为什么只算19个？",
+   "narration": "打了一年，为什么只算十九个？网球的世界排名，不是把一年打下来的分数全加起来——男子女子都只有十八个必算的格子，再加一个年终总决赛。多打出来的那些能不能算上，要看它够不够好。",
+   "gloss": "18 个必算 ＋ 年终总决赛",
+   "diagram": "<svg viewBox=\"0 0 900 600\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"450\" y=\"48\" text-anchor=\"middle\" fill=\"#f4fbf7\"\n        font-size=\"38\" font-weight=\"800\">算进排名的，就这么多格</text>\n  <text x=\"450\" y=\"96\" text-anchor=\"middle\" fill=\"#cfe6d8\"\n        font-size=\"28\" font-weight=\"700\">打了多少个不重要，够不够好才重要</text>\n\n  <text x=\"60\" y=\"172\" fill=\"#f4fbf7\" font-size=\"32\" font-weight=\"800\">ATP</text>\n  <text x=\"60\" y=\"208\" fill=\"#cfe6d8\" font-size=\"27\" font-weight=\"700\">18 个必算</text>\n  <rect x=\"200\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"233\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"266\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"299\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"332\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"365\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"398\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"431\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"464\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"497\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"530\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"563\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"596\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"629\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"662\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"695\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"728\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"761\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"824\" y=\"146\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#c6f65a\"/>\n  <text x=\"60\" y=\"308\" fill=\"#f4fbf7\" font-size=\"32\" font-weight=\"800\">WTA</text>\n  <text x=\"60\" y=\"344\" fill=\"#cfe6d8\" font-size=\"27\" font-weight=\"700\">18 个必算</text>\n  <rect x=\"200\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"233\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"266\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"299\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\"/>\n  <rect x=\"332\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"365\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"398\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"431\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"464\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"497\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"530\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <rect x=\"563\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"596\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"629\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"662\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"695\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"728\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"761\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"none\" stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <rect x=\"824\" y=\"282\" width=\"30\" height=\"60\" rx=\"7\" fill=\"#c6f65a\"/>\n  <rect x=\"200\" y=\"424\" width=\"32\" height=\"32\" rx=\"6\" fill=\"#8fd6a8\"/>\n  <text x=\"248\" y=\"450\" fill=\"#cfe6d8\" font-size=\"27\" font-weight=\"700\">4 个大满贯</text>\n  <rect x=\"520\" y=\"424\" width=\"32\" height=\"32\" rx=\"6\" fill=\"#8fd6a8\" opacity=\".62\"/>\n  <text x=\"568\" y=\"450\" fill=\"#cfe6d8\" font-size=\"27\" font-weight=\"700\">强制的 1000</text>\n\n  <rect x=\"200\" y=\"504\" width=\"32\" height=\"32\" rx=\"6\" fill=\"none\"\n        stroke=\"rgba(244,251,247,.38)\" stroke-width=\"2.5\"/>\n  <text x=\"248\" y=\"530\" fill=\"#cfe6d8\" font-size=\"27\" font-weight=\"700\">自己挑最好的</text>\n  <rect x=\"520\" y=\"504\" width=\"32\" height=\"32\" rx=\"6\" fill=\"#c6f65a\"/>\n  <text x=\"568\" y=\"530\" fill=\"#cfe6d8\" font-size=\"27\" font-weight=\"700\">年终总决赛（额外加）</text>\n</svg>",
+   "cards_why": "天然图表题材：讲的是两套积分公式的构成（19 项 / 18 项、7 选 6、3 选 1、落选转进自选池），是结构不是动作，比赛画面拍不出来；两张示意图承担主要信息，照片只负责让人看见当事人。"
+  },
+  "finals-venues": {
+   "topic": "总决赛去过 15 座城市",
+   "question": "总决赛去过 15 座城市\n为什么没有一座留得住？",
+   "narration": "总决赛去过十五座城市，为什么没有一座留得住？根子不在网球——它从来就没有过自己的场地，举办权每隔几年，就要重新招一次标。",
+   "image": "assets/explainer/finals-venues/rybakina-trophy-riyadh-2025.jpg",
+   "credit": "WTA 官方图 · 2025 年 11 月 8 日利雅得，莱巴金娜亲吻比利·简·金杯冠军奖杯",
+   "tags": [
+    "网球",
+    "网球时差",
+    "年终总决赛",
+    "深圳",
+    "网球冷知识"
+   ]
+  },
+  "wuhan-alternate": {
+   "topic": "43 人直接入围，郑钦文不在其中",
+   "question": "武网正赛入围名单已出\n郑钦文替补第 7 进得去吗？",
+   "narration": "武网正赛入围名单已出，郑钦文替补第七，还进得去吗？今天公布的首批名单里，四十三个直接入围的名额没有她。而去年武网，因为退赛把位置让给别人的那个人，正是她自己。",
+   "image": "assets/explainer/wuhan-alternate/zheng_uso2026_day9_hands.jpg",
+   "credit": "WTA 官方图（photoresources.wtatennis.com）· 2026 年 9 月 7 日美网第九比赛日，郑钦文胜斯瓦泰克后",
+   "tags": {
+    "$tuple": [
+     "网球",
+     "网球时差",
+     "郑钦文",
+     "武网",
+     "网球冷知识"
+    ]
+   }
+  },
+  "big-three": {
+   "topic": "三巨头一起跌出了前十",
+   "question": "三巨头一起跌出了前十\n上一次这样，是哪一年？",
+   "narration": "三巨头一起跌出前十，上一次是哪一年？答案是二〇〇二年十月——那个月，费德勒才刚刚第一次挤进去。",
+   "image": "assets/trivia/trivia-big-three.jpg",
+   "credit": "Getty Images／Imagn via Sports Illustrated · 费德勒 2017 温网第八冠、纳达尔 2022 法网第十四冠、德约科维奇 2012 澳网决赛后",
+   "tags": {
+    "$tuple": [
+     "网球",
+     "网球时差",
+     "德约科维奇",
+     "三巨头",
+     "网球冷知识"
+    ]
+   }
+  },
+  "promotional-fees": {
+   "topic": "只有两档赛事可以花钱请人",
+   "question": "花钱请得来球星吗？",
+   "narration": "花钱请得来球星吗？请得来。但整本规则书里，只有两档赛事可以这么做——大满贯和大师赛，一分都不许给。",
+   "image": "assets/explainer/promotional-fees/split-cover.jpg",
+   "copy_at": "middle",
+   "credit": "ATP 官方图 · 2025 年北京与东京，辛纳与阿尔卡拉斯各自捧杯",
+   "tags": [
+    "网球",
+    "网球时差",
+    "网球规则",
+    "ATP500",
+    "网球冷知识"
+   ]
+  },
+  "second-serve-clock": {
+   "topic": "一发有钟，二发没有",
+   "question": "二发前拍20下球，算违规吗？",
+   "narration": "二发前拍二十下球，算违规吗？不算。因为发球的钟只管一发——二发那一段，规则里一个数都没有。",
+   "image": "assets/explainer/second-serve-clock/zverev-serve.jpg",
+   "credit": "usopen.org 官方图 · Simon Bruty/USTA · 2026 美网男单决赛，兹维列夫发球",
+   "tags": [
+    "网球",
+    "网球时差",
+    "网球规则",
+    "美网",
+    "网球冷知识"
+   ]
+  },
+  "wawrinka-wildcard": {
+   "topic": "美网外卡的这出戏",
+   "question": "瓦林卡说完再见，外卡才来？",
+   "narration": "美网发了八张外卡，一张都没给瓦林卡。而二〇一六年在这块场地上夺冠的，正是他。更要命的是，八张里有两张根本不是美网自己能给的。他没报资格赛，那条路本来就断了。八天之后，名单上空出一格，他才补了进来。瓦林卡说完再见，外卡才来？",
+   "image": "assets/explainer/wawrinka-wildcard/roland_garros_2026.jpg",
+   "credit": "AP Photo/Thibault Camus · 2026 年 5 月 25 日巴黎，法网男单首轮打完，瓦林卡手按胸口向全场致意",
+   "tags": {
+    "$tuple": [
+     "网球",
+     "网球时差",
+     "瓦林卡",
+     "美网",
+     "外卡"
+    ]
+   }
+  },
+  "gauff-right-coco": {
+   "topic": "高芙的「right Coco」",
+   "question": "评论区为何想到克耶高斯？",
+   "narration": "评论区为何想到克耶高斯？先听高芙说完这句话，再把双关、时间线和本人表态分开。",
+   "image": "assets/reel/gauff-kostyuk-cincinnati-2026-qf.jpg",
+   "credit": "WTA 官方视频页 / Getty Images · 2026 辛辛那提女单 1/4 决赛，高芙",
+   "intro_url": "https://github.com/robertyang87/tennislive/releases/download/interview-gauff-kostyuk-cincinnati-2026-qf/gauff-kostyuk-cincinnati-2026-qf.mp4",
+   "intro_start": 82.0,
+   "intro_end": 101.0,
+   "intro_cx": 0.5,
+   "canvas": "3:4",
+   "tags": {
+    "$tuple": [
+     "网球",
+     "网球时差",
+     "高芙",
+     "rightCoco",
+     "网球有故事"
+    ]
+   }
+  },
+  "kostyuk-champion-test": {
+   "topic": "科斯秋克：冠军试金石",
+   "question": "击败科斯秋克的人，都夺冠？",
+   "narration": "击败科斯秋克的人，都夺冠？高芙刚刚在辛辛那提捧杯，也让 WTA 今年一条离谱规律第四次应验：科斯秋克最近四次输球，赢她的人最后全成了冠军。",
+   "image": "assets/reel/kostyuk-cincinnati-2026-r16.jpg",
+   "credit": "WTA 官方赛后稿 / Getty Images · 2026 辛辛那提，科斯秋克",
+   "tags": {
+    "$tuple": [
+     "网球",
+     "网球时差",
+     "科斯秋克",
+     "高芙",
+     "WTA"
+    ]
+   }
+  },
+  "equal-pay": {
+   "topic": "同一站比赛，男的拿两倍",
+   "question": "差得最多的，是冠军吗？",
+   "narration": "差得最多的，是冠军吗？二零二五年的辛辛那提，男子和女子在同一块场地打。第一轮就输的人，男选手拿两万三千七百六十美元，女选手拿一万一千二百七十。",
+   "diagram": "\n<svg viewBox=\"0 0 900 560\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"450\" y=\"52\" text-anchor=\"middle\" fill=\"#9fb4aa\"\n        font-size=\"30\" font-weight=\"700\">同一站比赛，第一轮就输</text>\n\n  <text x=\"120\" y=\"150\" fill=\"#9fb4aa\" font-size=\"32\" font-weight=\"700\">男选手</text>\n  <rect x=\"120\" y=\"176\" width=\"660\" height=\"86\" rx=\"14\" fill=\"rgba(231,243,236,.62)\"/>\n  <text x=\"150\" y=\"228\" fill=\"#0f2a1c\" font-size=\"52\" font-weight=\"800\">23760</text>\n\n  <text x=\"120\" y=\"340\" fill=\"#c6f65a\" font-size=\"32\" font-weight=\"700\">女选手</text>\n  <rect x=\"120\" y=\"366\" width=\"313\" height=\"86\" rx=\"14\" fill=\"#c6f65a\"/>\n  <text x=\"150\" y=\"428\" fill=\"#0f2a1c\" font-size=\"52\" font-weight=\"800\">11270</text>\n\n  <text x=\"450\" y=\"516\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"34\" font-weight=\"800\">单位：美元</text>\n</svg>\n",
+   "credit": "示意图 · 网球时差绘制"
+  },
+  "shang-rublev": {
+   "column": "开球之前",
+   "topic": "商竣程 VS 卢布列夫：蒙特利尔第二轮前瞻",
+   "question": "赢了半年来第一场，然后呢？",
+   "narration": "赢了半年来第一场，然后呢？八月二日，商竣程六比三、六比三赢下蒙特利尔首轮，那是他一百九十五天来的第一场胜利。而第二轮在等他的，是世界第十六。",
+   "fixture": {
+    "date": "8.5",
+    "time": "02:00*",
+    "level": "ATP1000",
+    "site": "蒙特利尔",
+    "round": "第二轮",
+    "players": {
+     "$tuple": [
+      "商竣程",
+      "卢布列夫"
+     ]
+    }
+   },
+   "image": "assets/explainer/shang-rublev/cover.jpg",
+   "credit": "网球时差绘制 · ATP 官方棚拍抠图 + 2026 年 8 月 2 日蒙特利尔 IGA 球场（加拿大通讯社）"
+  },
+  "wang-sabalenka": {
+   "column": "开球之前",
+   "topic": "王欣瑜 VS 萨巴伦卡：辛辛那提第三轮",
+   "question": "那一盘六比一，能再来吗？",
+   "narration": "那一盘六比一，能再来吗？二〇二二年一月的墨尔本，王欣瑜在罗德·拉沃尔球场从萨巴伦卡手里拿走了第一盘。四年多过去，两个人第二次碰面。",
+   "fixture": {
+    "date": "8.18",
+    "time": "22:00*",
+    "level": "WTA1000",
+    "site": "辛辛那提",
+    "round": "第三轮",
+    "players": {
+     "$tuple": [
+      "王欣瑜",
+      "萨巴伦卡"
+     ]
+    }
+   },
+   "image": "assets/reel/wang-cincinnati-2026-r2.jpg"
+  },
+  "eala-anisimova": {
+   "column": "开球之前",
+   "topic": "伊埃拉 VS 阿尼西莫娃：辛辛那提第三轮",
+   "question": "谁的这一年，是往上走的？",
+   "narration": "谁的这一年，是往上走的？一个六月在柏林赢下莱巴金娜，八月拿到生涯第一个冠军；另一个曾经排到世界第三，今年最好的成绩停在二月的一个四强。八月十八号，她们第一次碰面。",
+   "fixture": {
+    "date": "8.18",
+    "time": "08:30*",
+    "level": "WTA1000",
+    "site": "辛辛那提",
+    "round": "第三轮",
+    "players": {
+     "$tuple": [
+      "伊埃拉",
+      "阿尼西莫娃"
+     ]
+    }
+   },
+   "image": "assets/explainer/eala-anisimova/eala_cincinnati_2026_serve.jpg",
+   "credit": "Albert Cesare / The Enquirer · 2026 年 8 月 15 日辛辛那提女单第二轮，伊埃拉发球"
+  },
+  "fonseca-oconnell": {
+   "column": "开球之前",
+   "topic": "丰塞卡 VS 奥康奈尔：辛辛那提第三轮",
+   "question": "四场打上来的人，挡得住吗？",
+   "narration": "四场打上来的人，挡得住吗？三十二岁的奥康奈尔从资格赛打起，六小时四十三分钟才走到第三轮；等着他的是十九岁的丰塞卡，三个月前在法网把德约科维奇留在场上四小时五十七分。八月十八号，两个人第一次交手。",
+   "fixture": {
+    "date": "8.18",
+    "time": "22:00*",
+    "level": "ATP1000",
+    "site": "辛辛那提",
+    "round": "第三轮",
+    "players": {
+     "$tuple": [
+      "丰塞卡",
+      "奥康奈尔"
+     ]
+    }
+   },
+   "image": "assets/explainer/fonseca-oconnell/fonseca_cincinnati_2026_fist.jpg"
+  },
+  "nadal-academy": {
+   "topic": "纳达尔学院：同时七个世界前一百",
+   "question": "六个人的纪录，八周就破了？",
+   "narration": "六个人的纪录，八周就破了？而破它的那个人，来自中国香港。",
+   "gloss": "Rafa Nadal Academy = 拉法·纳达尔学院",
+   "image": "assets/explainer/nadal-academy/eala_washington_2026_final.jpg",
+   "credit": "Getty Images / WTA 官方图库 · 2026 年 8 月 3 日华盛顿女单决赛，伊埃拉夺冠后庆祝"
+  },
+  "special-exempt": {
+   "topic": "特殊豁免：整站只留一个位置",
+   "question": "雨没停，下一站还赶得上吗？",
+   "narration": "雨没停，下一站还赶得上吗？规则给这件事留了一个位置，整站只有一个。",
+   "gloss": "Special Exempt = 特殊豁免",
+   "image": "assets/explainer/special-exempt/cazaux_usopen_2023_forehand.jpg",
+   "credit": "Hameltion / Wikimedia Commons · CC BY-SA 4.0 · 2023 年美网，卡佐正手伸展"
+  },
+  "pr-allowance": {
+   "topic": "保护排名：9 站或 9 个月，先到先算",
+   "question": "保护排名，能用几次？",
+   "narration": "保护排名，能用几次？答案不是一个数，是两个上限同时在倒计时。",
+   "gloss": "Entry Protection = 保护排名",
+   "image": "assets/explainer/pr-allowance/stephens_usopen_2017_lift.jpg",
+   "credit": "WTA 官方图库 · 2017 年 9 月 9 日美网女单决赛，斯蒂芬斯举起奖杯"
+  },
+  "svitolina-handshake": {
+   "topic": "她握谁的手，不握谁的手",
+   "question": "握谁的手，不握谁的手？",
+   "narration": "握谁的手，不握谁的手？八月七号，多伦多，斯维托丽娜赢下波塔波娃之后转身离场，没有握手。",
+   "image": "assets/explainer/svitolina-handshake/ao2026_r4_andreeva_cover.jpg",
+   "credit": "Getty Images，经 GB News 转载 · 2026 年 1 月澳网第四轮，安德烈耶娃转身离场，斯维托丽娜留在网前，未握手（封面裁切版）"
+  },
+  "challenger-climb": {
+   "topic": "挑战赛：难的不是对手，是兑换率",
+   "question": "赢五场，不如赢两场？",
+   "narration": "赢五场，不如赢两场？低级别为什么爬不上来——先说结论：不是那一档的人更凶。",
+   "gloss": "Challenger = 挑战赛",
+   "image": "assets/explainer/challenger-climb/zhang_usopen_2023.jpg",
+   "credit": "Wikimedia Commons · CC BY-SA 4.0 · 2023 年美网首轮，张之臻发球"
+  },
+  "entry-deadline": {
+   "topic": "报名截止线：名单在六周之前就锁上了",
+   "question": "排名涨了，为什么用不上？",
+   "narration": "排名涨了，为什么用不上？因为那张名单，在开赛整整六周之前就已经锁上了。",
+   "gloss": "Entry Deadline = 报名截止线",
+   "image": "assets/explainer/entry-deadline/us_open_court_34.jpg",
+   "credit": "美网官方 · 亚瑟·阿什球场（原图 4032×3024，居中裁为 3:4）"
+  },
+  "mandatory-1000": {
+   "topic": "强制赛：不去的代价，是一个可以算出来的数",
+   "question": "强制赛，为什么可以不去？",
+   "narration": "强制赛，为什么可以不去？规则书写着自动生效、不可申诉——可算下来，那一笔罚在世界第一身上是零。",
+   "gloss": "Zero-Pointer = 罚成零分",
+   "image": "assets/explainer/ten-champions/sinner.jpg",
+   "credit": "AELTC / Joel Marklund · 2026 年 7 月 12 日，辛纳温网卫冕"
+  },
+  "comeback-middle": {
+   "topic": "中段：谁回得来，当时看不出来",
+   "question": "伤好了打不出来，是低谷还是终点？",
+   "narration": "伤好了打不出来，这是低谷，还是终点？有两个人给过完全相反的答案，而当时谁也分不出来。",
+   "image": "assets/explainer/comeback-middle/djokovic_ao_2018.jpg",
+   "credit": "Joshua Sadli · Wikimedia Commons · CC BY-SA 2.0 · 2018 年 1 月 15 日，墨尔本"
+  },
+  "protected-ranking": {
+   "topic": "保护排名：它保的是报名，不是排名",
+   "question": "不打球，排名为什么还在掉？",
+   "narration": "不打球，排名为什么还在掉？那个叫「保护排名」的东西，一个字都没保住排名。",
+   "gloss": "PR = Protected Ranking",
+   "image": "assets/explainer/zheng-eala/zheng_fistpump.jpg",
+   "credit": "账号所有者提供 · 郑钦文回望球员席"
+  },
+  "lucky-loser": {
+   "topic": "幸运落败者：输了才有的名额",
+   "question": "资格赛输了，怎么还在正赛？",
+   "narration": "资格赛输了，怎么还在正赛？他自己管这叫——输的那个人，是幸运的。",
+   "gloss": "LL = Lucky Loser",
+   "image": "assets/explainer/lucky-loser/rublev_umag_2017_trophy.jpg"
+  },
+  "bu-lucky-loser": {
+   "topic": "幸运落败者：布云朝克特的第七次",
+   "question": "五天前出局，五天后赢种子？",
+   "narration": "五天前出局，五天后赢了十二号种子？这不是穿越，是网球规则里一个正经的身份，幸运落败者。上一期讲过它怎么来，这一期，主角是布云朝克特。",
+   "gloss": "LL = Lucky Loser",
+   "image": "assets/explainer/bu-lucky-loser/bu_us_open_2026_qual_forehand.jpg",
+   "credit": "Chris Krusberg/USTA · usopen.org 官方图 · 2026 美网资格赛决胜轮，布云朝克特"
+  },
+  "hawkeye": {
+   "topic": "鹰眼的来历：源于一次误判",
+   "question": "球压没压线，到底谁说了算？",
+   "narration": "球压没压线，到底谁说了算？这件事，网球用了一百年才交出去。",
+   "image": "assets/explainer/hawkeye/us_open_court.jpg"
+  },
+  "yellow-ball": {
+   "topic": "网球改色史：源于彩色电视",
+   "question": "网球为什么是黄色的？",
+   "narration": "网球为什么是黄色的？而且它变成黄色，还不到六十年。",
+   "image": "assets/explainer/yellow-ball/optic_yellow.jpg"
+  },
+  "longest-match": {
+   "topic": "史上最长的比赛：源于第五盘没有抢七",
+   "question": "一场网球，最长能打多久？",
+   "narration": "一场网球最长能打多久？答案是十一小时五分钟，分三天打完。",
+   "image": "assets/explainer/longest-match/scoreboard.jpg"
+  },
+  "wimbledon-whites": {
+   "topic": "温网的白衣规矩：成文于 1963 年",
+   "question": "温网为什么只准穿白？",
+   "narration": "温网为什么只准穿白？这条规矩，一直管到内衣。",
+   "image": "assets/explainer/wimbledon-whites/headtotoe.jpg"
+  },
+  "rufus": {
+   "topic": "温网的赶鸟员：源于中央球场的鸽子",
+   "question": "温网为什么雇了一只鹰？",
+   "narration": "温网有一名员工是一只鹰。它为什么在那儿上班？",
+   "image": "assets/explainer/rufus/patrol.jpg"
+  },
+  "queue": {
+   "topic": "温网的排队文化：源于当天发售的门票",
+   "question": "温网的票为什么要排一晚？",
+   "narration": "温网的票，为什么要在草地上排一晚？",
+   "image": "assets/explainer/queue/queue.jpg"
+  },
+  "masters-format": {
+   "topic": "大师赛的退赛潮：源于赛期从一周变十二天",
+   "question": "大师赛为什么变成两周？",
+   "narration": "大师赛为什么变成了两周？而顶尖球员，正在一个接一个退赛。",
+   "image": "assets/explainer/masters-format/sinner.jpg"
+  },
+  "roof": {
+   "topic": "温网屋顶的争议：源于「光线不足」没有时间",
+   "question": "温网的屋顶，谁说了算？",
+   "narration": "温网的屋顶，到底谁说了算？规则只写了两种情况可以关。",
+   "image": "assets/explainer/roof/aerial.jpg"
+  },
+  "ten-champions": {
+   "topic": "温网的十年：女单十个冠军，男单五个",
+   "question": "女单十冠，男单五冠？",
+   "narration": "同样十届温网，女单十冠，男单五冠。这差别是怎么来的？",
+   "image": "assets/explainer/ten-champions/noskova.jpg"
+  },
+  "ball-pick": {
+   "topic": "挑球：每个发球局都在发生的选择",
+   "question": "发球前，他们在挑什么？",
+   "narration": "球童递上来三四个球，球员只留两个。那两眼，到底在挑什么？",
+   "image": "assets/explainer/ball-pick/djokovic_serve.jpg",
+   "credit": "AELTC/Felix Diemer · wimbledon.com 官方图 · 2026 温网 1/4 决赛，德约科维奇发球"
+  },
+  "shot-clock": {
+   "topic": "发球 25 秒：一条改了两次的规则",
+   "question": "发球的 25 秒，谁在计时？",
+   "narration": "发球的二十五秒，到底是谁在计时？这条规矩你大概知道，但那块钟今年换了主人。",
+   "image": "assets/explainer/shot-clock/umpire.jpg"
+  },
+  "zheng-eala": {
+   "column": "开球之前",
+   "topic": "郑钦文 VS 伊埃拉：华盛顿站首轮前瞻",
+   "question": "三年前钦文赢了那个人，这次呢？",
+   "narration": "三年前的亚运会半决赛，郑钦文赢了对面那个人，然后一路拿走金牌。三年后再见，对手升到了生涯新高世界第二十八，郑钦文自己要靠一张外卡才能进正赛。三年前钦文赢了那个人，这次呢？",
+   "fixture": {
+    "date": "7.27",
+    "level": "WTA500",
+    "site": "华盛顿",
+    "round": "首轮",
+    "players": {
+     "$tuple": [
+      "郑钦文",
+      "伊埃拉"
+     ]
+    }
+   },
+   "image": "assets/explainer/zheng-eala/zheng_fistpump.jpg",
+   "credit": "账号所有者提供 · 摄影师与出处未标注（unknown / unverified）· 郑钦文"
+  },
+  "eala-mcnally": {
+   "column": "开球之前",
+   "topic": "伊埃拉 VS 麦克纳莉：多伦多站第三轮前瞻",
+   "question": "没交过手，轮到谁先破局？",
+   "narration": "赢下上一轮，全场为她沸腾。北京时间八月八号，伊埃拉对阵麦克纳莉。不早于上午八点十分，跟在萨卡里对高芙之后登场。多伦多网球公开赛女子第三轮。一个刚拿下自己第一个巡回赛冠军，一个刚把排名从一千开外拉回前七十。没交过手，轮到谁先破局？",
+   "fixture": {
+    "date": "8.8",
+    "time": "不早于08:10",
+    "level": "WTA1000",
+    "site": "多伦多",
+    "round": "第三轮",
+    "players": {
+     "$tuple": [
+      "伊埃拉",
+      "麦克纳莉"
+     ]
+    }
+   },
+   "image": "assets/explainer/eala-mcnally/eala_toronto_2026.jpg",
+   "credit": "Getty Images / WTA 官方图库 · 2026 年 8 月 6 日多伦多女单第二轮，伊埃拉胜帕克斯赛后庆祝",
+   "intro": "assets/explainer/eala-mcnally/intro_toronto_crowd.mp4",
+   "canvas": "3:4",
+   "intro_cx": 0.42
+  },
+  "shang-nishikori": {
+   "column": "开球之前",
+   "topic": "商竣程 VS 锦织圭：华盛顿站首轮前瞻",
+   "question": "锦织圭的最后一年，谁来接？",
+   "narration": "锦织圭已经宣布，二〇二六年打完就退役。他是公开赛年代唯一一位代表亚洲国家打进大满贯男单决赛的球员。七月二十七日华盛顿首轮，站在他对面的是二十一岁的商竣程——两年前在成都赢过他的那个人。锦织圭的最后一年，谁来接？",
+   "fixture": {
+    "date": "7.27",
+    "level": "ATP500",
+    "site": "华盛顿",
+    "round": "首轮",
+    "players": {
+     "$tuple": [
+      "商竣程",
+      "锦织圭"
+     ]
+    }
+   },
+   "image": "assets/explainer/shang-nishikori/cover_shang.jpg",
+   "credit": "CGTN · 2026 年 1 月香港站，商竣程"
+  },
+  "venus-potapova": {
+   "column": "开球之前",
+   "topic": "维纳斯 VS 波塔波娃：华盛顿站首轮前瞻",
+   "question": "46 岁了，维纳斯为什么还在打？",
+   "narration": "去年的这一站，四十五岁的维纳斯赢下一场单打，创下二〇〇四年之后的最年长纪录。一年之后她回来了，四十六岁，世界第四百六十九，手里又是一张外卡。四十六岁了，维纳斯为什么还在打？",
+   "fixture": {
+    "date": "7.27",
+    "level": "WTA500",
+    "site": "华盛顿",
+    "round": "首轮",
+    "players": {
+     "$tuple": [
+      "维纳斯·威廉姆斯",
+      "波塔波娃"
+     ]
+    }
+   },
+   "image": "assets/explainer/venus-potapova/venus_serve.jpg",
+   "credit": "Hameltion · CC BY-SA 4.0 · Wikimedia Commons · 2025 年 7 月华盛顿站赛前训练"
+  },
+  "wong-lehecka": {
+   "column": "开球之前",
+   "topic": "黄泽林 VS 莱赫奇卡：洛斯卡沃斯站 16 强",
+   "question": "黄泽林要怎样挑战世界第 12？",
+   "narration": "北京时间七月三十日上午九点，洛斯卡沃斯的中心球场。第一场，一号种子、世界第十二的莱赫奇卡，对世界第一百零八的黄泽林，两个人此前从没交过手。黄泽林要怎样挑战世界第十二？",
+   "image": "assets/explainer/wong-lehecka/wong_national_games.jpg",
+   "credit": "Eugene Lee · SCMP · 2025 年 11 月全运会男单半决赛，黄泽林对吴易昺",
+   "fixture": {
+    "date": "7.30",
+    "time": "09:00",
+    "level": "ATP250",
+    "site": "洛斯卡沃斯",
+    "round": "16 强",
+    "players": {
+     "$tuple": [
+      "黄泽林",
+      "莱赫奇卡"
+     ]
+    }
+   }
+  },
+  "thiem-football": {
+   "topic": "蒂姆退役之后：从大满贯到第八级联赛",
+   "question": "美网冠军退役两年后，在哪儿比赛？",
+   "narration": "二〇二〇年美网，他拿了生涯唯一一座大满贯。决赛先丢两盘，然后连扳三盘，第五盘抢七八比六，那年他世界第三。四年之后，手腕伤让他在三十一岁退役。美网冠军退役两年后，在哪儿比赛？",
+   "image": "assets/explainer/thiem-football/trophy_2020.jpg",
+   "credit": "AP/Getty 经 CNN 转载 · 2020 年 9 月 13 日纽约，蒂姆举起美网男单奖杯"
+  },
+  "wildcard": {
+   "topic": "外卡：一张不设上限的入场券",
+   "question": "签表里名字旁的 WC，是谁给的？",
+   "narration": "签表里，有的名字后面跟着两个字母：WC。它是谁给的，凭什么给？",
+   "image": "assets/explainer/wildcard/ao_draw_wc.jpg"
+  },
+  "cramp-timeout": {
+   "topic": "抽筋换不来暂停：勒纳·钱的三个赛点",
+   "question": "抽筋，为什么叫不来暂停？",
+   "narration": "抽筋，为什么叫不来暂停？三个赛点，勒纳·钱替这条规则做了一次现场示范。",
+   "gloss": "MTO = Medical Time-Out",
+   "diagram": "\n<svg viewBox=\"0 0 900 600\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"450\" y=\"46\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"36\" font-weight=\"800\">医疗暂停，认哪几种情况</text>\n  <text x=\"450\" y=\"90\" text-anchor=\"middle\" fill=\"#9fb4aa\"\n        font-size=\"27\" font-weight=\"700\">绿色＝能给暂停　其余都不能</text>\n\n  <text x=\"270\" y=\"180\" text-anchor=\"end\" fill=\"#c6f65a\"\n        font-size=\"30\" font-weight=\"800\">急性伤</text>\n  <rect x=\"300\" y=\"146\" width=\"530\" height=\"68\" rx=\"12\" fill=\"#c6f65a\"/>\n  <text x=\"565\" y=\"190\" text-anchor=\"middle\" fill=\"#0d2a1c\"\n        font-size=\"28\" font-weight=\"800\">医疗暂停，3 分钟</text>\n\n  <text x=\"270\" y=\"280\" text-anchor=\"end\" fill=\"#e7f3ec\"\n        font-size=\"30\" font-weight=\"800\">非急性伤</text>\n  <rect x=\"300\" y=\"246\" width=\"530\" height=\"68\" rx=\"12\" fill=\"rgba(231,243,236,.10)\"\n        stroke=\"rgba(231,243,236,.34)\" stroke-width=\"2\"/>\n  <text x=\"565\" y=\"290\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"28\" font-weight=\"800\">只能换边／盘间处理</text>\n\n  <text x=\"270\" y=\"380\" text-anchor=\"end\" fill=\"#ffe08a\"\n        font-size=\"30\" font-weight=\"800\">肌肉抽筋</text>\n  <rect x=\"300\" y=\"346\" width=\"530\" height=\"68\" rx=\"12\" fill=\"rgba(255,224,138,.10)\"\n        stroke=\"#ffe08a\" stroke-width=\"3\"/>\n  <text x=\"565\" y=\"390\" text-anchor=\"middle\" fill=\"#ffe08a\"\n        font-size=\"28\" font-weight=\"800\">换边／盘间处理，不给暂停</text>\n\n  <text x=\"270\" y=\"480\" text-anchor=\"end\" fill=\"#9fb4aa\"\n        font-size=\"30\" font-weight=\"800\">一般疲劳</text>\n  <rect x=\"300\" y=\"446\" width=\"530\" height=\"68\" rx=\"12\" fill=\"none\"\n        stroke=\"rgba(159,180,170,.34)\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/>\n  <text x=\"565\" y=\"490\" text-anchor=\"middle\" fill=\"#9fb4aa\"\n        font-size=\"28\" font-weight=\"800\">规则里不算治疗情况</text>\n\n  <text x=\"450\" y=\"566\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"24\" font-weight=\"700\">ATP 规则书原话：Players may not receive a</text>\n  <text x=\"450\" y=\"596\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"24\" font-weight=\"700\">medical time-out for muscle cramping</text>\n</svg>\n",
+   "credit": "示意图 · 网球时差绘制"
+  },
+  "qualifier-ceiling": {
+   "topic": "资格赛最远打到哪儿",
+   "question": "资格赛最远能打到哪儿？",
+   "narration": "资格赛最远能打到哪儿？女子那边有人拿过冠军，男子那边五十八年只到过半决赛。",
+   "diagram": "<svg viewBox=\"0 0 900 600\" xmlns=\"http://www.w3.org/2000/svg\">\n<text x=\"450\" y=\"54\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#cfe6d8\">从资格赛打进正赛，然后呢</text>\n<text x=\"120\" y=\"148\" font-size=\"30\" font-weight=\"700\" fill=\"#f4fbf7\">女子</text>\n<rect x=\"120\" y=\"168\" width=\"660\" height=\"106\" rx=\"16\" fill=\"#c6f65a\" fill-opacity=\"0.95\"/>\n<text x=\"450\" y=\"238\" text-anchor=\"middle\" font-size=\"44\" font-weight=\"700\" fill=\"#0d2b1e\">冠军</text>\n<text x=\"120\" y=\"316\" font-size=\"26\" fill=\"#cfe6d8\">2021 美网 · 拉杜卡努</text>\n<text x=\"120\" y=\"394\" font-size=\"30\" font-weight=\"700\" fill=\"#f4fbf7\">男子</text>\n<rect x=\"120\" y=\"414\" width=\"471\" height=\"106\" rx=\"16\" fill=\"#8fd6a8\" fill-opacity=\"0.3\"/>\n<text x=\"356\" y=\"484\" text-anchor=\"middle\" font-size=\"44\" font-weight=\"700\" fill=\"#f4fbf7\">半决赛</text>\n<text x=\"120\" y=\"562\" font-size=\"26\" fill=\"#cfe6d8\">五十八年五个人，到此为止</text>\n</svg>",
+   "credit": "示意图 · 网球时差绘制",
+   "tags": {
+    "$tuple": [
+     "网球",
+     "网球时差",
+     "郑钦文",
+     "资格赛",
+     "网球冷知识"
+    ]
+   }
+  },
+  "weeks-at-no1": {
+   "topic": "世界第一最短当过多久",
+   "question": "世界第一最短当过多久？",
+   "narration": "世界第一最短当过多久？答案是两周，而那两周她三十一年之后才知道。",
+   "credit": "WTA 官方图库 · 2026 加拿大站多伦多，莱巴金娜",
+   "tags": {
+    "$tuple": [
+     "网球",
+     "网球时差",
+     "莱巴金娜",
+     "世界第一",
+     "网球冷知识"
+    ]
+   }
+  },
+  "gamesmanship": {
+   "topic": "规则书里真有「盘外招」这个词",
+   "question": "「盘外招」算犯规吗？",
+   "narration": "「盘外招」算犯规吗？规则书里真有这个词，一共出现三次，三次都要先认定意图。",
+   "diagram": "<svg viewBox=\"0 0 900 600\" xmlns=\"http://www.w3.org/2000/svg\">\n<text x=\"450\" y=\"46\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#f4fbf7\">「盘外招」不是球迷发明的词</text>\n<text x=\"450\" y=\"86\" text-anchor=\"middle\" font-size=\"27\" fill=\"#cfe6d8\">ATP 2026 规则书 · 全书 210 页</text>\n<rect x=\"52\" y=\"128\" width=\"796\" height=\"94\" rx=\"12\" fill=\"#8fd6a8\" fill-opacity=\"0.16\" stroke=\"#8fd6a8\" stroke-width=\"2\" stroke-opacity=\"0.7\"/>\n<text x=\"76\" y=\"166\" font-size=\"26\" fill=\"#cfe6d8\">p.105</text>\n<text x=\"76\" y=\"206\" font-size=\"26\" fill=\"#cfe6d8\">if the receiver is employing <tspan font-size=\"26\" font-weight=\"700\" fill=\"#ffd166\">gamesmanship</tspan><tspan fill=\"#cfe6d8\">.</tspan></text>\n<rect x=\"52\" y=\"244\" width=\"796\" height=\"94\" rx=\"12\" fill=\"#8fd6a8\" fill-opacity=\"0.16\" stroke=\"#8fd6a8\" stroke-width=\"2\" stroke-opacity=\"0.7\"/>\n<text x=\"76\" y=\"282\" font-size=\"26\" fill=\"#cfe6d8\">p.108</text>\n<text x=\"76\" y=\"322\" font-size=\"26\" fill=\"#cfe6d8\">that <tspan font-size=\"26\" font-weight=\"700\" fill=\"#ffd166\">gamesmanship</tspan><tspan fill=\"#cfe6d8\"> was involved</tspan></text>\n<rect x=\"52\" y=\"360\" width=\"796\" height=\"94\" rx=\"12\" fill=\"#8fd6a8\" fill-opacity=\"0.16\" stroke=\"#8fd6a8\" stroke-width=\"2\" stroke-opacity=\"0.7\"/>\n<text x=\"76\" y=\"398\" font-size=\"26\" fill=\"#cfe6d8\">p.110</text>\n<text x=\"76\" y=\"438\" font-size=\"26\" fill=\"#cfe6d8\">believes that <tspan font-size=\"26\" font-weight=\"700\" fill=\"#ffd166\">gamesmanship</tspan><tspan fill=\"#cfe6d8\"> is involved</tspan></text>\n<text x=\"450\" y=\"524\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#f4fbf7\">全书出现三次</text>\n</svg>",
+   "credit": "示意图 · 网球时差绘制",
+   "tags": {
+    "$tuple": [
+     "网球",
+     "网球时差",
+     "霍达尔",
+     "网球规则",
+     "网球冷知识"
+    ]
+   }
+  },
+  "heat-rule": {
+   "topic": "28 度也能叫极端高温",
+   "question": "凭什么说今天太热了？",
+   "narration": "凭什么说今天太热了？今年起 ATP 不看气温了——新规则看的那个数里，气温只占一成。",
+   "image": "assets/explainer/heat-rule/djokovic.jpg",
+   "credit": "Cincinnati Open 官方图 · 2026 辛辛那提第二轮，德约科维奇",
+   "intro": "assets/explainer/heat-rule/intro_djokovic_heat.mp4",
+   "intro_cx": 0.36,
+   "canvas": "3:4",
+   "tags": {
+    "$tuple": [
+     "网球",
+     "网球时差",
+     "德约科维奇",
+     "高温规则",
+     "网球冷知识"
+    ]
+   }
+  },
+  "golden-masters": {
+   "topic": "女子为什么没有金大师",
+   "question": "女子为什么没有金大师？",
+   "narration": "女子为什么没有金大师？男子集齐九站叫金大师，女子那张表二零二四年才定型。",
+   "credit": "WTA 官方图库 · 2026 加拿大站多伦多，斯瓦泰克捧杯",
+   "tags": {
+    "$tuple": [
+     "网球",
+     "网球时差",
+     "斯瓦泰克",
+     "金大师",
+     "网球冷知识"
+    ]
+   }
+  },
+  "tour-balls": {
+   "topic": "四个星期，四种球",
+   "question": "为什么每一站的球都不一样？",
+   "narration": "为什么每一站的球都不一样？二零二三年那一年，女子巡回赛用过十九种。",
+   "diagram": "\n<svg viewBox=\"0 0 900 600\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"450\" y=\"52\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"38\" font-weight=\"800\">一年里，球换过多少种</text>\n  <text x=\"450\" y=\"96\" text-anchor=\"middle\" fill=\"#a9bcb2\"\n        font-size=\"26\" font-weight=\"700\">2023 赛季 · 女子巡回赛</text>\n\n  <text x=\"150\" y=\"192\" text-anchor=\"middle\" fill=\"#a9bcb2\"\n        font-size=\"27\" font-weight=\"700\">品牌</text>\n  <text x=\"150\" y=\"268\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"86\" font-weight=\"800\">10</text>\n\n  <text x=\"450\" y=\"192\" text-anchor=\"middle\" fill=\"#a9bcb2\"\n        font-size=\"27\" font-weight=\"700\">型号</text>\n  <text x=\"450\" y=\"268\" text-anchor=\"middle\" fill=\"#c6f65a\"\n        font-size=\"86\" font-weight=\"800\">19</text>\n\n  <text x=\"750\" y=\"192\" text-anchor=\"middle\" fill=\"#a9bcb2\"\n        font-size=\"27\" font-weight=\"700\">美网前四周</text>\n  <text x=\"750\" y=\"268\" text-anchor=\"middle\" fill=\"#e7f3ec\"\n        font-size=\"86\" font-weight=\"800\">4</text>\n\n  <line x1=\"70\" y1=\"330\" x2=\"830\" y2=\"330\"\n        stroke=\"rgba(231,243,236,.20)\" stroke-width=\"2\"/>\n\n  <text x=\"70\" y=\"400\" fill=\"#a9bcb2\" font-size=\"26\" font-weight=\"700\">\n    男子巡回赛的数字与此相仿</text>\n  <text x=\"70\" y=\"452\" fill=\"#e7f3ec\" font-size=\"29\" font-weight=\"800\">\n    选哪一家的球，由每站赛事自己决定</text>\n  <text x=\"70\" y=\"504\" fill=\"#e7f3ec\" font-size=\"29\" font-weight=\"800\">\n    那是赞助合同的一部分，不是技术标准</text>\n</svg>\n",
+   "credit": "示意图 · 网球时差绘制"
+  }
+ }
+}
