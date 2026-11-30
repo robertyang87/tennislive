@@ -1,0 +1,923 @@
+{
+  "schema": "tennislive.preliminary-frozen-audio-check.v1",
+  "status": "preliminary_only_not_publication_approval",
+  "unchanged_exact_audio_checks_reused": 13,
+  "bundle_sha256": "4e7614cb832f42a7b10639ca2ed0a2e0bee730f4d96114d5e2787cbaf0033c8e",
+  "rows": [
+    {
+      "audio_sha256": "601da3d1b95ff71a507d1f8bedb756d9481eed6887090aba64949baf9b16b409",
+      "request": {
+        "backend": "edge",
+        "cache_key": "9e9689b63ee8e32526e273c48ff5d70e",
+        "lead_pause": 0.0,
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "style": "",
+        "styledegree": "",
+        "text": "六比五，瓦瓦索里发球。一度十五比四十，两个破发点。第一个救回了，三十比四十，还有一个破发点。",
+        "voice": "zh-CN-YunjianNeural"
+      },
+      "asr": "6比5,瓦瓦索里发敲,1度15比40,两个破发点,第一个就回了,30比40,还有一个破发点。",
+      "checks": {
+        "completeness": true,
+        "pauses": true,
+        "speed": true,
+        "polyphones": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 39,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.026,
+        "longest_deletion": 0,
+        "transcript": "6比5,瓦瓦索里发敲,1度15比40,两个破发点,第一个就回了,30比40,还有一个破发点。"
+      },
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 39,
+        "speech_s": 9.175,
+        "cps": 4.25,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "六比五 ｜ 瓦瓦索里 ｜ 发球 ｜ 一度 ｜ 十五比四十 ｜ 两个 ｜ 破发 ｜ 点 ｜ 第一个 ｜ 救 ｜ 回 ｜ 了 ｜ 三十比四十 ｜ 还有 ｜ 一个 ｜ 破发 ｜ 点"
+      },
+      "polyphones": [
+        {
+          "index": 8,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.712,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 22,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.601,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 38,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.634,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        },
+        {
+          "index": 43,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.627,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ]
+    },
+    {
+      "audio_sha256": "76baa98334ea123218bf23e2cac4e17de7862477b29f7919b70d6963e3643951",
+      "request": {
+        "backend": "edge",
+        "cache_key": "5c737d081bcb240fdcace33b9087a2ff",
+        "lead_pause": 0.0,
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "style": "",
+        "styledegree": "",
+        "text": "外角发球直接得分，瓦瓦索里结束比赛，全队冲进球场。三轮都是二比一。穆塞蒂五场全胜，瓦瓦索里三次赢下决胜双打。意大利的第四座连冠奖杯，留在了博洛尼亚。",
+        "voice": "zh-CN-YunjianNeural"
+      },
+      "asr": "外角发球直接得分,瓦瓦索里结束比赛,全队冲进球场。三轮都是二比一。穆塞蒂五场全胜,瓦瓦索里三次赢下,绝胜双打。意大利的第四座莲冠奖杯留在了博洛尼亚。",
+      "checks": {
+        "completeness": true,
+        "pauses": true,
+        "speed": true,
+        "polyphones": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 66,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "外角发球直接得分,瓦瓦索里结束比赛,全队冲进球场。三轮都是二比一。穆塞蒂五场全胜,瓦瓦索里三次赢下,绝胜双打。意大利的第四座莲冠奖杯留在了博洛尼亚。"
+      },
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 66,
+        "speech_s": 14.21,
+        "cps": 4.64,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "外 ｜ 角 ｜ 发球 ｜ 直接 ｜ 得分 ｜ 瓦瓦索里 ｜ 结束 ｜ 比赛 ｜ 全队 ｜ 冲 ｜ 进 ｜ 球场 ｜ 三轮 ｜ 都是 ｜ 二比一 ｜ 穆塞蒂 ｜ 五场 ｜ 全胜 ｜ 瓦瓦索里 ｜ 三次 ｜ 赢 ｜ 下 ｜ 决胜 ｜ 双打 ｜ 意大利 ｜ 的 ｜ 第四座 ｜ 连冠 ｜ 奖杯 ｜ 留 ｜ 在 ｜ 了 ｜ 博洛尼亚"
+      },
+      "polyphones": [
+        {
+          "index": 2,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.283,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 6,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        }
+      ]
+    },
+    {
+      "audio_sha256": "2fc1f27514136188078c07c02dadb1cc5439bc7815394aaf03397ca756fb163d",
+      "request": {
+        "backend": "edge",
+        "cache_key": "5426c3def04ffef1f00f31cd87e6280f",
+        "lead_pause": 0.0,
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "style": "",
+        "styledegree": "",
+        "text": "北京时间十一月三十日凌晨，戴维斯杯决赛，意大利二比一击败西班牙，完成四连冠。但这一路，三轮都得靠最后一场双打过关。",
+        "voice": "zh-CN-YunjianNeural"
+      },
+      "asr": "北京时间11月30日凌晨,戴维斯碑决赛,意大利2比1击败西班牙完成四连冠。但这一路,三轮都得靠最后一场双打过关。",
+      "checks": {
+        "completeness": true,
+        "pauses": true,
+        "speed": true,
+        "polyphones": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 51,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "北京时间11月30日凌晨,戴维斯碑决赛,意大利2比1击败西班牙完成四连冠。但这一路,三轮都得靠最后一场双打过关。"
+      },
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 51,
+        "speech_s": 10.495,
+        "cps": 4.86,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "北京时间 ｜ 十一月三十日 ｜ 凌晨 ｜ 戴维斯 ｜ 杯 ｜ 决赛 ｜ 意大利 ｜ 二比一 ｜ 击败 ｜ 西班牙 ｜ 完成 ｜ 四 ｜ 连冠 ｜ 但 ｜ 这 ｜ 一路 ｜ 三轮 ｜ 都 ｜ 得 ｜ 靠 ｜ 最后 ｜ 一 ｜ 场 ｜ 双打 ｜ 过关"
+      },
+      "polyphones": [
+        {
+          "index": 46,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        }
+      ]
+    },
+    {
+      "audio_sha256": "f77155e3a15e93ed5965d3bb810d46e2d3e09db46f9199aec08283ec2ff75ad8",
+      "request": {
+        "backend": "edge",
+        "cache_key": "abfb7e339abb29af7761013a186504e3",
+        "lead_pause": 0.0,
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "style": "",
+        "styledegree": "",
+        "text": "十三比十一，二比一。意大利闯过第一关，却还要再过两次同样的考验。",
+        "voice": "zh-CN-YunjianNeural"
+      },
+      "asr": "13比11：2比1,意大利闯过第一关,却还要再过两次同样的考验。",
+      "checks": {
+        "completeness": true,
+        "pauses": true,
+        "speed": true,
+        "polyphones": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 28,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "13比11：2比1,意大利闯过第一关,却还要再过两次同样的考验。"
+      },
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 28,
+        "speech_s": 6.026,
+        "cps": 4.65,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "十三比 ｜ 十一 ｜ 二比一 ｜ 意大利 ｜ 闯 ｜ 过 ｜ 第一关 ｜ 却 ｜ 还要 ｜ 再 ｜ 过 ｜ 两次 ｜ 同样 ｜ 的 ｜ 考验"
+      },
+      "polyphones": [
+        {
+          "index": 20,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.353,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ]
+    },
+    {
+      "audio_sha256": "7e7f3b5f97534a339a77159bd0c1cc913a9e4ef4a20f3e6d700326b21defb5c2",
+      "request": {
+        "backend": "edge",
+        "cache_key": "a228e30014df0df22d6f2858feb91478",
+        "lead_pause": 0.0,
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "style": "",
+        "styledegree": "",
+        "text": "半决赛对捷克，又是穆塞蒂先赢、科博利落败。这次，穆塞蒂搭档瓦瓦索里。先丢一盘后，他们六比一扳平，再打到决胜盘抢七。",
+        "voice": "zh-CN-YunjianNeural"
+      },
+      "asr": "半决赛对捷克又是穆塞蒂先赢科博利落败。这次穆塞蒂搭档瓦瓦索里,先丢一盘后,他们6比1颁平,再打到决胜盘抢七。",
+      "checks": {
+        "completeness": true,
+        "pauses": true,
+        "speed": true,
+        "polyphones": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 49,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "半决赛对捷克又是穆塞蒂先赢科博利落败。这次穆塞蒂搭档瓦瓦索里,先丢一盘后,他们6比1颁平,再打到决胜盘抢七。"
+      },
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 49,
+        "speech_s": 11.262,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "半决赛 ｜ 对 ｜ 捷克 ｜ 又是 ｜ 穆塞蒂 ｜ 先 ｜ 赢 ｜ 科博利 ｜ 落败 ｜ 这次 ｜ 穆塞蒂 ｜ 搭档 ｜ 瓦瓦索里 ｜ 先 ｜ 丢 ｜ 一 ｜ 盘 ｜ 后 ｜ 他们 ｜ 六比一 ｜ 扳 ｜ 平 ｜ 再 ｜ 打 ｜ 到 ｜ 决胜 ｜ 盘 ｜ 抢 ｜ 七"
+      },
+      "polyphones": [
+        {
+          "index": 18,
+          "char": "落",
+          "word": "利落",
+          "intended": "luo4",
+          "wrong": [
+            "la4",
+            "lao4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "la4",
+              "verdict": "correct",
+              "score": 0.367,
+              "confidence": "low",
+              "near": null
+            },
+            {
+              "wrong": "lao4",
+              "verdict": "correct",
+              "score": 0.278,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "洛骆摞"
+        }
+      ]
+    },
+    {
+      "audio_sha256": "0d315312258b6d2de7b3f9d63dca43649571f37ebf1fbc11bd4f10a1208103f8",
+      "request": {
+        "backend": "edge",
+        "cache_key": "5a0b502fd45f4a5a64176969b3614fee",
+        "lead_pause": 0.0,
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "style": "",
+        "styledegree": "",
+        "text": "阿尔卡拉斯随后六比二、七比六击败科博利。一比一，意大利第三次走进决定胜负的双打。",
+        "voice": "zh-CN-YunjianNeural"
+      },
+      "asr": "阿尔卡拉斯随后6比2、7比6、击败科博利。1比1,意大利第三次走近决定胜负的双打。",
+      "checks": {
+        "completeness": true,
+        "pauses": true,
+        "speed": true,
+        "polyphones": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 36,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "阿尔卡拉斯随后6比2、7比6、击败科博利。1比1,意大利第三次走近决定胜负的双打。"
+      },
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 36,
+        "speech_s": 7.382,
+        "cps": 4.88,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "阿尔卡拉 ｜ 斯 ｜ 随后 ｜ 六比二 ｜ 七比六 ｜ 击败 ｜ 科博利 ｜ 一比一 ｜ 意大利 ｜ 第三次 ｜ 走进 ｜ 决定 ｜ 胜负 ｜ 的 ｜ 双打"
+      },
+      "polyphones": []
+    },
+    {
+      "audio_sha256": "000091517e93532eee63f84023dba5bdc13d532a2ff11f3ce767d74366cde065",
+      "request": {
+        "backend": "edge",
+        "cache_key": "36076136c924b163f440db3c577cdd92",
+        "lead_pause": 0.0,
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "style": "",
+        "styledegree": "",
+        "text": "四分之一决赛对韩国，穆塞蒂先赢，科博利被逆转。一比一之后，贝雷蒂尼和瓦瓦索里两盘都打到抢七，第二盘救回四个盘点。十二比十一，第三个赛点。",
+        "voice": "zh-CN-YunjianNeural"
+      },
+      "asr": "四分之一决赛对韩国、穆塞蒂先赢、科博利被逆转。一比一之后,贝雷蒂尼和瓦瓦索里两盘都打到抢期,第二盘就回四个盘点。十二比十一,第三个赛点。",
+      "checks": {
+        "completeness": true,
+        "pauses": true,
+        "speed": true,
+        "polyphones": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 60,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "四分之一决赛对韩国、穆塞蒂先赢、科博利被逆转。一比一之后,贝雷蒂尼和瓦瓦索里两盘都打到抢期,第二盘就回四个盘点。十二比十一,第三个赛点。"
+      },
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 60,
+        "speech_s": 12.488,
+        "cps": 4.8,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "四分之一 ｜ 决赛 ｜ 对 ｜ 韩国 ｜ 穆塞蒂 ｜ 先 ｜ 赢 ｜ 科博利 ｜ 被 ｜ 逆转 ｜ 一比一 ｜ 之后 ｜ 贝雷蒂尼 ｜ 和 ｜ 瓦瓦索里 ｜ 两盘 ｜ 都 ｜ 打 ｜ 到 ｜ 抢 ｜ 七 ｜ 第二盘 ｜ 救 ｜ 回 ｜ 四个 ｜ 盘点 ｜ 十二比十一 ｜ 第三个 ｜ 赛点"
+      },
+      "polyphones": []
+    },
+    {
+      "audio_sha256": "b7bee734de12017e1d2777f820dd5686e6c13b1083d21696c733a722170aa11c",
+      "request": {
+        "backend": "edge",
+        "cache_key": "cd2cd7fd23c1c34f3dee8d9915a6fc49",
+        "lead_pause": 0.0,
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "style": "",
+        "styledegree": "",
+        "text": "两人抢向同一拍，穆塞蒂在网前把球顶了回去。这一分保住了。随后，格拉诺列尔斯截击失误，第一个冠军点来了。",
+        "voice": "zh-CN-YunjianNeural"
+      },
+      "asr": "两人抢向同一派,穆塞蒂再往前把球顶了回去。这一分保住了。随后,格拉诺列尔斯结极失误,第一个冠军点来了。",
+      "checks": {
+        "completeness": true,
+        "pauses": true,
+        "speed": true,
+        "polyphones": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 45,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "两人抢向同一派,穆塞蒂再往前把球顶了回去。这一分保住了。随后,格拉诺列尔斯结极失误,第一个冠军点来了。"
+      },
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 45,
+        "speech_s": 9.634,
+        "cps": 4.67,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "两 ｜ 人 ｜ 抢 ｜ 向 ｜ 同一 ｜ 拍 ｜ 穆塞蒂 ｜ 在 ｜ 网 ｜ 前 ｜ 把 ｜ 球 ｜ 顶 ｜ 了 ｜ 回去 ｜ 这 ｜ 一 ｜ 分 ｜ 保 ｜ 住 ｜ 了 ｜ 随后 ｜ 格拉诺 ｜ 列尔斯 ｜ 截击 ｜ 失误 ｜ 第一个 ｜ 冠军 ｜ 点 ｜ 来 ｜ 了"
+      },
+      "polyphones": []
+    },
+    {
+      "audio_sha256": "b9f2ddec5251f74b230a8582938378b5e8a1c0ea729c34c10be40149fc65292c",
+      "request": {
+        "backend": "edge",
+        "cache_key": "20da8f5468902afbbecb78daefb15d83",
+        "lead_pause": 0.0,
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "style": "",
+        "styledegree": "",
+        "text": "关注网球时插，时插归我，好球归你。",
+        "voice": "zh-CN-YunjianNeural"
+      },
+      "asr": "关注网球时差,时差归我,好球归你。",
+      "checks": {
+        "completeness": true,
+        "pauses": true,
+        "speed": true,
+        "polyphones": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "关注网球时差,时差归我,好球归你。"
+      },
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 3.219,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "关注 ｜ 网球 ｜ 时 ｜ 插 ｜ 时 ｜ 插 ｜ 归 ｜ 我 ｜ 好 ｜ 球 ｜ 归 ｜ 你"
+      },
+      "polyphones": []
+    },
+    {
+      "audio_sha256": "3d5b4defc9a18a44e603163db8b3036419c3e6509546734d26d941edfff3b30d",
+      "request": {
+        "backend": "edge",
+        "cache_key": "20e9c2da09109e2ef5e89ae488ec477f",
+        "lead_pause": 0.0,
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "style": "",
+        "styledegree": "",
+        "text": "三场决定晋级的双打，你最记得韩国队的顽强抵抗，还是决赛最后的惊险保发？",
+        "voice": "zh-CN-YunjianNeural"
+      },
+      "asr": "三场决定晋级的双打,你最记得韩国队的顽强抵抗,还是决赛最后的惊险爆发。",
+      "checks": {
+        "completeness": true,
+        "pauses": true,
+        "speed": true,
+        "polyphones": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 32,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "三场决定晋级的双打,你最记得韩国队的顽强抵抗,还是决赛最后的惊险爆发。"
+      },
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 32,
+        "speech_s": 6.285,
+        "cps": 5.09,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "三场 ｜ 决定 ｜ 晋级 ｜ 的 ｜ 双打 ｜ 你 ｜ 最 ｜ 记得 ｜ 韩国队 ｜ 的 ｜ 顽强 ｜ 抵抗 ｜ 还是 ｜ 决赛 ｜ 最后 ｜ 的 ｜ 惊险 ｜ 保 ｜ 发"
+      },
+      "polyphones": [
+        {
+          "index": 13,
+          "char": "得",
+          "word": "记得",
+          "intended": "de5",
+          "wrong": [
+            "de2",
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "de2",
+              "verdict": "unreliable",
+              "score": 0.314,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "的"
+        },
+        {
+          "index": 23,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.321,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        },
+        {
+          "index": 33,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.972,
+              "confidence": "low",
+              "near": "intended"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ]
+    },
+    {
+      "audio_sha256": "93e5ca4613da0b14a47db396f6c13c546009833c103f9d7cb6590c2d95a80f50",
+      "request": {
+        "backend": "edge",
+        "cache_key": "2229b2d55e46099c8b29e38b3b1598bf",
+        "lead_pause": 0.0,
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "style": "",
+        "styledegree": "",
+        "text": "七比四，意大利再次赢下决胜双打。决赛首场，穆塞蒂一度五比一领先，却丢掉首盘。第二盘又零比二落后，他从这里连赢九局，最终逆转霍达尔。",
+        "voice": "zh-CN-YunjianNeural"
+      },
+      "asr": "7比4,意大利再次赢下绝胜双打。决赛首场,穆塞蒂一度5比1领先,却丢掉手盘。第二盘又0比2落后,他从这里连赢酒局,最终逆转霍达尔。",
+      "checks": {
+        "completeness": true,
+        "pauses": true,
+        "speed": true,
+        "polyphones": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 57,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "7比4,意大利再次赢下绝胜双打。决赛首场,穆塞蒂一度5比1领先,却丢掉手盘。第二盘又0比2落后,他从这里连赢酒局,最终逆转霍达尔。"
+      },
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 57,
+        "speech_s": 12.759,
+        "cps": 4.47,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "七比四 ｜ 意大利 ｜ 再次 ｜ 赢 ｜ 下 ｜ 决胜 ｜ 双打 ｜ 决赛 ｜ 首场 ｜ 穆塞蒂 ｜ 一度 ｜ 五比一 ｜ 领先 ｜ 却 ｜ 丢掉 ｜ 首盘 ｜ 第二盘 ｜ 又 ｜ 零比二 ｜ 落后 ｜ 他 ｜ 从 ｜ 这里 ｜ 连 ｜ 赢 ｜ 九局 ｜ 最终 ｜ 逆转 ｜ 霍达尔"
+      },
+      "polyphones": [
+        {
+          "index": 45,
+          "char": "落",
+          "word": "落后",
+          "intended": "luo4",
+          "wrong": [
+            "la4",
+            "lao4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "la4",
+              "verdict": "correct",
+              "score": 0.344,
+              "confidence": "medium",
+              "near": null
+            },
+            {
+              "wrong": "lao4",
+              "verdict": "unreliable",
+              "score": 0.244,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "洛骆摞"
+        }
+      ]
+    },
+    {
+      "audio_sha256": "ba1cbb1e5b414458ada34bd66ebe6682338336c871d667cbe45822f40d41068c",
+      "request": {
+        "backend": "edge",
+        "cache_key": "2a4fe521733a245694fcd00008e894e6",
+        "lead_pause": 0.0,
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "style": "",
+        "styledegree": "",
+        "text": "穆塞蒂和瓦瓦索里，对上阿尔卡拉斯和格拉诺列尔斯。意大利六比二拿下首盘。第二盘四比五，穆塞蒂发球，四十比三十，只差一分保发。",
+        "voice": "zh-CN-YunjianNeural"
+      },
+      "asr": "穆塞蒂和瓦瓦索里,对上阿尔卡拉斯和格拉诺利尔斯。意大利6比2拿下手盘。第二盘4比5,穆塞蒂发球,40比30,只差1分爆发。",
+      "checks": {
+        "completeness": true,
+        "pauses": true,
+        "speed": true,
+        "polyphones": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 54,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.019,
+        "longest_deletion": 0,
+        "transcript": "穆塞蒂和瓦瓦索里,对上阿尔卡拉斯和格拉诺利尔斯。意大利6比2拿下手盘。第二盘4比5,穆塞蒂发球,40比30,只差1分爆发。"
+      },
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 54,
+        "speech_s": 11.509,
+        "cps": 4.69,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "穆塞蒂 ｜ 和 ｜ 瓦瓦索里 ｜ 对 ｜ 上 ｜ 阿尔卡拉 ｜ 斯 ｜ 和 ｜ 格拉诺 ｜ 列尔斯 ｜ 意大利 ｜ 六比二 ｜ 拿下 ｜ 首盘 ｜ 第二盘 ｜ 四比五 ｜ 穆塞蒂 ｜ 发球 ｜ 四十比三十 ｜ 只 ｜ 差 ｜ 一 ｜ 分 ｜ 保 ｜ 发"
+      },
+      "polyphones": [
+        {
+          "index": 45,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.331,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 59,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.677,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ]
+    },
+    {
+      "audio_sha256": "66d18971bb275f091fd24a72b3ce6cb69e16a95381de343748e75c49460ecdcb",
+      "request": {
+        "backend": "edge",
+        "cache_key": "0289f447851ce276345580af7acf35ba",
+        "lead_pause": 0.0,
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "style": "",
+        "styledegree": "",
+        "text": "格拉诺列尔斯追到平分。意大利随后救回一个盘点，艰难保发。五比五，双方又回到同一起跑线。下一局，轮到意大利拿到破发点。",
+        "voice": "zh-CN-YunjianNeural"
+      },
+      "asr": "格拉诺列尔斯追倒平分,意大利随后就回一个盘点,艰难爆发。5比5,双方又回到同一气跑线。下一局,轮到意大利,拿到破发点。",
+      "checks": {
+        "completeness": true,
+        "pauses": true,
+        "speed": true,
+        "polyphones": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 51,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "格拉诺列尔斯追倒平分,意大利随后就回一个盘点,艰难爆发。5比5,双方又回到同一气跑线。下一局,轮到意大利,拿到破发点。"
+      },
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 51,
+        "speech_s": 11.958,
+        "cps": 4.27,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "格拉诺 ｜ 列尔斯 ｜ 追 ｜ 到 ｜ 平分 ｜ 意大利 ｜ 随后 ｜ 救 ｜ 回 ｜ 一个 ｜ 盘点 ｜ 艰难 ｜ 保 ｜ 发 ｜ 五比五 ｜ 双方 ｜ 又 ｜ 回到 ｜ 同一 ｜ 起跑线 ｜ 下 ｜ 一 ｜ 局 ｜ 轮 ｜ 到 ｜ 意大利 ｜ 拿 ｜ 到 ｜ 破发 ｜ 点"
+      },
+      "polyphones": [
+        {
+          "index": 26,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.755,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 55,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.244,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ]
+    }
+  ],
+  "sentence_splits": [],
+  "note": "Actual frozen narration inputs checked independently before movie rendering. A production movie identity and native voice_auto_review are still required; no final-mix or human listening claim."
+}

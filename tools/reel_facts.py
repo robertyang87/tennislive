@@ -796,6 +796,7 @@ def legacy_story_topic_name(line: str) -> frozenset:
 #: 顶栏里认得出的词 → 判据名。**单一出处**：渲染（`build_match_reel.scoreboard_profile`）
 #: 和自动转正（`promote_reel_draft`）都读这一张。
 SCOREBOARD_PROFILES = (
+    ("戴维斯杯总决赛", "itf-davis-finals"),
     ("纳达尔学院", "rna-slam"),
     ("比利·简·金杯", "itf-bjk"),
     ("拉沃尔杯", "lavercup"),
@@ -804,7 +805,8 @@ SCOREBOARD_PROFILES = (
 )
 
 
-_EVENT_ALIASES = (("billie jean king", "itf-bjk"), ("laver cup", "lavercup"))
+_EVENT_ALIASES = (("billie jean king", "itf-bjk"), ("laver cup", "lavercup"),
+                  ("davis cup finals", "itf-davis-finals"))
 
 
 def spec_tour(spec: dict) -> str | None:

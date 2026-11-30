@@ -42,7 +42,10 @@ class Boundaries(unittest.TestCase):
         self.assertIsNone(value) if good else self.assertIsInstance(value,str)
     def test_five_exact_matches(self):
         self.assertEqual(set(gate.APPROVED_WUE_OMISSIONS),set(FIXTURES) | {
-            'yuan-andreeva-beijing-2026-r2', 'zverev-djokovic'})
+            'yuan-andreeva-beijing-2026-r2', 'zverev-djokovic',
+            # Explicit owner reply on 2026-11-30; exact identities and
+            # rejection of other films/sources are checked separately.
+            'italy-davis-cup-title-run-2026'})
         for slug in FIXTURES:self.check(True,gate.problem(fixture(slug)))
     def test_all_match_identity_changes_rejected(self):
         mutations={'status':'scheduled','source':'wrong','source_id':'wrong','date':'2026-10-02','winner_result':'0-0','winner':'wrong','loser':'wrong','participants':['wrong','wrong'],'set_scores_home_away':[[0,0]]}

@@ -7487,6 +7487,12 @@ def source_quality_exceptions(spec: dict) -> dict[str, dict]:
     urls = set(spec_sources(spec).values()) if declared else set()
     for url, claim in declared.items():
         floor = APPROVED_LOW_RES_SOURCES.get(url)
+        if url == "https://github.com/robertyang87/tennislive/releases/download/source-Jua1-8bq_KU/Jua1-8bq_KU.mp4":
+            # 2026-11-30 owner: 画质可以接受, after the exact QF source
+            # and its native 1280x720 resolution were disclosed.
+            if spec.get("slug") != "italy-davis-cup-title-run-2026":
+                raise ReelError("source_quality_exceptions 此720p授权仅限意大利2026戴杯夺冠之路")
+            floor = 720
         if url in SVITOLINA_MUCHOVA_FINALS_2026_LOW_RES_SOURCES:
             if spec.get("slug") != "svitolina-muchova-finals-2026-group2":
                 raise ReelError("source_quality_exceptions 此720p授权仅限斯维托丽娜–穆霍娃2026年终小组赛")
@@ -10229,6 +10235,11 @@ def scoreboard_profile(spec: dict, segments: list | None = None) -> str | None:
     line1 = str((spec.get("topbar") or {}).get("line1", ""))
     if spec.get("layout") == "band":
         profile = "us-open" if us_open_match_line(line1) else "band-legacy"
+        event = str((spec.get("_production") or {}).get("event") or "")
+        if broadcast_profile(line1, event, spec_tour(spec)) == "itf-davis-finals":
+            # The established 1080×960 picture area keeps all four doubles
+            # players visible. It still needs the native dynamic contour.
+            profile = "itf-davis-finals"
     else:
         event = str((spec.get("_production") or {}).get("event") or "")
         profile = broadcast_profile(line1, event, spec_tour(spec))
@@ -11012,7 +11023,7 @@ def render(spec: dict, outdir: Path, *, voice: str, rate: str,
     # 最长 40 秒，原来没有 stage 包着——报表上看不见，`last_stage` 也指不到它
     # （「第 N 段一帧都认不出板」死在这儿时，台账记的是上一步 TTS）。
     with stage("比分板蒙版") if profile else nullcontext():
-        if profile in {"us-open", "rna-slam", "atp", "wta", "itf-bjk", "lavercup"}:
+        if profile in {"us-open", "rna-slam", "atp", "wta", "itf-bjk", "lavercup", "itf-davis-finals"}:
             from scoreboard_mask_cache import resolve_masks_cached
             # Cache the complete native per-frame alpha sequence, never a still
             # scoreboard or a QC verdict. Width, presence and point headers

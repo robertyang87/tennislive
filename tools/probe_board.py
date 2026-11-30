@@ -48,6 +48,7 @@ CALIBRATED = {
     "itf-bjk": ((145, 915, 600, 1012),),
     "lavercup": ((80, 862, 520, 1036), (80, 862, 920, 1040)),
     "us-open": ((104, 888, 660, 978),),
+    "itf-davis-finals": ((76, 928, 430, 1030),),
 }
 CALIBRATED_SOURCE = (1920, 1080)
 BOX_TOL_X = 4
@@ -85,8 +86,10 @@ def _modules():
     import lavercup_scoreboard  # noqa: PLC0415
     import scoreboard_geometry  # noqa: PLC0415
     import wta_scoreboard  # noqa: PLC0415
+    import davis_scoreboard  # noqa: PLC0415
     return {"rna-slam": rna_scoreboard, "atp": atp_scoreboard, "wta": wta_scoreboard, "itf-bjk": itf_scoreboard,
-            "lavercup": lavercup_scoreboard, "us-open": scoreboard_geometry}
+            "lavercup": lavercup_scoreboard, "us-open": scoreboard_geometry,
+            "itf-davis-finals": davis_scoreboard}
 
 
 def band_width(profile: str, box: tuple[int, int, int, int], source_w: int) -> int:
@@ -102,7 +105,7 @@ def band_width(profile: str, box: tuple[int, int, int, int], source_w: int) -> i
         return min(room, mods["wta"].SCAN_W)
     if profile in ("atp", "us-open"):
         return min(room, mods["atp"].SCAN_W)
-    if profile in ("itf-bjk", "rna-slam"):
+    if profile in ("itf-bjk", "rna-slam", "itf-davis-finals"):
         return min(room, max(int((x1 - x0) * mods[profile].HINT_SLACK), source_w // 2 - x0))
     if profile == "lavercup":
         return min(room, max(int((x1 - x0) * 1.3), mods["lavercup"].WIDE_SCAN_PX,
