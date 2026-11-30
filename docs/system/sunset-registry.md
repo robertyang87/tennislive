@@ -73,3 +73,22 @@ import-hangzhou-masters / publish-medvedev24-approved 4 条）；
 | SUN-2026-048 | `tools/refresh_icons_approved_cover.py` | 单集封面刷新脚本 | icons-story | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
 | SUN-2026-049 | `tools/review_noskova_audio.py` | 单集音频评审残留 | noskova-alexandrova-20261006 | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
 | SUN-2026-050 | `tools/review_zheng_rebuild.py` | 单集重建评审残留 | zheng-rebuild | 2026-11-30 | 2027-02-28 | 删除（git 历史可找回） | 存量首批登记 |
+
+## 增补登记（2026-11-30，孤儿核查 C 批）
+
+代码三路零引用但操作性文档仍有提及的 10 件，先登记观察一期；观察期内出现新引用即转常驻登记，确认仍在手工使用的改登 exceptions 常驻手工工具。
+
+| id | 对象 | 用途 | 关联 slug/事件 | 登记日 | 退场日 | 退场动作 | 备注 |
+|---|---|---|---|---|---|---|---|
+| SUN-2026-051 | `tools/analyze_copy_patterns.py` | 文案模式分析（文档提及：copy-pipeline 规格） | 孤儿核查 C 批 | 2026-11-30 | 2027-05-31 | 观察一期无新引用则删除 | 登记观察（代码三路零引用、操作性文档有提及） |
+| SUN-2026-052 | `tools/check_card_logo.py` | 卡面 logo 检查（CLAUDE.md 提及） | 孤儿核查 C 批 | 2026-11-30 | 2027-05-31 | 观察一期无新引用则删除 | 登记观察（代码三路零引用、操作性文档有提及） |
+| SUN-2026-053 | `tools/check_draft_matchup_order.py` | 草稿对阵顺序检查（skills 提及） | 孤儿核查 C 批 | 2026-11-30 | 2027-05-31 | 观察一期无新引用则删除 | 登记观察（代码三路零引用、操作性文档有提及） |
+| SUN-2026-054 | `tools/preview_transitions.py` | 转场预览（CLAUDE.md/skills 提及） | 孤儿核查 C 批 | 2026-11-30 | 2027-05-31 | 观察一期无新引用则删除 | 登记观察（代码三路零引用、操作性文档有提及） |
+| SUN-2026-055 | `tools/rank_frame_sharpness.py` | 帧清晰度排序（CLAUDE.md/skills 提及） | 孤儿核查 C 批 | 2026-11-30 | 2027-05-31 | 观察一期无新引用则删除 | 登记观察（代码三路零引用、操作性文档有提及） |
+| SUN-2026-056 | `tools/read_grand_slam_rulebook.py` | 大满贯规则书读取（文档提及） | 孤儿核查 C 批 | 2026-11-30 | 2027-05-31 | 观察一期无新引用则删除 | 登记观察（代码三路零引用、操作性文档有提及） |
+| SUN-2026-057 | `tools/reel_tts_bundle.py` | 冻结 TTS 包（规格文档提及） | 孤儿核查 C 批 | 2026-11-30 | 2027-05-31 | 观察一期无新引用则删除 | 登记观察（代码三路零引用、操作性文档有提及） |
+| SUN-2026-058 | `tools/render_explainer_local.py` | 本地 explainer 渲染（CLAUDE.md 提及） | 孤儿核查 C 批 | 2026-11-30 | 2027-05-31 | 观察一期无新引用则删除 | 登记观察（代码三路零引用、操作性文档有提及） |
+| SUN-2026-059 | `tools/render_story_annotation_set.py` | 故事标注集渲染（文档提及） | 孤儿核查 C 批 | 2026-11-30 | 2027-05-31 | 观察一期无新引用则删除 | 登记观察（代码三路零引用、操作性文档有提及） |
+| SUN-2026-060 | `tools/render_transition_card.py` | 转场卡渲染（全站转场卡设计文档提及） | 孤儿核查 C 批 | 2026-11-30 | 2027-05-31 | 观察一期无新引用则删除 | 登记观察（代码三路零引用、操作性文档有提及） |
+
+**销账注**：SUN-2026-034（audit_zheng_presser_minimax）与 SUN-2026-050（review_zheng_rebuild）的登记对象已于 2026-10-12 提交 82e2c595 删除、现行 main 不存在，两行就此销账，到期巡检勿再报。
