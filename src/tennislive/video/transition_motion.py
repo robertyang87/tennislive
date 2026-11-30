@@ -50,7 +50,7 @@ def enhance(document: str, p: dict, *, size, seconds: float) -> str:
 .tc-glow{{opacity:.35}}
 .transition-line{{color:{DARK['foreground']}}}
 .transition-line:last-child:not(:first-child){{color:{DARK['primary']}}}
-.score_progress.horizontal .transition-node{{height:218px;border:1px solid #cfe6d82b;border-radius:18px;padding:24px 12px;background:{DARK['card']}}}
+.score_progress.horizontal .transition-node{{height:218px;border:1px solid {DARK['muted-foreground']}2b;border-radius:18px;padding:24px 12px;background:{DARK['card']}}}
 .score_progress.horizontal .node-value{{font-size:96px;color:{DARK['primary']}}}
 .score_progress:after,.chronology:after{{animation:none;opacity:.45}}
 .chronology .transition-node{{height:{p.get('node_height',86)}px;padding-left:40px}}
@@ -235,7 +235,7 @@ window.setTransitionTime=t=>{const clamped=Math.max(0,Math.min(T,Number(t)||0));
 window.setTransitionTime(0);
 '''.replace('__DATA__', _script(data))
     return f'''<!doctype html><meta charset="utf-8"><style>{_font_css()}
-*{{box-sizing:border-box;margin:0}}body{{position:relative;width:{w}px;height:{h}px;overflow:hidden;background:{CARD_BACKGROUND_CSS};color:#f4fbf7;font-family:'TL Sans SC',sans-serif}}
+*{{box-sizing:border-box;margin:0}}body{{position:relative;width:{w}px;height:{h}px;overflow:hidden;background:{CARD_BACKGROUND_CSS};color:{DARK['foreground']};font-family:'TL Sans SC',sans-serif}}
 .bar{{position:absolute;inset:0 0 auto;height:12px;background:{BRAND_BAR_CSS}}}
 .head{{position:absolute;left:70px;right:70px;top:44px;display:flex;align-items:center}}
 .brandwrap{{display:flex;align-items:center;gap:14px}}.brandlines{{display:flex;flex-direction:column;gap:2px}}
@@ -244,7 +244,7 @@ window.setTransitionTime(0);
 .abs{{position:absolute}}.cn{{font-family:'TL Sans SC'}}
 .process-heading{{position:absolute;top:190px;left:70px;right:70px;font-family:'TL Display SC';font-size:62px;font-weight:400;line-height:1.15;letter-spacing:1px}}
 #process-backdrop{{position:absolute;inset:0;pointer-events:none}}#process-world{{position:absolute;left:50px;top:350px;width:980px;height:850px}}#process-stage{{position:absolute;left:0;top:0;width:980px;height:850px;overflow:visible;z-index:2}}.process-label{{font-family:'TL Sans SC';font-weight:400}}
-.process-note{{position:absolute;left:70px;right:70px;top:1215px;height:50px;text-align:center;color:#c6f65a;font-size:31px;font-weight:700;white-space:nowrap}}
+.process-note{{position:absolute;left:70px;right:70px;top:1215px;height:50px;text-align:center;color:{DARK['primary']};font-size:31px;font-weight:700;white-space:nowrap}}
 .handle{{position:absolute;bottom:28px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:14px;font-size:26px;letter-spacing:3px;color:#bdcde0;opacity:.72}}.handle img{{width:40px;height:40px}}
 </style><div class="bar"></div><div class="head"><div class="brandwrap"><img class="brand-icon" src="{_data_uri(ICON)}"><div class="brandlines"><div class="brand">{e(head['brand'])}</div><span class="topic">{e(head['topic'])}</span></div></div></div>
 <div id="process-backdrop"></div><h1 class="process-heading">{title}</h1><div id="process-world"><svg id="process-stage" viewBox="0 0 980 850"></svg></div><div class="process-note"></div><div class="handle"><img src="{_data_uri(ICON)}">@网球时差 · TENNIS JETLAG</div>

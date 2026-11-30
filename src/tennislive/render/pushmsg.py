@@ -40,6 +40,15 @@ from ..cdn import (  # noqa: F401  ASSET_REVISION_PIN_LEN 是给判据和调用�
     pin_ref,
 )
 
+from ..design_tokens import LIGHT as _LIGHT
+
+# 推送正文的浅色出处（P4 WP2）：值来自 design_tokens 的 LIGHT，不在本文件写字面色。
+_L_BG = _LIGHT["background"]
+_L_FG = _LIGHT["foreground"]
+_L_CARD = _LIGHT["card"]
+_L_SUCCESS = _LIGHT["success"]
+_L_BORDER = _LIGHT["border"]
+
 logger = logging.getLogger(__name__)
 
 
@@ -229,11 +238,11 @@ def to_push_html(
     safe_title = html.escape(title)
 
     parts = [
-        '<div style="background-color:#f6f7f4;color:#17251f;padding:12px 10px;'
+        f'<div style="background-color:{_L_BG};color:{_L_FG};padding:12px 10px;'
         'font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">',
-        '<div style="max-width:680px;margin:0 auto;background-color:#ffffff;'
+        f'<div style="max-width:680px;margin:0 auto;background-color:{_L_CARD};'
         'border-top:5px solid #ff2442;padding:18px 16px 22px;">',
-        '<div style="display:inline-block;background-color:#e7f5ea;color:#087747;'
+        f'<div style="display:inline-block;background-color:#e7f5ea;color:{_L_SUCCESS};'
         'font-size:12px;font-weight:bold;padding:4px 8px;border-radius:4px;">'
         f'小红书待发稿 · {d.month}.{d.day}</div>',
         f'<div style="font-size:23px;line-height:1.38;font-weight:800;color:#102d23;'
@@ -258,7 +267,7 @@ def to_push_html(
     if body:
         parts.append(
             '<div style="border-left:3px solid #f1c84b;padding-left:12px;'
-            'margin:4px 0 14px;font-size:13px;font-weight:bold;color:#087747;">'
+            f'margin:4px 0 14px;font-size:13px;font-weight:bold;color:{_L_SUCCESS};">'
             '可直接发布的正文</div>'
         )
         for paragraph in re.split(r"\n\s*\n", body):
@@ -266,7 +275,7 @@ def to_push_html(
                 html.escape(line) for line in paragraph.splitlines()
             )
             if paragraph.lstrip().startswith("#"):
-                style = "color:#087747;font-size:14px;line-height:1.8;margin:14px 0 0;"
+                style = f"color:{_L_SUCCESS};font-size:14px;line-height:1.8;margin:14px 0 0;"
             else:
                 style = "color:#25342e;font-size:15px;line-height:1.85;margin:0 0 13px;"
             parts.append(f'<div style="{style}">{safe_paragraph}</div>')
@@ -275,9 +284,9 @@ def to_push_html(
         copy_url = f"{_PAGES}/output/{d.isoformat()}/copy.html"
         parts.extend(
             [
-                '<div style="border-top:1px solid #e6ebe8;margin:18px 0 12px;"></div>',
+                f'<div style="border-top:1px solid {_L_BORDER};margin:18px 0 12px;"></div>',
                 f'<a href="{copy_url}" style="display:block;background-color:#ff2442;'
-                'color:#ffffff;text-align:center;text-decoration:none;font-weight:bold;'
+                f'color:{_L_CARD};text-align:center;text-decoration:none;font-weight:bold;'
                 'padding:13px 16px;border-radius:6px;margin:0 0 7px;">'
                 '分别复制标题 / 正文 / 置顶评论</a>',
                 '<div style="text-align:center;color:#7a8580;font-size:12px;">'
@@ -287,7 +296,7 @@ def to_push_html(
 
     if videos:
         parts.append(
-            '<div style="border-top:1px solid #e6ebe8;margin:18px 0 12px;"></div>'
+            f'<div style="border-top:1px solid {_L_BORDER};margin:18px 0 12px;"></div>'
             '<div style="font-size:15px;font-weight:bold;color:#102d23;margin-bottom:8px;">'
             '视频素材</div>'
         )
@@ -296,7 +305,7 @@ def to_push_html(
             url = f"{_CDN}/output/{d.isoformat()}/video/{safe_name}"
             parts.append(
                 f'<a href="{url}" style="display:block;background-color:#102d23;'
-                'color:#ffffff;text-align:center;text-decoration:none;font-weight:bold;'
+                f'color:{_L_CARD};text-align:center;text-decoration:none;font-weight:bold;'
                 'padding:12px 16px;border-radius:6px;margin:6px 0;">▶ 播放竖版视频</a>'
             )
 
@@ -884,11 +893,11 @@ def to_schedule_push_html(
     body = "\n".join(lines[body_start:]).strip()
 
     parts = [
-        '<div style="background-color:#f6f7f4;color:#17251f;padding:12px 10px;'
+        f'<div style="background-color:{_L_BG};color:{_L_FG};padding:12px 10px;'
         'font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">',
-        '<div style="max-width:680px;margin:0 auto;background-color:#ffffff;'
+        f'<div style="max-width:680px;margin:0 auto;background-color:{_L_CARD};'
         'border-top:5px solid #0b3d2e;padding:18px 16px 22px;">',
-        '<div style="display:inline-block;background-color:#e7f5ea;color:#087747;'
+        f'<div style="display:inline-block;background-color:#e7f5ea;color:{_L_SUCCESS};'
         'font-size:12px;font-weight:bold;padding:4px 8px;border-radius:4px;">'
         f'今日赛程 · {day.month}.{day.day}</div>',
     ]
@@ -921,7 +930,7 @@ def to_schedule_push_html(
     if body:
         parts.append(
             '<div style="border-left:3px solid #f1c84b;padding-left:12px;'
-            'margin:4px 0 14px;font-size:13px;font-weight:bold;color:#087747;">'
+            f'margin:4px 0 14px;font-size:13px;font-weight:bold;color:{_L_SUCCESS};">'
             "可直接发布的正文</div>"
         )
         for paragraph in re.split(r"\n\s*\n", body):
@@ -929,7 +938,7 @@ def to_schedule_push_html(
                 html.escape(line) for line in paragraph.splitlines()
             )
             style = (
-                "color:#087747;font-size:14px;line-height:1.8;margin:14px 0 0;"
+                f"color:{_L_SUCCESS};font-size:14px;line-height:1.8;margin:14px 0 0;"
                 if paragraph.lstrip().startswith("#")
                 else "color:#25342e;font-size:15px;line-height:1.85;margin:0 0 13px;"
             )
@@ -943,10 +952,10 @@ def to_schedule_push_html(
     # 微信那条消息发出去就收不回来，所以宁可不放按钮，也不放一个死链。
     if raw and copy_url:
         parts.extend([
-            '<div style="border-top:1px solid #e6ebe8;margin:18px 0 12px;"></div>',
+            f'<div style="border-top:1px solid {_L_BORDER};margin:18px 0 12px;"></div>',
             f'<a href="{html.escape(copy_url, quote=True)}" '
             'style="display:block;background-color:#0b3d2e;'
-            'color:#ffffff;text-align:center;text-decoration:none;font-weight:bold;'
+            f'color:{_L_CARD};text-align:center;text-decoration:none;font-weight:bold;'
             'padding:13px 16px;border-radius:6px;margin:0 0 7px;">'
             "分别复制标题 / 正文</a>",
             '<div style="text-align:center;color:#7a8580;font-size:12px;">'

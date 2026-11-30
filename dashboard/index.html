@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  <!-- design-tokens: enforced -->
   <!-- 两个值是 design_tokens 的 LIGHT / DARK background（判据 test_看板品牌与主题跟着token走） -->
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f4">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080e1d">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f4"> <!-- token-exempt: meta 的 content 不能引用 CSS 变量，值与 LIGHT background 逐字同、由判据盯着 -->
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080e1d"> <!-- token-exempt: 同上，值与 DARK background 逐字同 -->
   <meta name="description" content="网球时差内容流水线状态看板">
   <title>网球时差 · 流水线</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
