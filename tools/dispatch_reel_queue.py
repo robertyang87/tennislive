@@ -366,8 +366,8 @@ def dispatch_download(request: DownloadRequest, *, origin: str, repo_root: Path 
         checkpoint(path)
 
     save()
-    command = ["gh", "workflow", "run", "download-video.yml", "--ref", "main",
-               "-f", f"url={request.url}"]
+    command = ["gh", "workflow", "run", "fetch-media.yml", "--ref", "main",
+               "-f", "mode=download", "-f", f"url={request.url}"]
     try:
         run(command, check=True, shell=False)
     except (subprocess.CalledProcessError, OSError):

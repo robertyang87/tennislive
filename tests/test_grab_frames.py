@@ -94,7 +94,7 @@ def test_工作流把范围传下去了而且空值不传空串():
     ⚠️ 空串必须整个不给这个开关，不能给 `--start ""`——argparse 会吃到一个
     空参数然后报一句看不出病因的错。
     """
-    body = Path(".github/workflows/frame-grab.yml").read_text(encoding="utf-8")
+    body = Path(".github/workflows/fetch-media.yml").read_text(encoding="utf-8")
     assert "start:" in body and "end:" in body, "表单里没有这两个输入"
     assert "--start" in body and "--end" in body, "没把范围传给工具"
     assert '[ -n "$GRAB_START" ]' in body, "空值没有被挡住"

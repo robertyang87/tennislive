@@ -338,9 +338,10 @@ def test_match_reel只串行不可撤回发布不串行多场渲染():
     assert "github.event.inputs.push == 'true'" not in concurrency, (
         "push=true 的生产 render 被全局发布锁串行了；多场应该按 slug 并行，"
         "质检落库后再派 push-only 串行发送")
-    # reattest 不顶掉在跑的 render（O4 自动换图派的那趟），见 tests/test_reattest.py
+    # reattest / compose 不顶掉在跑的 render（O4 自动换图派的那趟），见 tests/test_reattest.py
     assert ("cancel-in-progress: ${{ github.event.inputs.mode != 'push' && "
-            "github.event.inputs.mode != 'reattest' }}") in concurrency
+            "github.event.inputs.mode != 'reattest' && "
+            "github.event.inputs.mode != 'compose' }}") in concurrency
 
 
 def test_render质检落库后自动派push_only且本趟不直接发送():
@@ -435,7 +436,8 @@ def test_download_dispatch_reserves_then_records_api_acceptance_and_does_not_rep
                   run=submit, checkpoint=checkpoint, today=date(2026, 10, 19))
     receipt = queue.dispatch_download(request, **kwargs)
     assert states == ["reserved", "accepted"]
-    assert calls == [(["gh", "workflow", "run", "download-video.yml", "--ref", "main",
+    assert calls == [(["gh", "workflow", "run", "fetch-media.yml", "--ref", "main",
+                      "-f", "mode=download",
                       "-f", "url=https://www.youtube.com/watch?v=C3SB38PJjtM"],
                      {"check": True, "shell": False})]
     assert json.loads(receipt.read_text())["status"] == "accepted"

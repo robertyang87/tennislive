@@ -34,7 +34,7 @@ def _yaml_only(text: str) -> str:
 
 
 def test_scheduled_radar_workflows_alert_on_failure():
-    for name in ("flash.yml", "news-brief.yml"):
+    for name in ("content-brief.yml",):
         workflow = _workflow(name)
         failure_step = workflow.index("if: failure()")
         # 失败告警必须同时具备：PushPlus 主动推送 + 运行摘要兜底
@@ -43,7 +43,7 @@ def test_scheduled_radar_workflows_alert_on_failure():
 
 
 def test_scheduled_radar_workflows_summarize_empty_runs():
-    for name in ("flash.yml", "news-brief.yml"):
+    for name in ("content-brief.yml",):
         workflow = _workflow(name)
         empty_step = workflow.index("空产摘要")
         # 空产必须把原因写进运行摘要，而不是只留在会过期的日志正文里

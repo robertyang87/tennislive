@@ -32,7 +32,7 @@ CONVERTED = [
     "reel-cover-upgrade.yml",
     # 2026-09-28：原来手搓「fetch → reset → 重放 → 睡 5~35 秒 → push」，睡在拿到远端
     # 和推之间，run 36317540680 五次全撞车（帧目录是本趟独有的，rebase 没有内容冲突）
-    "frame-grab.yml",
+    "fetch-media.yml",
 ]
 
 
@@ -73,6 +73,11 @@ def test_自动链的push一律走共享重试不留手搓():
     for name in CONVERTED:
         body = _yaml_only(
             Path(".github/workflows", name).read_text(encoding="utf-8"))
+        if name == "fetch-media.yml":
+            # P3 批 6：fetch-media 是多 job 合并件——本判据只管 grab job
+            # （原 frame-grab 的承接者）；assets 的手搓 rebase 与 archive 的
+            # 清史裸 push 是各自 job 的既有语义，不在本条的射程内。
+            body = body.split("\n  grab:\n", 1)[1].split("\n  assets:\n", 1)[0]
         assert "source tools/git_push_retry.sh" in body, (
             f"{name} 没有 source 共享脚本——push_with_rebase_retry 会是"
             "未定义函数，步骤当场死")
