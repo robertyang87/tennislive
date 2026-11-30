@@ -1,0 +1,152 @@
+{
+  "film_sha256": "b83eb02290440b8fac68d7e8e805f7da9a63e76843b2e7f6027e505401f9adab",
+  "source": "sampled_from_release_mp4",
+  "cards": [
+    {
+      "segment": 2,
+      "time": 15.2,
+      "top_rail_error": 2.79,
+      "footer_error": 3.63,
+      "old_frame_top_error": 140.42
+    },
+    {
+      "segment": 3,
+      "time": 28.4,
+      "top_rail_error": 2.59,
+      "footer_error": 3.62,
+      "old_frame_top_error": 140.42
+    },
+    {
+      "segment": 5,
+      "time": 77.04,
+      "top_rail_error": 2.61,
+      "footer_error": 3.63,
+      "old_frame_top_error": 140.42
+    },
+    {
+      "segment": 6,
+      "time": 87.2,
+      "top_rail_error": 2.58,
+      "footer_error": 3.62,
+      "old_frame_top_error": 140.42
+    },
+    {
+      "segment": 8,
+      "time": 119.3,
+      "top_rail_error": 2.83,
+      "footer_error": 3.62,
+      "old_frame_top_error": 140.42
+    },
+    {
+      "segment": 10,
+      "time": 173.48,
+      "top_rail_error": 2.57,
+      "footer_error": 3.63,
+      "old_frame_top_error": 140.42
+    },
+    {
+      "segment": 12,
+      "time": 204.3,
+      "top_rail_error": 2.6,
+      "footer_error": 3.63,
+      "old_frame_top_error": 140.42
+    },
+    {
+      "segment": 14,
+      "time": 235.5,
+      "top_rail_error": 2.69,
+      "footer_error": 3.66,
+      "old_frame_top_error": 140.42
+    },
+    {
+      "segment": 16,
+      "time": 266.58,
+      "top_rail_error": 2.75,
+      "footer_error": 3.67,
+      "old_frame_top_error": 140.42
+    },
+    {
+      "segment": 18,
+      "time": 313.32,
+      "top_rail_error": 2.61,
+      "footer_error": 3.63,
+      "old_frame_top_error": 140.42
+    },
+    {
+      "segment": 20,
+      "time": 347.4,
+      "top_rail_error": 2.62,
+      "footer_error": 3.63,
+      "old_frame_top_error": 140.42
+    }
+  ],
+  "other_segments": [
+    {
+      "segment": 1,
+      "time": 4.8,
+      "old_frame_error": 0.79
+    },
+    {
+      "segment": 4,
+      "time": 43.6,
+      "old_frame_error": 0.65
+    },
+    {
+      "segment": 7,
+      "time": 101.4,
+      "old_frame_error": 0.7
+    },
+    {
+      "segment": 9,
+      "time": 134.8,
+      "old_frame_error": 0.85
+    },
+    {
+      "segment": 11,
+      "time": 184.6,
+      "old_frame_error": 0.68
+    },
+    {
+      "segment": 13,
+      "time": 218.6,
+      "old_frame_error": 0.9
+    },
+    {
+      "segment": 15,
+      "time": 249.7,
+      "old_frame_error": 0.85
+    },
+    {
+      "segment": 17,
+      "time": 278.9,
+      "old_frame_error": 0.8
+    },
+    {
+      "segment": 19,
+      "time": 324.8,
+      "old_frame_error": 0.99
+    },
+    {
+      "segment": 21,
+      "time": 364.4,
+      "old_frame_error": 0.65
+    },
+    {
+      "segment": 22,
+      "time": 387.6,
+      "old_frame_error": 0.36
+    }
+  ],
+  "native_render_run": "https://github.com/robertyang87/tennislive/actions/runs/46352444593",
+  "dimensions": [
+    1080,
+    1440
+  ],
+  "fps": 25,
+  "seconds": 397.56,
+  "rail_reference": "Top 10 rows compared with native full-canvas title card",
+  "footer_reference": "Bottom 130 rows compared with native template containing one embedded signature",
+  "seam_review": "seam-audit.json records counts of green match footer icon pixels in successive 25fps frames. At each of the nine cuts, the match footer begins after the title card dissolves.",
+  "wechat_url_verified": "https://www.pushplus.plus/shortMessage/8fc4e1df14e6489399b40c2358f7cc3b",
+  "wechat_download_sha256": "b83eb02290440b8fac68d7e8e805f7da9a63e76843b2e7f6027e505401f9adab"
+}
