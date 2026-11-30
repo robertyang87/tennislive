@@ -1,0 +1,37 @@
+{
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-2WZ7nM-sgF4/2WZ7nM-sgF4.mp4",
+  "source_sha256": "1ac353c40bc1adf7f432a7d4f75e5129c9a57a0d5e4d3ef7d2c0b5c64cf4860b",
+  "method": "asr_cross_checked",
+  "reviewer": "current assistant: small.en and medium.en actual-source transcripts, word-timed boundary and visible match identity review; no human listening claimed",
+  "status": "complete",
+  "reviewed_at": "2026-11-30T03:11:28.841116+00:00",
+  "reviewed_from": 310.0,
+  "reviewed_to": 326.9,
+  "foreground_english": [
+    {
+      "start": 319.76,
+      "end": 321.64,
+      "en": "That is exceptional.",
+      "zh": "这一分太精彩了。"
+    },
+    {
+      "start": 321.64,
+      "end": 326.64,
+      "en": "And perhaps the best point that Granollers has played all match.",
+      "zh": "也许是格拉诺列尔斯本场最佳一分。"
+    }
+  ],
+  "uncertain_spans": [],
+  "evidence_paths": [
+    "requests/reels/italy-davis-cup-title-run-2026/source-transcripts/final_d-small.en.json",
+    "requests/reels/italy-davis-cup-title-run-2026/source-transcripts/final_d-medium.en.json"
+  ],
+  "review_basis": "Selected actual 40–30 point, complete Granollers winner and deuce. Two native-source ASR passes agree on the utterance, with proper surname normalized against the visible same-match player. The previous 30–0 clip was wrongly labelled as a saved set point and has been withdrawn; this replacement makes no such claim. No human listening claimed.",
+  "routine_score_call_exclusions": [
+    {
+      "start": 310.0,
+      "end": 326.9,
+      "reason": "Routine chair scores and nonlexical crowd/player shouts only; all substantive English commentary is separately recorded and translated."
+    }
+  ]
+}

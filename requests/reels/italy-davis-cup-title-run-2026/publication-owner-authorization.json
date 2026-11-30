@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-30",
+  "recorded_at": "2026-11-30T03:37:10.762739+00:00",
+  "user_literal_reply": "肯定要推送啊",
+  "disclosed_question": "成片及配音质检均已通过，但全仓检查仍有旧视频配置等既有失败。是否允许仅本期按已通过的成片质检结果，单独合并并推送微信？",
+  "decision": "publish_this_verified_film_and_send_wechat",
+  "scope": {
+    "slug": "italy-davis-cup-title-run-2026",
+    "pull_request": 1510,
+    "film_sha256": "f51ad910ea9b4308189ef8688aa3561e6aa865df7897feb3e678dde862465995",
+    "native_render_run": "https://github.com/robertyang87/tennislive/actions/runs/46345763170",
+    "native_movie_qc": "pass",
+    "native_voice_auto_review": "pass",
+    "strict_native_scoreboard_audit": "pass",
+    "CI_exception": "single-film publication despite disclosed existing repository-wide findings; no global policy or branch-protection setting change"
+  },
+  "delivery_status": "pending_actual_PushPlus_receipt"
+}
