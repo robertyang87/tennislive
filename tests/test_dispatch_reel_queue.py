@@ -14,7 +14,6 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOL_PATH = ROOT / "tools" / "dispatch_reel_queue.py"
-WORKFLOW_PATH = ROOT / ".github" / "workflows" / "reel-dispatch-queue.yml"
 MATCH_REEL_PATH = ROOT / ".github" / "workflows" / "match-reel.yml"
 
 
@@ -328,22 +327,6 @@ def test_dispatch_rejects_bypassed_multi_slug_push_request():
     )
     with pytest.raises(queue.QueueError, match="exactly one slug"):
         queue.dispatch(request)
-
-
-def test_workflow_only_runs_for_main_queue_pushes_with_minimum_permissions():
-    workflow = yaml.load(WORKFLOW_PATH.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-    assert workflow["on"] == {
-        "push": {
-            "branches": ["main"],
-            "paths": ["data/reel-dispatch-queue/*.json"],
-        }
-    }
-    # Durable dispatch intents/receipts must be committed before/after the API call.
-    assert workflow["permissions"] == {"contents": "write", "actions": "write"}
-    assert workflow["concurrency"]["cancel-in-progress"] == "false"
-    body = WORKFLOW_PATH.read_text(encoding="utf-8")
-    assert "github.event.before" in body and "github.sha" in body
-    assert "python tools/dispatch_reel_queue.py" in body
 
 
 def test_match_reel只串行不可撤回发布不串行多场渲染():

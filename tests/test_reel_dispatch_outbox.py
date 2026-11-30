@@ -131,7 +131,7 @@ def test_workflows_commit_intents_and_drain_without_new_drafts():
     assert steps.index(enqueue) < steps.index(commit) < steps.index(drain)
     assert "data/reel-dispatch-outbox" in commit["run"]
     assert "if" not in drain  # No dependency on number promoted in this tick.
-    for name in ("reel-auto-ready", "reel-dispatch-queue"):
+    for name in ("reel-auto-ready",):
         wf = yaml.safe_load((root / f".github/workflows/{name}.yml").read_text())
         assert wf["permissions"]["contents"] == "write"
         job = next(iter(wf["jobs"].values()))
@@ -168,16 +168,6 @@ def test_invalidated_input_does_not_block_other_slugs(tmp_path):
     record = json.loads(path.read_text())
     assert set(record["dispatched"]) == {"bravo"}
     assert set(record["invalidated"]) == {"alpha"}
-
-
-def test_queue_rerun_fetches_both_event_edges():
-    root = Path(__file__).resolve().parents[1]
-    workflow = yaml.safe_load((root / ".github/workflows/reel-dispatch-queue.yml").read_text())
-    step = next(s for s in workflow["jobs"]["dispatch"]["steps"]
-                if "git fetch" in s.get("run", ""))
-    assert step["env"]["BEFORE"] == "${{ github.event.before }}"
-    assert step["env"]["AFTER"] == "${{ github.sha }}"
-    assert 'origin "$BEFORE" "$AFTER"' in step["run"]
 
 
 def test_auto_ready_expiry_uses_original_received_at_and_shared_policy(tmp_path):

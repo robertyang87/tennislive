@@ -65,7 +65,7 @@ REPO = "robertyang87/tennislive"
 WORKFLOW_GROUPS = [
     ("发现", ["oncourt-interviews", "official-social-images", "source-health"]),
     ("编排", ["orchestrate"]),
-    ("Spec", ["reel-auto-ready", "reel-dispatch-queue"]),
+    ("Spec", ["reel-auto-ready"]),
     ("渲染", ["match-reel", "interview-auto-render", "interview-clip", "explainer"]),
     ("质检", ["match-reel", "interview-auto-render", "interview-clip", "explainer"]),
     ("推送", ["auto-push-reel", "auto-push-interview", "auto-push-explainer",
