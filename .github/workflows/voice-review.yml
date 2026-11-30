@@ -94,6 +94,7 @@ jobs:
           sparse-checkout: |
             ${{ inputs.request_path }}
             specs/reels
+            specs/explainers
             tools
             src
       # 参数化后 OUTDIR 无法在 sparse-checkout 里静态列举成 output/ 字面量，
@@ -176,6 +177,7 @@ jobs:
             tools
             src
             specs/reels
+            specs/explainers
             data/evidence/bergs-alcaraz-shanghai-2026-r3
       - uses: actions/setup-python@v5
         with:
