@@ -243,8 +243,9 @@ def _rgba(hex_colour: str, alpha: float) -> str:
     return f"rgba({r},{g},{b},{alpha:g})"
 
 
-# 台头副标题和英文名那一档浅绿灰，和 `versus_poster` 的 `.topic` 同值；token 里没有这一档。
-_TOPIC_FG = "#dcefe4"  # token-exempt: versus_poster 台头副标题同值，零视觉变化
+# 台头副标题和英文名那一档浅绿灰，和 `versus_poster` 的 `.topic` 同值；
+# 2026-12-01 灰绿家族定版并入 muted-foreground（原 #dcefe4）。
+_TOPIC_FG = DARK["muted-foreground"]
 # 头像底下垫的那块浅灰（透明头像才看得见）。
 _HEADSHOT_BG = "#e9efe9"  # token-exempt: 头像透明处的垫底，不是界面色
 

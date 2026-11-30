@@ -66,18 +66,19 @@ WATERMARK_TOP = 44
 #:
 #:     .brandlines{gap:2px}
 #:     .topic{font-family:'TL Sans SC'; font-size:27px; font-weight:700;
-#:            letter-spacing:1px; color:#dcefe4}
+#:            letter-spacing:1px; color:muted-foreground}
 #:
 #: ⚠️ **账号所有者 2026-09-01：「副标题不要消失啊」。** 第一版角标只搬了台头的
 #: 第一行，封面第二行那句（这条片子是「她把过去穿在身上」）在正片里整个没了
 #: ——而「用封面上的 logo 和位置」要的是**那一块**，不是那一行。
 TOPIC_FONT = "NotoSansSC-Bold-sub.ttf"
 TOPIC_TEXT_PX = 27
-#: ⚠️ 这支近白偏绿**不在 token 里**：评审把它并进 `muted-foreground`（#cfe6d8），
-#: 那是值变化（副标题会暗一档），没并。**封面 `.topic` 和角标副标题共用这一个
-#: 出处**（`versus_poster.TOPIC_FG` 从这儿 import），写两份必分叉。
-TOPIC_HEX = "#dcefe4"  # token-exempt: 封面副标题色，并进 muted-foreground 是值变化
-TOPIC_COLOUR = rgb(TOPIC_HEX)   # (220, 239, 228)
+#: 封面副标题色：2026-12-01 灰绿家族定版，原 #dcefe4 并入 token `muted-foreground`
+#: （值变化，副标题暗一档；对比图量过：差异仅 topic 行、对比 14.63:1）。
+#: **封面 `.topic` 和角标副标题共用这一个出处**（`versus_poster.TOPIC_FG`
+#: 从这儿 import），写两份必分叉。
+TOPIC_HEX = DARK["muted-foreground"]
+TOPIC_COLOUR = rgb(TOPIC_HEX)   # (207, 230, 216)
 
 #: ⚠️ **三块墨离 `.head` 顶边多远，全是从真封面量的**——CSS 那头是行高和字体的
 #: ascent 算出来的，PIL 这边只能量。真封面（`.head{top:44px}`）：球标墨 y64~111、
