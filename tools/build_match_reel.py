@@ -110,6 +110,7 @@ from render_story_info_band import (  # noqa: E402
 import narrated_audio_mode  # noqa: E402
 import reviewed_effects_mode  # noqa: E402
 import reel_source_audio_policy  # noqa: E402
+import resolve_assets  # noqa: E402
 
 from tennislive import localca  # noqa: E402
 from tennislive import topbar_style  # noqa: E402
@@ -4524,8 +4525,34 @@ def _normalize_title_card_segments(spec: dict) -> None:
         s["image"] = TITLE_CARD_PREFIX + json.dumps(card, ensure_ascii=False)
 
 
+def _resolve_manifest_assets(spec: dict) -> None:
+    """spec 里写 manifest id 的素材字段，在此统一落盘成本地路径（05 §2）。
+
+    只有建了 `manifests/reels/<slug>.json` 的集才走这条路；没有 manifest
+    的集逐字走老路径，不受影响。解析顺序与失败口径都在
+    `tools/resolve_assets.py`（缓存按 sha256 命名、验哈希、失败即红）；
+    这里只把 AssetError 翻成 ReelError 并点名是哪一集——迁移件的仓内
+    老路径已随字节离仓切断，不许静默回退。
+    """
+    slug = spec.get("slug")
+    if not slug:
+        return
+    manifest_path = (Path(__file__).resolve().parents[1]
+                     / "manifests" / "reels" / f"{slug}.json")
+    if not manifest_path.is_file():
+        return
+    try:
+        manifest = resolve_assets.load_manifest(manifest_path)
+        replaced = resolve_assets.resolve_spec_values(spec, manifest)
+    except resolve_assets.AssetError as exc:
+        raise ReelError(f"spec {slug} 的温层素材解析失败：{exc}") from exc
+    if replaced:
+        print(f"[素材] {slug}：{replaced} 处 manifest id 已解析为本地文件")
+
+
 def load_spec(path: Path) -> dict:
     spec = json.loads(path.read_text(encoding="utf-8"))
+    _resolve_manifest_assets(spec)
     for key in ("segments", "cover"):
         if key not in spec:
             raise ReelError(f"spec 缺少 {key}")
