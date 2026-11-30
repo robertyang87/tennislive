@@ -258,11 +258,11 @@ _SUNSET_STOCK = frozenset({
 
 def test_一次性件都登记在sunset表里():
     candidates = sunset_candidates(ROOT)
-    # 下限随退场批同步重钉（P3 批 3 后候选基线 23）：候选只减不增是退场在
+    # 下限随退场批同步重钉（P3 批 5 后候选基线 18）：候选只减不增是退场在
     # 推进的信号，下限钉死在旧基线会把「退场成功」误报成「判据失效」。
     # 每次删候选的批次落地，下限 = 当批后实测候选数 - 3，一并写进该批清单。
-    assert len(candidates) >= 20, (
-        f"判据失效：只扫到 {len(candidates)} 个一次性候选（现基线应为 23）——"
+    assert len(candidates) >= 15, (
+        f"判据失效：只扫到 {len(candidates)} 个一次性候选（现基线应为 18）——"
         "模式或目录口径坏了，先查口径再下判读（03 §2 元规则 1）")
     registered = registered_paths(_read(SUNSET_MD))
     missing = [c for c in candidates if c not in registered]
