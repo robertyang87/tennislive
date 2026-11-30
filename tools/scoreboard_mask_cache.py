@@ -417,7 +417,7 @@ def resolve_masks_cached(profile, sources, segments, outdir, fps, tail, *,
     # Geometry is expressed in the same decoded frame as the renderer. Never
     # silently scan native 720p pixels using a conformed 1080p scorebox.
     if decode_transforms:
-        if profile != 'wta':
+        if profile not in {'wta', 'itf-davis-finals'}:
             raise ValueError(f'{profile} scoreboard masks do not support decode transforms')
         if set(decode_transforms) - set(sources):
             raise ValueError('Scoreboard decode transform references an unknown source')

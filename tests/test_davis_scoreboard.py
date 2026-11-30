@@ -65,3 +65,28 @@ def test_masks_preserve_live_rows_and_disappear(tmp_path, monkeypatch):
     assert frames[0,20:38,80:130].all()
     assert frames[1,65:87,80:130].all()
     assert not frames[2:].any()
+
+
+def test_native_720_source_is_measured_after_declared_decode_transform(tmp_path):
+    import subprocess
+    from scoreboard_mask_cache import resolve_masks_cached
+    frame = Image.new('RGB', (1920, 1080), (90, 160, 115))
+    frame.paste(Image.open(FIXTURES / 'final_d-370.png'), (76, 928))
+    photo = tmp_path / 'frame.png'
+    frame.save(photo)
+    source = tmp_path / 'native720.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-i', str(photo),
+                    '-t', '0.2', '-vf', 'scale=1280:720', '-r', '25',
+                    '-c:v', 'libx264', '-threads', '1', '-pix_fmt', 'yuv420p', str(source)], check=True)
+    segment = SimpleNamespace(score_inset=(76,928,430,1030), source='qf',
+                              start=0, end=.2, speed=1)
+    result = resolve_masks_cached('itf-davis-finals', {'qf': source}, [segment],
+                                 tmp_path / 'out', '25', 0, cache_root=tmp_path / 'cache',
+                                 decode_transforms={'qf': {'size': [1920,1080],
+                                                          'vf': 'scale=1920:1080'}})
+    assert result.is_file()
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', segment.score_inset_mask,
+                                   '-pix_fmt', 'gray', '-f', 'rawvideo', '-'])
+    frames = np.frombuffer(raw, np.uint8).reshape(5,102,-1)
+    assert frames[:,20:38,80:130].all()
+    assert frames[:,65:87,80:130].all()
