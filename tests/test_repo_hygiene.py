@@ -13,7 +13,8 @@ P0 不治存量（那是 P1/P2 的拆分与迁移），只**止血**——从今
    输入清单，不是误报。`output/` 不扫：它是发布层交付归档（L1），不是仓内
    内容，口径与 ci.yml 的 sparse-checkout 一致。
 2. **sunset 登记闸（08 #6，04 §6）**：一次性 workflow/脚本靠名字模式识别
-   （import/land/noskova 家族 + 带单集 token 的 build/package/prepare 等）。
+   （import/land/noskova 家族 + import-*-source(s)/anims、build-*-anims、
+   voice-review-* 同族件 + 带单集 token 的 build/package/prepare 等）。
    存量候选必须**全部**在 `docs/system/sunset-registry.md` 里有登记行
    （存量首批登记已随本闸一并提交）；**新增**候选（不在存量底册里的）
    还必须在文件头带 `sunset: YYYY-MM-DD` 一行（04 §6.1 的就地标记），
@@ -131,7 +132,9 @@ def test_体积白名单解析_认得出登记的路径():
 # ── 2. sunset 登记闸 ──────────────────────────────────────────────────────
 _WF_ONE_OFF = re.compile(
     r"^(import-approved-|import-.+-release|import-hangzhou-|land-.+-approved"
-    r"|noskova-|source-.+-review|publish-.+-approved)|\-visual-diagnostic")
+    r"|noskova-|source-.+-review|publish-.+-approved"
+    r"|import-.+-sources?|import-.+-anims|build-.+-anims|voice-review-)"
+    r"|\-visual-diagnostic")
 _TOOL_ONE_OFF = re.compile(
     r"^(import_approved_|import_.+_release$|import_hangzhou_|publish_.+_approved$)")
 _TOOL_EPISODE_TOKENS = ("nishikori", "zheng", "shelton", "chengdu", "vacherot",
@@ -174,6 +177,9 @@ def has_sunset_header(text: str) -> bool:
 
 #: 存量底册：2026-11-30 基线实测的一次性候选全集（49 件）。
 #: 这些文件只受「登记表」一半管辖；文件头标记只管底册之外的新增件。
+#: P3 批 0（2026-11-30）扩模式增补：import-*-source(s)/anims、build-*-anims、
+#: voice-review-* 四族在基线时已存在、只是不在原模式内的存量 workflow 23 件，
+#: 与首批同口径入册（只受登记表一半管辖），底册共 72 件。
 _SUNSET_STOCK = frozenset({
     ".github/workflows/import-approved-china.yml",
     ".github/workflows/import-approved-laver.yml",
@@ -197,6 +203,29 @@ _SUNSET_STOCK = frozenset({
     ".github/workflows/noskova-svitolina-source-probe.yml",
     ".github/workflows/publish-medvedev24-approved.yml",
     ".github/workflows/source-yuan-review.yml",
+    ".github/workflows/build-alternate-anims.yml",
+    ".github/workflows/build-hotmic-anims.yml",
+    ".github/workflows/build-slot8-anims.yml",
+    ".github/workflows/import-bucsa-source.yml",
+    ".github/workflows/import-china-anims.yml",
+    ".github/workflows/import-pdn-anims.yml",
+    ".github/workflows/import-rg89-chang-lendl-source.yml",
+    ".github/workflows/import-slot8-sources.yml",
+    ".github/workflows/import-sun-cvetkovic-source-rename.yml",
+    ".github/workflows/import-sun-cvetkovic-source.yml",
+    ".github/workflows/import-title-run-source-v2.yml",
+    ".github/workflows/import-title-run-source.yml",
+    ".github/workflows/import-walkover-aligned-sources.yml",
+    ".github/workflows/import-walkover-anim-sources.yml",
+    ".github/workflows/import-walkover-tlm-sources.yml",
+    ".github/workflows/import-walkover-v2-sources.yml",
+    ".github/workflows/import-wawrinka-basel-sources.yml",
+    ".github/workflows/import-zv-anims.yml",
+    ".github/workflows/import-zv-sources.yml",
+    ".github/workflows/voice-review-money-story.yml",
+    ".github/workflows/voice-review-no1-vs-top10.yml",
+    ".github/workflows/voice-review-rybakina-almaty.yml",
+    ".github/workflows/voice-review-sabalenka.yml",
     ".github/workflows/wang-vekic-visual-diagnostic.yml",
     "tools/audit_zheng_presser_minimax.py",
     "tools/build_nishikori_career_farewell.py",
@@ -229,8 +258,11 @@ _SUNSET_STOCK = frozenset({
 
 def test_一次性件都登记在sunset表里():
     candidates = sunset_candidates(ROOT)
-    assert len(candidates) >= 40, (
-        f"判据失效：只扫到 {len(candidates)} 个一次性候选（基线应为 49）——"
+    # 下限随退场批同步重钉（P3 批 1 后候选基线 38）：候选只减不增是退场在
+    # 推进的信号，下限钉死在旧基线会把「退场成功」误报成「判据失效」。
+    # 每次删候选的批次落地，下限 = 当批后实测候选数 - 3，一并写进该批清单。
+    assert len(candidates) >= 35, (
+        f"判据失效：只扫到 {len(candidates)} 个一次性候选（现基线应为 38）——"
         "模式或目录口径坏了，先查口径再下判读（03 §2 元规则 1）")
     registered = registered_paths(_read(SUNSET_MD))
     missing = [c for c in candidates if c not in registered]
@@ -261,6 +293,15 @@ def test_sunset判定_缺登记的新文件会被抓到():
     assert is_one_off(".github/workflows/noskova-whatever.yml")
     assert is_one_off("tools/import_approved_newguy.py")
     assert is_one_off("tools/build_zheng_new_story.py")
+    assert is_one_off(".github/workflows/import-newguy-source.yml")
+    assert is_one_off(".github/workflows/import-newguy-sources.yml")
+    assert is_one_off(".github/workflows/import-newguy-anims.yml")
+    assert is_one_off(".github/workflows/build-newguy-anims.yml")
+    assert is_one_off(".github/workflows/voice-review-newguy.yml")
+    assert not is_one_off(".github/workflows/import-approved.yml")
+    assert not is_one_off(".github/workflows/import-source.yml")
+    assert not is_one_off(".github/workflows/voice-review.yml")
+    assert not is_one_off(".github/workflows/build-anims.yml")
     assert not is_one_off(".github/workflows/match-reel.yml")
     assert not is_one_off("tools/build_match_reel.py")
     assert not is_one_off("tools/check_reel_cuts.py")

@@ -112,3 +112,60 @@ import-hangzhou-masters / publish-medvedev24-approved 4 条）；
 
 **销账注（import 家族删除批）**：SUN-2026-001、002、003、007、008、009、010、011、012、013、014、015、016、024、025、030、031、032、033 共 19 行的登记对象已随本批删除提交退场，状态改为「已退场」；pending 的 SUN-004、005、006、026、027、028、029 与暂缓的 SUN-021 不动。
 **销账注（import 家族收尾批）**：SUN-2026-004、005、006、026、027、028、029 与 069、070、071、072 共 11 行的登记对象已随收尾删除提交退场（配套四件测试已改写为对合并工具+registry 的等价测试、168 passed；speech 行 validate 与旧工具完全等价、7 项负向探针双拒），状态改为「已退场」。import 家族旧件至此全数退场（新统一工具 tools/import_approved.py + import-approved.yml 为唯一入口）。
+
+## 增补登记（2026-11-30，P3 批 0 补登）
+
+B 族同族一次性 workflow 32 条（单集源导入 21 + 配音评审 6 + 动画构建 5）一次性补登：均为基线后新建、未按 04 §6 建时登记的一次性件（P3 INVENTORY §5 登记缺口）。退场日一律 2027-02-28（一季内清完，04 §6.4），退场动作按 CONSOLIDATION-PLAN 分批对齐，各批提前执行与登记不冲突（删后在备注销账）。同批 `tests/test_repo_hygiene.py` 一次性模式已扩入 `import-*-source(s)` / `import-*-anims` / `build-*-anims` / `voice-review-*` 四族，新覆盖的存量件同步进 `_SUNSET_STOCK` 快照。
+
+| id | 对象 | 用途 | 关联 slug/事件 | 登记日 | 退场日 | 退场动作 | 备注 |
+|---|---|---|---|---|---|---|---|
+| SUN-2026-073 | `.github/workflows/import-ao20-clips-std.yml` | AO20 片段导入（标准化批） | ao20 | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-074 | `.github/workflows/import-ao20-thiem-nadal-clips.yml` | AO20 Thiem–Nadal 片段导入 | ao20-thiem-nadal | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-075 | `.github/workflows/import-ao20-thiem-nadal-clips2.yml` | AO20 Thiem–Nadal 片段导入（第二批） | ao20-thiem-nadal | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-076 | `.github/workflows/import-rg89-chang-lendl-source.yml` | RG89 Chang–Lendl 源导入 | rg89-chang-lendl | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-077 | `.github/workflows/import-sun-cvetkovic-source.yml` | Sun–Cvetkovic 源导入 | sun-cvetkovic | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-078 | `.github/workflows/import-sun-cvetkovic-source-rename.yml` | Sun–Cvetkovic 源改名导入（probe_claims） | sun-cvetkovic | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-079 | `.github/workflows/import-title-run-source.yml` | title-run 源导入 | title-run | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-080 | `.github/workflows/import-title-run-source-v2.yml` | title-run 源导入 v2 | title-run | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-081 | `.github/workflows/import-walkover-aligned-sources.yml` | 《Walkover》对齐源导入 | walkover | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-082 | `.github/workflows/import-walkover-anim-ext.yml` | 《Walkover》动画扩展源导入 | walkover | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-083 | `.github/workflows/import-walkover-anim-sources.yml` | 《Walkover》动画源导入 | walkover | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-084 | `.github/workflows/import-walkover-tlm-c03.yml` | 《Walkover》时间轴 c 段源存档 | walkover | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-085 | `.github/workflows/import-walkover-tlm-sources.yml` | 《Walkover》时间轴源导入 | walkover | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-086 | `.github/workflows/import-walkover-v2-sources.yml` | 《Walkover》v2 源导入 | walkover | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-087 | `.github/workflows/import-wawrinka-basel-sources.yml` | Wawrinka Basel 源导入 | wawrinka-basel | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-088 | `.github/workflows/import-zv-anims.yml` | ZV 动画源导入 | zv | 2026-11-30 | 2027-02-28 | 删除（P3 批 2 使命完成直删；产物 Release 为唯一正本） | P3 批 0 补登 |
+| SUN-2026-089 | `.github/workflows/import-bucsa-source.yml` | Bucsa 单集源导入 | bucsa | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 5 import-source） | P3 批 0 补登 |
+| SUN-2026-090 | `.github/workflows/import-china-anims.yml` | 中国赛季动画源导入 | china-season | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 5 import-source） | P3 批 0 补登 |
+| SUN-2026-091 | `.github/workflows/import-pdn-anims.yml` | PDN 动画源导入 | pdn | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 5 import-source） | P3 批 0 补登 |
+| SUN-2026-092 | `.github/workflows/import-slot8-sources.yml` | slot8 单集源导入 | slot8 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 5 import-source） | P3 批 0 补登 |
+| SUN-2026-093 | `.github/workflows/import-zv-sources.yml` | ZV 源导入 | zv | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 5 import-source） | P3 批 0 补登 |
+| SUN-2026-094 | `.github/workflows/voice-review-money-story.yml` | money-story 集配音自动评审 | tennis-money-story-2026 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 3 voice-review） | P3 批 0 补登 |
+| SUN-2026-095 | `.github/workflows/voice-review-no1-vs-top10.yml` | no1-vs-top10 集配音自动评审 | no1-vs-top10-story-2026 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 3 voice-review） | P3 批 0 补登 |
+| SUN-2026-096 | `.github/workflows/voice-review-rybakina-almaty.yml` | rybakina-almaty 集配音自动评审 | rybakina-almaty-story-2026 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 3 voice-review） | P3 批 0 补登 |
+| SUN-2026-097 | `.github/workflows/voice-review-sabalenka.yml` | sabalenka 集配音自动评审 | sabalenka-swiatek-era-2026 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 3 voice-review） | P3 批 0 补登 |
+| SUN-2026-098 | `.github/workflows/voice-sample.yml` | TTS 试听/对比样片 | 配音域 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 3 voice-review） | P3 批 0 补登 |
+| SUN-2026-099 | `.github/workflows/alcaraz-voice-review.yml` | Alcaraz 单集配音评审 | alcaraz | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 3 voice-review） | P3 批 0 补登 |
+| SUN-2026-100 | `.github/workflows/build-alternate-anims.yml` | alternate 集动画构建 | alternate | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 6 build-anims） | P3 批 0 补登 |
+| SUN-2026-101 | `.github/workflows/build-hotmic-anims.yml` | hotmic 集动画构建 | hotmic | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 6 build-anims） | P3 批 0 补登 |
+| SUN-2026-102 | `.github/workflows/build-hotmic-rekey.yml` | hotmic 集动画重键 | hotmic | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 6 build-anims） | P3 批 0 补登 |
+| SUN-2026-103 | `.github/workflows/build-slot8-anims.yml` | slot8 集动画构建 | slot8 | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 6 build-anims） | P3 批 0 补登 |
+| SUN-2026-104 | `.github/workflows/rename-alt-anims.yml` | alternate 动画改名 | alternate | 2026-11-30 | 2027-02-28 | 参数化收敛后删除（P3 批 6 build-anims） | P3 批 0 补登 |
+| SUN-2026-105 | `.github/workflows/preview-reel.yml` | reel 预览（orchestrate.py preview 列 dispatch 映射在册） | preview 线 | 2026-11-30 | 2027-02-28 | 先解耦 orchestrate 映射再删除（待主线裁决） | P3 批 0 补登。批 1 复核实测：`tools/orchestrate.py` 的 `_workflow_for("preview")` 仍指向本文件、`tests/test_orchestrate.py` 与 `tests/test_production_pronunciation_dependencies.py` 有判据，不合「无引用」僵尸判据，故不随批 1 删除 |
+
+## 增补登记（2026-11-30，P3 批 1 补登即销账）
+
+僵尸 workflow 8 条（近 30 天零运行、无在册引用，P3 INVENTORY §4 实测）：照 SUN-2026-061 先例补登同批销账，退场日即登记日。
+
+| id | 对象 | 用途 | 关联 slug/事件 | 登记日 | 退场日 | 退场动作 | 备注 |
+|---|---|---|---|---|---|---|---|
+| SUN-2026-106 | `.github/workflows/archive-media.yml` | 媒体归档 / 历史重写（purge） | 2026-08-13 purge 一次性 | 2026-11-30 | 2026-11-30 | 删除（git 历史可找回） | P3 批 1 补登，随本批删除销账 |
+| SUN-2026-107 | `.github/workflows/cut-source-section.yml` | 源片切片 | 单事工具 | 2026-11-30 | 2026-11-30 | 删除（git 历史可找回） | P3 批 1 补登，随本批删除销账 |
+| SUN-2026-108 | `.github/workflows/cv2-kick-render.yml` | 特定 cursor 分支 render 踢动器 | cursor/corner-label-medvedev-style 分支实验 | 2026-11-30 | 2026-11-30 | 删除（git 历史可找回） | P3 批 1 补登，随本批删除销账 |
+| SUN-2026-109 | `.github/workflows/finalize-reel.yml` | reel 定稿（已被 reel-auto-ready 链替代） | reel 线 | 2026-11-30 | 2026-11-30 | 删除（git 历史可找回） | P3 批 1 补登，随本批删除销账 |
+| SUN-2026-110 | `.github/workflows/reel-dispatch-queue.yml` | reel 队列 push 派发（队列校验已由 reel-queue-ci 接管） | reel 线 | 2026-11-30 | 2026-11-30 | 删除（git 历史可找回） | P3 批 1 补登，随本批删除销账 |
+| SUN-2026-111 | `.github/workflows/medvedev-tts.yml` | Medvedev 单集 TTS | medvedev | 2026-11-30 | 2026-11-30 | 删除（git 历史可找回） | P3 批 1 补登，随本批删除销账 |
+| SUN-2026-112 | `.github/workflows/medvedev-profanity-check.yml` | Medvedev 单集粗口检查 | medvedev | 2026-11-30 | 2026-11-30 | 删除（git 历史可找回） | P3 批 1 补登，随本批删除销账 |
+| SUN-2026-113 | `.github/workflows/year-end-no1-source-archive.yml` | 年终 No.1 源存档 | year-end-no1 | 2026-11-30 | 2026-11-30 | 删除（git 历史可找回） | P3 批 1 补登，随本批删除销账 |
+
+**销账注（P3 批 1）**：SUN-2026-017、018、019、020、022 共 5 行的登记对象已随 P3 批 1 删除提交退场，状态改为「已退场」（noskova 带 push 触发的两件删前已查：触发分支 `codex/noskova-svitolina-bjk-final-20260927` 自 2026-09-27 后无新提交、其自身路径在 main 上的最后提交同为 2026-09-27）。SUN-2026-106~113 共 8 行同批补登、同批销账。SUN-2026-021（publish-medvedev24-approved）暂缓不动。
