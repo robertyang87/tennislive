@@ -3,10 +3,10 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "930e5e2c3afe52d03abf5366d5caf00960a748be846dec92e89f3e5a98e7313e",
-    "render_inputs_sha256": "45e14089e7aaf769e2bf0c421144c498bab20c6f59fe019af16d6b767342e3ba",
+    "render_sha256": "7e69a03bd43b064c1cf4fe0bf38720404308de2b9fa0b010c603162866647ae5",
+    "render_inputs_sha256": "b113e45915e3f24359c3dfda3e013d9584d9cdc58b479022e5bba4761d5ae110",
     "spec_sha256": "15a23f5460342a664374402fccc751515c23760caa125dd379bf5af37f08b077",
-    "film_sha256": "71240294c608ed441b3f705292f39c13ddd445f37e8573b41acf54022467290c",
+    "film_sha256": "b83eb02290440b8fac68d7e8e805f7da9a63e76843b2e7f6027e505401f9adab",
     "inventory_sha256": "3c5f25c440695cf57e89b7e887aaee1539465e140abe2fc82f9b9db6ca5116c8"
   },
   "asr_model": "faster-whisper small",
@@ -18,7 +18,7 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-11-30T04:18:23+00:00",
+  "reviewed_at": "2026-11-30T04:32:39+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
@@ -315,7 +315,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "外角发球直接得分,瓦瓦索里结束比赛,全队冲进球场。三轮都是二比一。穆塞蒂五场全胜,瓦瓦索里三次赢下,决胜双打。意大利的第四座莲冠奖杯留在了博洛尼亚。"
+        "transcript": "外交发球直接得分,瓦瓦索里结束比赛,全队冲进球场。三轮都是二比一。穆塞蒂五场全胜,瓦瓦索里三次赢下,决胜双打。意大利的第四座莲冠奖杯留在了博洛尼亚。"
       },
       "polyphones": [
         {
@@ -382,7 +382,7 @@
         "substituted": 1,
         "sub_ratio": 0.019,
         "longest_deletion": 0,
-        "transcript": "穆塞蒂和瓦瓦索里对上阿尔卡拉斯和格拉诺利尔斯。意大利6比2拿下手盘。第二盘4比5穆塞蒂发球,40比30只差1分爆发。"
+        "transcript": "穆塞蒂和瓦瓦索里,对上阿尔卡拉斯和格拉诺利尔斯。意大利6比2拿下手盘。第二盘4比5,穆塞蒂发球,40比30,只差1分爆发。"
       },
       "polyphones": [
         {
@@ -557,7 +557,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "半决赛对捷克又是穆塞蒂先赢科博利落败。这次穆塞蒂搭档瓦瓦索里,先丢一盘后,他们6比1颁平再打到决胜盘抢7。"
+        "transcript": "半决赛对捷克又是穆塞蒂先赢科博利落败。这次穆塞蒂搭档瓦瓦索里,先丢一盘后,他们6比1颁平,再打到决胜盘抢7。"
       },
       "polyphones": [
         {
@@ -903,10 +903,10 @@
         "ref_syllables": 51,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.02,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "格拉诺利尔斯追倒评分,意大利随后就回一个盘点,艰难爆发。5比5,双方又回到同一气跑线。下一局,轮到意大利,拿到破发点。"
+        "transcript": "格拉诺列尔斯追倒平分,意大利随后就回一个盘点,艰难爆发。5比5,双方又回到同一气跑线。下一局,轮到意大利,拿到破发点。"
       },
       "polyphones": [
         {

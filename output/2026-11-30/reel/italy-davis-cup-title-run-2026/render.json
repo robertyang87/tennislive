@@ -1,5 +1,5 @@
 {
-  "scoreboard_qc_sha256": "8930632a7d0f837e7814bb2475a3c41e52e7b9f89eaf612fc3a4328986324ffe",
+  "scoreboard_qc_sha256": "26c1b990270a39b61b582ab43ccd92b1120816b42723cc7f2beca1474d1359e9",
   "source_audio_policy": "unity_no_loudness_v1",
   "tts_bundle": {
     "schema": "tennislive.frozen-tts-bundle.v1",
@@ -13,7 +13,7 @@
     "release_tag": "reel-tts-italy-davis-cup-title-run-2026-4e7614cb832f42a7",
     "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-italy-davis-cup-title-run-2026-4e7614cb832f42a7/tts_bundle.zip",
     "file_name": "tts_bundle.zip",
-    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/46350842438"
+    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/46352444593"
   },
   "cover_seconds": 1.2,
   "cover_narrated": false,
@@ -96,44 +96,44 @@
       "faces": 0
     }
   },
-  "render_inputs_sha256": "45e14089e7aaf769e2bf0c421144c498bab20c6f59fe019af16d6b767342e3ba",
+  "render_inputs_sha256": "b113e45915e3f24359c3dfda3e013d9584d9cdc58b479022e5bba4761d5ae110",
   "production_sla": {
     "version": 2,
     "pipeline": "match-reel",
     "slug": "italy-davis-cup-title-run-2026",
-    "received_at": "2026-11-30T04:03:46Z",
-    "artifact_ready_at": "2026-11-30T04:15:51Z",
-    "elapsed_seconds": 725.78,
+    "received_at": "2026-11-30T04:18:52Z",
+    "artifact_ready_at": "2026-11-30T04:29:45Z",
+    "elapsed_seconds": 653.387,
     "budget_seconds": 600,
     "met": false,
-    "film_sha256": "71240294c608ed441b3f705292f39c13ddd445f37e8573b41acf54022467290c",
+    "film_sha256": "b83eb02290440b8fac68d7e8e805f7da9a63e76843b2e7f6027e505401f9adab",
     "spec_sha256": "15a23f5460342a664374402fccc751515c23760caa125dd379bf5af37f08b077",
-    "run_id": "46350842438",
+    "run_id": "46352444593",
     "stage_events": [
       {
         "stage": "render",
-        "at": "2026-11-30T04:08:27Z",
-        "run_id": "46350842438"
+        "at": "2026-11-30T04:23:22Z",
+        "run_id": "46352444593"
       }
     ],
-    "render_seconds": 444.78,
-    "pre_render_seconds": 281.0
+    "render_seconds": 383.387,
+    "pre_render_seconds": 270.0
   },
-  "film_sha256": "71240294c608ed441b3f705292f39c13ddd445f37e8573b41acf54022467290c",
-  "film_bytes": 171793942,
-  "qc_attestation_sha256": "7c1538d000a53fdb5e0c94efe572cbb3817b940fa97042703da747218f68de8c",
+  "film_sha256": "b83eb02290440b8fac68d7e8e805f7da9a63e76843b2e7f6027e505401f9adab",
+  "film_bytes": 171515952,
+  "qc_attestation_sha256": "b4c35016e290b31f230059fc6c68516f10a9e59d051130f6a933a86e4769a29b",
   "production_stage_events": [
     {
       "stage": "render",
-      "at": "2026-11-30T04:08:27Z",
-      "run_id": "46350842438"
+      "at": "2026-11-30T04:23:22Z",
+      "run_id": "46352444593"
     },
     {
       "stage": "qc_passed",
-      "at": "2026-11-30T04:15:56Z",
-      "run_id": "46350842438"
+      "at": "2026-11-30T04:29:49Z",
+      "run_id": "46352444593"
     }
   ],
   "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-italy-davis-cup-title-run-2026/italy-davis-cup-title-run-2026.mp4",
-  "video_bytes": 171793942
+  "video_bytes": 171515952
 }
