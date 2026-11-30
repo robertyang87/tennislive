@@ -1,0 +1,35 @@
+{
+  "match_id": "G8ZGl6HF",
+  "tnns_match_id": "77320480",
+  "winner_result": "6-2 7-5",
+  "providers": {
+    "flashscore": {
+      "status": "partial",
+      "fields": "serve, return, points and games available; Winners/UE absent",
+      "path": "final-df_st_1.txt"
+    },
+    "TNNS": {
+      "status": "no_extended_statistics",
+      "hasExtendedStats": false,
+      "players": [
+        "Musetti L / Vavassori A",
+        "Alcaraz C / Granollers-Pujol M"
+      ],
+      "path": "tnns-statistics-source.txt"
+    },
+    "MCP": {
+      "status": "not_yet_charted",
+      "path": "mcp-query.txt"
+    },
+    "official_recap": {
+      "status": "match_turning_points_available_not_W_UE",
+      "path": "final-official.txt"
+    },
+    "official_highlights": {
+      "status": "no_match_stats_chart_in_complete_source_contacts",
+      "duration": 513.904036
+    }
+  },
+  "omission_approval": "pending_user_response",
+  "zero_values_fabricated": false
+}

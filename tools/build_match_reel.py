@@ -10229,6 +10229,11 @@ def scoreboard_profile(spec: dict, segments: list | None = None) -> str | None:
     line1 = str((spec.get("topbar") or {}).get("line1", ""))
     if spec.get("layout") == "band":
         profile = "us-open" if us_open_match_line(line1) else "band-legacy"
+        event = str((spec.get("_production") or {}).get("event") or "")
+        if broadcast_profile(line1, event, spec_tour(spec)) == "itf-davis-finals":
+            # The established 1080×960 picture area keeps all four doubles
+            # players visible. It still needs the native dynamic contour.
+            profile = "itf-davis-finals"
     else:
         event = str((spec.get("_production") or {}).get("event") or "")
         profile = broadcast_profile(line1, event, spec_tour(spec))
@@ -11012,7 +11017,7 @@ def render(spec: dict, outdir: Path, *, voice: str, rate: str,
     # 最长 40 秒，原来没有 stage 包着——报表上看不见，`last_stage` 也指不到它
     # （「第 N 段一帧都认不出板」死在这儿时，台账记的是上一步 TTS）。
     with stage("比分板蒙版") if profile else nullcontext():
-        if profile in {"us-open", "rna-slam", "atp", "wta", "itf-bjk", "lavercup"}:
+        if profile in {"us-open", "rna-slam", "atp", "wta", "itf-bjk", "lavercup", "itf-davis-finals"}:
             from scoreboard_mask_cache import resolve_masks_cached
             # Cache the complete native per-frame alpha sequence, never a still
             # scoreboard or a QC verdict. Width, presence and point headers

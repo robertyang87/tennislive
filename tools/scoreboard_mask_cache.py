@@ -27,6 +27,7 @@ PROFILES = {
     'us-open': 'scoreboard_geometry', 'rna-slam': 'rna_scoreboard',
     'atp': 'atp_scoreboard', 'wta': 'wta_scoreboard',
     'itf-bjk': 'itf_scoreboard', 'lavercup': 'lavercup_scoreboard',
+    'itf-davis-finals': 'davis_scoreboard',
 }
 SCHEMA = 1
 MAX_ENTRIES = 32

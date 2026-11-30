@@ -1,0 +1,61 @@
+{
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-Jua1-8bq_KU/Jua1-8bq_KU.mp4",
+  "source_sha256": "cbc4cb3ea8d4b20a791f0c10a79c0a81d8e239bc03e3d758241d3f0396226000",
+  "method": "asr_cross_checked",
+  "reviewer": "current assistant: small.en and medium.en actual-source transcripts, word-timed boundary and visible match identity review; no human listening claimed",
+  "status": "complete",
+  "reviewed_at": "2026-11-30T02:29:50.225928+00:00",
+  "reviewed_from": 1096.0,
+  "reviewed_to": 1131.0,
+  "foreground_english": [
+    {
+      "start": 1110.02,
+      "end": 1112.72,
+      "en": "Victory for Italy.",
+      "zh": "意大利赢了！"
+    },
+    {
+      "start": 1112.72,
+      "end": 1115.26,
+      "en": "Heartbreak for Korea.",
+      "zh": "韩国队遗憾出局。"
+    },
+    {
+      "start": 1115.26,
+      "end": 1120.22,
+      "en": "They came so close to what surely would have been",
+      "zh": "他们险些制造"
+    },
+    {
+      "start": 1120.22,
+      "end": 1123.74,
+      "en": "one of the biggest upsets in this famous competition.",
+      "zh": "这项著名赛事最大的冷门之一。"
+    },
+    {
+      "start": 1124.76,
+      "end": 1127.98,
+      "en": "But it is Berrettini and Vavassori",
+      "zh": "但贝雷蒂尼和瓦瓦索里，"
+    },
+    {
+      "start": 1127.98,
+      "end": 1130.62,
+      "en": "who are the heroes this time.",
+      "zh": "成了这一次的英雄。"
+    }
+  ],
+  "uncertain_spans": [],
+  "evidence_paths": [
+    "requests/reels/italy-davis-cup-title-run-2026/source-transcripts/qf-match-point-small.en.json",
+    "requests/reels/italy-davis-cup-title-run-2026/source-transcripts/qf-match-point-medium.en.json"
+  ],
+  "review_basis": "Compared complete selected windows and two actual-source English ASR passes. Source proper names normalized against verified same-match identities. For collision replay, medium omits the quieter exchange; both independent small passes from the official website and native YouTube source agree on its words, retained with explicit word times. No human hearing or external visual-model approval claimed. Routine chair scores and nonlexical shouts are exempt, not invented as dialogue.",
+  "routine_score_call_exclusions": [
+    {
+      "start": 1096.0,
+      "end": 1131.0,
+      "reason": "Routine chair scores and nonlexical crowd/player shouts only; all substantive English commentary is separately recorded and translated."
+    }
+  ]
+}
