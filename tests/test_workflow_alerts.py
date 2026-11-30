@@ -794,19 +794,38 @@ def test_四条只读工作流不许悄悄要回写权限():
     `player-name-sync.yml`（那条真的提交推送，所以它有 `contents: write`）。
     两条名字很像、权限差一档——所以这里钉的是**实测出来的那一档**，
     别让下一个人按名字猜。
+
+    P3 批 4（2026-11-30）主语搬家：`probe` / `probe-blocked` 并入
+    `source-health.yml`（mode=probe / mode=probe-blocked 两组 job），
+    `verify-names` 并入 `ci.yml` 的 verify-names job。判据改钉两个承接文件：
+    顶层权限仍只许 `contents: read`（source-health 的 asr job 要写回，那是
+    job 级单独放行的一格，不许顺手把顶层抬上去）；三个只读 job 本体仍不许
+    出现 `git commit` / `git push`。
     """
+    import yaml
+
     bodies = _workflow_bodies()
-    for name in ("ci.yml", "probe.yml", "probe-blocked.yml", "verify-names.yml"):
+    for name in ("ci.yml", "source-health.yml"):
         path = Path(".github/workflows") / name
         assert path in bodies, f"{name} 不在了——主语没了就得换判据，别留着一条常年红"
         perms = _top_level_permissions(bodies[path])
         assert perms == {"contents": "read"}, (
-            f"{name} 的权限现在是 {perms}，应该只有 `contents: read`。"
+            f"{name} 的顶层权限现在是 {perms}，应该只有 `contents: read`。"
             "要改就先说清楚它新做了什么需要更大权限的事。")
-        # 反过来钉一次：真做了写的事却还挂着只读，是另一头的坏（会红在 runner 上）
-        assert "git commit" not in bodies[path] and "git push" not in bodies[path], (
-            f"{name} 开始提交/推送了，那 `contents: read` 会让它在 runner 上红——"
-            "两边要一起改")
+    # 反过来钉一次：只读 job 真做了写的事却还挂着只读，是另一头的坏（会红在 runner 上）
+    ci = yaml.safe_load(bodies[Path(".github/workflows/ci.yml")])
+    sh = yaml.safe_load(bodies[Path(".github/workflows/source-health.yml")])
+    readonly_jobs = [("ci.yml", "verify-names", ci["jobs"]["verify-names"]),
+                     ("source-health.yml", "probe", sh["jobs"]["probe"]),
+                     ("source-health.yml", "probe-data", sh["jobs"]["probe-data"]),
+                     ("source-health.yml", "probe-blocked", sh["jobs"]["probe-blocked"]),
+                     ("source-health.yml", "probe-blocked-captions",
+                      sh["jobs"]["probe-blocked-captions"])]
+    for fname, jname, job in readonly_jobs:
+        text = yaml.dump(job, allow_unicode=True)
+        assert "git commit" not in text and "git push" not in text, (
+            f"{fname} 的 {jname} job 开始提交/推送了，那 `contents: read` "
+            "会让它在 runner 上红——两边要一起改")
 
 
 def test_CI要把最慢的测试打进日志():
@@ -832,10 +851,12 @@ def test_CI要把最慢的测试打进日志():
     """
     import yaml
     workflow = yaml.safe_load(_workflow("ci.yml"))
-    line = [ln for job in workflow['jobs'].values() for step in job.get('steps', [])
+    # P3 批 4（2026-11-30）：queue-contract / research-probe 并入 ci.yml 后，
+    # 别的 job 也跑 pytest；这条判据的主语是主测试 job，只看它那一格。
+    line = [ln for step in workflow['jobs']['test'].get('steps', [])
             for ln in str(step.get('run') or '').splitlines()
             if re.match(r'^\s*pytest(?:\s|$)', ln)]
-    assert len(line) == 1, f"ci.yml 里跑 pytest 的行不是一条：{line}"
+    assert len(line) == 1, f"ci.yml test job 里跑 pytest 的行不是一条：{line}"
     assert "--durations" in line[0], (
         "ci.yml 那行 pytest 不再打印最慢的测试了：\n  " + line[0].strip()
         + "\n\nCI 排在每次合并前面，而它的耗时在 runner 上会 3~10 分钟乱跳"

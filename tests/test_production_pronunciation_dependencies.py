@@ -85,7 +85,9 @@ def test_production_extra_is_only_the_same_pinned_dictionary():
 # 由 interview-clip.yml 与 interview-auto-render.yml 覆盖。
 @pytest.mark.parametrize("workflow", [
     "match-reel.yml", "interview-clip.yml", "explainer.yml",
-    "preview-reel.yml", "reel-auto-ready.yml", "interview-auto-render.yml",
+    # preview-reel.yml 已于 P3 批 4（2026-11-30，SUN-2026-105）解耦退场：
+    # 它从未被 orchestrate 真派发过，不再是生产路径。
+    "reel-auto-ready.yml", "interview-auto-render.yml",
 ])
 def test_actual_install_and_import_probe_exist_in_each_production_path(workflow):
     installs = [step for step in _steps(workflow)

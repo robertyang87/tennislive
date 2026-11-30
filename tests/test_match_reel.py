@@ -4434,6 +4434,27 @@ def test_中间段的编码参数要往快里调不是往省比特里调():
         "同样 crf 18 反而更小，也就是画质掉了")
 
 
+def _checkout_blocks(text: str) -> list[str]:
+    """全部 checkout 步（多 job 文件一块一块切）。
+
+    P3 批 4（2026-11-30）加：official-social-images 并入 orchestrate.yml 后，
+    一份文件里有两块 checkout——第一块（orchestrate 自己）不写 output，
+    第二块（social-images）写且把 `/output/**/render.json` 静态列进 cone。
+    只看第一块会把第二块的合规列法漏掉，故静态列法改扫全部块。
+    """
+    lines = _yaml_only(text).splitlines()
+    blocks = []
+    for i, line in enumerate(lines):
+        if line.startswith("      - uses:") and "checkout" in line:
+            block = [line]
+            for nxt in lines[i + 1:]:
+                if nxt.startswith("      - "):
+                    break
+                block.append(nxt)
+            blocks.append("\n".join(block))
+    return blocks
+
+
 def _checkout_block(text: str) -> str | None:
     """切出 `- uses: actions/checkout` 那一步（含它的 `with:`）。
 
@@ -4518,8 +4539,11 @@ def test_不碰产物的工作流不许把output拉下来():
             # 换了过去——`output/interviews` 331 MB 里 328 MB 是从不打开的 mp4，
             # 而 cone 模式挑不掉后缀。少了这个 `/?`，那条工作流会被判成
             # 「没把自己那一格弄进 cone」，而它其实弄进去了。
-            listed_statically = re.search(
-                r"\n\s+/?output/\S+", block[block.index("sparse-checkout:"):])
+            # 静态列法扫全部 checkout 块（多 job 文件，见 _checkout_blocks）。
+            listed_statically = any(
+                re.search(r"\n\s+/?output/\S+",
+                          b[b.index("sparse-checkout:"):])
+                for b in _checkout_blocks(text) if "sparse-checkout:" in b)
             assert "git sparse-checkout add" in body or listed_statically, (
                 f"{path.name} 做了稀疏检出却没把自己那一格弄进 cone——"
                 "`git add` 只会警告并退出 0，产物静默丢掉，而那是跑完之后才发现。")
@@ -4984,7 +5008,7 @@ def test_日报生成器换成了只出覆盖率的命令():
 
     assert not hasattr(cli, "cmd_digest"), "日报生成器又回来了"
     assert hasattr(cli, "cmd_coverage"), (
-        "覆盖率命令没了——probe.yml 的数据源探测就断了")
+        "覆盖率命令没了——数据源探测（原 probe.yml，现 source-health 的 probe 模式）就断了")
 
     # **真跑一遍，别只断言符号存在。** 第一版就只写了上面那句 hasattr，
     # 而命令本身是坏的：`fetch_day` 给的是 `DailyData`，`coverage_report`
@@ -5013,8 +5037,10 @@ def test_日报生成器换成了只出覆盖率的命令():
     finally:
         digest_mod.build_digest = real
 
+    # P3 批 4（2026-11-30）：probe.yml 已并入 source-health.yml（probe 模式），
+    # coverage 那一步随 probe job 逐字搬入，改读承接件整文。
     probe = _yaml_only(
-        Path(".github/workflows/probe.yml").read_text(encoding="utf-8"))
+        Path(".github/workflows/source-health.yml").read_text(encoding="utf-8"))
     assert "tennislive coverage" in probe and "tennislive digest" not in probe, (
         "probe.yml 还在用 tennislive digest")
 
@@ -5106,13 +5132,18 @@ def test_没有下游在读的定时任务不许一直跑():
     这条测试只剩 `player-name-sync` 那一半——真给它接上下游，或者也把测试改掉，
     别顺手把 cron 加回来又没人管。
     """
-    for name in ("player-name-sync",):
-        body = _yaml_only(
-            Path(f".github/workflows/{name}.yml").read_text(encoding="utf-8"))
-        head = body.split("\njobs:")[0]
-        assert "schedule:" not in head, (
-            f"{name} 又挂上定时了——它的产出没有下游在读（2026-07-31 停的）")
-        assert "workflow_dispatch:" in head, f"{name} 的手动入口不能一起摘掉"
+    # P3 批 4（2026-11-30）：player-name-sync 已并入 pipeline-health.yml 的
+    # tool-name-sync job（tool=name-sync 才跑）。文件级 schedule 是 health
+    # 巡检的，与译名同步无关；判据改钉 job 级门控：同步只许 dispatch 点名。
+    body = _yaml_only(
+        Path(".github/workflows/pipeline-health.yml").read_text(encoding="utf-8"))
+    head = body.split("\njobs:")[0]
+    assert "workflow_dispatch:" in head, "pipeline-health 的手动入口不能一起摘掉"
+    sync_job = body[body.index("tool-name-sync:"):]
+    sync_job = sync_job[:sync_job.index("\n  tool-")] if "\n  tool-" in sync_job else sync_job
+    assert "inputs.tool == 'name-sync'" in sync_job, (
+        "player-name-sync 又挂上定时了——它的产出没有下游在读（2026-07-31 停的）；"
+        "它只许在 dispatch 选 tool=name-sync 时跑")
 
     # `oncourt-interviews` 现在**要求**有定时（不是禁止），并且要求下游真的存在。
     body = _yaml_only(
