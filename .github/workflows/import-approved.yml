@@ -10,6 +10,12 @@
 #   release-only
 #            registry profile "release-only": single verify-release stage,
 #            commits only the proof file, never publishes.
+#   verify   workflow_dispatch mode=verify: re-run the release-only
+#            verify-release stage for already-published rows. Discover
+#            bypasses the publication-ledger guard for release-only rows
+#            only (verify never publishes, so the guard's anti-republish
+#            purpose is not weakened); every other row is skipped with a
+#            log line. With no slug, all release-only rows are verified.
 #   land     workflow_dispatch mode=land: the package is already in the tree
 #            (the old land-*-approved semantics); no importer runs, only
 #            native check -> commit -> gate -> dispatch.
@@ -27,15 +33,15 @@ on:
   workflow_dispatch:
     inputs:
       slug:
-        description: 'Registry slug (import / release-only modes)'
+        description: 'Registry slug (import mode; verify mode: blank = every release-only row)'
         required: false
         type: string
       mode:
-        description: 'import | land'
+        description: 'import | land | verify'
         required: true
         default: import
         type: choice
-        options: [import, land]
+        options: [import, land, verify]
       land_outdir:
         description: 'land mode: output/<date>/reel/<slug> already in tree'
         required: false
@@ -64,6 +70,7 @@ jobs:
         id: rows
         env:
           DISPATCH_SLUG: ${{ inputs.slug }}
+          DISPATCH_MODE: ${{ inputs.mode }}
           EVENT: ${{ github.event_name }}
         run: |
           python - <<'PYDISCOVER'
@@ -72,12 +79,16 @@ jobs:
           registry = json.loads(Path('data/approved_reel_imports/registry.json').read_text())
           rows_by_request = {r['request']: r for r in registry['episodes']}
           wanted = []
+          mode = os.environ.get('DISPATCH_MODE', '')
           if os.environ['EVENT'] == 'workflow_dispatch':
               slug = os.environ['DISPATCH_SLUG']
-              row = next((r for r in registry['episodes'] if r['slug'] == slug), None)
-              if row is None:
-                  raise SystemExit(f'No registry row for slug {slug}')
-              wanted = [row]
+              if mode == 'verify' and not slug:
+                  wanted = list(registry['episodes'])
+              else:
+                  row = next((r for r in registry['episodes'] if r['slug'] == slug), None)
+                  if row is None:
+                      raise SystemExit(f'No registry row for slug {slug}')
+                  wanted = [row]
           else:
               changed = subprocess.check_output(
                   ['git', 'diff', '--name-only', 'HEAD^', 'HEAD'], text=True).splitlines()
@@ -89,7 +100,13 @@ jobs:
           for row in wanted:
               column = row['column']
               ledger = Path(f"data/{column}_publish_ledger/{row['slug']}.json")
-              if ledger.exists():
+              if mode == 'verify':
+                  if row['profile'] != 'release-only':
+                      print(f"Skip {row['slug']}: verify mode runs release-only rows only (profile={row['profile']})")
+                      continue
+                  if ledger.exists():
+                      print(f"Verify {row['slug']}: release-only row with existing publication ledger; ledger guard bypassed in verify mode (verify never publishes)")
+              elif ledger.exists():
                   print(f"Skip {row['slug']}: existing publication ledger; inspect, never re-import")
                   continue
               include.append({'slug': row['slug'], 'profile': row['profile'],
@@ -101,7 +118,7 @@ jobs:
 
   import:
     needs: discover
-    if: needs.discover.outputs.count != '0' && (github.event_name == 'push' || inputs.mode == 'import')
+    if: needs.discover.outputs.count != '0' && (github.event_name == 'push' || inputs.mode == 'import' || inputs.mode == 'verify')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
