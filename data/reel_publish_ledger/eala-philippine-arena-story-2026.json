@@ -5,10 +5,12 @@
     {
       "key": "pushplus:reel:eala-philippine-arena-story-2026:5714d757ccdbf98d72cc7546fbedfb90a8bacb123f54cda14fb786aca896d76b",
       "fingerprint": "5714d757ccdbf98d72cc7546fbedfb90a8bacb123f54cda14fb786aca896d76b",
-      "status": "sending",
-      "at": "2026-12-01T01:52:55Z",
+      "status": "sent",
+      "at": "2026-12-01T01:53:01Z",
       "run": "https://github.com/robertyang87/tennislive/actions/runs/46556457826",
-      "evidence": "改判（原 status uncertain）：import run 46554235500 落地后自动派发的 match-reel push run 46555285213 的 job 日志 step 67 显示 push_reel.py 在发送前门禁处抛 waiting_voice_quality_review: Missing/invalid output/2026-12-01/reel/eala-philippine-arena-story-2026/voice_quality_inventory.json（import 作业提交清单未含 outdir 听审支持文件、CI 听审证据尚未落仓），早于 PushPlus 请求，无流水号、无 receipt、无 message_url，消息未发出。处置：操作者补提交 outdir 听审支持文件（commit 7f8f65f4）、重跑 voice-review run 46555961734 success、证据落仓后按此改判 not_sent，再重新 dispatch push。"
+      "evidence": "改判（原 status uncertain）：import run 46554235500 落地后自动派发的 match-reel push run 46555285213 的 job 日志 step 67 显示 push_reel.py 在发送前门禁处抛 waiting_voice_quality_review: Missing/invalid output/2026-12-01/reel/eala-philippine-arena-story-2026/voice_quality_inventory.json（import 作业提交清单未含 outdir 听审支持文件、CI 听审证据尚未落仓），早于 PushPlus 请求，无流水号、无 receipt、无 message_url，消息未发出。处置：操作者补提交 outdir 听审支持文件（commit 7f8f65f4）、重跑 voice-review run 46555961734 success、证据落仓后按此改判 not_sent，再重新 dispatch push。",
+      "pushplus_receipt": "0b777e6fd42e45a6aa22014d82d617f1",
+      "message_url": "https://www.pushplus.plus/shortMessage/0b777e6fd42e45a6aa22014d82d617f1"
     }
   ]
 }
