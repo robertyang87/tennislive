@@ -10,10 +10,10 @@
   "_import": {
     "kind": "finished_master_inspection",
     "renderer": "davis-order-2026 自有制作线（HyperFrames/PIL 动画段＋实拍窗组装，已批准格式体系），非原生渲染器",
-    "master_file": "davis-order-2026-v2.mp4",
-    "master_sha256": "a439c60400d9bc902d01b911751bd138043e7c17a308b107f24a75af2ca49eff",
-    "master_bytes": 141371851,
-    "_why": "segments 的 source 一律记 approved_master，start/end 是母带自身时间轴的窗口（同 tennis-money-story-2026 / no1-vs-top10-story-2026 / sabalenka-swiatek-era-2026 / eala-philippine-arena-story-2026 导入先例）：spec 描述的是这份已定版成片本身，审听证据也对母带本体做。母带由 11 个内容段直接拼接（另接仓库固定片尾 outro_story 4.12 秒），spec 时间轴为拼接后的逻辑跨度，内容段总长 273.54＋片尾 4.12＝277.66，与成片容器 277.633 秒差 0.025 秒（12 次拼接的帧量化，制作文档已逐段对账）。v2 为定版：v1 因 A2 动画结尾行与字幕同带相撞被废（整行删除重渲）。"
+    "master_file": "davis-order-2026-v3.mp4",
+    "master_sha256": "458b54e7c4b2f1df5a53fa1aa7cf6f379a6d9b106e18a0d7418de24deb98d3bb",
+    "master_bytes": 141386448,
+    "_why": "segments 的 source 一律记 approved_master，start/end 是母带自身时间轴的窗口（同 tennis-money-story-2026 / no1-vs-top10-story-2026 / sabalenka-swiatek-era-2026 / eala-philippine-arena-story-2026 导入先例）：spec 描述的是这份已定版成片本身，审听证据也对母带本体做。母带由 11 个内容段直接拼接（另接仓库固定片尾 outro_story 4.12 秒），spec 时间轴为拼接后的逻辑跨度，内容段总长 273.54＋片尾 4.12＝277.66，与成片容器 277.633 秒差 0.025 秒（12 次拼接的帧量化，制作文档已逐段对账）。v2 为定版：v1 因 A2 动画结尾行与字幕同带相撞被废（整行删除重渲）。v3（2026-12-02）为 v2 的改稿重合成版：仅 S6 第 4 句旁白改稿（原句「压轴」的「轴」zhòu 在语音听审闸下原理性不可测，详见制作工程 NARRATION_FINAL.md 修订登记），画面与余下 51 句旁白不变，S6 段内时长漂移 +0.024s 段内消化；v2 已导入未推送（台账 attempt 改判 not_sent），v3 以新 Release 标签 reel-…-v3 落地首发。"
   },
   "_production_status": "finished_master_pending_pipeline_landing",
   "cover": {
@@ -56,7 +56,7 @@
     }
   },
   "sources": {
-    "approved_master": "https://github.com/robertyang87/tennislive/releases/download/reel-davis-cup-order-alcaraz-musetti-2026/davis-cup-order-alcaraz-musetti-2026.mp4"
+    "approved_master": "https://github.com/robertyang87/tennislive/releases/download/reel-davis-cup-order-alcaraz-musetti-2026-v3/davis-cup-order-alcaraz-musetti-2026.mp4"
   },
   "segments": [
     {
@@ -98,7 +98,7 @@
       "source": "approved_master",
       "start": 151.62,
       "end": 182.19,
-      "narration": "更讽刺的是，这条规则只在决赛周这么死。同一个规则本里的资格赛，到今天还是交叉对阵。一号先打对方的二号，第二天，一号对一号正面相撞。戴维斯杯打了一百多年，王牌对王牌，本来是压轴。决赛周把五场压成三场，塞进一天。交叉对阵删掉了，只剩同号相撞。"
+      "narration": "更讽刺的是，这条规则只在决赛周这么死。同一个规则本里的资格赛，到今天还是交叉对阵。一号先打对方的二号，第二天，一号对一号正面相撞。戴维斯杯打了一百多年，王牌对王牌，本来该是最后登场。决赛周把五场压成三场，塞进一天。交叉对阵删掉了，只剩同号相撞。"
     },
     {
       "source": "approved_master",
