@@ -257,11 +257,13 @@ def _declared_import_revision(repo: Path, slug: str, outdir: Path,
     语义与 `tools/import_approved.py` 的 `check_revision_delivery_state` 同源：
     registry 行显式声明 `revision` + `previous_publication`，baseline 文件
     （schema `tennislive.reel-revision-baseline.v1`）以 sha256 钉死，仓库里的
-    台账与 `pushed.json` 必须**逐字等于** baseline 里的上一版（一条 sent、
-    指纹/流水号与声明一致），且当前成片正是 registry 钉的新身份、与上一版
-    不同。全对上才返回修订号；任一不合返回 None，调用方照旧按「已经推过了」
-    拦——这道认领只会把「标记属于上一版、本版从未发过」这一种形态放过去，
-    标记或台账被动过任何一个字都退回原闸。
+    `pushed.json` 必须**逐字等于** baseline 里的上一版标记，且当前成片正是
+    registry 钉的新身份、与上一版不同。台账的认领口径比导入时刻宽一格：
+    第一条 attempt 必须逐字等于基线里那条 sent，其后只许追加**本版指纹**
+    的 attempt 且状态不得为 sent——首趟推送的预占（sending → uncertain →
+    改判 not_sent）是这条修订自己的痕迹，不许因此把重派堵死；但本版真有
+    一条 sent、或混进别版指纹的 attempt，立即退回原闸。全对上才返回修订号；
+    任一不合返回 None，调用方照旧按「已经推过了」拦。
     """
     try:
         registry = _tracked_json(repo, IMPORT_REGISTRY)
@@ -297,8 +299,16 @@ def _declared_import_revision(repo: Path, slug: str, outdir: Path,
                 == f'https://www.pushplus.plus/shortMessage/{cfg["receipt"]}'
                 and render.get('film_sha256') == cfg['film']):
             return None
-        if _tracked_json(repo, Path(f'data/{LEDGER_COLUMN}_publish_ledger')
-                         / f'{slug}.json') != ledger:
+        current = _tracked_json(repo, Path(f'data/{LEDGER_COLUMN}_publish_ledger')
+                                / f'{slug}.json')
+        attempts = current.get('attempts') if isinstance(current, dict) else None
+        if not (isinstance(attempts, list) and attempts
+                and current.get('slug') == slug
+                and current.get('channel') == 'pushplus'
+                and attempts[0] == ledger['attempts'][0]
+                and all(a.get('fingerprint') == row.get('identity', {}).get('sha256')
+                        and a.get('status') != 'sent'
+                        for a in attempts[1:])):
             return None
         if _tracked_json(repo, outdir / MARKER) != pushed:
             return None
