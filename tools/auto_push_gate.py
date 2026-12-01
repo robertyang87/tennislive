@@ -247,6 +247,69 @@ def _validate_render_inputs(repo: Path, slug: str, outdir: Path, qc: dict,
         raise Skip(f"{slug}：{what}——" + "；".join(problems[:3]))
 
 
+IMPORT_REGISTRY = Path("data/approved_reel_imports/registry.json")
+
+
+def _declared_import_revision(repo: Path, slug: str, outdir: Path,
+                              film_hash: str) -> str | None:
+    """这条「已经推过了」的标记，是不是一笔**已声明、已钉版**的修订重推的上一版。
+
+    语义与 `tools/import_approved.py` 的 `check_revision_delivery_state` 同源：
+    registry 行显式声明 `revision` + `previous_publication`，baseline 文件
+    （schema `tennislive.reel-revision-baseline.v1`）以 sha256 钉死，仓库里的
+    台账与 `pushed.json` 必须**逐字等于** baseline 里的上一版（一条 sent、
+    指纹/流水号与声明一致），且当前成片正是 registry 钉的新身份、与上一版
+    不同。全对上才返回修订号；任一不合返回 None，调用方照旧按「已经推过了」
+    拦——这道认领只会把「标记属于上一版、本版从未发过」这一种形态放过去，
+    标记或台账被动过任何一个字都退回原闸。
+    """
+    try:
+        registry = _tracked_json(repo, IMPORT_REGISTRY)
+        row = next((r for r in registry.get('episodes', [])
+                    if r.get('slug') == slug), None)
+        if not row or not row.get('revision') \
+                or not row.get('previous_publication'):
+            return None
+        cfg = row['previous_publication']
+        baseline_bytes = _tracked_bytes(repo, Path(cfg['path']))
+        if _sha256_bytes(baseline_bytes) != cfg['sha256']:
+            return None
+        baseline = json.loads(baseline_bytes)
+        ledger = baseline.get('previous_ledger', {})
+        pushed = baseline.get('previous_pushed', {})
+        render = baseline.get('previous_render', {})
+        if not (baseline.get('schema') == 'tennislive.reel-revision-baseline.v1'
+                and baseline.get('revision') == row['revision']
+                and baseline.get('historical_evidence_only') is True
+                and baseline.get('user_request') == cfg.get('user_request')
+                and ledger.get('slug') == slug
+                and ledger.get('channel') == 'pushplus'
+                and isinstance(ledger.get('attempts'), list)
+                and len(ledger['attempts']) == 1):
+            return None
+        attempt = ledger['attempts'][0]
+        if not (attempt.get('key') == f'pushplus:reel:{slug}:{cfg["film"]}'
+                and attempt.get('fingerprint') == cfg['film']
+                and attempt.get('status') == 'sent'
+                and attempt.get('pushplus_receipt') == cfg['receipt']
+                and pushed.get('pushplus_receipt') == cfg['receipt']
+                and pushed.get('message_url')
+                == f'https://www.pushplus.plus/shortMessage/{cfg["receipt"]}'
+                and render.get('film_sha256') == cfg['film']):
+            return None
+        if _tracked_json(repo, Path(f'data/{LEDGER_COLUMN}_publish_ledger')
+                         / f'{slug}.json') != ledger:
+            return None
+        if _tracked_json(repo, outdir / MARKER) != pushed:
+            return None
+        if film_hash != row.get('identity', {}).get('sha256') \
+                or film_hash == cfg['film']:
+            return None
+        return str(row['revision'])
+    except (Skip, ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
 def wants_auto_push(repo: Path, slug: str, outdir: Path,
                     forced: bool = False) -> None:
     """六道闸，过不了就 `Skip`（带理由）。
@@ -321,14 +384,22 @@ def wants_auto_push(repo: Path, slug: str, outdir: Path,
                    "不自动重复发送")
     marker = outdir / MARKER
     if tracked(repo, marker):
-        # 稀疏检出下这个文件可能不在工作区，读不到内容也要能拦住——
-        # **拦住是主要的，时间和运行地址是加餐**。
-        try:
-            stamp = json.loads(marker.read_text(encoding="utf-8"))
-            when = f"{stamp.get('at', '时间未记')}，{stamp.get('run', '地址未记')}"
-        except (OSError, ValueError):  # ValueError 含 JSONDecodeError：标记坏了也要拦住
-            when = "详情在仓库里，这次没检出"
-        raise Skip(f"{slug}：已经推过了（{when}），不重复发")
+        revision = _declared_import_revision(repo, slug, outdir, film_hash)
+        if revision:
+            # 标记是上一版的，且被修订基线逐字钉住；本版成片从未发过。
+            # 放行只限这一种形态，认领逻辑见 _declared_import_revision。
+            print(f"[修订] {slug}：pushed.json 是修订 {revision} 的上一版标记"
+                  "（台账与标记逐字对得上钉版基线、本版成片身份已核），"
+                  "不按「已经推过了」处理")
+        else:
+            # 稀疏检出下这个文件可能不在工作区，读不到内容也要能拦住——
+            # **拦住是主要的，时间和运行地址是加餐**。
+            try:
+                stamp = json.loads(marker.read_text(encoding="utf-8"))
+                when = f"{stamp.get('at', '时间未记')}，{stamp.get('run', '地址未记')}"
+            except (OSError, ValueError):  # ValueError 含 JSONDecodeError：标记坏了也要拦住
+                when = "详情在仓库里，这次没检出"
+            raise Skip(f"{slug}：已经推过了（{when}），不重复发")
 
     # 海报是推送正文的**第一屏**，`push_reel.POSTER_NAME` 那行注释写着
     # 「没有它的推送只有两个按钮，看不出这是谁打谁」。
@@ -457,6 +528,10 @@ def main(argv: list[str] | None = None) -> int:
                     help="这次合并改动的文件（仓库相对路径）")
     ap.add_argument("--record", default="",
                     help="发完之后在这个 outdir 里记一笔")
+    ap.add_argument("--check-marker", default="",
+                    help="这个 outdir 的 pushed.json 是不是已声明修订的上一版标记"
+                         "（是 → 0；不是 → 1）。给 match-reel push 模式的落地预检用："
+                         "修订重推时仓库里躺着上一版标记，不能按「已经推送过了」一律拦死")
     ap.add_argument("--reserve", default="", help="发送前持久预占 sending")
     ap.add_argument("--uncertain", default="", help="发送失败后记状态不明")
     ap.add_argument("--run", default="", help="--record：这次运行的地址")
@@ -470,6 +545,21 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     repo = Path(args.repo)
+    if args.check_marker:
+        outdir = Path(args.check_marker)
+        slug = outdir.name
+        try:
+            film_hash = validate_qc(repo, slug, outdir)
+        except Skip as why:
+            print(f"[修订] {why}")
+            return 1
+        revision = _declared_import_revision(repo, slug, outdir, film_hash)
+        if revision:
+            print(f"[修订] {slug}：pushed.json 是修订 {revision} 已钉版的上一版标记，"
+                  "本版成片身份已核，放行重推预检")
+            return 0
+        print(f"[修订] {slug}：pushed.json 不是已声明修订的上一版标记")
+        return 1
     action = args.reserve or args.record or args.uncertain
     if action:
         outdir = Path(action)

@@ -20,6 +20,14 @@
 #            (the old land-*-approved semantics); no importer runs, only
 #            native check -> commit -> gate -> dispatch.
 #
+# Revision rows: a registry row that declares revision + previous_publication
+# is an owner-approved re-import of an already-delivered episode (new film,
+# pinned previous-publication baseline). Discover does not skip it for the
+# existing ledger; the importer's check_revision_delivery_state verifies
+# the ledger/marker still equal the pinned baseline byte-for-byte, and the
+# publish gate recognizes the previous marker the same way. Rows without
+# the declaration keep the original skip/abort semantics.
+#
 # The discover job generalizes the precedent set by import-hangzhou-masters.yml
 # (discover + matrix) from one event directory to the whole registry.
 name: Import approved master (parameterized)
@@ -107,8 +115,18 @@ jobs:
                   if ledger.exists():
                       print(f"Verify {row['slug']}: release-only row with existing publication ledger; ledger guard bypassed in verify mode (verify never publishes)")
               elif ledger.exists():
-                  print(f"Skip {row['slug']}: existing publication ledger; inspect, never re-import")
-                  continue
+                  if row.get('revision') and row.get('previous_publication'):
+                      # 已交付集的修订重推（所有者 2026-12-01 拍板 b 路线）：行里
+                      # 显式声明了 revision + previous_publication 才放行到 import
+                      # 作业——台账是不是逐字等于钉版基线，由导入器自己的
+                      # check_revision_delivery_state 在 assemble 时验，
+                      # discover 这层只认声明在不在，不替它验。
+                      print(f"Revision import {row['slug']}: declared revision "
+                            f"{row['revision']} with pinned previous publication; "
+                            "ledger guard deferred to the importer's baseline check")
+                  else:
+                      print(f"Skip {row['slug']}: existing publication ledger; inspect, never re-import")
+                      continue
               include.append({'slug': row['slug'], 'profile': row['profile'],
                               'column': column, 'request': row['request']})
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
@@ -215,6 +233,7 @@ jobs:
           git add --sparse "$SPEC" "${SPEC%.json}.xhs.txt"
           git add --sparse "$OUTDIR/render.json" "$OUTDIR/poster.jpg" "$OUTDIR/push.html"
           for name in qc_attestation.json render_inputs.json subtitles.ass topbar.ass \
+                      previous-pushed.json \
                       stat_card.jpg team-results.json import-provenance.json \
                       release-verification.json research.md storyboard.md manual-qc.json \
                       subtitle_provenance.json silence_repair.json repair_review.json \
