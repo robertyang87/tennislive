@@ -1,14 +1,21 @@
 {
- "slug": "davis-cup-order-alcaraz-musetti-2026",
- "channel": "pushplus",
- "attempts": [
-  {
-   "key": "pushplus:reel:davis-cup-order-alcaraz-musetti-2026:a439c60400d9bc902d01b911751bd138043e7c17a308b107f24a75af2ca49eff",
-   "fingerprint": "a439c60400d9bc902d01b911751bd138043e7c17a308b107f24a75af2ca49eff",
-   "status": "not_sent",
-   "at": "2026-12-01T16:59:54Z",
-   "run": "https://github.com/robertyang87/tennislive/actions/runs/46697241514",
-   "evidence": "改判（原 status uncertain）：import run 46695633684 落地后自动派发的 match-reel push run 46697241514 的 job 日志 step 67 显示 push_reel.py 在发送前语音闸抛 waiting_voice_quality_review: Missing/invalid output/2026-12-01/reel/davis-cup-order-alcaraz-musetti-2026/voice_quality_inventory.json（import 落地 outdir 未含听审支持文件），早于 PushPlus 请求，无流水号、无 receipt、无 message_url，消息未发出。处置：操作者补提交 outdir 听审支持文件（commit 3783b1d4），两度重跑 voice-review（run 46698152234、46699203893）均实测不过：52 条中 51 条过，A4 句「戴维斯杯打了一百多年，王牌对王牌，本来是压轴。」的「压轴」之「轴」（应读 zhou4）为 unmeasurable——本地对母带该句原始配音实测：该音节（4.28–4.42s）有声学能量但零音高帧（近气声/不可测），按 A 档「量不出也红」的既定判据不过闸。成片须由制作侧处置（该句重合成或所有者裁定）后再推，本台账此条按实改判 not_sent。"
-  }
- ]
+  "slug": "davis-cup-order-alcaraz-musetti-2026",
+  "channel": "pushplus",
+  "attempts": [
+    {
+      "key": "pushplus:reel:davis-cup-order-alcaraz-musetti-2026:a439c60400d9bc902d01b911751bd138043e7c17a308b107f24a75af2ca49eff",
+      "fingerprint": "a439c60400d9bc902d01b911751bd138043e7c17a308b107f24a75af2ca49eff",
+      "status": "not_sent",
+      "at": "2026-12-01T16:59:54Z",
+      "run": "https://github.com/robertyang87/tennislive/actions/runs/46697241514",
+      "evidence": "改判（原 status uncertain）：import run 46695633684 落地后自动派发的 match-reel push run 46697241514 的 job 日志 step 67 显示 push_reel.py 在发送前语音闸抛 waiting_voice_quality_review: Missing/invalid output/2026-12-01/reel/davis-cup-order-alcaraz-musetti-2026/voice_quality_inventory.json（import 落地 outdir 未含听审支持文件），早于 PushPlus 请求，无流水号、无 receipt、无 message_url，消息未发出。处置：操作者补提交 outdir 听审支持文件（commit 3783b1d4），两度重跑 voice-review（run 46698152234、46699203893）均实测不过：52 条中 51 条过，A4 句「戴维斯杯打了一百多年，王牌对王牌，本来是压轴。」的「压轴」之「轴」（应读 zhou4）为 unmeasurable——本地对母带该句原始配音实测：该音节（4.28–4.42s）有声学能量但零音高帧（近气声/不可测），按 A 档「量不出也红」的既定判据不过闸。成片须由制作侧处置（该句重合成或所有者裁定）后再推，本台账此条按实改判 not_sent。"
+    },
+    {
+      "key": "pushplus:reel:davis-cup-order-alcaraz-musetti-2026:458b54e7c4b2f1df5a53fa1aa7cf6f379a6d9b106e18a0d7418de24deb98d3bb",
+      "fingerprint": "458b54e7c4b2f1df5a53fa1aa7cf6f379a6d9b106e18a0d7418de24deb98d3bb",
+      "status": "sending",
+      "at": "2026-12-01T18:15:31Z",
+      "run": "https://github.com/robertyang87/tennislive/actions/runs/46711931247"
+    }
+  ]
 }
