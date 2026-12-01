@@ -2,17 +2,20 @@
   "cover_seconds": 0.0,
   "cover_narrated": false,
   "date": "2026-12-01",
-  "film_bytes": 141371851,
+  "film_bytes": 141386448,
   "film_seconds": 277.633,
-  "film_sha256": "a439c60400d9bc902d01b911751bd138043e7c17a308b107f24a75af2ca49eff",
+  "film_sha256": "458b54e7c4b2f1df5a53fa1aa7cf6f379a6d9b106e18a0d7418de24deb98d3bb",
   "outro_seconds": 4.12,
   "segments_seconds": 273.54,
   "slug": "davis-cup-order-alcaraz-musetti-2026",
   "title": "阿卡和穆塞蒂，单打为啥碰不上？",
   "tts_bundle": {
-    "bundle_sha256": "d07ade87d3751ce9f9c5b781e2e76b8311725ef02bf746257e5910fe3a515516",
+    "bundle_sha256": "fb1c2507e2f036cba84b00a01cfa555300706febc681e34ad74d0bf714629165",
     "request_count": 52,
     "note": "本片 52 句旁白的实际合成请求与音频（本地 edge 通道、云健 zh-CN-YunjianNeural +0%，逐句合成）；词边界由实际音频 faster-whisper 词时间戳＋拼音对齐重建（生产合成时未开边界流）。"
   },
-  "render_inputs_sha256": "85e1e7a841d6fc00d0238a659b96fde7ef992de0b0b6d96f9d674898be629a68"
+  "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-davis-cup-order-alcaraz-musetti-2026-v3/davis-cup-order-alcaraz-musetti-2026.mp4",
+  "video_bytes": 141386448,
+  "render_inputs_sha256": "c6e11d05ab48b08aaa8a78229bdc5fdf75a3239cf51485fcbbb89587988aaa07",
+  "qc_attestation_sha256": "d4830cde205ab99964a921273a9818228cd0348bb081e32c3cee8674c728c44e"
 }
