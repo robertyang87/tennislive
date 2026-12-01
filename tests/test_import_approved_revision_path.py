@@ -287,6 +287,49 @@ def test_gate_blocks_when_revision_not_declared(gate_repo):
         gate.wants_auto_push(gate_repo, SLUG, gate_repo / OUTDIR_REL)
 
 
+def _append_attempt(repo: Path, fingerprint: str, status: str) -> None:
+    ledger_path = repo / 'data/reel_publish_ledger' / f'{SLUG}.json'
+    ledger = json.loads(ledger_path.read_text())
+    ledger['attempts'].append({
+        'key': f'pushplus:reel:{SLUG}:{fingerprint}', 'fingerprint': fingerprint,
+        'status': status, 'at': '2026-12-01T12:46:33Z',
+        'run': 'https://example.test/runs/1'})
+    write_json(ledger_path, ledger)
+    _commit_all(repo)
+
+
+def _new_film_sha(repo: Path) -> str:
+    qc = json.loads((repo / OUTDIR_REL / 'qc_attestation.json').read_text())
+    return qc['film_sha256']
+
+
+def test_gate_tolerates_own_unsent_attempt_from_first_push(gate_repo):
+    """首趟推送预占留下的本版 attempt（改判 not_sent）不许堵死重派：
+    台账首条逐字等基线、其后只有本版指纹的未 sent attempt → 照样认领。"""
+    _append_attempt(gate_repo, _new_film_sha(gate_repo), 'not_sent')
+    outdir = gate_repo / OUTDIR_REL
+    gate.wants_auto_push(gate_repo, SLUG, outdir)
+    assert gate.main(['--check-marker', str(outdir),
+                      '--repo', str(gate_repo)]) == 0
+
+
+def test_gate_blocks_when_new_film_already_sent(gate_repo):
+    """本版真有一条 sent attempt：那就是已经发过了——发布闸在同指纹
+    blocking 检查处就拦下（文案是待核对/已发送口径），认领也必须拒绝。"""
+    _append_attempt(gate_repo, _new_film_sha(gate_repo), 'sent')
+    with pytest.raises(gate.Skip):
+        gate.wants_auto_push(gate_repo, SLUG, gate_repo / OUTDIR_REL)
+    assert gate.main(['--check-marker', str(gate_repo / OUTDIR_REL),
+                      '--repo', str(gate_repo)]) == 1
+
+
+def test_gate_blocks_foreign_attempt_in_ledger(gate_repo):
+    """台账里混进别版指纹的 attempt：不再是基线＋本版痕迹的形态，拦。"""
+    _append_attempt(gate_repo, 'f' * 64, 'not_sent')
+    with pytest.raises(gate.Skip, match='已经推过了'):
+        gate.wants_auto_push(gate_repo, SLUG, gate_repo / OUTDIR_REL)
+
+
 def test_check_marker_cli_accepts_only_the_pinned_previous_marker(gate_repo):
     outdir = gate_repo / OUTDIR_REL
     assert gate.main(['--check-marker', str(outdir),
