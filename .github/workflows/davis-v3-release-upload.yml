@@ -1,0 +1,76 @@
+name: davis-v3-release-upload (one-off)
+
+# One-off (2026-12-02): assemble the v3 master of
+# davis-cup-order-alcaraz-musetti-2026 from the chunk blobs pinned by its
+# import request.json, verify sha256/bytes, create the NEW Release tag
+# reel-davis-cup-order-alcaraz-musetti-2026-v3 and upload the film.
+# The v2 Release asset is never touched. Delete this file after use.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TAG: reel-davis-cup-order-alcaraz-musetti-2026-v3
+      SLUG: davis-cup-order-alcaraz-musetti-2026
+      REQ: data/approved_reel_imports/davis-cup-order-alcaraz-musetti-2026/request.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: data/approved_reel_imports/davis-cup-order-alcaraz-musetti-2026
+      - name: Assemble film from chunk blobs and verify identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, base64, hashlib, os
+          req = json.load(open(os.environ["REQ"]))
+          h = hashlib.sha256()
+          total = 0
+          with open("film.mp4", "wb") as out:
+              for c in req["chunks"]:
+                  r = subprocess.run(["gh", "api",
+                                      f"/repos/robertyang87/tennislive/git/blobs/{c['sha']}"],
+                                     capture_output=True, check=True)
+                  data = base64.b64decode(json.loads(r.stdout)["content"])
+                  assert len(data) == c["bytes"], (len(data), c["bytes"])
+                  h.update(data); total += len(data); out.write(data)
+          assert total == req["bytes"], (total, req["bytes"])
+          assert h.hexdigest() == req["sha256"], h.hexdigest()
+          print("assembled and verified:", total, h.hexdigest())
+          PY
+      - name: Create v3 Release (if absent) and upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --title "网球有故事 · 阿卡和穆塞蒂，单打为啥碰不上？（v3 改稿版）" \
+              --notes "v3 定版成片（2026-12-02）：仅 S6 第 4 句旁白改稿重合成（原句「压轴」的「轴」zhòu 在语音听审闸下原理性不可测）；v2 已导入未推送，本片为首发版。画面与其余 51 句旁白与 v2 相同。"
+          fi
+          mv film.mp4 "$SLUG.mp4"
+          gh release upload "$TAG" "$SLUG.mp4"
+          gh release view "$TAG" --json assets --jq '.assets[] | {name, size}'
+      - name: Remote streaming-GET verify
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, urllib.request
+          req = json.load(open(os.environ["REQ"]))
+          url = (f"https://github.com/robertyang87/tennislive/releases/download/"
+                 f"{os.environ['TAG']}/{os.environ['SLUG']}.mp4")
+          h = hashlib.sha256(); total = 0
+          with urllib.request.urlopen(url) as r:
+              while True:
+                  block = r.read(1024 * 1024)
+                  if not block: break
+                  h.update(block); total += len(block)
+          assert total == req["bytes"] and h.hexdigest() == req["sha256"], (total, h.hexdigest())
+          print("remote verified:", url, total, h.hexdigest())
+          PY
