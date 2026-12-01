@@ -948,8 +948,8 @@
       "qc": "native-rerun",
       "old_tool": "tools/import_approved.py",
       "identity": {
-        "bytes": 19945975,
-        "sha256": "5714d757ccdbf98d72cc7546fbedfb90a8bacb123f54cda14fb786aca896d76b"
+        "bytes": 19901150,
+        "sha256": "209b038a1b3c8df0c4ccbfc7e6b5c7028f18a79b742ca402d6318e5150184f17"
       },
       "required_files": [
         "spec.json",
@@ -996,7 +996,19 @@
         "dispatch": "match-reel"
       },
       "dir": "eala-philippine-arena-story-2026",
-      "request": "data/approved_reel_imports/eala-philippine-arena-story-2026/request.json"
+      "request": "data/approved_reel_imports/eala-philippine-arena-story-2026/request.json",
+      "revision": "v4",
+      "revision_note": "台头行序修正（第一行改「网球时差 · 网球有故事」，第二行只放副标题句）＋封面换账号所有者亲自挑定的 A 版华盛顿捧杯图（cover-v5a）；与 v3 只差台头层，音频逐样本全等",
+      "validators": [
+        "previous-publication"
+      ],
+      "previous_publication": {
+        "path": "data/evidence/eala-philippine-arena-story-2026/v4/previous-publication.json",
+        "sha256": "d574b40a2011b029b53f2348a34306aa245a8bed38328a2b0ac958d4244b1227",
+        "film": "5714d757ccdbf98d72cc7546fbedfb90a8bacb123f54cda14fb786aca896d76b",
+        "receipt": "0b777e6fd42e45a6aa22014d82d617f1",
+        "user_request": "副标题位置错了，网球有故事要在上面；封面选A捧杯，并v4重推"
+      }
     }
   ]
 }

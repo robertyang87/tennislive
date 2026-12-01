@@ -10,10 +10,10 @@
   "_import": {
     "kind": "finished_master_inspection",
     "renderer": "eala-arena-story 自有制作线（HyperFrames/PIL 动画段＋实拍窗组装，已批准格式体系），非原生渲染器",
-    "master_file": "eala-arena-story-2026-v3.mp4",
-    "master_sha256": "5714d757ccdbf98d72cc7546fbedfb90a8bacb123f54cda14fb786aca896d76b",
-    "master_bytes": 19945975,
-    "_why": "segments 的 source 一律记 approved_master，start/end 是母带自身时间轴的窗口（同 tennis-money-story-2026 / no1-vs-top10-story-2026 / sabalenka-swiatek-era-2026 导入先例）：spec 描述的是这份已定版成片本身，审听证据也对母带本体做。母带由 11 段以 0.5 秒 xfade 叠接（另接仓库固定片尾 outro_story 4.12 秒），spec 时间轴为叠接后的逻辑跨度，段长总和 145.56＋片尾 4.12＝149.68，与成片视频流 149.80 秒差 0.12 秒（段文件时长取整）。v2 为所有者看 v1 后五项纠正的修订版：封面彩条改仓库定版平滑渐变、片内去彩条；对手中文名按仓库定版译名库改曾丽美（S8 旁白重合成）；底部字幕 64px 改 52px；票价芯片的比索符号 ₱ 缺字改汉字「比索」；顶部加 scrim 并加重文字阴影描边提对比度。"
+    "master_file": "eala-arena-story-2026-v4.mp4",
+    "master_sha256": "209b038a1b3c8df0c4ccbfc7e6b5c7028f18a79b742ca402d6318e5150184f17",
+    "master_bytes": 19901150,
+    "_why": "segments 的 source 一律记 approved_master，start/end 是母带自身时间轴的窗口（同 tennis-money-story-2026 / no1-vs-top10-story-2026 / sabalenka-swiatek-era-2026 导入先例）：spec 描述的是这份已定版成片本身，审听证据也对母带本体做。母带由 11 段以 0.5 秒 xfade 叠接（另接仓库固定片尾 outro_story 4.12 秒），spec 时间轴为叠接后的逻辑跨度，段长总和 145.56＋片尾 4.12＝149.68，与成片视频流 149.80 秒差 0.12 秒（段文件时长取整）。v2 为所有者看 v1 后五项纠正的修订版：封面彩条改仓库定版平滑渐变、片内去彩条；对手中文名按仓库定版译名库改曾丽美（S8 旁白重合成）；底部字幕 64px 改 52px；票价芯片的比索符号 ₱ 缺字改汉字「比索」；顶部加 scrim 并加重文字阴影描边提对比度。v3 只修 v2 三处落地卡点（A1 尾差 apad、A2 S4 双语字幕、B S9 改稿重合成，详见 provenance.md）。v4 为所有者看 v3 成片后点名的台头行序修正版：第一行改「网球时差 · 网球有故事」（仓库定版品牌行），第二行只放副标题句——v3 第一行只有「网球时差」、栏目名混入第二行系行序错误。与 v3 只差台头层：音频逐样本全等、画面除台头外像素差为零（qc/v4/headline_scan.md）；封面换所有者亲自挑定的 A 版（华盛顿捧杯 AFP 图 cover-v5a）。"
   },
   "_production_status": "finished_master_pending_pipeline_landing",
   "cover": {
@@ -24,7 +24,7 @@
     "sub": "从2,000座小场，打进55,000座体育馆",
     "topic": "伊埃拉要在菲律宾体育馆挑战费纳的单场观众纪录",
     "approved_image": "data/approved_reel_imports/eala-philippine-arena-story-2026/poster.jpg",
-    "_approved_image_why": "定版封面原件（cover-v2）：伊埃拉官方抠图＋体育馆底图＋问句钩子，顶部彩条为仓库定版平滑渐变；账号所有者已看过并批准推送。成片不经原生渲染器重渲，这张图只让 spec 认得出封面在哪。"
+    "_approved_image_why": "v4 定版封面（cover-v5a）：伊埃拉华盛顿捧杯 AFP 原图（2560×1707）＋问句钩子，文字层与 v4 封面逐项一致、台头为修正行序；账号所有者在三张候选（捧杯／温网特写／香港红墙）中亲自挑定 A 版并批准随 v4 重推。成片不经原生渲染器重渲，这张图只让 spec 认得出封面在哪。"
   },
   "push": {
     "auto": true,
