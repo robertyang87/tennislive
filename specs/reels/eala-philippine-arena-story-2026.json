@@ -1,0 +1,145 @@
+{
+  "slug": "eala-philippine-arena-story-2026",
+  "date": "2026-12-01",
+  "_column": "网球有故事",
+  "title": "她要抢费纳的纪录？",
+  "cx": 0.5,
+  "track": false,
+  "tts_backend": "edge",
+  "_tts_backend_why": "本片在自有制作线以本地 edge-tts 通道合成（zh-CN-YunjianNeural，+0%），成片已定版；此字段只记录事实，不经原生渲染器重渲。",
+  "_import": {
+    "kind": "finished_master_inspection",
+    "renderer": "eala-arena-story 自有制作线（HyperFrames/PIL 动画段＋实拍窗组装，已批准格式体系），非原生渲染器",
+    "master_file": "eala-arena-story-2026-v3.mp4",
+    "master_sha256": "5714d757ccdbf98d72cc7546fbedfb90a8bacb123f54cda14fb786aca896d76b",
+    "master_bytes": 19945975,
+    "_why": "segments 的 source 一律记 approved_master，start/end 是母带自身时间轴的窗口（同 tennis-money-story-2026 / no1-vs-top10-story-2026 / sabalenka-swiatek-era-2026 导入先例）：spec 描述的是这份已定版成片本身，审听证据也对母带本体做。母带由 11 段以 0.5 秒 xfade 叠接（另接仓库固定片尾 outro_story 4.12 秒），spec 时间轴为叠接后的逻辑跨度，段长总和 145.56＋片尾 4.12＝149.68，与成片视频流 149.80 秒差 0.12 秒（段文件时长取整）。v2 为所有者看 v1 后五项纠正的修订版：封面彩条改仓库定版平滑渐变、片内去彩条；对手中文名按仓库定版译名库改曾丽美（S8 旁白重合成）；底部字幕 64px 改 52px；票价芯片的比索符号 ₱ 缺字改汉字「比索」；顶部加 scrim 并加重文字阴影描边提对比度。"
+  },
+  "_production_status": "finished_master_pending_pipeline_landing",
+  "cover": {
+    "eyebrow": "网球有故事",
+    "layout": "solo",
+    "story_kind": "other",
+    "hook": "她要抢费纳的\n纪录？",
+    "sub": "从2,000座小场，打进55,000座体育馆",
+    "topic": "伊埃拉要在菲律宾体育馆挑战费纳的单场观众纪录",
+    "approved_image": "data/approved_reel_imports/eala-philippine-arena-story-2026/poster.jpg",
+    "_approved_image_why": "定版封面原件（cover-v2）：伊埃拉官方抠图＋体育馆底图＋问句钩子，顶部彩条为仓库定版平滑渐变；账号所有者已看过并批准推送。成片不经原生渲染器重渲，这张图只让 spec 认得出封面在哪。"
+  },
+  "push": {
+    "auto": true,
+    "summary": "她要抢费纳的纪录？",
+    "lead": "她要抢费纳的纪录？一月在马尼拉只坐得下两千人，十二月八号她要走进五万五千座的菲律宾体育馆，挑战费德勒与纳达尔的单场观众纪录。"
+  },
+  "editorial": {
+    "mode": "story",
+    "question": "伊埃拉在菲律宾体育馆的表演赛，能打破费德勒与纳达尔保持的网球单场观众纪录吗？",
+    "thesis": "同一个伊埃拉、同一年的马尼拉：一月回家打职业赛，中心场只有两千座；十二月八号，她要走进五万五千座的菲律宾体育馆，挑战 51,954 人的世界纪录——票已卖出两万多张（主办方十月口径），纪录未破，悬念留到十二月八号。",
+    "beats": [
+      "冷开场：东京赛点客场欢呼原声，字幕点题",
+      "纪录之门：座位点阵从 2,000 生长到 52,000；现纪录 51,954（2020 开普敦费德勒对纳达尔）",
+      "起点：伊埃拉原话「我小时候在菲律宾，这根本无法想象」；一月里扎尔 2,000 座场场卖光，八强负奥索里奥",
+      "原声：东京赛后致谢（英/他加禄语）与日语同传采访窗",
+      "转折：华盛顿决赛 4-6 6-4 6-0 逆转佩古拉，菲律宾人首个巡回赛冠军",
+      "登顶之路：温网淘汰卫冕冠军斯瓦泰克进十六强；排名年初第 50 到年终第 15",
+      "复仇线：对手曾丽美——朋友、东南亚姐妹花，唯一交手去年圣保罗曾丽美 6-4 6-1 胜",
+      "还差多远：已售 20,000+（十月口径），离纪录线还差约 31,955；票价 618 比索到 63,705.50 比索",
+      "尾声发问：十二月八号下午三点，五万两千个座位，坐得满吗"
+    ],
+    "human_context": {
+      "angle": "主角是「主场」本身：一个从网球荒漠国家打出来的球员，把世界纪录的挑战带回了家门口——纪录破没破是悬念，回家这件事是落点。",
+      "facts": [
+        "赛事：Alex Eala Live 表演赛，2026-12-08 15:00（菲律宾时间），菲律宾体育馆（55,000 座，网球配置 52,000+），伊埃拉对曾丽美，无积分",
+        "现世界纪录 51,954：2020 年开普敦 Match in Africa 费德勒对纳达尔；本场只是挑战、尚未打破",
+        "售票唯一硬数字：主办方 2026-10-21 公布已售 20,000+ 张；离纪录线还差约 31,955",
+        "伊埃拉 2026：年初第 50、年终第 15；华盛顿 WTA500 决赛逆转佩古拉夺冠；温网淘汰卫冕冠军斯瓦泰克进十六强；一月菲律宾女子公开赛（WTA125）八强负奥索里奥",
+        "曾丽美：印尼一姐、现世界第 60；两人唯一职业交手 2025 圣保罗八强，曾丽美 6-4 6-1 胜"
+      ]
+    }
+  },
+  "sources": {
+    "approved_master": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026/eala-philippine-arena-story-2026.mp4"
+  },
+  "segments": [
+    {
+      "source": "approved_master",
+      "start": 0.0,
+      "end": 4.0
+    },
+    {
+      "source": "approved_master",
+      "start": 4.0,
+      "end": 18.1,
+      "narration": "两千人，五万两千人。同一个伊艾拉，同一年的马尼拉。一月回家，球场只坐得下两千人。十二月八号，她要走进五万五千座的菲律宾体育馆。"
+    },
+    {
+      "source": "approved_master",
+      "start": 18.1,
+      "end": 28.4,
+      "narration": "她要够的，是费德勒和纳达尔的纪录。五万一千九百五十四人，二零二零年开普敦，网球史上最多人看的一场球。"
+    },
+    {
+      "source": "approved_master",
+      "start": 28.4,
+      "end": 46.06,
+      "narration": "伊艾拉说，我小时候在菲律宾，网球能填满一座体育馆，这根本无法想象。今年一月，她第一次回家打职业赛，里扎尔纪念球场，中心场两千个座位场场卖光。她绑着大腿打到八强，输给了奥索里奥。"
+    },
+    {
+      "source": "approved_master",
+      "start": 46.06,
+      "end": 56.06,
+      "quote": [
+        {
+          "at": 0.0,
+          "end": 2.4,
+          "text": "I loved it, I loved it.\n我太喜欢了，我太喜欢了"
+        },
+        {
+          "at": 2.66,
+          "end": 5.16,
+          "text": "Thank you so much, everybody.\n非常感谢大家"
+        },
+        {
+          "at": 6.54,
+          "end": 7.68,
+          "text": "Thank you so much, everyone.\n非常感谢大家"
+        }
+      ]
+    },
+    {
+      "source": "approved_master",
+      "start": 56.06,
+      "end": 72.56,
+      "narration": "转折，发生在夏天。华盛顿决赛，她先丢一盘，四比六。然后六比四，六比零，连扳两盘送出鸭蛋，赢的还是世界第三佩古拉。菲律宾人，第一次拿到巡回赛冠军。"
+    },
+    {
+      "source": "approved_master",
+      "start": 72.56,
+      "end": 81.08
+    },
+    {
+      "source": "approved_master",
+      "start": 81.08,
+      "end": 95.5,
+      "narration": "温网，她七比六，六比二，直落两盘淘汰卫冕冠军斯瓦泰克，打进十六强。排名从年初第五十，一路打到年终第十五。东南亚球员的历史最高。"
+    },
+    {
+      "source": "approved_master",
+      "start": 95.5,
+      "end": 114.52,
+      "narration": "可十二月八号，网对面站着的，偏偏是曾丽美。印尼一姐，世界第六十。她们是朋友，偶尔还搭档双打，人称东南亚姐妹花。但两人唯一一次职业交手，去年圣保罗，曾丽美六比四，六比一，赢了她。"
+    },
+    {
+      "source": "approved_master",
+      "start": 114.52,
+      "end": 133.94,
+      "narration": "现在，票卖了多少。主办方十月公布，两万多张。离纪录线五万一千九百五十五，还差三万两千张。入门票，六百一十八比索。最贵的铂金票，六万三千七百零五比索，还带一场慈善晚宴。"
+    },
+    {
+      "source": "approved_master",
+      "start": 133.94,
+      "end": 145.78,
+      "narration": "十二月八号，下午三点。她说，这是一个圆，画回了家。你觉得，五万两千个座位，坐得满吗。"
+    }
+  ]
+}
