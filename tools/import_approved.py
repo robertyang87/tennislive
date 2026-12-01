@@ -33,6 +33,32 @@ Invariants inherited from every family member, kept fail-closed:
   * an existing delivery record (pushed.json / publish ledger) aborts the run.
   * this tool never sends WeChat/PushPlus; publication stays behind the
     native gates and publisher workflows.
+
+Revision imports (the one sanctioned exception to the delivery-record abort):
+  A row may declare a revision of an already-delivered episode:
+
+      "revision": "v4",
+      "revision_note": "<what changed and why>",
+      "validators": ["previous-publication", ...],
+      "previous_publication": {"path": "data/evidence/<slug>/<revision>/previous-publication.json",
+                               "sha256": "<sha256 of that baseline file>",
+                               "film": "<previous film sha256>",
+                               "receipt": "<previous PushPlus receipt>",
+                               "user_request": "<the owner's words>"}
+
+  The baseline file (schema tennislive.reel-revision-baseline.v1) pins the
+  previous publication verbatim: its ledger, its pushed.json marker and its
+  render.json. Assemble then replaces check_no_prior_delivery with
+  check_revision_delivery_state, which passes only when the delivery state
+  in the repository is *exactly* that pinned previous publication (ledger
+  byte-equal via validate_previous_publication, marker byte-equal, no other
+  delivery record for the slug) and the row's pinned identity is a different
+  film. Anything else — no revision declared, baseline missing/tampered,
+  ledger or marker drifted, a second attempt already present — keeps the
+  original abort. The revision's Release tag gains a "-<revision>" suffix
+  (tag_of), so the previous Release asset is never touched; the publisher
+  appends a second ledger attempt under the new film's fingerprint, and the
+  previous marker is archived into the new outdir as previous-pushed.json.
 """
 from __future__ import annotations
 
@@ -284,6 +310,55 @@ def check_no_prior_delivery(row, outdir):
             'Existing delivery record: inspect it before importing; never overwrite it')
 
 
+def _tracked_json(path):
+    """JSON content of a tracked file: the working-tree copy when present,
+    else the HEAD blob (sparse checkouts keep output/ off disk)."""
+    path = Path(path)
+    if path.is_file():
+        return json.loads(path.read_text(encoding='utf-8'))
+    raw = subprocess.check_output(['git', 'show', f'HEAD:{path.as_posix()}'],
+                                  text=True)
+    return json.loads(raw)
+
+
+def check_revision_delivery_state(row, outdir, baseline):
+    """Revision imports: the repository's delivery state must be *exactly*
+    the pinned previous publication — nothing more, nothing drifted.
+
+    validate_previous_publication (run as a validator before this check)
+    already proved the on-disk ledger equals the baseline's previous_ledger.
+    This check adds the marker half and the identity half: the tracked
+    pushed.json must be the baseline's previous_pushed verbatim, it must be
+    the slug's only delivery marker, and the row must pin a *different*
+    film than the one already sent (same bytes = a re-import, not a
+    revision, and stays blocked)."""
+    require('previous_publication' in row
+            and 'previous-publication' in row.get('validators', []),
+            'Revision declared without a pinned previous-publication baseline')
+    require(row['identity']['sha256'] != row['previous_publication']['film'],
+            'Revision pins the same film as the previous publication')
+    suffix = f"/{row['column']}/{row['slug']}/pushed.json"
+    tracked = subprocess.check_output(['git', 'ls-files'], text=True).splitlines()
+    markers = sorted(p for p in tracked if p.endswith(suffix))
+    require(markers == [(outdir / 'pushed.json').as_posix()],
+            'Revision expects exactly the previous publication marker tracked')
+    require(_tracked_json(outdir / 'pushed.json') == baseline.get('previous_pushed'),
+            'Tracked pushed.json differs from the pinned previous publication')
+    return baseline
+
+
+def check_delivery_state(row, outdir, baseline=None):
+    """The delivery-record gate, dispatched on the row's declaration:
+    a declared revision goes through the pinned-baseline check; every
+    other row keeps the original no-prior-delivery abort."""
+    if row.get('revision'):
+        require(baseline is not None,
+                'Revision row did not run the previous-publication validator')
+        return check_revision_delivery_state(row, outdir, baseline)
+    check_no_prior_delivery(row, outdir)
+    return None
+
+
 # ---------------------------------------------------------------- transfer
 def download_chunk(c, cache):
     target = cache / c['sha']
@@ -457,7 +532,8 @@ def plan(row, stage, request_path):
         steps.append(['validate-manifest', str(request_path)])
         for v in row.get('validators', []):
             steps.append([f'validator:{v}', row['slug']])
-        steps.append(['check-no-prior-delivery', str(ledger_of(row))])
+        steps.append(['check-revision-delivery-state' if row.get('revision')
+                      else 'check-no-prior-delivery', str(ledger_of(row))])
         steps.append(['restore-chunks', str(cache_of(row))])
         for a in manifest['assets']:
             steps.append(['assemble-asset', f"{outdir}/{a['name']}"])
@@ -499,13 +575,20 @@ def do_assemble(row, request_path):
     date = manifest['date']
     outdir, spec = outdir_of(row, date), spec_of(row)
     source = request_path.parent
+    baseline = None
     for v in row.get('validators', []):
         if v == 'previous-publication':
-            validate_previous_publication(row)
+            baseline = validate_previous_publication(row)
         elif v == 'full-frame-spec':
             validate_full_frame_spec(row, spec)
-    check_no_prior_delivery(row, outdir)
+    check_delivery_state(row, outdir, baseline)
     outdir.mkdir(parents=True, exist_ok=True)
+    if baseline is not None:
+        # Archive the previous publication's marker next to the new landing:
+        # the publisher's --record will overwrite pushed.json at send time,
+        # and the previous receipt must stay traceable in the outdir itself,
+        # not only in the ledger and the baseline evidence file.
+        json_write(outdir / 'previous-pushed.json', baseline['previous_pushed'])
     spec.parent.mkdir(parents=True, exist_ok=True)
 
     profile = row['profile']

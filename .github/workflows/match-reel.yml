@@ -1083,10 +1083,19 @@ jobs:
           # ⚠️ 查 `git ls-files` 不查 `test -f`：稀疏检出下工作区那份不可靠
           # （「查 pushed.json 要用 ls-files」这条 auto_push_gate 早栽过），
           # 而且只在工作区、没提交的标记本来就不算数。
+          # **唯一例外是已声明的修订重推**（registry 行 revision +
+          # previous_publication，基线把上一版台账/标记逐字钉死）：这时仓库里
+          # 的 pushed.json 是**上一版**的标记、本版成片从未发过。认不认由
+          # auto_push_gate --check-marker 按同一套钉版口径判（成片身份也要
+          # 对得上 registry 钉的新身份）；判不出的照旧拦死。
           if [ -n "$(git ls-files -- "$OUTDIR/pushed.json")" ]; then
-            echo "::error::$OUTDIR/pushed.json 已在仓库里——这条已经推送过了。"
-            echo "::error::确要重发，先把 pushed.json 从仓库删掉再来（让重发是一次显式的决定）。"
-            exit 1
+            if python tools/auto_push_gate.py --check-marker "$OUTDIR"; then
+              echo "修订重推：pushed.json 是已钉版的上一版标记，本版成片身份已核，放行预检。"
+            else
+              echo "::error::$OUTDIR/pushed.json 已在仓库里——这条已经推送过了。"
+              echo "::error::确要重发，先把 pushed.json 从仓库删掉再来（让重发是一次显式的决定）。"
+              exit 1
+            fi
           fi
           URL=$(python -c "
           import json, pathlib, sys
