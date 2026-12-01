@@ -1,0 +1,13 @@
+{
+  "schema": "tennislive.foreground-audio-packet.v1",
+  "reviewer": "Muse 制作代理（实际母带多路 ASR 交叉核对：faster-whisper small.en／medium.en／medium 多语种分窗转写，英／日／他加禄逐窗定性；原声窗另与本地源片（东京 R16 采访 Facebook 副本）同窗互证）",
+  "method": "asr_cross_checked",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026/eala-philippine-arena-story-2026.mp4",
+  "source_sha256": "5714d757ccdbf98d72cc7546fbedfb90a8bacb123f54cda14fb786aca896d76b",
+  "reviewed_at": "2026-12-01T09:18:41+08:00",
+  "status": "complete",
+  "reviewed_from": 72.56,
+  "reviewed_to": 81.08,
+  "foreground_english": [],
+  "no_foreground_english_reason": "本窗为东京赛后采访窗，母带可闻前景语音是日语同传画外音（medium 日语转写全文连贯：首盘很难、有过机会、只要保持专注机会还会回来——与本窗中文字幕同义）；伊埃拉的英文原答被同传覆盖、不可辨。英文模型在本窗只有幻听级检出，无前景英文语句。"
+}
