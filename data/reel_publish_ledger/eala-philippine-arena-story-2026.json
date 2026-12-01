@@ -15,9 +15,9 @@
     {
       "key": "pushplus:reel:eala-philippine-arena-story-2026:209b038a1b3c8df0c4ccbfc7e6b5c7028f18a79b742ca402d6318e5150184f17",
       "fingerprint": "209b038a1b3c8df0c4ccbfc7e6b5c7028f18a79b742ca402d6318e5150184f17",
-      "status": "not_sent",
-      "at": "2026-12-01T12:46:33Z",
-      "run": "https://github.com/robertyang87/tennislive/actions/runs/46649045995",
+      "status": "sending",
+      "at": "2026-12-01T13:04:36Z",
+      "run": "https://github.com/robertyang87/tennislive/actions/runs/46652027430",
       "evidence": "改判（原 status uncertain）：修订 v4 首趟 push run 46649045995 的 job 日志 step 67 显示 push_reel.py 在发送前语音闸抛 waiting_voice_quality_review: Voice approval is stale for current spec/render/film/inventory（outdir 听审证据当时仍绑 v3 身份），早于 PushPlus 请求，无流水号、无 receipt、无 message_url，消息未发出。处置：import 落地后重跑 voice-review run 46650118228 success，voice_quality_review.json 身份已绑 v4（film 209b038a…、render_inputs 8f466c72…），证据落仓后按此改判 not_sent，再重新 dispatch push。"
     }
   ]
