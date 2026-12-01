@@ -3,10 +3,10 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "3157413429fde950581b869bff33c0de137a30542e41d4a50dc5edef8c61e3e7",
-    "render_inputs_sha256": "858b5d223746c70c78e23a5a3f13b607c38c3878fb2a4e04b4f2d6b12d1e73b2",
-    "spec_sha256": "8e1f50aeddb26130d59f64a8b30bb64a6d4b957b06625a6cac354e7964df1488",
-    "film_sha256": "5714d757ccdbf98d72cc7546fbedfb90a8bacb123f54cda14fb786aca896d76b",
+    "render_sha256": "a94668114106f35bc942e500cc9e5464dff617360263303cd88504066eb86b42",
+    "render_inputs_sha256": "8f466c724b37d2089643b43d2cfb03e54aec748775c3c69ff543c390a57265f7",
+    "spec_sha256": "c521052ccac27eab265eef5831b8b0f56484b8bec8ff4c7908453d2b7f6cefe3",
+    "film_sha256": "209b038a1b3c8df0c4ccbfc7e6b5c7028f18a79b742ca402d6318e5150184f17",
     "inventory_sha256": "1819116fe6847ee24e4dd191c7b6a3eeb3a3981f5578836637e1ceadb917b060"
   },
   "asr_model": "faster-whisper small",
@@ -18,7 +18,7 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-12-01T11:59:43+00:00",
+  "reviewed_at": "2026-12-01T12:53:06+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
@@ -90,7 +90,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "两千人、五万两千人、同一个伊埃拉、同一年的马尼拉。1月回家,球场直坐的下两千人。12月8号,他要走进五万五千座的菲律宾体育馆。"
+        "transcript": "两千人、五万两千人, 同一个伊埃拉、同一年的马尼拉。1月回家,球场直坐的下两千人。12月8号,他要走进五万五千座的菲律宾体育馆。"
       },
       "polyphones": [
         {
@@ -136,7 +136,7 @@
         "substituted": 1,
         "sub_ratio": 0.022,
         "longest_deletion": 1,
-        "transcript": "他要购的,是费德勒和纳达尔的记录。51,954人,2020年开普敦,网球史上最多人看的一场球。"
+        "transcript": "他要购的是费德勒和纳达尔的记录,51,954人,2020年开普敦网球史上最多人看的一场球。"
       },
       "polyphones": [],
       "pauses": {
@@ -275,7 +275,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "温网﹑他7比6﹑6比2,直落两盘淘汰未免冠军斯瓦泰克,打进16强。排名从年初第50﹑一路打到年中第15﹑东南亚球员的历史最高。"
+        "transcript": "温网﹑他7比6﹑6比2,直落两盘淘汰未免冠军斯瓦泰克,打进16强。排名从年初第50,一路打到年中第15,东南亚球员的历史最高。"
       },
       "polyphones": [
         {
@@ -337,7 +337,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "可十二月八号,往对面站着的偏偏是曾丽美。印尼一姐,世界第六师。他们是朋友,偶尔还搭档双打,人称东南亚姐妹花。但两人唯一一次职业交手,去年圣保罗,曾丽美六比四,六比一,赢了她。"
+        "transcript": "可十二月八号往对面站着的偏偏是曾丽美。印尼一姐,世界第六十。他们是朋友,偶尔还搭档双打,人称东南亚姐妹花。但两人唯一一次职业交手,去年圣保罗,曾丽美六比四,六比一,赢了她。"
       },
       "polyphones": [
         {
@@ -466,7 +466,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "12月8号,下午三点,他说,这是一个圆,画回了架。你觉得,五万两千个座位,做的满吗?"
+        "transcript": "12月8号,下午三点,他说,这是一个圆,画回了架。你觉得,五万两千个座位,做得满吗?"
       },
       "polyphones": [
         {
