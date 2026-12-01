@@ -1,0 +1,13 @@
+{
+  "schema": "tennislive.foreground-audio-packet.v1",
+  "reviewer": "Muse 制作代理（实际母带双路 ASR 交叉核对：faster-whisper small 英文路＋中文路逐段转写，与锁稿旁白逐段比对；原声窗另有制作侦察的解说覆盖率逐窗实测在案）",
+  "method": "asr_cross_checked",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-davis-cup-order-alcaraz-musetti-2026/davis-cup-order-alcaraz-musetti-2026.mp4",
+  "source_sha256": "a439c60400d9bc902d01b911751bd138043e7c17a308b107f24a75af2ca49eff",
+  "reviewed_at": "2026-12-02T00:11:21+08:00",
+  "status": "complete",
+  "reviewed_from": 246.61,
+  "reviewed_to": 260.93,
+  "foreground_english": [],
+  "no_foreground_english_reason": "本窗含冠军点纯原声（发球胜赛局＋ACE＋冲场庆祝）与中文 TTS 旁白（S8 后两句）：原声部分只有欢呼与场内声，英文路 ASR 未检出成句解说；与制作侦察对冠军点窗的解说覆盖率实测（0%）一致。"
+}
