@@ -3,11 +3,11 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "a94668114106f35bc942e500cc9e5464dff617360263303cd88504066eb86b42",
-    "render_inputs_sha256": "8f466c724b37d2089643b43d2cfb03e54aec748775c3c69ff543c390a57265f7",
-    "spec_sha256": "c521052ccac27eab265eef5831b8b0f56484b8bec8ff4c7908453d2b7f6cefe3",
-    "film_sha256": "209b038a1b3c8df0c4ccbfc7e6b5c7028f18a79b742ca402d6318e5150184f17",
-    "inventory_sha256": "1819116fe6847ee24e4dd191c7b6a3eeb3a3981f5578836637e1ceadb917b060"
+    "render_sha256": "e096f16326580498d8d446c6c369c9ce360f51e02c72d5a19823b06aa974d630",
+    "render_inputs_sha256": "e3ddd018a98ac109f7f01b4d9309f5e578286cd522b9dc8e17646f94e7ae1e02",
+    "spec_sha256": "e4ddedeaf319133c6e2401c294c405cc414829ef6e6c431dee612caf18515690",
+    "film_sha256": "b25fe1c67ee62971eda192345be1fdf2688b1d10b04366d1ca55aac708694ea9",
+    "inventory_sha256": "c58ffb5c24403b589df84df06bdaf413b67ed4a35b618bd4661e93aca96aef5b"
   },
   "asr_model": "faster-whisper small",
   "thresholds": {
@@ -18,63 +18,75 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-12-01T12:53:06+00:00",
+  "reviewed_at": "2026-12-02T15:10:48+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
     {
-      "id": "bundle:d428aa1edfc3e18f377529c5d92f8294293031e972143f3eed5fcfc82f9a00bc",
-      "audio_sha256": "5af3a807d397ab4227da0320fa31c23bea6e181d521b6597f3a220a0f22432c8",
+      "id": "bundle:c73501c8829578a0460048b3a220149e58017e427cf22378f3d7eb480e35c2ee",
+      "audio_sha256": "24cc9a4b0361cb9808fb86ac5f3ed04b9dcb80c5ea70497e817ff331dca3635e",
       "pass": true,
-      "result_of": "bundle:d428aa1edfc3e18f377529c5d92f8294293031e972143f3eed5fcfc82f9a00bc"
+      "result_of": "bundle:c73501c8829578a0460048b3a220149e58017e427cf22378f3d7eb480e35c2ee"
     },
     {
-      "id": "bundle:5d96bfc887e67e8fb9f776326c43d18f1f42321811c85d7c83ea8a2a2947da46",
-      "audio_sha256": "983bec34d02783d89f2de66fac74692114200a61a2472d854cb9265bfc6eb78b",
+      "id": "bundle:2dac652d00de32918ad9faa14595393ca305106aa8ca3645bde3b8bdde4a7efc",
+      "audio_sha256": "cc336068d953a2f5146f01dcf9b61acd7b5fc7ad94df870ee3ae00df1f7b5c0d",
       "pass": true,
-      "result_of": "bundle:5d96bfc887e67e8fb9f776326c43d18f1f42321811c85d7c83ea8a2a2947da46"
+      "result_of": "bundle:2dac652d00de32918ad9faa14595393ca305106aa8ca3645bde3b8bdde4a7efc"
     },
     {
-      "id": "bundle:cdd62737aad7bcd0b093d4f4b1c9bcb902057d12cd33f4014ff719797638366f",
-      "audio_sha256": "1e9bad08ad4e2a92a117ff4adbbe9bcde1f6d20ece40edd07b7294e47e62301a",
+      "id": "bundle:ad0f0cd48afc9fbd3455628e3b72b30ff5551aa888051f9c7d761602c69225be",
+      "audio_sha256": "141365a37e5ea94c451a851029e1b9d825089a82db744aff6b90f2261b20b923",
       "pass": true,
-      "result_of": "bundle:cdd62737aad7bcd0b093d4f4b1c9bcb902057d12cd33f4014ff719797638366f"
+      "result_of": "bundle:ad0f0cd48afc9fbd3455628e3b72b30ff5551aa888051f9c7d761602c69225be"
     },
     {
-      "id": "bundle:9acf2567ad0c988ffe25a5f21a997dfbea443f6263b64d574957e4bcfc8ad98e",
-      "audio_sha256": "03ddce6bef025bd842e1eb9c6afeac5829357ab8c054620ebae21d7ae04fec65",
+      "id": "bundle:a713be621a645ba7f2c52d0e49e92e6583983ae12c4712ff82fa6e2e9fd22ebe",
+      "audio_sha256": "74c1904d36fa16423474dfe2749d3bf2659d7e20aebdece6e299faf2c38c4448",
       "pass": true,
-      "result_of": "bundle:9acf2567ad0c988ffe25a5f21a997dfbea443f6263b64d574957e4bcfc8ad98e"
+      "result_of": "bundle:a713be621a645ba7f2c52d0e49e92e6583983ae12c4712ff82fa6e2e9fd22ebe"
     },
     {
-      "id": "bundle:b2324a6782d0e97da189c8c8b2ffb2d9b25b7939f2adc5c249ff1d1691268d2d",
-      "audio_sha256": "cf3a2a59c5c96250b21dcbc6082fb7b839c26fc88edbb444a7a5bfff12bf2cc4",
+      "id": "bundle:db586c86203bee40b04d461d89221993943553fe45fcac03f58db128527ccf5a",
+      "audio_sha256": "d676e19a13a2567afb026bd028b381c825c45eac89321706bdcfe0f8c133d2f6",
       "pass": true,
-      "result_of": "bundle:b2324a6782d0e97da189c8c8b2ffb2d9b25b7939f2adc5c249ff1d1691268d2d"
+      "result_of": "bundle:db586c86203bee40b04d461d89221993943553fe45fcac03f58db128527ccf5a"
+    },
+    {
+      "id": "bundle:c1e9b283ecf12822a87d6f69f9cb3ad03cec816cd8c31d41b4012ae60bd2fa82",
+      "audio_sha256": "a2213d5191bc2b9ef67e818d65f21b07584d69f4a0fe55f0bcef587ff63e655e",
+      "pass": true,
+      "result_of": "bundle:c1e9b283ecf12822a87d6f69f9cb3ad03cec816cd8c31d41b4012ae60bd2fa82"
     },
     {
       "id": "bundle:5ba04e67b8cf9b3be39e1c3e6ee7226f2754c28585a3d977ea108f408ef535fd",
-      "audio_sha256": "1c040f91299036c76c182689785f49d69003856395d32350b136e721f1bf7c63",
+      "audio_sha256": "d3d8c319237ae1c97c74153e990a8304ecee4f678203b5433f7d887cb049536a",
       "pass": true,
       "result_of": "bundle:5ba04e67b8cf9b3be39e1c3e6ee7226f2754c28585a3d977ea108f408ef535fd"
     },
     {
       "id": "bundle:75779449d27a90930d8a5334b3ce50929ca35ca31626109d7ea6c65775279c04",
-      "audio_sha256": "99216f4f2ee9c13b053ecfb8d33ef7b4af9bab5de1ad4a261b74ad71a259330d",
+      "audio_sha256": "2ca0aac7b4c48bdf6a74b98b649e55484cfc7154524921787cc9b8f92f5c4841",
       "pass": true,
       "result_of": "bundle:75779449d27a90930d8a5334b3ce50929ca35ca31626109d7ea6c65775279c04"
     },
     {
-      "id": "bundle:018d672014c458dc316f0bf84594c453dcf216d68930d4619b5ba024b339af24",
-      "audio_sha256": "285a4720256729ddfd9a5bd0317543b08da06f1a215a19115704b7d2930c639f",
+      "id": "bundle:1a807bb77f62114d3774d37580e83221fd2946d120845a50a65ce6df2a085b3b",
+      "audio_sha256": "9f4c3d69b587b769d0caca7d96ba8fe3d1d47937d3e418db8b43891aaa637ba6",
       "pass": true,
-      "result_of": "bundle:018d672014c458dc316f0bf84594c453dcf216d68930d4619b5ba024b339af24"
+      "result_of": "bundle:1a807bb77f62114d3774d37580e83221fd2946d120845a50a65ce6df2a085b3b"
+    },
+    {
+      "id": "bundle:f0f9ac8bc4bf2b5cddeeff831f695a2ad84cd4451f51fff344dff290a59168db",
+      "audio_sha256": "0bc5f15f35757e7e718ec1d8a934450edd92d340c1e9f2bcff22685126abd222",
+      "pass": true,
+      "result_of": "bundle:f0f9ac8bc4bf2b5cddeeff831f695a2ad84cd4451f51fff344dff290a59168db"
     }
   ],
   "audio": [
     {
-      "id": "bundle:d428aa1edfc3e18f377529c5d92f8294293031e972143f3eed5fcfc82f9a00bc",
-      "text": "两千人，五万两千人。同一个伊艾拉，同一年的马尼拉。一月回家，球场只坐得下两千人。十二月八号，她要走进五万五千座的菲律宾体育馆。",
+      "id": "bundle:c73501c8829578a0460048b3a220149e58017e427cf22378f3d7eb480e35c2ee",
+      "text": "菲律宾体育馆，世界最大室内体育馆。两千人，五万两千人。今年一月，她回家打球，只坐得下两千人。十二月八号，她要走进五万五千座的菲律宾体育馆。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -84,17 +96,17 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 55,
+        "ref_syllables": 60,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
+        "substituted": 3,
+        "sub_ratio": 0.05,
         "longest_deletion": 0,
-        "transcript": "两千人、五万两千人, 同一个伊埃拉、同一年的马尼拉。1月回家,球场直坐的下两千人。12月8号,他要走进五万五千座的菲律宾体育馆。"
+        "transcript": "菲律宾体育馆﹑世界最大室内体育馆。2000人﹑52000人﹑今年1月,他回家打球,只坐得下2000人。12月8号,他要走进55000座的菲律宾体育馆。"
       },
       "polyphones": [
         {
-          "index": 34,
+          "index": 40,
           "char": "得",
           "word": "得",
           "intended": "de2",
@@ -110,17 +122,17 @@
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 55,
-        "speech_s": 13.22,
-        "cps": 4.16,
+        "chars": 60,
+        "speech_s": 14.22,
+        "cps": 4.22,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "两 ｜ 千 ｜ 人 ｜ 五 ｜ 万 ｜ 两 ｜ 千 ｜ 人 ｜ 同 ｜ 一 ｜ 个 ｜ 伊 ｜ 艾 ｜ 拉 ｜ 同 ｜ 一 ｜ 年 ｜ 的 ｜ 马 ｜ 尼 ｜ 拉 ｜ 一 ｜ 月 ｜ 回 ｜ 家 ｜ 球 ｜ 场 ｜ 只 ｜ 坐 ｜ 得 ｜ 下 ｜ 两 ｜ 千 ｜ 人 ｜ 十 ｜ 二 ｜ 月 ｜ 八 ｜ 号 ｜ 她 ｜ 要 ｜ 走 ｜ 进 ｜ 五 ｜ 万 ｜ 五 ｜ 千 ｜ 座 ｜ 的 ｜ 菲 ｜ 律 ｜ 宾 ｜ 体 ｜ 育 ｜ 馆"
+        "tokens": "菲 ｜ 律 ｜ 宾 ｜ 体 ｜ 育 ｜ 馆 ｜ 世 ｜ 界 ｜ 最 ｜ 大 ｜ 室 ｜ 内 ｜ 体 ｜ 育 ｜ 馆 ｜ 两 ｜ 千 ｜ 人 ｜ 五 ｜ 万 ｜ 两 ｜ 千 ｜ 人 ｜ 今 ｜ 年 ｜ 一 ｜ 月 ｜ 她 ｜ 回 ｜ 家 ｜ 打 ｜ 球 ｜ 只 ｜ 坐 ｜ 得 ｜ 下 ｜ 两 ｜ 千 ｜ 人 ｜ 十 ｜ 二 ｜ 月 ｜ 八 ｜ 号 ｜ 她 ｜ 要 ｜ 走 ｜ 进 ｜ 五 ｜ 万 ｜ 五 ｜ 千 ｜ 座 ｜ 的 ｜ 菲 ｜ 律 ｜ 宾 ｜ 体 ｜ 育 ｜ 馆"
       }
     },
     {
-      "id": "bundle:5d96bfc887e67e8fb9f776326c43d18f1f42321811c85d7c83ea8a2a2947da46",
-      "text": "她要够的，是费德勒和纳达尔的纪录。五万一千九百五十四人，二零二零年开普敦，网球史上最多人看的一场球。",
+      "id": "bundle:2dac652d00de32918ad9faa14595393ca305106aa8ca3645bde3b8bdde4a7efc",
+      "text": "她要够的，是费德勒和纳达尔留下的纪录。五万一千九百五十四人。二零二零年，开普敦，费德勒三盘赢下纳达尔。那是网球史上，最多人看的一场球。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -130,29 +142,29 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 45,
+        "ref_syllables": 59,
         "deleted": 1,
         "inserted": 0,
         "substituted": 1,
-        "sub_ratio": 0.022,
+        "sub_ratio": 0.017,
         "longest_deletion": 1,
-        "transcript": "他要购的是费德勒和纳达尔的记录,51,954人,2020年开普敦网球史上最多人看的一场球。"
+        "transcript": "他要购的,是费德勒和纳达尔留下的记录。51,954人。2020年,开普敦,费德勒三盘赢下纳达尔。那是网球史上,最多人看的一场球。"
       },
       "polyphones": [],
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 45,
-        "speech_s": 9.4,
-        "cps": 4.79,
+        "chars": 59,
+        "speech_s": 13.78,
+        "cps": 4.28,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "她 ｜ 要 ｜ 够 ｜ 的 ｜ 是 ｜ 费 ｜ 德 ｜ 勒 ｜ 和 ｜ 纳 ｜ 达 ｜ 尔 ｜ 的 ｜ 纪 ｜ 录 ｜ 五 ｜ 万 ｜ 一 ｜ 千 ｜ 九 ｜ 百 ｜ 五 ｜ 十 ｜ 四 ｜ 人 ｜ 二 ｜ 零 ｜ 二 ｜ 零 ｜ 年 ｜ 开 ｜ 普 ｜ 敦 ｜ 网 ｜ 球 ｜ 史 ｜ 上 ｜ 最 ｜ 多 ｜ 人 ｜ 看 ｜ 的 ｜ 一 ｜ 场 ｜ 球"
+        "tokens": "她 ｜ 要 ｜ 够 ｜ 的 ｜ 是 ｜ 费 ｜ 德 ｜ 勒 ｜ 和 ｜ 纳 ｜ 达 ｜ 尔 ｜ 留 ｜ 下 ｜ 的 ｜ 纪 ｜ 录 ｜ 五 ｜ 万 ｜ 一 ｜ 千 ｜ 九 ｜ 百 ｜ 五 ｜ 十 ｜ 四 ｜ 人 ｜ 二 ｜ 零 ｜ 二 ｜ 零 ｜ 年 ｜ 开 ｜ 普 ｜ 敦 ｜ 费 ｜ 德 ｜ 勒 ｜ 三 ｜ 盘 ｜ 赢 ｜ 下 ｜ 纳 ｜ 达 ｜ 尔 ｜ 那 ｜ 是 ｜ 网 ｜ 球 ｜ 史 ｜ 上 ｜ 最 ｜ 多 ｜ 人 ｜ 看 ｜ 的 ｜ 一 ｜ 场 ｜ 球"
       }
     },
     {
-      "id": "bundle:cdd62737aad7bcd0b093d4f4b1c9bcb902057d12cd33f4014ff719797638366f",
-      "text": "伊艾拉说，我小时候在菲律宾，网球能填满一座体育馆，这根本无法想象。今年一月，她第一次回家打职业赛，里扎尔纪念球场，中心场两千个座位场场卖光。她绑着大腿打到八强，输给了奥索里奥。",
+      "id": "bundle:ad0f0cd48afc9fbd3455628e3b72b30ff5551aa888051f9c7d761602c69225be",
+      "text": "伊艾拉说，我小时候在菲律宾，网球能填满一座体育馆，这根本无法想象。今年一月，她第一次回家打职业赛，里扎尔纪念球场，中心场两千个座位，场场卖光。她绑着大腿打到八强，输给了奥索里奥。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -168,23 +180,23 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "伊埃拉说,我小时候在菲律宾,网球能填满一座体育馆,这根本无法想象。今年1月,他第一次回家打职业赛,李扎尔纪念球场,中心场两千个座位常常卖光。他绑着大腿打到八强,输给了奥索里奥。"
+        "transcript": "伊埃拉说,我小时候在菲律宾,网球能填满一座体育馆,这根本无法想象。今年1月,他第一次回家打职业赛,李扎尔纪念球场,中心场两千个座位,长长脉光。他绑着大腿打到八强,输给了奥索里奥。"
       },
       "polyphones": [],
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
         "chars": 78,
-        "speech_s": 16.8,
-        "cps": 4.64,
+        "speech_s": 17.16,
+        "cps": 4.55,
         "pause_ok": true,
         "speed_ok": true,
         "tokens": "伊 ｜ 艾 ｜ 拉 ｜ 说 ｜ 我 ｜ 小 ｜ 时 ｜ 候 ｜ 在 ｜ 菲 ｜ 律 ｜ 宾 ｜ 网 ｜ 球 ｜ 能 ｜ 填 ｜ 满 ｜ 一 ｜ 座 ｜ 体 ｜ 育 ｜ 馆 ｜ 这 ｜ 根 ｜ 本 ｜ 无 ｜ 法 ｜ 想 ｜ 象 ｜ 今 ｜ 年 ｜ 一 ｜ 月 ｜ 她 ｜ 第 ｜ 一 ｜ 次 ｜ 回 ｜ 家 ｜ 打 ｜ 职 ｜ 业 ｜ 赛 ｜ 里 ｜ 扎 ｜ 尔 ｜ 纪 ｜ 念 ｜ 球 ｜ 场 ｜ 中 ｜ 心 ｜ 场 ｜ 两 ｜ 千 ｜ 个 ｜ 座 ｜ 位 ｜ 场 ｜ 场 ｜ 卖 ｜ 光 ｜ 她 ｜ 绑 ｜ 着 ｜ 大 ｜ 腿 ｜ 打 ｜ 到 ｜ 八 ｜ 强 ｜ 输 ｜ 给 ｜ 了 ｜ 奥 ｜ 索 ｜ 里 ｜ 奥"
       }
     },
     {
-      "id": "bundle:9acf2567ad0c988ffe25a5f21a997dfbea443f6263b64d574957e4bcfc8ad98e",
-      "text": "转折，发生在夏天。华盛顿决赛，她先丢一盘，四比六。然后六比四，六比零，连扳两盘送出鸭蛋，赢的还是世界第三佩古拉。菲律宾人，第一次拿到巡回赛冠军。",
+      "id": "bundle:a713be621a645ba7f2c52d0e49e92e6583983ae12c4712ff82fa6e2e9fd22ebe",
+      "text": "转折，发生在夏天。华盛顿决赛，她先丢一盘，四比六。然后六比四，六比零，连扳两盘，赢的是时任世界第三，佩古拉。菲律宾人，第一次拿到巡回赛冠军。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -194,13 +206,13 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 61,
+        "ref_syllables": 58,
         "deleted": 0,
         "inserted": 0,
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "转折,发生在夏天。华盛顿决赛,他先丢一盘,4比6。然后6比4、6比0,连班两盘送出压弹,赢得还是世界第三配古拉。菲律宾人,第一次拿到巡回赛冠军。"
+        "transcript": "转折发生在夏天,华盛顿决赛,他先丢一盘,4比6。然后6比4、6比0,联班两盘,赢的是十任世界第三,佩古拉。菲律宾人第一次拿到巡回赛冠军。"
       },
       "polyphones": [
         {
@@ -217,49 +229,28 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.747,
+              "score": 0.499,
               "confidence": "low",
               "near": null
             }
           ],
           "ok_refs": "彂沷発"
-        },
-        {
-          "index": 46,
-          "char": "还",
-          "word": "还是",
-          "intended": "hai2",
-          "wrong": [
-            "huan2"
-          ],
-          "tier": "B",
-          "verdict": "correct",
-          "runs": [
-            {
-              "wrong": "huan2",
-              "verdict": "correct",
-              "score": 0.459,
-              "confidence": "medium",
-              "near": null
-            }
-          ],
-          "ok_refs": "孩骸"
         }
       ],
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 61,
-        "speech_s": 15.6,
-        "cps": 3.91,
+        "chars": 58,
+        "speech_s": 15.32,
+        "cps": 3.79,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "转 ｜ 折 ｜ 发 ｜ 生 ｜ 在 ｜ 夏 ｜ 天 ｜ 华 ｜ 盛 ｜ 顿 ｜ 决 ｜ 赛 ｜ 她 ｜ 先 ｜ 丢 ｜ 一 ｜ 盘 ｜ 四 ｜ 比 ｜ 六 ｜ 然 ｜ 后 ｜ 六 ｜ 比 ｜ 四 ｜ 六 ｜ 比 ｜ 零 ｜ 连 ｜ 扳 ｜ 两 ｜ 盘 ｜ 送 ｜ 出 ｜ 鸭 ｜ 蛋 ｜ 赢 ｜ 的 ｜ 还 ｜ 是 ｜ 世 ｜ 界 ｜ 第 ｜ 三 ｜ 佩 ｜ 古 ｜ 拉 ｜ 菲 ｜ 律 ｜ 宾 ｜ 人 ｜ 第 ｜ 一 ｜ 次 ｜ 拿 ｜ 到 ｜ 巡 ｜ 回 ｜ 赛 ｜ 冠 ｜ 军"
+        "tokens": "转 ｜ 折 ｜ 发 ｜ 生 ｜ 在 ｜ 夏 ｜ 天 ｜ 华 ｜ 盛 ｜ 顿 ｜ 决 ｜ 赛 ｜ 她 ｜ 先 ｜ 丢 ｜ 一 ｜ 盘 ｜ 四 ｜ 比 ｜ 六 ｜ 然 ｜ 后 ｜ 六 ｜ 比 ｜ 四 ｜ 六 ｜ 比 ｜ 零 ｜ 连 ｜ 扳 ｜ 两 ｜ 盘 ｜ 赢 ｜ 的 ｜ 是 ｜ 时 ｜ 任 ｜ 世 ｜ 界 ｜ 第 ｜ 三 ｜ 佩 ｜ 古 ｜ 拉 ｜ 菲 ｜ 律 ｜ 宾 ｜ 人 ｜ 第 ｜ 一 ｜ 次 ｜ 拿 ｜ 到 ｜ 巡 ｜ 回 ｜ 赛 ｜ 冠 ｜ 军"
       }
     },
     {
-      "id": "bundle:b2324a6782d0e97da189c8c8b2ffb2d9b25b7939f2adc5c249ff1d1691268d2d",
-      "text": "温网，她七比六，六比二，直落两盘淘汰卫冕冠军斯瓦泰克，打进十六强。排名从年初第五十，一路打到年终第十五。东南亚球员的历史最高。",
+      "id": "bundle:db586c86203bee40b04d461d89221993943553fe45fcac03f58db128527ccf5a",
+      "text": "温网，她七比六，六比二，直落两盘，淘汰卫冕冠军斯瓦泰克，打进十六强，站上中央球场。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -269,13 +260,13 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 55,
+        "ref_syllables": 34,
         "deleted": 0,
         "inserted": 0,
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "温网﹑他7比6﹑6比2,直落两盘淘汰未免冠军斯瓦泰克,打进16强。排名从年初第50,一路打到年中第15,东南亚球员的历史最高。"
+        "transcript": "温网﹚他7比6﹚6比2,直落两盘,淘汰未免冠军斯瓦泰克,打进16强,站上中央球场。"
       },
       "polyphones": [
         {
@@ -293,15 +284,15 @@
             {
               "wrong": "la4",
               "verdict": "correct",
-              "score": 0.478,
+              "score": 0.318,
               "confidence": "medium",
               "near": null
             },
             {
               "wrong": "lao4",
               "verdict": "correct",
-              "score": 0.427,
-              "confidence": "medium",
+              "score": 0.229,
+              "confidence": "low",
               "near": null
             }
           ],
@@ -311,12 +302,44 @@
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 55,
-        "speech_s": 13.54,
-        "cps": 4.06,
+        "chars": 34,
+        "speech_s": 8.5,
+        "cps": 4.0,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "温 ｜ 网 ｜ 她 ｜ 七 ｜ 比 ｜ 六 ｜ 六 ｜ 比 ｜ 二 ｜ 直 ｜ 落 ｜ 两 ｜ 盘 ｜ 淘 ｜ 汰 ｜ 卫 ｜ 冕 ｜ 冠 ｜ 军 ｜ 斯 ｜ 瓦 ｜ 泰 ｜ 克 ｜ 打 ｜ 进 ｜ 十 ｜ 六 ｜ 强 ｜ 排 ｜ 名 ｜ 从 ｜ 年 ｜ 初 ｜ 第 ｜ 五 ｜ 十 ｜ 一 ｜ 路 ｜ 打 ｜ 到 ｜ 年 ｜ 终 ｜ 第 ｜ 十 ｜ 五 ｜ 东 ｜ 南 ｜ 亚 ｜ 球 ｜ 员 ｜ 的 ｜ 历 ｜ 史 ｜ 最 ｜ 高"
+        "tokens": "温 ｜ 网 ｜ 她 ｜ 七 ｜ 比 ｜ 六 ｜ 六 ｜ 比 ｜ 二 ｜ 直 ｜ 落 ｜ 两 ｜ 盘 ｜ 淘 ｜ 汰 ｜ 卫 ｜ 冕 ｜ 冠 ｜ 军 ｜ 斯 ｜ 瓦 ｜ 泰 ｜ 克 ｜ 打 ｜ 进 ｜ 十 ｜ 六 ｜ 强 ｜ 站 ｜ 上 ｜ 中 ｜ 央 ｜ 球 ｜ 场"
+      }
+    },
+    {
+      "id": "bundle:c1e9b283ecf12822a87d6f69f9cb3ad03cec816cd8c31d41b4012ae60bd2fa82",
+      "text": "排名从年初第五十，一路打到年终第十五，东南亚球员的历史最高。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 27,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "排名从年初第五十,一路打到年中第十五,东南亚球员的历史最高。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 27,
+        "speech_s": 5.66,
+        "cps": 4.77,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "排 ｜ 名 ｜ 从 ｜ 年 ｜ 初 ｜ 第 ｜ 五 ｜ 十 ｜ 一 ｜ 路 ｜ 打 ｜ 到 ｜ 年 ｜ 终 ｜ 第 ｜ 十 ｜ 五 ｜ 东 ｜ 南 ｜ 亚 ｜ 球 ｜ 员 ｜ 的 ｜ 历 ｜ 史 ｜ 最 ｜ 高"
       }
     },
     {
@@ -354,7 +377,7 @@
             {
               "wrong": "huan2",
               "verdict": "correct",
-              "score": 0.503,
+              "score": 0.522,
               "confidence": "medium",
               "near": null
             }
@@ -391,7 +414,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "现在,票卖了多少?主办方十月公布,两万多张。离基路线五万一千九百五十五,还差三万两千张。入门票,六百一十八笔所。最贵的波金票,六万三千七百零五笔所,还带一场慈善晚宴。"
+        "transcript": "现在,票卖了多少?主办方十月公布,两万多张。离基路线五万一千九百五十五,还差三万两千张。入门票,六百一十八笔索。最贵的波金票,六万三千七百零五笔索,还带一场慈善晚宴。"
       },
       "polyphones": [
         {
@@ -403,13 +426,13 @@
             "huan2"
           ],
           "tier": "B",
-          "verdict": "uncertain",
+          "verdict": "misread",
           "runs": [
             {
               "wrong": "huan2",
-              "verdict": "uncertain",
-              "score": 0.123,
-              "confidence": null,
+              "verdict": "misread",
+              "score": -0.367,
+              "confidence": "low",
               "near": null
             }
           ],
@@ -429,7 +452,7 @@
             {
               "wrong": "huan2",
               "verdict": "correct",
-              "score": 0.411,
+              "score": 0.373,
               "confidence": "medium",
               "near": null
             }
@@ -449,8 +472,8 @@
       }
     },
     {
-      "id": "bundle:018d672014c458dc316f0bf84594c453dcf216d68930d4619b5ba024b339af24",
-      "text": "十二月八号，下午三点。她说，这是一个圆，画回了家。你觉得，五万两千个座位，坐得满吗。",
+      "id": "bundle:1a807bb77f62114d3774d37580e83221fd2946d120845a50a65ce6df2a085b3b",
+      "text": "十二月八号，下午三点，表演赛没有积分，她说，这是一个圆，画回了家。你觉得，五万两千个座位，坐得满吗。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -460,17 +483,17 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 34,
+        "ref_syllables": 41,
         "deleted": 0,
         "inserted": 0,
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "12月8号,下午三点,他说,这是一个圆,画回了架。你觉得,五万两千个座位,做得满吗?"
+        "transcript": "12月8号,下午三点,表演赛没有积分,他说,这是一个圆,画回了价。你觉得,五万两千个座位,做得满吗?"
       },
       "polyphones": [
         {
-          "index": 27,
+          "index": 35,
           "char": "得",
           "word": "觉得",
           "intended": "de5",
@@ -484,7 +507,7 @@
             {
               "wrong": "de2",
               "verdict": "correct",
-              "score": 0.372,
+              "score": 0.34,
               "confidence": "low",
               "near": null
             }
@@ -492,7 +515,7 @@
           "ok_refs": "的"
         },
         {
-          "index": 38,
+          "index": 46,
           "char": "得",
           "word": "得",
           "intended": "de2",
@@ -508,12 +531,44 @@
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 34,
-        "speech_s": 9.52,
-        "cps": 3.57,
+        "chars": 41,
+        "speech_s": 10.28,
+        "cps": 3.99,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "十 ｜ 二 ｜ 月 ｜ 八 ｜ 号 ｜ 下 ｜ 午 ｜ 三 ｜ 点 ｜ 她 ｜ 说 ｜ 这 ｜ 是 ｜ 一 ｜ 个 ｜ 圆 ｜ 画 ｜ 回 ｜ 了 ｜ 家 ｜ 你 ｜ 觉 ｜ 得 ｜ 五 ｜ 万 ｜ 两 ｜ 千 ｜ 个 ｜ 座 ｜ 位 ｜ 坐 ｜ 得 ｜ 满 ｜ 吗"
+        "tokens": "十 ｜ 二 ｜ 月 ｜ 八 ｜ 号 ｜ 下 ｜ 午 ｜ 三 ｜ 点 ｜ 表 ｜ 演 ｜ 赛 ｜ 没 ｜ 有 ｜ 积 ｜ 分 ｜ 她 ｜ 说 ｜ 这 ｜ 是 ｜ 一 ｜ 个 ｜ 圆 ｜ 画 ｜ 回 ｜ 了 ｜ 家 ｜ 你 ｜ 觉 ｜ 得 ｜ 五 ｜ 万 ｜ 两 ｜ 千 ｜ 个 ｜ 座 ｜ 位 ｜ 坐 ｜ 得 ｜ 满 ｜ 吗"
+      }
+    },
+    {
+      "id": "bundle:f0f9ac8bc4bf2b5cddeeff831f695a2ad84cd4451f51fff344dff290a59168db",
+      "text": "菲律宾，从来没有过网球明星，她是第一个。一亿一千多万人的国家，把期待全压在她一个人身上。一年时间，她的社交账号粉丝，从五十万涨到两百一十万。主办方敢为一场表演赛，开出五万五千个座位，底气就是这么来的。她回国先去的地方，是帕西格的一所小学。在那里，她是很多孩子认识的，第一个网球运动员。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 126,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "菲律宾从来没有过网球明星,他是第一个。一亿一千多万人的国家,把期待全压在他一个人身上。一年时间,他的社交账号粉丝从五十万,涨到两百一十万。主办方感为一场表演赛,开出五万五千个座位,底气就是这么来的。他回国先去的地方,是帕希格的一所小学。在那里,他是很多孩子认识的第一个网球运动员。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 126,
+        "speech_s": 28.78,
+        "cps": 4.38,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "菲 ｜ 律 ｜ 宾 ｜ 从 ｜ 来 ｜ 没 ｜ 有 ｜ 过 ｜ 网 ｜ 球 ｜ 明 ｜ 星 ｜ 她 ｜ 是 ｜ 第 ｜ 一 ｜ 个 ｜ 一 ｜ 亿 ｜ 一 ｜ 千 ｜ 多 ｜ 万 ｜ 人 ｜ 的 ｜ 国 ｜ 家 ｜ 把 ｜ 期 ｜ 待 ｜ 全 ｜ 压 ｜ 在 ｜ 她 ｜ 一 ｜ 个 ｜ 人 ｜ 身 ｜ 上 ｜ 一 ｜ 年 ｜ 时 ｜ 间 ｜ 她 ｜ 的 ｜ 社 ｜ 交 ｜ 账 ｜ 号 ｜ 粉 ｜ 丝 ｜ 从 ｜ 五 ｜ 十 ｜ 万 ｜ 涨 ｜ 到 ｜ 两 ｜ 百 ｜ 一 ｜ 十 ｜ 万 ｜ 主 ｜ 办 ｜ 方 ｜ 敢 ｜ 为 ｜ 一 ｜ 场 ｜ 表 ｜ 演 ｜ 赛 ｜ 开 ｜ 出 ｜ 五 ｜ 万 ｜ 五 ｜ 千 ｜ 个 ｜ 座 ｜ 位 ｜ 底 ｜ 气 ｜ 就 ｜ 是 ｜ 这 ｜ 么 ｜ 来 ｜ 的 ｜ 她 ｜ 回 ｜ 国 ｜ 先 ｜ 去 ｜ 的 ｜ 地 ｜ 方 ｜ 是 ｜ 帕 ｜ 西 ｜ 格 ｜ 的 ｜ 一 ｜ 所 ｜ 小 ｜ 学 ｜ 在 ｜ 那 ｜ 里 ｜ 她 ｜ 是 ｜ 很 ｜ 多 ｜ 孩 ｜ 子 ｜ 认 ｜ 识 ｜ 的 ｜ 第 ｜ 一 ｜ 个 ｜ 网 ｜ 球 ｜ 运 ｜ 动 ｜ 员"
       }
     }
   ]
