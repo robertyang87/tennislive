@@ -1067,6 +1067,69 @@
    },
    "dir": "davis-cup-order-alcaraz-musetti-2026",
    "request": "data/approved_reel_imports/davis-cup-order-alcaraz-musetti-2026/request.json"
+  },
+  {
+   "slug": "alcaraz-indoor-unbeaten-story-2026",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "native-rerun",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 217140423,
+    "sha256": "9297be2ad819dd6c37c36864d07a98606153d41680d67e8a542ce4f5780d6800"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 30,
+    "duration": 350.239
+   },
+   "required_files": [
+    "spec.json",
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "copy.txt"
+   ],
+   "copy_files": [
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "tts_bundle.zip"
+   ],
+   "optional_files": [
+    "provenance.md",
+    "import-provenance.json",
+    "research.md",
+    "storyboard.md",
+    "manual-qc.json",
+    "subtitle_provenance.json",
+    "silence_repair.json",
+    "repair_review.json",
+    "qc_landed.txt",
+    "qc_before_repair.txt",
+    "silence_detection.txt",
+    "qc_contact.jpg"
+   ],
+   "release": {
+    "title": "网球有故事 · 最怕室内赛的人，怎么一个秋天全赢了？",
+    "notes": "已审定竖版成片；按原生质检与微信发布门禁导入。",
+    "create": true,
+    "verify": "streaming-get",
+    "write_verification": false
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "changed"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "alcaraz-indoor-unbeaten-story-2026",
+   "request": "data/approved_reel_imports/alcaraz-indoor-unbeaten-story-2026/request.json"
   }
  ]
 }
