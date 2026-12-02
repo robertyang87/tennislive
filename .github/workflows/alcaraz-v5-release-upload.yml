@@ -1,0 +1,44 @@
+name: alcaraz-v5-release-upload (one-off)
+# One-off: v4 首推在发送前被语音闸拦停（台账 attempt 1 已改判 not_sent），
+# v5 修订版（仅 S10_3 一句音频收紧 0.15s）按首推原路径重落地。本工作流只做
+# import_approved 的 assemble（原生 QC 复跑）+ release（建 reel-…-v5 Release、
+# 上传、流式 GET 验字节），不提交、不推送；跑完即由操作者删除本文件。
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      SLUG: alcaraz-indoor-unbeaten-story-2026
+      REQUEST: data/approved_reel_imports/alcaraz-indoor-unbeaten-story-2026/request.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            data/approved_reel_imports
+            data/reel_publish_ledger
+            data/audio_reviews
+            specs
+            tools
+            src
+            assets
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install native validation dependencies
+        timeout-minutes: 15
+        run: |
+          pip install -q -e . numpy
+          source tools/ci_apt_install.sh
+          ensure_ffmpeg
+      - name: Reconstruct exact v5 master and run native QC
+        run: python tools/import_approved.py assemble --slug "$SLUG" --request "$REQUEST"
+      - name: Create v5 Release, upload master, verify streaming GET
+        run: python tools/import_approved.py release --slug "$SLUG" --request "$REQUEST"
