@@ -5,9 +5,10 @@
     {
       "key": "pushplus:reel:alcaraz-indoor-unbeaten-story-2026:9297be2ad819dd6c37c36864d07a98606153d41680d67e8a542ce4f5780d6800",
       "fingerprint": "9297be2ad819dd6c37c36864d07a98606153d41680d67e8a542ce4f5780d6800",
-      "status": "uncertain",
+      "status": "not_sent",
       "at": "2026-12-02T12:16:37Z",
-      "run": "https://github.com/robertyang87/tennislive/actions/runs/46878954731"
+      "run": "https://github.com/robertyang87/tennislive/actions/runs/46878954731",
+      "evidence": "改判（原 status uncertain）：import run 46877706141 落地后自动派发的 match-reel push run 46878954731 的 job 日志 step 67 显示 push_reel.py 在发送前语音闸抛 waiting_voice_quality_review: Missing/invalid output/2026-12-02/reel/alcaraz-indoor-unbeaten-story-2026/voice_quality_review.json，早于 PushPlus 请求，无流水号、无 receipt、无 message_url，消息未发出。随后 voice-review run 46879170114 实测不过：59 句中 1 句——S10_3「那是他二零二五年拿下第一个室内冠军的地方。」——「二零二五年」内部停顿 0.26s 超阈值 0.18s（声学复核为「年」起音前约 0.17s 低能量谷，非真静音；同句重合成确定性复现）。处置（所有者定规自审自决、主线裁定方案 2 音频收紧）：只收紧该句低能量谷 0.15s、不动旁白措辞与字幕文字，出修订版成片 v5 后按首推原路径重落地再推，本台账此条按实改判 not_sent。"
     }
   ]
 }
