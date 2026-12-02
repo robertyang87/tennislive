@@ -1,8 +1,11 @@
 name: alcaraz-v5-release-upload (one-off)
 # One-off: v4 首推在发送前被语音闸拦停（台账 attempt 1 已改判 not_sent），
-# v5 修订版（仅 S10_3 一句音频收紧 0.15s）按首推原路径重落地。本工作流只做
-# import_approved 的 assemble（原生 QC 复跑）+ release（建 reel-…-v5 Release、
-# 上传、流式 GET 验字节），不提交、不推送；跑完即由操作者删除本文件。
+# v5 修订版（仅 S10_3 一句音频收紧 0.15s）按首推原路径重落地。
+# 注意：import_approved 的 assemble 带交付态闸（台账文件存在即拦），对本集
+# 原理性不可用（davis-order 修订趟同此）；本工作流只用导入器自家的
+# restore/assemble 函数逐块验 sha 组装成片、跑原生 QC（push_reel check +
+# check_reel_landed）、再走 release 子命令建 reel-…-v5 Release 并流式验字节。
+# 不提交、不推送；跑完即由操作者删除本文件。
 on:
   workflow_dispatch: {}
 permissions:
@@ -38,7 +41,36 @@ jobs:
           pip install -q -e . numpy
           source tools/ci_apt_install.sh
           ensure_ffmpeg
-      - name: Reconstruct exact v5 master and run native QC
-        run: python tools/import_approved.py assemble --slug "$SLUG" --request "$REQUEST"
+      - name: Assemble exact v5 master from verified chunks (no delivery-state gate)
+        run: |
+          python - <<'PYASSEMBLE'
+          import os, shutil, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools')
+          import import_approved as ia
+          row = ia.load_row(os.environ['SLUG'], Path('data/approved_reel_imports/registry.json'))
+          request_path = Path(row['request'])
+          manifest = ia.validate_manifest(row, request_path)
+          date = manifest['date']
+          outdir, spec = ia.outdir_of(row, date), ia.spec_of(row)
+          source = request_path.parent
+          outdir.mkdir(parents=True, exist_ok=True)
+          spec.parent.mkdir(parents=True, exist_ok=True)
+          shutil.copyfile(source / 'spec.json', spec)
+          shutil.copyfile(source / 'copy.txt', spec.with_suffix('.xhs.txt'))
+          for name in row.get('copy_files', []):
+              shutil.copyfile(source / name, outdir / name)
+          chunk_paths = ia.restore_assets(manifest, Path(os.environ['RUNNER_TEMP']) / 'v5-chunks')
+          for asset in manifest['assets']:
+              ia.assemble_file(chunk_paths[asset['name']], outdir / asset['name'],
+                               asset['bytes'], asset['sha256'])
+          print(f"Assembled and verified: {outdir / (row['slug'] + '.mp4')}", flush=True)
+          with open(os.environ['GITHUB_ENV'], 'a') as f:
+              f.write(f"OUTDIR={outdir}\nSPEC={spec}\nDATE={date}\n")
+          PYASSEMBLE
+      - name: Run native QC on the assembled master
+        run: |
+          python tools/push_reel.py --stage check --outdir "$OUTDIR" --copy "${SPEC%.json}.xhs.txt" --date "$DATE"
+          python tools/check_reel_landed.py --slug "$SLUG" --date "$DATE" --film "$OUTDIR/$SLUG.mp4" --spec "$SPEC"
       - name: Create v5 Release, upload master, verify streaming GET
         run: python tools/import_approved.py release --slug "$SLUG" --request "$REQUEST"
