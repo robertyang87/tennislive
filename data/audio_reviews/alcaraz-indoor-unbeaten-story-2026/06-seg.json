@@ -1,0 +1,13 @@
+{
+  "schema": "tennislive.audio-review-packet.v1",
+  "reviewer": "local-asr-cross-check (faster-whisper small, zh+en dual transcription of the landed master)",
+  "method": "asr_cross_checked",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-alcaraz-indoor-unbeaten-story-2026/alcaraz-indoor-unbeaten-story-2026.mp4",
+  "source_sha256": "9297be2ad819dd6c37c36864d07a98606153d41680d67e8a542ce4f5780d6800",
+  "reviewed_at": "2026-12-02T11:55:14Z",
+  "status": "complete",
+  "reviewed_from": 129.43,
+  "reviewed_to": 141.37,
+  "foreground_english": [],
+  "no_foreground_english_reason": "本段为云健中文旁白（逐字字幕在位）＋比赛现场声；英文路 ASR 输出为对中文旁白的翻译回声，未检出独立英文语句，本段无英文前景语音。"
+}

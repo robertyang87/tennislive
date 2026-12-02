@@ -1,0 +1,13 @@
+{
+  "schema": "tennislive.audio-review-packet.v1",
+  "reviewer": "local-asr-cross-check (faster-whisper small, zh+en dual transcription of the landed master)",
+  "method": "asr_cross_checked",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-alcaraz-indoor-unbeaten-story-2026/alcaraz-indoor-unbeaten-story-2026.mp4",
+  "source_sha256": "9297be2ad819dd6c37c36864d07a98606153d41680d67e8a542ce4f5780d6800",
+  "reviewed_at": "2026-12-02T11:55:14Z",
+  "status": "complete",
+  "reviewed_from": 141.37,
+  "reviewed_to": 151.37,
+  "foreground_english": [],
+  "no_foreground_english_reason": "本段为巴黎大师赛八强赛点回合的现场原声（击球声与观众欢呼），双路 ASR 词数均为零，无任何人声语句，本段无英文前景语音。"
+}
