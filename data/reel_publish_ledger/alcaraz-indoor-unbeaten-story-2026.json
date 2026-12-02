@@ -13,9 +13,9 @@
     {
       "key": "pushplus:reel:alcaraz-indoor-unbeaten-story-2026:08cff70f0119c9807221de4cfec7ee09210aa62d39b3a95c0b8a0a00e429cc12",
       "fingerprint": "08cff70f0119c9807221de4cfec7ee09210aa62d39b3a95c0b8a0a00e429cc12",
-      "status": "not_sent",
-      "at": "2026-12-02T14:28:41Z",
-      "run": "https://github.com/robertyang87/tennislive/actions/runs/46902034628",
+      "status": "sending",
+      "at": "2026-12-02T15:24:42Z",
+      "run": "https://github.com/robertyang87/tennislive/actions/runs/46913973061",
       "evidence": "改判（原 status uncertain）：此趟不是人工派发——v5 落地提交 56b52a4c 改动 outdir render.json 后，match-reel 的 push 事件自动推送趟 run 46902034628 挑中本集自动发送，14:28:33Z 预占本条、14:28:41Z 第 10 步「推送到微信」日志实证 push_reel 抛 waiting_voice_quality_review: Missing/invalid output/2026-12-02/reel/alcaraz-indoor-unbeaten-story-2026/voice_quality_review.json 退出——当时 v5 听审尚未跑（voice-review run 46911408459 于 15:10Z 才派发、59/59 全过），失败点在 PushPlus 请求之前，无流水号、无 receipt、无 pushed.json，消息未发出。该自动趟与 attempt 1 同型（发送前语音闸拦停）。听审已过后由操作者手动派 match-reel mode=push 正式推送，本条按实改判 not_sent。"
     }
   ]
