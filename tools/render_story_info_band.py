@@ -90,7 +90,8 @@ STORY_LABEL_LEGACY_MAX_SECONDS = 15.0
 # 01 §7 同步成文）：帧口径（1080×1440；本文件 1200 宽源图 ×0.54 落位 648px）
 # 标题行 44→38（源 81→70，判太大降一档）、对阵/内容行 36 不变（源 66）、
 # 比分行数字 TL Score 48→38（源 89→70；48/38/30 三档对比选 B 定版）；
-# 比分行分盘着色：前盘浅色（近白薄荷，FG/薄荷口径）、末盘品牌绿 BRAND_GREEN。
+# 比分行着色逐盘按局数大小（不按盘序）：胜方局数 BRAND_GREEN（粗体）、负方局数 WHITE（细体），
+# 连字符 MUTED、抢七小分小字上标浅白缀于负方局数之上；以 _corner_score_runs 实现为准。
 CORNER_TOPIC_SIZE, CORNER_META_SIZE, CORNER_SCORE_SIZE = 70, 66, 70
 CORNER_PEOPLE_SIZE = 66
 CORNER_LANE = 637
