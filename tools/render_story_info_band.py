@@ -86,7 +86,12 @@ STORY_LABEL_PAD = 0.043
 STORY_LABEL_MAX_SECONDS = 8.0
 #: 10-24 之前的 spec 写着 show_for 15；照样过闸，渲染时一律截到 STORY_LABEL_MAX_SECONDS。
 STORY_LABEL_LEGACY_MAX_SECONDS = 15.0
-CORNER_TOPIC_SIZE, CORNER_META_SIZE, CORNER_SCORE_SIZE = 81, 66, 89
+# 2026-12-02 账号所有者逐项拍板＋看样张确认，右上字卡三行规格定版（全局，
+# 01 §7 同步成文）：帧口径（1080×1440；本文件 1200 宽源图 ×0.54 落位 648px）
+# 标题行 44→38（源 81→70，判太大降一档）、对阵/内容行 36 不变（源 66）、
+# 比分行数字 TL Score 48→38（源 89→70；48/38/30 三档对比选 B 定版）；
+# 比分行分盘着色：前盘浅色（近白薄荷，FG/薄荷口径）、末盘品牌绿 BRAND_GREEN。
+CORNER_TOPIC_SIZE, CORNER_META_SIZE, CORNER_SCORE_SIZE = 70, 66, 70
 CORNER_PEOPLE_SIZE = 66
 CORNER_LANE = 637
 CORNER_OUTLINE = (20, 30, 24, 255)
