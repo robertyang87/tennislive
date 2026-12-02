@@ -1,13 +1,37 @@
 {
   "schema": "tennislive.foreground-audio-packet.v1",
-  "reviewer": "Muse 制作代理（实际母带多路 ASR 交叉核对：faster-whisper small.en／medium.en／medium 多语种分窗转写，英／日／他加禄逐窗定性；原声窗另与本地源片（东京 R16 采访 Facebook 副本）同窗互证）",
+  "reviewer": "Muse 制作代理（hd2 母带审听：三处原声节点逐句与成片烧录字幕（rebuild/work/subtitles.ass）及各自源片对位核对；旁白段与 tts_bundle 冻结音频逐段对应；R1 首句与片尾口号另经 faster-whisper small ASR 复核）另：原声节点 2：华盛顿夺冠颁奖致辞，伊埃拉本人英文原话（Tennis Channel 官方片）。",
   "method": "asr_cross_checked",
-  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026/eala-philippine-arena-story-2026.mp4",
-  "source_sha256": "5714d757ccdbf98d72cc7546fbedfb90a8bacb123f54cda14fb786aca896d76b",
-  "reviewed_at": "2026-12-01T09:18:41+08:00",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026-hd2/eala-philippine-arena-story-2026.mp4",
+  "source_sha256": "b25fe1c67ee62971eda192345be1fdf2688b1d10b04366d1ca55aac708694ea9",
+  "reviewed_at": "2026-12-02T22:35:06+08:00",
   "status": "complete",
-  "reviewed_from": 72.56,
-  "reviewed_to": 81.08,
-  "foreground_english": [],
-  "no_foreground_english_reason": "本窗为东京赛后采访窗，母带可闻前景语音是日语同传画外音（medium 日语转写全文连贯：首盘很难、有过机会、只要保持专注机会还会回来——与本窗中文字幕同义）；伊埃拉的英文原答被同传覆盖、不可辨。英文模型在本窗只有幻听级检出，无前景英文语句。"
+  "reviewed_from": 79.9,
+  "reviewed_to": 103.03,
+  "foreground_english": [
+    {
+      "start": 80.1,
+      "end": 85.88,
+      "en": "I feel so much love, standing here",
+      "zh": "我感受到满满的爱站在这里"
+    },
+    {
+      "start": 85.88,
+      "end": 92.3,
+      "en": "in the middle of all this love my first chance at the title, knowing it won't be my last",
+      "zh": "在这一片爱里第一次争冠我知道不会是最后一次"
+    },
+    {
+      "start": 92.3,
+      "end": 98.36,
+      "en": "already having achieved this feat this milestone for my career",
+      "zh": "已经为我的生涯拿下这座里程碑"
+    },
+    {
+      "start": 98.36,
+      "end": 103.02,
+      "en": "whatever would have happened it would have already been a win for me",
+      "zh": "无论结果如何这对我都已经是胜利"
+    }
+  ]
 }

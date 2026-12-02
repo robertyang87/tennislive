@@ -1,0 +1,13 @@
+{
+  "schema": "tennislive.foreground-audio-packet.v1",
+  "reviewer": "Muse 制作代理（hd2 母带审听：三处原声节点逐句与成片烧录字幕（rebuild/work/subtitles.ass）及各自源片对位核对；旁白段与 tts_bundle 冻结音频逐段对应；R1 首句与片尾口号另经 faster-whisper small ASR 复核）另：尾声旁白与结尾发问，其后接仓库固定片尾（不在段表内）。",
+  "method": "asr_cross_checked",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026-hd2/eala-philippine-arena-story-2026.mp4",
+  "source_sha256": "b25fe1c67ee62971eda192345be1fdf2688b1d10b04366d1ca55aac708694ea9",
+  "reviewed_at": "2026-12-02T22:35:06+08:00",
+  "status": "complete",
+  "reviewed_from": 215.7,
+  "reviewed_to": 227.32,
+  "foreground_english": [],
+  "no_foreground_english_reason": "整段只有中文旁白（云健 TTS，见 tts_bundle）与现场底噪，无前景英文语句"
+}
