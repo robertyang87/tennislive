@@ -342,6 +342,124 @@ def test_check_marker_cli_accepts_only_the_pinned_previous_marker(gate_repo):
                       '--repo', str(gate_repo)]) == 1
 
 
+# ------------------------------------------------- chained revisions (v3+)
+OLD_FILM = 'd' * 64
+OLD_RECEIPT = 'e' * 32
+
+
+def _older_attempt():
+    return {'key': f'pushplus:reel:{SLUG}:{OLD_FILM}',
+            'fingerprint': OLD_FILM, 'status': 'sent',
+            'at': '2026-11-29T01:53:01Z',
+            'run': 'https://github.com/robertyang87/tennislive/actions/runs/110',
+            'pushplus_receipt': OLD_RECEIPT,
+            'message_url': f'https://www.pushplus.plus/shortMessage/{OLD_RECEIPT}'}
+
+
+def _chain_tool_history(tool_state):
+    """把基线与在盘台账同改为两条 sent 的链式历史（更早一版＋上一版），
+    基线 sha 随之在 registry 行里重钉。"""
+    merged, row = tool_state['tool'], tool_state['row']
+    baseline = json.loads(tool_state['baseline_path'].read_text())
+    baseline['previous_ledger']['attempts'].insert(0, _older_attempt())
+    write_json(tool_state['baseline_path'], baseline)
+    row['previous_publication']['sha256'] = merged.sha256_file(
+        tool_state['baseline_path'])
+    ledger_path = merged.ledger_of(row)
+    ledger = json.loads(ledger_path.read_text())
+    ledger['attempts'].insert(0, _older_attempt())
+    write_json(ledger_path, ledger)
+
+
+def test_chained_revision_with_exact_baseline_passes(tool_state):
+    """第二次修订：基线钉住两条 sent 的完整历史、末条是上一版 → 放行。"""
+    merged, row = tool_state['tool'], tool_state['row']
+    _chain_tool_history(tool_state)
+    baseline = merged.validate_previous_publication(row)
+    result = merged.check_delivery_state(row, OUTDIR_REL, baseline)
+    assert len(result['previous_ledger']['attempts']) == 2
+    assert result['previous_ledger']['attempts'][-1]['fingerprint'] == PREV_FILM
+
+
+def test_chained_revision_unsent_history_blocked(tool_state):
+    """钉住的历史里有一条不是 sent（上一轮状态未收口）→ 基线本身不成立。"""
+    merged, row = tool_state['tool'], tool_state['row']
+    _chain_tool_history(tool_state)
+    baseline = json.loads(tool_state['baseline_path'].read_text())
+    baseline['previous_ledger']['attempts'][0]['status'] = 'not_sent'
+    write_json(tool_state['baseline_path'], baseline)
+    row['previous_publication']['sha256'] = merged.sha256_file(
+        tool_state['baseline_path'])
+    ledger_path = merged.ledger_of(row)
+    ledger = json.loads(ledger_path.read_text())
+    ledger['attempts'][0]['status'] = 'not_sent'
+    write_json(ledger_path, ledger)
+    with pytest.raises(RuntimeError, match='Invalid exact previous-publication'):
+        merged.validate_previous_publication(row)
+
+
+def test_chained_revision_last_attempt_must_be_previous(tool_state):
+    """链式历史的末条必须正是上一版：把两条 attempt 换序 → 身份对不上。"""
+    merged, row = tool_state['tool'], tool_state['row']
+    _chain_tool_history(tool_state)
+    baseline = json.loads(tool_state['baseline_path'].read_text())
+    baseline['previous_ledger']['attempts'].reverse()
+    write_json(tool_state['baseline_path'], baseline)
+    row['previous_publication']['sha256'] = merged.sha256_file(
+        tool_state['baseline_path'])
+    ledger_path = merged.ledger_of(row)
+    ledger = json.loads(ledger_path.read_text())
+    ledger['attempts'].reverse()
+    write_json(ledger_path, ledger)
+    with pytest.raises(RuntimeError, match='Previous sent film/receipt identity'):
+        merged.validate_previous_publication(row)
+
+
+def _chain_gate_history(repo: Path) -> None:
+    """gate_repo 的基线与在盘台账前面同插一条更早的 sent，registry 重钉 sha。"""
+    baseline_rel = Path('data/evidence') / SLUG / REVISION / 'previous-publication.json'
+    baseline = json.loads((repo / baseline_rel).read_text())
+    baseline['previous_ledger']['attempts'].insert(0, _older_attempt())
+    write_json(repo / baseline_rel, baseline)
+    ledger_path = repo / 'data/reel_publish_ledger' / f'{SLUG}.json'
+    ledger = json.loads(ledger_path.read_text())
+    ledger['attempts'].insert(0, _older_attempt())
+    write_json(ledger_path, ledger)
+    registry_path = repo / 'data/approved_reel_imports/registry.json'
+    registry = json.loads(registry_path.read_text())
+    registry['episodes'][0]['previous_publication']['sha256'] = hashlib.sha256(
+        (repo / baseline_rel).read_bytes()).hexdigest()
+    write_json(registry_path, registry)
+    _commit_all(repo)
+
+
+def test_gate_passes_chained_revision_marker(gate_repo, capsys):
+    _chain_gate_history(gate_repo)
+    outdir = gate_repo / OUTDIR_REL
+    gate.wants_auto_push(gate_repo, SLUG, outdir)
+    assert '修订' in capsys.readouterr().out
+    assert gate.main(['--check-marker', str(outdir),
+                      '--repo', str(gate_repo)]) == 0
+
+
+def test_gate_chained_tolerates_own_unsent_attempt(gate_repo):
+    _chain_gate_history(gate_repo)
+    _append_attempt(gate_repo, _new_film_sha(gate_repo), 'not_sent')
+    gate.wants_auto_push(gate_repo, SLUG, gate_repo / OUTDIR_REL)
+
+
+def test_gate_chained_blocks_when_history_tampered(gate_repo):
+    """钉住的历史里早年那条被动过（在盘台账与基线前缀不再逐字相等）→ 拦。"""
+    _chain_gate_history(gate_repo)
+    ledger_path = gate_repo / 'data/reel_publish_ledger' / f'{SLUG}.json'
+    ledger = json.loads(ledger_path.read_text())
+    ledger['attempts'][0]['at'] = '2026-11-29T02:00:00Z'
+    write_json(ledger_path, ledger)
+    _commit_all(gate_repo)
+    with pytest.raises(gate.Skip, match='已经推过了'):
+        gate.wants_auto_push(gate_repo, SLUG, gate_repo / OUTDIR_REL)
+
+
 # ------------------------------------------------------------ discover behaviour
 def _discover_script() -> str:
     import textwrap
