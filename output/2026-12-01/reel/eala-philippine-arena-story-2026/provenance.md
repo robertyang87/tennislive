@@ -1,37 +1,10 @@
-# 落地来源说明 · eala-philippine-arena-story-2026（网球有故事）
+# Provenance — eala-philippine-arena-story-2026 hd2（第二次修订）
 
-- 成片：`eala-arena-story-2026-v4.mp4`，1080×1440，149.52s，19,901,150 字节，
-  sha256 `209b038a1b3c8df0c4ccbfc7e6b5c7028f18a79b742ca402d6318e5150184f17`。
-  自有制作线（PIL/HyperFrames 风格动画段＋实拍窗）定版，非原生渲染器产物，
-  按 approved_master 导入先例（money / no1 / sabalenka）落地。
-- v4（本次重推版）：所有者看 v3 成片后点名台头行序错误——v3 第一行只有「网球时差」、
-  栏目名混入第二行；v4 第一行改仓库定版品牌行「网球时差 · 网球有故事」、第二行只放
-  副标题句。与 v3 只差台头层：音频逐样本全等、画面除台头外像素差为零（全扫记录
-  qc/v4/headline_scan.md）。封面换所有者亲自挑定的 A 版（cover-v5a：伊埃拉华盛顿
-  捧杯 AFP 原图 2560×1707，文字层与 v4 封面一致）。v3 已于 2026-12-01 首推
-  （PushPlus receipt 0b777e6fd42e45a6aa22014d82d617f1，账本 attempt 5714d757… 在案，
-  本次重推为第二次推送、另建 attempt，不覆盖首推记录）。
-- v2 是所有者看 v1 后五项纠正的修订版：①封面彩条改仓库定版平滑渐变、片内去彩条；
-  ②对手中文名按仓库定版译名库改「曾丽美」（S8 旁白重合成）；③底部字幕 64px→52px；
-  ④票价芯片 ₱ 缺字改汉字「比索」；⑤顶部 scrim＋文字阴影描边，对比度全 ≥4.5:1。
-- v3 只修 v2 的三处落地卡点，其余与 v2 逐段一致：
-  A1 音频流尾端 apad 补静音至与视频流等长（149.52/149.52，差 0.00s）；
-  A2 S4 原声窗（46.06–56.56s）三句前景英文补烧双语字幕（英上中下、52px 同字幕
-  样式、去标点；双语窗外原单行中文字幕照旧），仅 S4 段重渲；
-  B S9 多音字「便」pian2 逐句 marks 重建后仍量不出（unreliable 0.012 → uncertain
-  0.183，A 档只认 correct），按备选改稿避开：旁白「最便宜的票」改「入门票」
-  （tts_texts/字幕/票价芯片三处一致），S9 旁白以本地 edge 通道（云健 +0%）重合成、
-  该段重渲。详见 files/qc-v3.md。
-- 旁白：8 段，云健 zh-CN-YunjianNeural +0%，本地 edge 通道合成；音频原件在制作工程
-  `audio/S*.mp3`，冻结包 tts_bundle.zip 与之一致；词边界为实际音频 faster-whisper
-  词时间戳＋拼音对齐重建（B 路线，同 sabalenka；S9 为逐句切块重建）。
-- 实拍窗：S0/S4/S6 出自东京 R16 采访 Facebook 副本（制作素材库在案源），窗口分别为
-  源 0.3–4.8s（赛点庆祝）、65.53–76.03s（赛后致谢）、37.13–46.15s（采访回答，日语同传）。
-  其余段为照片＋数据动画（华盛顿/温网/圣保罗三场无可验帧 1080p 实拍，未借其他比赛冒充）。
-- 前景音频审听：对实际母带以 faster-whisper small.en／medium.en／medium 多语种分窗
-  ASR 交叉核对。S0 为日语解说＋欢呼（英模检出经日语模型复核为幻听）；S4 为伊埃拉
-  英／他加禄语致谢，英文三句已逐句登记（见 data/audio_reviews 包 04）；S6 为日语同传
-  画外音，无前景英文；其余段为中文 TTS 旁白＋现场底噪，无前景英文。
-- 本地验收（2026-12-01）：check_reel_landed 全链 0 项不合格（发布凭证已在本地
-  复刻环境生成）；voice_auto_review 五项 8/8 全过；voice_quality_gate --check 通过。
-  证据在制作工程 landing/check-v3/ 与 files/qc-v3.md。
+- 成片：`eala-arena-story-2026-rebuild-hd2.mp4`，122479617 字节，sha256 `b25fe1c67ee62971eda192345be1fdf2688b1d10b04366d1ca55aac708694ea9`，231.44 秒，1080×1440。
+- 来历：所有者看 v4 成片后判整片粗糙、关键信息缺失（费纳纪录原场未入片），2026-12-02 令全片从头重做（rebuild 线），再经一轮五项修正收口为 hd2；所有者 2026-12-02 22:06 拍板「推」。
+- 重做要点：费德勒/纳达尔 2020 开普敦 Match in Africa 官方原场入片；信息点补全并新增人气章（RP）；实拍 94.5%、照片 0.65%（仅封面帧）、纯图形 0%；三处原声节点改挂对应事件（帕西格归国记者会/华盛顿颁奖致辞/温网场内采访），东京采访整段弃用；开场首句点名菲律宾体育馆；台头按仓库定版坐标（≤2px）；字卡去制作术语；字幕数字一律阿拉伯数字（读稿汉字读法仅供 TTS 发音）；全段 1080p、源上限段 720p 下限。
+- 修正轮五项（各有前后对照帧存 rebuild/files/hd2-fix-frames/）：球场段无关画面清除（办公会/篮球满场等 4 处约 17.8 秒全换）；台头坐标复测修正；开场句定版（旧第二句信息由右上字卡与里扎尔章双承接，所有者授权自决不恢复）；51,954 数字框居中（偏差 43.5px→0.5px）连同全片带框数字扫查；字幕 30 处数字阿拉伯化。
+- 旁白：云健 zh-CN-YunjianNeural +0% 本地 edge 通道；除 R1（开场句重合成）外与 rebuild 定版音频相同，音频与 v4 同源但整片为新剪辑新母带——本包按新片全量重建证据（bundle/marks/审听包均对 hd2 母带本体）。
+- 封面：沿用 v4 定版 cover-v5a（所有者亲自挑定），成片首帧即此封面。
+- 制作记录：rebuild/files/（script.md、alignment-table.md、materials.md、qc-report.md、hd-swap-record.md、hd2-fix-record.md、subtitle-break-audit.md）。
+- 修订路径：registry 声明 revision=hd2，baseline 钉住 v4 推送后的现状（台账 v3+v4 两条 sent、pushed.json/render.json 为 v4 版），走 import-approved → voice-review → match-reel 正规链。
