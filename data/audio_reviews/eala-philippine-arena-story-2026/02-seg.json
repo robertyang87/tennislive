@@ -1,13 +1,13 @@
 {
   "schema": "tennislive.foreground-audio-packet.v1",
-  "reviewer": "Muse 制作代理（实际母带多路 ASR 交叉核对：faster-whisper small.en／medium.en／medium 多语种分窗转写，英／日／他加禄逐窗定性；原声窗另与本地源片（东京 R16 采访 Facebook 副本）同窗互证）",
+  "reviewer": "Muse 制作代理（hd2 母带审听：三处原声节点逐句与成片烧录字幕（rebuild/work/subtitles.ass）及各自源片对位核对；旁白段与 tts_bundle 冻结音频逐段对应；R1 首句与片尾口号另经 faster-whisper small ASR 复核）另：费纳纪录旁白，画面为开普敦 Match in Africa 官方原场。",
   "method": "asr_cross_checked",
-  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026/eala-philippine-arena-story-2026.mp4",
-  "source_sha256": "5714d757ccdbf98d72cc7546fbedfb90a8bacb123f54cda14fb786aca896d76b",
-  "reviewed_at": "2026-12-01T09:18:41+08:00",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026-hd2/eala-philippine-arena-story-2026.mp4",
+  "source_sha256": "b25fe1c67ee62971eda192345be1fdf2688b1d10b04366d1ca55aac708694ea9",
+  "reviewed_at": "2026-12-02T22:35:06+08:00",
   "status": "complete",
-  "reviewed_from": 18.1,
-  "reviewed_to": 28.4,
+  "reviewed_from": 16.7,
+  "reviewed_to": 31.8,
   "foreground_english": [],
-  "no_foreground_english_reason": "本窗只有中文 TTS 旁白（云健 zh-CN-YunjianNeural）与画面现场声底噪，全片无背景音乐；对实际母带的中英双路 ASR 交叉核对在本窗未检出任何前景英文。"
+  "no_foreground_english_reason": "整段只有中文旁白（云健 TTS，见 tts_bundle）与现场底噪，无前景英文语句"
 }

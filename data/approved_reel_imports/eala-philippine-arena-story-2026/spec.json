@@ -9,11 +9,11 @@
   "_tts_backend_why": "本片在自有制作线以本地 edge-tts 通道合成（zh-CN-YunjianNeural，+0%），成片已定版；此字段只记录事实，不经原生渲染器重渲。",
   "_import": {
     "kind": "finished_master_inspection",
-    "renderer": "eala-arena-story 自有制作线（HyperFrames/PIL 动画段＋实拍窗组装，已批准格式体系），非原生渲染器",
-    "master_file": "eala-arena-story-2026-v4.mp4",
-    "master_sha256": "209b038a1b3c8df0c4ccbfc7e6b5c7028f18a79b742ca402d6318e5150184f17",
-    "master_bytes": 19901150,
-    "_why": "segments 的 source 一律记 approved_master，start/end 是母带自身时间轴的窗口（同 tennis-money-story-2026 / no1-vs-top10-story-2026 / sabalenka-swiatek-era-2026 导入先例）：spec 描述的是这份已定版成片本身，审听证据也对母带本体做。母带由 11 段以 0.5 秒 xfade 叠接（另接仓库固定片尾 outro_story 4.12 秒），spec 时间轴为叠接后的逻辑跨度，段长总和 145.56＋片尾 4.12＝149.68，与成片视频流 149.80 秒差 0.12 秒（段文件时长取整）。v2 为所有者看 v1 后五项纠正的修订版：封面彩条改仓库定版平滑渐变、片内去彩条；对手中文名按仓库定版译名库改曾丽美（S8 旁白重合成）；底部字幕 64px 改 52px；票价芯片的比索符号 ₱ 缺字改汉字「比索」；顶部加 scrim 并加重文字阴影描边提对比度。v3 只修 v2 三处落地卡点（A1 尾差 apad、A2 S4 双语字幕、B S9 改稿重合成，详见 provenance.md）。v4 为所有者看 v3 成片后点名的台头行序修正版：第一行改「网球时差 · 网球有故事」（仓库定版品牌行），第二行只放副标题句——v3 第一行只有「网球时差」、栏目名混入第二行系行序错误。与 v3 只差台头层：音频逐样本全等、画面除台头外像素差为零（qc/v4/headline_scan.md）；封面换所有者亲自挑定的 A 版（华盛顿捧杯 AFP 图 cover-v5a）。"
+    "renderer": "eala-arena-story 自有制作线（rebuild 全片重做：实拍窗组装＋数据动效段），非原生渲染器",
+    "master_file": "eala-arena-story-2026-rebuild-hd2.mp4",
+    "master_sha256": "b25fe1c67ee62971eda192345be1fdf2688b1d10b04366d1ca55aac708694ea9",
+    "master_bytes": 122479617,
+    "_why": "segments 的 source 一律记 approved_master，start/end 是母带自身时间轴的逻辑跨度（同 tennis-money-story-2026 / sabalenka-swiatek-era-2026 与本集 v3/v4 导入先例）：spec 描述的是这份已定版成片本身，审听证据也对母带本体做。母带由 15 段以 0.4 秒 xfade 叠接（R0 封面帧、R1–R9 章节、R3b/R4b/R5b 三处原声节点、RP 人气章、R10 仓库固定片尾），spec 段表列 R0–R9 共 14 段（逻辑跨度合计 227.32 秒），片尾 R10 不入段表、由 render.json 的 outro_seconds 4.12 秒在片长恒等式里计入（231.44＝227.32＋4.12），与 v3/v4 先例同形。hd2 是本集第二次修订：所有者看 v4 后判整片粗糙、关键信息缺失（费纳纪录原场未入片），令全片从头重做——费德勒/纳达尔 2020 开普敦 Match in Africa 官方原场入片、信息点补全并新增人气章、实拍占比 94.5%、三处原声节点改挂对应事件（帕西格归国记者会/华盛顿颁奖致辞/温网场内采访，东京采访整段弃用）、开场首句点名菲律宾体育馆、台头按仓库定版坐标、字卡去制作术语、字幕数字阿拉伯数字、全段 1080p（源上限段 720p）下限；其后又过一轮五项修正（球场段无关画面清除、台头坐标复测、开场句定版、51,954 数字框居中、字幕数字全量阿拉伯化）。封面沿用 v4 定版 cover-v5a（所有者亲自挑定），且按竖屏封面第一帧规置于成片首帧。"
   },
   "_production_status": "finished_master_pending_pipeline_landing",
   "cover": {
@@ -24,7 +24,7 @@
     "sub": "从2,000座小场，打进55,000座体育馆",
     "topic": "伊埃拉要在菲律宾体育馆挑战费纳的单场观众纪录",
     "approved_image": "data/approved_reel_imports/eala-philippine-arena-story-2026/poster.jpg",
-    "_approved_image_why": "v4 定版封面（cover-v5a）：伊埃拉华盛顿捧杯 AFP 原图（2560×1707）＋问句钩子，文字层与 v4 封面逐项一致、台头为修正行序；账号所有者在三张候选（捧杯／温网特写／香港红墙）中亲自挑定 A 版并批准随 v4 重推。成片不经原生渲染器重渲，这张图只让 spec 认得出封面在哪。"
+    "_approved_image_why": "沿用 v4 定版封面（cover-v5a）：伊埃拉华盛顿捧杯 AFP 原图（2560×1707）＋问句钩子，账号所有者在三张候选中亲自挑定 A 版；hd2 成片首帧即此封面（竖屏封面第一帧规，逐像素核对差 1.38）。成片不经原生渲染器重渲，这张图只让 spec 认得出封面在哪。"
   },
   "push": {
     "auto": true,
@@ -34,16 +34,17 @@
   "editorial": {
     "mode": "story",
     "question": "伊埃拉在菲律宾体育馆的表演赛，能打破费德勒与纳达尔保持的网球单场观众纪录吗？",
-    "thesis": "同一个伊埃拉、同一年的马尼拉：一月回家打职业赛，中心场只有两千座；十二月八号，她要走进五万五千座的菲律宾体育馆，挑战 51,954 人的世界纪录——票已卖出两万多张（主办方十月口径），纪录未破，悬念留到十二月八号。",
+    "thesis": "菲律宾体育馆，世界最大室内体育馆：一月回家打球只坐得下两千人，十二月八号她要走进五万五千座，挑战费德勒与纳达尔 51,954 人的单场观众纪录——票已卖出两万多张（主办方十月口径），还差约三万两千张；她为什么有这么高的人气，是这一集的另一条线。",
     "beats": [
-      "冷开场：东京赛点客场欢呼原声，字幕点题",
-      "纪录之门：座位点阵从 2,000 生长到 52,000；现纪录 51,954（2020 开普敦费德勒对纳达尔）",
-      "起点：伊埃拉原话「我小时候在菲律宾，这根本无法想象」；一月里扎尔 2,000 座场场卖光，八强负奥索里奥",
-      "原声：东京赛后致谢（英/他加禄语）与日语同传采访窗",
-      "转折：华盛顿决赛 4-6 6-4 6-0 逆转佩古拉，菲律宾人首个巡回赛冠军",
-      "登顶之路：温网淘汰卫冕冠军斯瓦泰克进十六强；排名年初第 50 到年终第 15",
+      "开场点名：菲律宾体育馆，世界最大室内体育馆；2,000 人对 52,000 人的同年反差",
+      "纪录之门：2020 开普敦 Match in Africa 官方原场入片，费德勒三盘胜纳达尔，51,954 人现纪录",
+      "起点：帕西格归国记者会原声「这在我小时候根本无法想象」；一月里扎尔 2,000 座场场卖光，八强负奥索里奥",
+      "转折：华盛顿决赛 4-6 6-4 6-0 逆转佩古拉，菲律宾人首个巡回赛冠军；颁奖致辞原声",
+      "温网：7-6 6-2 淘汰卫冕冠军斯瓦泰克进十六强；场内采访原声（花边袜与发光鞋）",
+      "排名：年初第 50 到年终第 15，东南亚球员历史最高",
       "复仇线：对手曾丽美——朋友、东南亚姐妹花，唯一交手去年圣保罗曾丽美 6-4 6-1 胜",
-      "还差多远：已售 20,000+（十月口径），离纪录线还差约 31,955；票价 618 比索到 63,705.50 比索",
+      "人气线：菲律宾第一个网球明星；1.13 亿人、粉丝 50 万涨到 210 万、主办方敢开 55,000 座、回国先去帕西格小学",
+      "还差多远：已售 20,000+（十月口径），离纪录线还差约 31,955；票价 618 比索到 63,705 比索",
       "尾声发问：十二月八号下午三点，五万两千个座位，坐得满吗"
     ],
     "human_context": {
@@ -58,88 +59,144 @@
     }
   },
   "sources": {
-    "approved_master": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026/eala-philippine-arena-story-2026.mp4"
+    "approved_master": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026-hd2/eala-philippine-arena-story-2026.mp4"
   },
   "segments": [
     {
       "source": "approved_master",
       "start": 0.0,
-      "end": 4.0
+      "end": 1.1
     },
     {
       "source": "approved_master",
-      "start": 4.0,
-      "end": 18.1,
-      "narration": "两千人，五万两千人。同一个伊艾拉，同一年的马尼拉。一月回家，球场只坐得下两千人。十二月八号，她要走进五万五千座的菲律宾体育馆。"
+      "start": 1.1,
+      "end": 16.7,
+      "narration": "菲律宾体育馆，世界最大室内体育馆。两千人，五万两千人。今年一月，她回家打球，只坐得下两千人。十二月八号，她要走进五万五千座的菲律宾体育馆。"
     },
     {
       "source": "approved_master",
-      "start": 18.1,
-      "end": 28.4,
-      "narration": "她要够的，是费德勒和纳达尔的纪录。五万一千九百五十四人，二零二零年开普敦，网球史上最多人看的一场球。"
+      "start": 16.7,
+      "end": 31.8,
+      "narration": "她要够的，是费德勒和纳达尔留下的纪录。五万一千九百五十四人。二零二零年，开普敦，费德勒三盘赢下纳达尔。那是网球史上，最多人看的一场球。"
     },
     {
       "source": "approved_master",
-      "start": 28.4,
-      "end": 46.06,
-      "narration": "伊艾拉说，我小时候在菲律宾，网球能填满一座体育馆，这根本无法想象。今年一月，她第一次回家打职业赛，里扎尔纪念球场，中心场两千个座位场场卖光。她绑着大腿打到八强，输给了奥索里奥。"
+      "start": 31.8,
+      "end": 50.2,
+      "narration": "伊艾拉说，我小时候在菲律宾，网球能填满一座体育馆，这根本无法想象。今年一月，她第一次回家打职业赛，里扎尔纪念球场，中心场两千个座位，场场卖光。她绑着大腿打到八强，输给了奥索里奥。"
     },
     {
       "source": "approved_master",
-      "start": 46.06,
-      "end": 56.06,
+      "start": 50.2,
+      "end": 63.61,
       "quote": [
         {
-          "at": 0.0,
-          "end": 2.4,
-          "text": "I loved it, I loved it.\n我太喜欢了，我太喜欢了"
+          "at": 0.6,
+          "end": 6.5,
+          "text": "to fill up an arena here in the Philippines for tennis\n在菲律宾为网球填满一座体育馆"
         },
         {
-          "at": 2.66,
-          "end": 5.16,
-          "text": "Thank you so much, everybody.\n非常感谢大家"
+          "at": 6.5,
+          "end": 9.6,
+          "text": "That was unheard of when I was growing up here\n我小时候这根本无法想象"
         },
         {
-          "at": 6.54,
-          "end": 7.68,
-          "text": "Thank you so much, everyone.\n非常感谢大家"
+          "at": 9.6,
+          "end": 13.4,
+          "text": "So to see just the growth of my sport\n看到这项运动这样的成长"
         }
       ]
     },
     {
       "source": "approved_master",
-      "start": 56.06,
-      "end": 72.56,
-      "narration": "转折，发生在夏天。华盛顿决赛，她先丢一盘，四比六。然后六比四，六比零，连扳两盘送出鸭蛋，赢的还是世界第三佩古拉。菲律宾人，第一次拿到巡回赛冠军。"
+      "start": 63.61,
+      "end": 79.9,
+      "narration": "转折，发生在夏天。华盛顿决赛，她先丢一盘，四比六。然后六比四，六比零，连扳两盘，赢的是时任世界第三，佩古拉。菲律宾人，第一次拿到巡回赛冠军。"
     },
     {
       "source": "approved_master",
-      "start": 72.56,
-      "end": 81.08
+      "start": 79.9,
+      "end": 103.03,
+      "quote": [
+        {
+          "at": 0.2,
+          "end": 5.98,
+          "text": "I feel so much love, standing here\n我感受到满满的爱站在这里"
+        },
+        {
+          "at": 5.98,
+          "end": 12.4,
+          "text": "in the middle of all this love my first chance at the title, knowing it won't be my last\n在这一片爱里第一次争冠我知道不会是最后一次"
+        },
+        {
+          "at": 12.4,
+          "end": 18.46,
+          "text": "already having achieved this feat this milestone for my career\n已经为我的生涯拿下这座里程碑"
+        },
+        {
+          "at": 18.46,
+          "end": 23.12,
+          "text": "whatever would have happened it would have already been a win for me\n无论结果如何这对我都已经是胜利"
+        }
+      ]
     },
     {
       "source": "approved_master",
-      "start": 81.08,
-      "end": 95.5,
-      "narration": "温网，她七比六，六比二，直落两盘淘汰卫冕冠军斯瓦泰克，打进十六强。排名从年初第五十，一路打到年终第十五。东南亚球员的历史最高。"
+      "start": 103.03,
+      "end": 112.5,
+      "narration": "温网，她七比六，六比二，直落两盘，淘汰卫冕冠军斯瓦泰克，打进十六强，站上中央球场。"
     },
     {
       "source": "approved_master",
-      "start": 95.5,
-      "end": 114.52,
+      "start": 112.5,
+      "end": 139.3,
+      "quote": [
+        {
+          "at": 0.2,
+          "end": 7.0,
+          "text": "this achievement may seem small but for someone who grew up in the Philippines\n这个成就也许看起来不大但对一个在菲律宾长大的女孩"
+        },
+        {
+          "at": 14.24,
+          "end": 22.98,
+          "text": "I went to train with my brother and my grandfather every day after school, with my ruffled socks\n每天放学和哥哥外公去练球穿着荷叶边袜子"
+        },
+        {
+          "at": 22.98,
+          "end": 26.58,
+          "text": "and my light-up shoes and chubby cheeks\n还有会发光的鞋和胖嘟嘟的脸蛋"
+        }
+      ]
+    },
+    {
+      "source": "approved_master",
+      "start": 139.3,
+      "end": 146.3,
+      "narration": "排名从年初第五十，一路打到年终第十五，东南亚球员的历史最高。"
+    },
+    {
+      "source": "approved_master",
+      "start": 146.3,
+      "end": 165.8,
       "narration": "可十二月八号，网对面站着的，偏偏是曾丽美。印尼一姐，世界第六十。她们是朋友，偶尔还搭档双打，人称东南亚姐妹花。但两人唯一一次职业交手，去年圣保罗，曾丽美六比四，六比一，赢了她。"
     },
     {
       "source": "approved_master",
-      "start": 114.52,
-      "end": 133.94,
+      "start": 165.8,
+      "end": 195.9,
+      "narration": "菲律宾，从来没有过网球明星，她是第一个。一亿一千多万人的国家，把期待全压在她一个人身上。一年时间，她的社交账号粉丝，从五十万涨到两百一十万。主办方敢为一场表演赛，开出五万五千个座位，底气就是这么来的。她回国先去的地方，是帕西格的一所小学。在那里，她是很多孩子认识的，第一个网球运动员。"
+    },
+    {
+      "source": "approved_master",
+      "start": 195.9,
+      "end": 215.7,
       "narration": "现在，票卖了多少。主办方十月公布，两万多张。离纪录线五万一千九百五十五，还差三万两千张。入门票，六百一十八比索。最贵的铂金票，六万三千七百零五比索，还带一场慈善晚宴。"
     },
     {
       "source": "approved_master",
-      "start": 133.94,
-      "end": 145.78,
-      "narration": "十二月八号，下午三点。她说，这是一个圆，画回了家。你觉得，五万两千个座位，坐得满吗。"
+      "start": 215.7,
+      "end": 227.32,
+      "narration": "十二月八号，下午三点，表演赛没有积分，她说，这是一个圆，画回了家。你觉得，五万两千个座位，坐得满吗。"
     }
   ]
 }

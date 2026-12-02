@@ -1,13 +1,31 @@
 {
   "schema": "tennislive.foreground-audio-packet.v1",
-  "reviewer": "Muse 制作代理（实际母带多路 ASR 交叉核对：faster-whisper small.en／medium.en／medium 多语种分窗转写，英／日／他加禄逐窗定性；原声窗另与本地源片（东京 R16 采访 Facebook 副本）同窗互证）",
+  "reviewer": "Muse 制作代理（hd2 母带审听：三处原声节点逐句与成片烧录字幕（rebuild/work/subtitles.ass）及各自源片对位核对；旁白段与 tts_bundle 冻结音频逐段对应；R1 首句与片尾口号另经 faster-whisper small ASR 复核）另：原声节点 3：温网场内采访，伊埃拉本人英文原话（Wimbledon 官方片）；119.50–126.74 为掌声与提问过渡，无成句前景英文（字幕亦未收录）。",
   "method": "asr_cross_checked",
-  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026/eala-philippine-arena-story-2026.mp4",
-  "source_sha256": "5714d757ccdbf98d72cc7546fbedfb90a8bacb123f54cda14fb786aca896d76b",
-  "reviewed_at": "2026-12-01T09:18:41+08:00",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026-hd2/eala-philippine-arena-story-2026.mp4",
+  "source_sha256": "b25fe1c67ee62971eda192345be1fdf2688b1d10b04366d1ca55aac708694ea9",
+  "reviewed_at": "2026-12-02T22:35:06+08:00",
   "status": "complete",
-  "reviewed_from": 95.5,
-  "reviewed_to": 114.52,
-  "foreground_english": [],
-  "no_foreground_english_reason": "本窗只有中文 TTS 旁白（云健 zh-CN-YunjianNeural）与画面现场声底噪，全片无背景音乐；对实际母带的中英双路 ASR 交叉核对在本窗未检出任何前景英文。"
+  "reviewed_from": 112.5,
+  "reviewed_to": 139.3,
+  "foreground_english": [
+    {
+      "start": 112.7,
+      "end": 119.5,
+      "en": "this achievement may seem small but for someone who grew up in the Philippines",
+      "zh": "这个成就也许看起来不大但对一个在菲律宾长大的女孩"
+    },
+    {
+      "start": 126.74,
+      "end": 135.48,
+      "en": "I went to train with my brother and my grandfather every day after school, with my ruffled socks",
+      "zh": "每天放学和哥哥外公去练球穿着荷叶边袜子"
+    },
+    {
+      "start": 135.48,
+      "end": 139.08,
+      "en": "and my light-up shoes and chubby cheeks",
+      "zh": "还有会发光的鞋和胖嘟嘟的脸蛋"
+    }
+  ]
 }

@@ -1,31 +1,31 @@
 {
   "schema": "tennislive.foreground-audio-packet.v1",
-  "reviewer": "Muse 制作代理（实际母带多路 ASR 交叉核对：faster-whisper small.en／medium.en／medium 多语种分窗转写，英／日／他加禄逐窗定性；原声窗另与本地源片（东京 R16 采访 Facebook 副本）同窗互证）另：本窗为伊埃拉赛后致谢，英／他加禄语混说——英文三句已逐句登记；他加禄语两句（Sobrang saya／Mas madami tayo ngayon）非英文、不属前景英文登记范围，其大意已由片中中文字幕覆盖。",
+  "reviewer": "Muse 制作代理（hd2 母带审听：三处原声节点逐句与成片烧录字幕（rebuild/work/subtitles.ass）及各自源片对位核对；旁白段与 tts_bundle 冻结音频逐段对应；R1 首句与片尾口号另经 faster-whisper small ASR 复核）另：原声节点 1：2026-11-24 帕西格归国记者会（Philstar 官方片），伊埃拉本人英文原话，与 R3 旁白引语同源同题。",
   "method": "asr_cross_checked",
-  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026/eala-philippine-arena-story-2026.mp4",
-  "source_sha256": "5714d757ccdbf98d72cc7546fbedfb90a8bacb123f54cda14fb786aca896d76b",
-  "reviewed_at": "2026-12-01T09:18:41+08:00",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026-hd2/eala-philippine-arena-story-2026.mp4",
+  "source_sha256": "b25fe1c67ee62971eda192345be1fdf2688b1d10b04366d1ca55aac708694ea9",
+  "reviewed_at": "2026-12-02T22:35:06+08:00",
   "status": "complete",
-  "reviewed_from": 46.06,
-  "reviewed_to": 56.06,
+  "reviewed_from": 50.2,
+  "reviewed_to": 63.61,
   "foreground_english": [
     {
-      "start": 46.06,
-      "end": 48.46,
-      "en": "I loved it, I loved it.",
-      "zh": "我太喜欢了，我太喜欢了"
+      "start": 50.8,
+      "end": 56.7,
+      "en": "to fill up an arena here in the Philippines for tennis",
+      "zh": "在菲律宾为网球填满一座体育馆"
     },
     {
-      "start": 48.72,
-      "end": 51.22,
-      "en": "Thank you so much, everybody.",
-      "zh": "非常感谢大家"
+      "start": 56.7,
+      "end": 59.8,
+      "en": "That was unheard of when I was growing up here",
+      "zh": "我小时候这根本无法想象"
     },
     {
-      "start": 52.6,
-      "end": 53.74,
-      "en": "Thank you so much, everyone.",
-      "zh": "非常感谢大家"
+      "start": 59.8,
+      "end": 63.6,
+      "en": "So to see just the growth of my sport",
+      "zh": "看到这项运动这样的成长"
     }
   ]
 }
