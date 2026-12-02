@@ -259,8 +259,9 @@ def _declared_import_revision(repo: Path, slug: str, outdir: Path,
     （schema `tennislive.reel-revision-baseline.v1`）以 sha256 钉死，仓库里的
     `pushed.json` 必须**逐字等于** baseline 里的上一版标记，且当前成片正是
     registry 钉的新身份、与上一版不同。台账的认领口径比导入时刻宽一格：
-    第一条 attempt 必须逐字等于基线里那条 sent，其后只许追加**本版指纹**
-    的 attempt 且状态不得为 sent——首趟推送的预占（sending → uncertain →
+    基线钉住的交付历史（一条 attempt 对应一次往期推送、全部 sent、末条即
+    上一版）必须在当前台账开头逐字重现，其后只许追加**本版指纹**的
+    attempt 且状态不得为 sent——首趟推送的预占（sending → uncertain →
     改判 not_sent）是这条修订自己的痕迹，不许因此把重派堵死；但本版真有
     一条 sent、或混进别版指纹的 attempt，立即退回原闸。全对上才返回修订号；
     任一不合返回 None，调用方照旧按「已经推过了」拦。
@@ -287,9 +288,11 @@ def _declared_import_revision(repo: Path, slug: str, outdir: Path,
                 and ledger.get('slug') == slug
                 and ledger.get('channel') == 'pushplus'
                 and isinstance(ledger.get('attempts'), list)
-                and len(ledger['attempts']) == 1):
+                and len(ledger['attempts']) >= 1
+                and all(a.get('status') == 'sent'
+                        for a in ledger['attempts'])):
             return None
-        attempt = ledger['attempts'][0]
+        attempt = ledger['attempts'][-1]
         if not (attempt.get('key') == f'pushplus:reel:{slug}:{cfg["film"]}'
                 and attempt.get('fingerprint') == cfg['film']
                 and attempt.get('status') == 'sent'
@@ -302,13 +305,14 @@ def _declared_import_revision(repo: Path, slug: str, outdir: Path,
         current = _tracked_json(repo, Path(f'data/{LEDGER_COLUMN}_publish_ledger')
                                 / f'{slug}.json')
         attempts = current.get('attempts') if isinstance(current, dict) else None
-        if not (isinstance(attempts, list) and attempts
+        pinned = ledger['attempts']
+        if not (isinstance(attempts, list) and len(attempts) >= len(pinned)
                 and current.get('slug') == slug
                 and current.get('channel') == 'pushplus'
-                and attempts[0] == ledger['attempts'][0]
+                and attempts[:len(pinned)] == pinned
                 and all(a.get('fingerprint') == row.get('identity', {}).get('sha256')
                         and a.get('status') != 'sent'
-                        for a in attempts[1:])):
+                        for a in attempts[len(pinned):])):
             return None
         if _tracked_json(repo, outdir / MARKER) != pushed:
             return None

@@ -54,11 +54,19 @@ Revision imports (the one sanctioned exception to the delivery-record abort):
   byte-equal via validate_previous_publication, marker byte-equal, no other
   delivery record for the slug) and the row's pinned identity is a different
   film. Anything else — no revision declared, baseline missing/tampered,
-  ledger or marker drifted, a second attempt already present — keeps the
-  original abort. The revision's Release tag gains a "-<revision>" suffix
-  (tag_of), so the previous Release asset is never touched; the publisher
-  appends a second ledger attempt under the new film's fingerprint, and the
-  previous marker is archived into the new outdir as previous-pushed.json.
+  ledger or marker drifted, an attempt beyond the pinned state present —
+  keeps the original abort. The revision's Release tag gains a "-<revision>"
+  suffix (tag_of), so the previous Release asset is never touched; the
+  publisher appends a new ledger attempt under the new film's fingerprint,
+  and the previous marker is archived into the new outdir as
+  previous-pushed.json.
+
+  Chained revisions (a revision of a revision) use the same shape: the
+  baseline's pinned ledger then carries the full delivery history — one
+  attempt per past publication, every one of them sent, the *last* one
+  being the previous publication the row's previous_publication names.
+  The ledger must still equal the pinned history byte-for-byte, so a
+  chained baseline pins strictly more state, never less.
 """
 from __future__ import annotations
 
@@ -242,8 +250,11 @@ def _check_authorization(row, auth):
 
 # ---------------------------------------------------------------- validators
 def validate_previous_publication(row):
-    """andreeva's revision guard, data-driven: one immutable historical sent
-    record must be present and identical, and the ledger must equal it."""
+    """andreeva's revision guard, data-driven: the immutable historical
+    delivery record must be present and identical, and the ledger must
+    equal it. The pinned ledger carries one sent attempt per past
+    publication (exactly one for a first revision); its last attempt is
+    the previous publication this revision succeeds."""
     cfg = row['previous_publication']
     path = Path(cfg['path'])
     require(sha256_file(path) == cfg['sha256'], 'Previous-publication baseline changed')
@@ -252,14 +263,16 @@ def validate_previous_publication(row):
     pushed = baseline.get('previous_pushed', {})
     render = baseline.get('previous_render', {})
     slug = row['slug']
+    attempts = ledger.get('attempts')
     require(baseline.get('schema') == 'tennislive.reel-revision-baseline.v1'
             and baseline.get('revision') == row['revision']
             and baseline.get('historical_evidence_only') is True
             and baseline.get('user_request') == cfg['user_request']
             and ledger.get('slug') == slug and ledger.get('channel') == 'pushplus'
-            and isinstance(ledger.get('attempts'), list) and len(ledger['attempts']) == 1,
+            and isinstance(attempts, list) and len(attempts) >= 1
+            and all(a.get('status') == 'sent' for a in attempts),
             'Invalid exact previous-publication baseline')
-    attempt = ledger['attempts'][0]
+    attempt = attempts[-1]
     require(attempt.get('key') == f'pushplus:reel:{slug}:{cfg["film"]}'
             and attempt.get('fingerprint') == cfg['film']
             and attempt.get('status') == 'sent'
