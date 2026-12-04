@@ -56,6 +56,19 @@
 | 时限目标 | ≤30 分钟端到端 | ≤60 分钟（差值在双 ASR 核验） | 按集登记 |
 | 封面 | `versus_poster.py` 固定海报 + 找图链（见 §4） | `interview_cover_scan.py` + 内嵌 cover mode | 封面即首屏卡 |
 
+### 3.1 Flash 栏目（reel 线的无旁白原声集锦形态，2026-12-04 所有者立项）
+
+Flash 不是新线，是 reel 线的一个栏目形态，所有者 2026-12-04 亲定
+栏目名并下令首集推送。形态定义（`tools/flash_audio_mode.py` 为准）：
+
+| 项 | Flash |
+|---|---|
+| 形态 | 无旁白、原声＋BGM、短集锦；成片在所有者自有制作线定版后以母带导入（import-approved，profile=simple / qc=native-rerun） |
+| spec | `specs/reels/<slug>.json`；`sources` 只登记母带自身（`approved_master`），segments 是母带时间轴的无缝平铺窗口；`original_audio_mode=flash_registered_master`＋所有者批准号，缺一即 fail-closed |
+| 声音 | 母带自带现场声＋解说原声＋BGM（spec.music 登记曲目身份）；无 TTS、无底部字幕轨，角标为画面内嵌图形 |
+| 审听 | 改登记口径：逐窗对母带本体审听（ASR 交叉核对），前景人声逐字登记在 `data/audio_reviews/<slug>.json`（schema `tennislive.flash-audio-review.v1`），不要求烧双语字幕；语音质量闸按无旁白身份放行（两项豁免登记 EX-2026-014） |
+| 标题 | 微信标题走共用格式 `日期Flash\|主题`（主题 ≤10 字）；所有者定版全标题落 Release 标题位 |
+
 ## 4. 封面链（横切三线，收口为单入口）
 
 现状四路并存（找图、选图、合成、换图各线各写一份）为存量欠账；
