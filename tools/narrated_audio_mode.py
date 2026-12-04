@@ -44,6 +44,9 @@ def enabled(spec: dict, *, sources: dict | None = None) -> bool:
  import reviewed_effects_mode
  if reviewed_effects_mode.enabled(spec,sources=sources):
   return False
+ import flash_audio_mode
+ if flash_audio_mode.declared(spec):
+  return False
  mode=spec.get('original_audio_mode')
  if mode is None:
   if 'owner_approval' in spec:

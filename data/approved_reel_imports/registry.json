@@ -1131,6 +1131,51 @@
    },
    "dir": "alcaraz-indoor-unbeaten-story-2026",
    "request": "data/approved_reel_imports/alcaraz-indoor-unbeaten-story-2026/request.json"
+  },
+  {
+   "slug": "alcaraz-big-five-2026",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "native-rerun",
+   "old_tool": "tools/import_approved.py",
+   "date": "2026-12-04",
+   "identity": {
+    "bytes": 18875934,
+    "sha256": "f6b094fafeb99b0089c96bced9faae83aeb8a0940409069fb3e6900f9a0124c0"
+   },
+   "required_files": [
+    "spec.json",
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "copy.txt"
+   ],
+   "copy_files": [
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json"
+   ],
+   "optional_files": [
+    "provenance.md"
+   ],
+   "release": {
+    "title": "阿尔卡拉斯：全满贯＋年终，23岁集齐五大冠军",
+    "notes": "Flash 栏目首集：无旁白原声＋BGM 集锦；按 Flash 登记口径审听与原生质检导入。",
+    "create": true,
+    "verify": "streaming-get",
+    "write_verification": false
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "changed"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "alcaraz-big-five-2026",
+   "request": "data/approved_reel_imports/alcaraz-big-five-2026/request.json"
   }
  ]
 }

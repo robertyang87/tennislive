@@ -32,6 +32,7 @@
 | EX-2026-011 | `tools/versus_poster.py` DIM `#9fb4aa`（L101） | 01 §1.1 | VS 老版式的灰，并进 subtle-foreground 是值变化 | 2026-11-30 | 2027-02-28 | Robert | 修复 |
 | EX-2026-012 | `tools/versus_poster.py` 蒙版 `#000` 与纯黑投影（L145/L1251 起多处） | 01 §1.1 | 蒙版只认 alpha、`#000` 表示不透明度不是颜色；纯黑投影同 EX-2026-007 | 2026-11-30 | 2027-02-28 | Robert | 续登 |
 | EX-2026-013 | `tools/build_match_reel.py` LEGACY_* 豁免常量组（41 处引用） | 03 §3.3 / 06 §1.5 | 存量豁免以常量形式散在主文件，本条为集中补登；逐条标退场条件随巨型文件拆分（P1）完成 | 2026-11-30 | 2027-02-28 | Robert | 修复 |
+| EX-2026-014 | `tools/flash_audio_mode.py`＋`tools/foreground_audio_gate.py`、`tools/voice_quality_gate.py` 的 Flash 分支 | 03 §4（落库闸原声审听的双语烧录项＋推送语音质量闸的 TTS 清单项） | Flash 栏目（所有者 2026-12-04 亲定立项）形态为无旁白原声＋BGM 短集锦：无 TTS 清单可审、无底部字幕轨可烧双语；两项改走 Flash 登记口径——逐窗审听证据与母带音频封印同级校验，条件不全即 fail-closed，不是全局放行 | 2026-12-04 | 2027-03-04 | Robert | 续登 |
 
 ## 体积白名单（08 #1）
 

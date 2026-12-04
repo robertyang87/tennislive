@@ -1,0 +1,13 @@
+{
+ "schema": "tennislive.foreground-audio-packet.v1",
+ "reviewer": "Muse 制作代理（成片母带双模型 ASR 交叉核对：faster-whisper medium.en／small.en 全片无 VAD 词级转写互证；另与制作期逐窗 whisper 核验记录对照——入场五窗无语氛围床核验、捧杯五窗逐窗核验、都灵解说整句逐词核实，见 alcaraz-five-set 制作记录 v9.2／v9.3）",
+ "method": "asr_cross_checked",
+ "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-alcaraz-big-five-2026/alcaraz-big-five-2026.mp4",
+ "source_sha256": "f6b094fafeb99b0089c96bced9faae83aeb8a0940409069fb3e6900f9a0124c0",
+ "reviewed_at": "2026-12-05T00:21:10+08:00",
+ "status": "complete",
+ "reviewed_from": 3.2,
+ "reviewed_to": 4.0,
+ "foreground_english": [],
+ "no_foreground_english_reason": "入场窗（澳网26）：无语氛围床，制作期逐窗核验无语；双模型全片转写本窗零检出。"
+}

@@ -6,6 +6,7 @@ window, retain its transcript evidence, and bind the actual downloaded bytes.
 Historical CI snapshots are deliberately not imported here.
 """
 from __future__ import annotations
+import flash_audio_mode
 import narrated_audio_mode
 import reviewed_effects_mode
 import hashlib
@@ -148,6 +149,12 @@ def _inspect(spec: dict, *, root: Path, sources: dict[str,Path]|None,
         if review is not None:
             raise ValueError('当前计划没有可重绑定的原声窗口')
         return []
+    # system-exempt: 03 §2.1 Flash 栏目没有底部字幕轨，前景英文改逐窗
+    # 登记口径（证据强度不变，不产出烧录双语条）；总登记 EX-2026-014。
+    if flash_audio_mode.enabled(spec,sources=sources):
+        if review is not None:
+            raise ValueError('Flash 模式不能重绑定原审听索引')
+        return _inspect_flash(spec,root=root,selected=selected,sources=sources)
     slug=str(spec.get('slug') or '')
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',slug):
         raise ValueError('音频审听需要有效 slug')
@@ -214,6 +221,64 @@ def _inspect(spec: dict, *, root: Path, sources: dict[str,Path]|None,
                 raise ValueError(f'第{i+1}段 {at:.2f}–{until:.2f}s 前景英文缺完整中英字幕')
             required.append({'segment':i,'start':at,'end':until,'en':en,'zh':zh})
     return required
+
+
+def _inspect_flash(spec: dict, *, root: Path, selected: list,
+                   sources: dict[str,Path]|None) -> list[dict]:
+    """Flash 登记口径：计划哈希、证据包字节、母带身份、窗口覆盖、审听人/
+    方法/时间/不确定段的校验与普通口径逐项同级；区别只有两处——索引
+    schema 是 flash-audio-review，且前景英文逐字登记即可、不产出必须
+    烧进成片的双语字幕条（Flash 没有字幕轨，见 flash_audio_mode）。"""
+    slug=str(spec.get('slug') or '')
+    if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',slug):
+        raise ValueError('音频审听需要有效 slug')
+    path=root/'data/audio_reviews'/f'{slug}.json'
+    review=json.loads(path.read_text())
+    if review.get('schema')!=flash_audio_mode.REVIEW_SCHEMA or review.get('plan_sha256')!=plan_hash(spec):
+        raise ValueError('Flash 审听登记不是当前剪辑计划')
+    entries=review.get('segments') or []
+    if len(entries)!=len(selected) or {e.get('index') for e in entries}!={i for i,_ in selected}:
+        raise ValueError('Flash 每个母带窗口都须登记审听，不能只登记几处')
+    url=spec['sources'][flash_audio_mode.MASTER_KEY]
+    master_hash=_sha(sources[flash_audio_mode.MASTER_KEY]) if sources else None
+    for i,seg in selected:
+        entry=next(e for e in entries if e['index']==i)
+        evidence=_path(root,entry['transcript_path'])
+        if _sha(evidence)!=entry.get('transcript_sha256'):
+            raise ValueError('原始审听/转写证据的字节已变')
+        packet=json.loads(evidence.read_text())
+        if packet.get('schema')!=flash_audio_mode.PACKET_SCHEMA:
+            raise ValueError('Flash 证据包 schema 不对')
+        if packet.get('source_url')!=url or not re.fullmatch(r'[a-f0-9]{64}',str(packet.get('source_sha256') or '')):
+            raise ValueError('审听证据的母带身份不匹配')
+        if master_hash is not None and master_hash!=packet['source_sha256']:
+            raise ValueError('母带字节不是审听过的版本')
+        if packet.get('method') not in {'listened_with_transcript','asr_then_listened','verified_source_captions','asr_cross_checked'} or not str(packet.get('reviewer') or '').strip():
+            raise ValueError('仅有ASR/裸pass标记不能证明完整前景原声已审听')
+        if packet.get('uncertain_spans'):
+            raise ValueError('原声仍有不确定句子，不能把待核对标记成完整')
+        stamp=datetime.fromisoformat(str(packet.get('reviewed_at') or '').replace('Z','+00:00'))
+        if stamp.tzinfo is None or packet.get('status')!='complete':
+            raise ValueError('音频审听未完成或缺带时区的核验时间')
+        start,end=_number(seg['start']),_number(seg['end'])
+        if _number(packet['reviewed_from'])>start or _number(packet['reviewed_to'])<end:
+            raise ValueError('审听范围没有覆盖整个选用窗口')
+        utterances=packet.get('foreground_english')
+        if not isinstance(utterances,list):
+            raise ValueError('须显式记录全部前景英文，确认没有时记录空数组和审听依据')
+        if not utterances and not str(packet.get('no_foreground_english_reason') or '').strip():
+            raise ValueError('没有英文也须记录真实审听结论')
+        for utterance in utterances:
+            a,b=_number(utterance['start']),_number(utterance['end'])
+            if not 0<=a<b or a<start or b>end:
+                raise ValueError('Flash 登记的前景英文必须完整落在本窗内')
+            en=str(utterance.get('en') or '')
+            if not re.search('[A-Za-z]',en):
+                raise ValueError('前景英文登记缺英文原文')
+            zh=str(utterance.get('zh') or '')
+            if zh and not re.search('[\u3400-\u9fff]',zh):
+                raise ValueError('前景英文登记的中文必须是中文')
+    return []
 
 
 def require(spec: dict, **kwargs) -> list[dict]:
@@ -305,6 +370,7 @@ def verify_final(spec: dict, ass: Path, cover_seconds: float, *, root: Path=ROOT
     if bound.get('plan_sha256')!=plan_hash(spec):
         raise ValueError('音频绑定不是当前剪辑配方')
     narrated_audio_mode.verify_mix(spec,film,bound)
+    flash_audio_mode.verify_mix(spec,film,bound)
     timeline=bound['timeline']
     offsets,lengths=timeline['offsets'],timeline['lengths']
     if timeline['cover_seconds']!=cover_seconds or len(offsets)!=len(spec.get('segments') or []) or len(lengths)!=len(offsets):

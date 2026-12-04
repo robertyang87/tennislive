@@ -16,7 +16,7 @@ import unicodedata
 from pathlib import Path
 
 COPY_TITLE_MAX = 20
-_COLUMNS = r"赛场之上|赛后开麦|网球有故事|vibetennis|昨日好球|历史上的今天|今日球局|今日赛程|开球之前"
+_COLUMNS = r"赛场之上|赛后开麦|网球有故事|vibetennis|昨日好球|历史上的今天|今日球局|今日赛程|开球之前|Flash"
 _PREFIX = re.compile(rf"^(?:[🎾🏆💥🔥📅📖])?(\d{{1,2}})[./](\d{{1,2}})({_COLUMNS})[|｜丨]")
 _EP_PREFIX = re.compile(r"^EP(\d{2})\.(vibetennis)[|｜丨]")
 EPISODE_COLUMNS = frozenset({"vibetennis"})

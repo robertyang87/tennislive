@@ -294,6 +294,14 @@ def require_publish(outdir, *, root=ROOT):
     outdir, root = Path(outdir).resolve(), Path(root).resolve()
     render = _read(outdir / 'render.json')
     identity, manifest = _identity(outdir, root, render)
+    # system-exempt: 03 §2.1 Flash 栏目是无旁白形态，没有 TTS 语音、
+    # 不存在语音清单可审；三方身份封印已在上面验过，模式条件由
+    # flash_audio_mode.enabled 逐项把关；总登记 EX-2026-014。
+    import flash_audio_mode
+    spec_path = root / 'specs' / 'reels' / f'{outdir.name}.json'
+    if spec_path.is_file() and flash_audio_mode.enabled(_read(spec_path)):
+        return {'status': 'pass', 'mode': flash_audio_mode.MODE,
+                'reason': 'Flash 栏目无旁白：本片没有 TTS 语音，语音质量清单不适用'}
     inventory = _read(outdir / INVENTORY)
     identity['inventory_sha256'] = _file_sha(outdir / INVENTORY)
     sealed = (manifest.get('artifacts') or {}).get(INVENTORY)
