@@ -1,0 +1,13 @@
+{
+  "schema": "tennislive.foreground-audio-packet.v1",
+  "reviewer": "claude-foreground-audio-review（eala formula2 落地审听：formula2 音频与公式版逐字同一——成片音频 framemd5 与公式版一致、仅画面去台头遮罩层与换封面，审听对母带本体做；本轮以 faster-whisper small 对成片做词级 ASR 抽查：ROP 英文命中 0 词、R3b/R4b/R5b 继承原声节点逐句命中、R9b 结尾金句两块逐字命中并据实测词界定窗、新增旁白四段与锁定读稿逐句核对；继承节点的引语窗沿用 hd2/hd3 已审定窗）另：尾声旁白与结尾发问（与 hd3 逐字同），其后接 R9b 原声金句与 R9c 格言，再接仓库固定片尾（不在段表内）。",
+  "method": "asr_cross_checked",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026-formula2/eala-philippine-arena-story-2026.mp4",
+  "source_sha256": "1c9244080b0b2b6dc53d68e93f05de81c9468d1ec7b20f0ec11b173a59aea429",
+  "reviewed_at": "2026-12-05T13:59:12+08:00",
+  "status": "complete",
+  "reviewed_from": 233.32,
+  "reviewed_to": 244.92,
+  "foreground_english": [],
+  "no_foreground_english_reason": "整段只有中文旁白（云健 TTS，见 tts_bundle）与现场底噪，无前景英文语句"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "tennislive.foreground-audio-packet.v1",
+  "reviewer": "claude-foreground-audio-review（eala formula2 落地审听：formula2 音频与公式版逐字同一——成片音频 framemd5 与公式版一致、仅画面去台头遮罩层与换封面，审听对母带本体做；本轮以 faster-whisper small 对成片做词级 ASR 抽查：ROP 英文命中 0 词、R3b/R4b/R5b 继承原声节点逐句命中、R9b 结尾金句两块逐字命中并据实测词界定窗、新增旁白四段与锁定读稿逐句核对；继承节点的引语窗沿用 hd2/hd3 已审定窗）另：原声节点 4（新增，结尾金句）：帕西格表演赛官宣发布会伊埃拉本人英文原话；窗口按成片 faster-whisper small 英文词级 ASR 实测定窗（两块逐字命中），首词与上段 xfade 交叠、窗按段界起算。",
+  "method": "asr_cross_checked",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026-formula2/eala-philippine-arena-story-2026.mp4",
+  "source_sha256": "1c9244080b0b2b6dc53d68e93f05de81c9468d1ec7b20f0ec11b173a59aea429",
+  "reviewed_at": "2026-12-05T13:59:12+08:00",
+  "status": "complete",
+  "reviewed_from": 244.92,
+  "reviewed_to": 251.32,
+  "foreground_english": [
+    {
+      "start": 244.92,
+      "end": 248.6,
+      "en": "So to know that that's even a possibility",
+      "zh": "想到这一切真的有可能发生"
+    },
+    {
+      "start": 248.92,
+      "end": 250.92,
+      "en": "the whole December 8th event",
+      "zh": "12月8日这整件事"
+    }
+  ]
+}
