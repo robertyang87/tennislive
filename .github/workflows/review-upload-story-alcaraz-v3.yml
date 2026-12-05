@@ -1,0 +1,54 @@
+name: review-upload-story-alcaraz-v3
+
+# One-off review-copy upload (owner review only, NOT a publication):
+# reassembles the film from verified orphan git blobs staged via the API,
+# checks size + sha256, then gh release upload. Delete after use.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: story-alcaraz-big-five-v3
+      TITLE: 网球有故事·阿卡完整版 v3（审片）
+      ASSET: alcaraz-big-five-story-v3.mp4
+      EXPECT_SIZE: "230234810"
+      EXPECT_SHA256: ff79f93f7846c9dd3f15127565f31adf5d7e1f1952bef133f5d3ae56cce1e811
+      CHUNKS: 1deb4be689dce3acb2498d7efce5fd27f79d1c00 dad1593d66ab45fc86a0403d265955e708371798 801c8bebc07d46b2d78d21ee95b43ac9cf0149d2 685a0ab3f24752fb5de18bc8b8486fa49bf1e6e6 9afc0921012b052b91aa9d13feb309aabb9b2993 313d846194eb2d8efacbe7dabb7240a10da6e709 ff4ab362ef17f923ea94c6530b67089cc6d876f4 51269db77fa096623215f309d38c89ef8d5cee11 03bdd74344155fc939116b3fdf96f8a384f3e95c d46d61d8318f005443a59d7b52e0e3e071cda4ad a49dedeccb0e97fcc9045b0b6a952897110ca356 c8756e12eda65fae0b6fa728743ecdfcf7387146 e34c8f4fdacf973740f11c34d5d37581a9317479 6e7828554c06c6a1989888174da9ef39f239a793 c1de133549c730ce7e1026a962aab304304da591 5f9b700c61c7e6875f8f31373cf1b089c36c6fc7 281cf75f47c3229f62ef382d3e7808b7ebb6dccc 1ba4d328762e8c6d9aee1597684370a6d4d41315 7e334d33c541f1419a992b903fd15b0c08682c06 a66c021604e8150f82cfb04603a2457838e3fb1f 7c9ae42cb1972186643c919e565e7a5e494778d3 65daf298d71650a9a361fb3833126dbd3b6fa631 0fc5f79898af03c80a96653df01d0123c1caa2c8 49858639a584cf3bc937bf3d3b45015c202b353a 5f6383f5af32c60298ee40a6c3a785c678f9c0ee 1a09b6e7b886071320ee230f3158a13f408e0d70 d3727db63d0a5ad564b025f8303bd1022930d50b 23eb388946c7c8f714d1bd32ff68461ff212bba4
+    steps:
+      - name: Reassemble film from staged blobs and verify
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/$ASSET"
+          : > "$OUT"
+          for sha in $CHUNKS; do
+            gh api "repos/$GITHUB_REPOSITORY/git/blobs/$sha" --jq .content \
+              | tr -d '\n' | base64 --decode >> "$OUT"
+            echo "appended $sha -> $(stat -c%s "$OUT")"
+          done
+          test "$(stat -c%s "$OUT")" = "$EXPECT_SIZE"
+          echo "$EXPECT_SHA256  $OUT" | sha256sum -c -
+          echo "FILE=$OUT" >> "$GITHUB_ENV"
+      - name: Create Release and upload asset
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" \
+            --title "$TITLE" \
+            --notes "网球有故事 · 阿尔卡拉斯完整版 v3 审片下载件（非正式发布，不进发布管线）。源文件 230234810 字节，sha256 ff79f93f7846c9dd3f15127565f31adf5d7e1f1952bef133f5d3ae56cce1e811，runner 拼装后逐字验合才上传。"
+          UPLOADED=0
+          for i in 1 2 3 4; do
+            if gh release upload "$TAG" "$FILE" --clobber; then UPLOADED=1; break; fi
+            sleep $((5 * i * i))
+          done
+          test "$UPLOADED" = 1
+          gh release view "$TAG" --json name,tagName,assets \
+            --jq '"release: \(.name) [\(.tagName)]", (.assets[] | "asset: \(.name) \(.size)")'
+          echo "url: https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$ASSET"
