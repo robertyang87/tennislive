@@ -1,13 +1,13 @@
 {
   "schema": "tennislive.foreground-audio-packet.v1",
-  "reviewer": "Muse 制作代理（hd2 母带审听：三处原声节点逐句与成片烧录字幕（rebuild/work/subtitles.ass）及各自源片对位核对；旁白段与 tts_bundle 冻结音频逐段对应；R1 首句与片尾口号另经 faster-whisper small ASR 复核）另：费纳纪录旁白，画面为开普敦 Match in Africa 官方原场。",
+  "reviewer": "claude-foreground-audio-review（eala formula2 落地审听：formula2 音频与公式版逐字同一——成片音频 framemd5 与公式版一致、仅画面去台头遮罩层与换封面，审听对母带本体做；本轮以 faster-whisper small 对成片做词级 ASR 抽查：ROP 英文命中 0 词、R3b/R4b/R5b 继承原声节点逐句命中、R9b 结尾金句两块逐字命中并据实测词界定窗、新增旁白四段与锁定读稿逐句核对；继承节点的引语窗沿用 hd2/hd3 已审定窗）另：公式版新稿旁白（云健）：温网声开场＋定版提问句立靶＋两千人对五万五千座；中文词级 ASR 与锁定读稿逐句核对（同音字差异不计）。",
   "method": "asr_cross_checked",
-  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026-hd2/eala-philippine-arena-story-2026.mp4",
-  "source_sha256": "b25fe1c67ee62971eda192345be1fdf2688b1d10b04366d1ca55aac708694ea9",
-  "reviewed_at": "2026-12-02T22:35:06+08:00",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026-formula2/eala-philippine-arena-story-2026.mp4",
+  "source_sha256": "1c9244080b0b2b6dc53d68e93f05de81c9468d1ec7b20f0ec11b173a59aea429",
+  "reviewed_at": "2026-12-05T13:59:12+08:00",
   "status": "complete",
-  "reviewed_from": 16.7,
-  "reviewed_to": 31.8,
+  "reviewed_from": 3.32,
+  "reviewed_to": 28.52,
   "foreground_english": [],
   "no_foreground_english_reason": "整段只有中文旁白（云健 TTS，见 tts_bundle）与现场底噪，无前景英文语句"
 }

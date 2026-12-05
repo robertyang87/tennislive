@@ -1,13 +1,31 @@
 {
   "schema": "tennislive.foreground-audio-packet.v1",
-  "reviewer": "Muse 制作代理（hd2 母带审听：三处原声节点逐句与成片烧录字幕（rebuild/work/subtitles.ass）及各自源片对位核对；旁白段与 tts_bundle 冻结音频逐段对应；R1 首句与片尾口号另经 faster-whisper small ASR 复核）另：华盛顿决赛旁白。",
+  "reviewer": "claude-foreground-audio-review（eala formula2 落地审听：formula2 音频与公式版逐字同一——成片音频 framemd5 与公式版一致、仅画面去台头遮罩层与换封面，审听对母带本体做；本轮以 faster-whisper small 对成片做词级 ASR 抽查：ROP 英文命中 0 词、R3b/R4b/R5b 继承原声节点逐句命中、R9b 结尾金句两块逐字命中并据实测词界定窗、新增旁白四段与锁定读稿逐句核对；继承节点的引语窗沿用 hd2/hd3 已审定窗）另：原声节点 1：2026-11-24 帕西格归国记者会（Philstar 官方片），伊埃拉本人英文原话；本轮成片 ASR 逐句命中（第三句窗尾按本版段界裁剪 0.31s，见 provenance）。",
   "method": "asr_cross_checked",
-  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026-hd2/eala-philippine-arena-story-2026.mp4",
-  "source_sha256": "b25fe1c67ee62971eda192345be1fdf2688b1d10b04366d1ca55aac708694ea9",
-  "reviewed_at": "2026-12-02T22:35:06+08:00",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-philippine-arena-story-2026-formula2/eala-philippine-arena-story-2026.mp4",
+  "source_sha256": "1c9244080b0b2b6dc53d68e93f05de81c9468d1ec7b20f0ec11b173a59aea429",
+  "reviewed_at": "2026-12-05T13:59:12+08:00",
   "status": "complete",
-  "reviewed_from": 63.61,
-  "reviewed_to": 79.9,
-  "foreground_english": [],
-  "no_foreground_english_reason": "整段只有中文旁白（云健 TTS，见 tts_bundle）与现场底噪，无前景英文语句"
+  "reviewed_from": 65.1,
+  "reviewed_to": 78.2,
+  "foreground_english": [
+    {
+      "start": 65.7,
+      "end": 71.6,
+      "en": "to fill up an arena here in the Philippines for tennis",
+      "zh": "在菲律宾为网球填满一座体育馆"
+    },
+    {
+      "start": 71.6,
+      "end": 74.7,
+      "en": "That was unheard of when I was growing up here",
+      "zh": "我小时候这根本无法想象"
+    },
+    {
+      "start": 74.7,
+      "end": 78.19,
+      "en": "So to see just the growth of my sport",
+      "zh": "看到这项运动这样的成长"
+    }
+  ]
 }

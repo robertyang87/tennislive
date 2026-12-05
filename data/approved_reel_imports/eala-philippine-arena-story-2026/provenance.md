@@ -1,10 +1,13 @@
-# Provenance — eala-philippine-arena-story-2026 hd2（第二次修订）
+# Provenance — eala-philippine-arena-story-2026 formula2（公式试点修订）
 
-- 成片：`eala-arena-story-2026-rebuild-hd2.mp4`，122479617 字节，sha256 `b25fe1c67ee62971eda192345be1fdf2688b1d10b04366d1ca55aac708694ea9`，231.44 秒，1080×1440。
-- 来历：所有者看 v4 成片后判整片粗糙、关键信息缺失（费纳纪录原场未入片），2026-12-02 令全片从头重做（rebuild 线），再经一轮五项修正收口为 hd2；所有者 2026-12-02 22:06 拍板「推」。
-- 重做要点：费德勒/纳达尔 2020 开普敦 Match in Africa 官方原场入片；信息点补全并新增人气章（RP）；实拍 94.5%、照片 0.65%（仅封面帧）、纯图形 0%；三处原声节点改挂对应事件（帕西格归国记者会/华盛顿颁奖致辞/温网场内采访），东京采访整段弃用；开场首句点名菲律宾体育馆；台头按仓库定版坐标（≤2px）；字卡去制作术语；字幕数字一律阿拉伯数字（读稿汉字读法仅供 TTS 发音）；全段 1080p、源上限段 720p 下限。
-- 修正轮五项（各有前后对照帧存 rebuild/files/hd2-fix-frames/）：球场段无关画面清除（办公会/篮球满场等 4 处约 17.8 秒全换）；台头坐标复测修正；开场句定版（旧第二句信息由右上字卡与里扎尔章双承接，所有者授权自决不恢复）；51,954 数字框居中（偏差 43.5px→0.5px）连同全片带框数字扫查；字幕 30 处数字阿拉伯化。
-- 旁白：云健 zh-CN-YunjianNeural +0% 本地 edge 通道；除 R1（开场句重合成）外与 rebuild 定版音频相同，音频与 v4 同源但整片为新剪辑新母带——本包按新片全量重建证据（bundle/marks/审听包均对 hd2 母带本体）。
-- 封面：沿用 v4 定版 cover-v5a（所有者亲自挑定），成片首帧即此封面。
-- 制作记录：rebuild/files/（script.md、alignment-table.md、materials.md、qc-report.md、hd-swap-record.md、hd2-fix-record.md、subtitle-break-audit.md）。
-- 修订路径：registry 声明 revision=hd2，baseline 钉住 v4 推送后的现状（台账 v3+v4 两条 sent、pushed.json/render.json 为 v4 版），走 import-approved → voice-review → match-reel 正规链。
+- 成片：`eala-arena-story-2026-formula2.mp4`，146629633 字节，sha256 `1c9244080b0b2b6dc53d68e93f05de81c9468d1ec7b20f0ec11b173a59aea429`，261.72 秒，1080×1440。
+- 来历：伊埃拉集公式试点——旁白按四标注位（活人开场／戳心提问／认知打脸／价值真话）重构（制作与 QA 记录：项目 rebuild/files/script-formula.md、qa-formula.md、materials.md）；公式版审定后所有者 2026-12-04 定规全局去台头背景遮罩，formula2 即去遮罩版（rebuild/files/formula2-noshade-record.md），所有者 2026-12-05 以「继续」批准推送。
+- 修订关系：现行线上版为 hd2（台账三条 attempts 全 sent，末条 fingerprint=hd2、receipt 7fd5183eb18844ffbeeb3e379e48fde1）；baseline 钉 hd2 现状（data/evidence/eala-philippine-arena-story-2026/formula2/previous-publication.json）。hd3 落地包从未推送，只作本包写法参考，不作基线。
+- 音频同一性：formula2 音频与公式版逐字一致（framemd5 同），仅画面去台头遮罩层＋首帧换新封面 cover-formula2（钩子＝定版提问句三行，副标不变）。
+- spec 段表：contiguous 口径（spec start＝脚本 start，spec end＝下一段脚本 start，末段止于 257.60），17 段合计 257.60 秒＋片尾 4.12 秒＝261.72 秒恒等。
+- 引语窗：R3b/R4b/R5b 沿用 hd2/hd3 已审定窗（同一段音频，按段界差平移 +14.90/+17.62/+17.62）；其中 R3b 第三句（相对尾 13.40>段长 13.10）与 R4b 第四句（相对尾 23.12>段长 22.80）的窗尾按本版 spec 段界裁剪至段终前 0.01s（绝对 78.19／120.31），spec 引语窗、审听包 foreground_english、字幕侧车事件三处一致裁剪——依据为 xfade 吸收窗界（同 hd3 钉版「引语窗止于段界前 0.01s」口径），音频本体未动、文本未改。R9b 为新增节点，窗口按成片 faster-whisper small 英文词级 ASR 实测定窗（So 句 244.92–248.60、December 8th 句 248.92–250.92；首词与上段 xfade 交叠，窗按段界起算）。
+- 旁白 bundle：11 段云健冻结输入。R2/R5/R6/R7/R8/R9/RP 读稿、音频、marks 与 hd3 落地包逐字同；R1F/R3F/R4F/R9c 为公式版新稿（读稿 rebuild/audio/tts_texts_formula.json），音频取 rebuild/audio 实物，marks 照 landing-hd2 方法新建（faster-whisper small 词级时间戳＋拼音全局对齐锁定文本，脚本 landing-formula2/build_marks_formula2.py、report 在 marks/report.json，四段对齐全覆盖）。
+- 字幕侧车（subtitles.ass）为**重建件**，不是原烧录文件：原 work/formula/subtitles_formula.ass 已随中间料清理不在盘上。重建方法：以 landing-hd3/import/subtitles.ass 为基（已表示规范化：EN 道单行、与 EN 同窗的 TL 去 \N），未变段（R2/R3b/R4b/R5/R5b/R6/R7/RP/R8/R9）事件整体按 spec 新旧 start 差平移（R3b/R4b 尾窗事件同步按上条裁剪）；新段（R1F/R3F/R4F/R9c）事件按 script-formula.md 的 display 分行逐字构建（无标点、数字阿拉伯写法），定时取脚本给定显示窗（R1F 前三行 3.57–6.97／6.97–10.23／10.23–12.77、R3F 首行 43.87–46.67、R4F 首行 78.45–81.07、R9c 两行 251.57–253.83／253.83–257.19）与成片中文词级 ASR 句界链式相接（ASR 词戳留档 landing-formula2/asr_film_words2.json）；R9b 按 ASR 实测窗构建 EN/ZH 双行紧贴事件；ROP 无字幕事件。
+- 审听包：17 段逐段对母带本体审听；ROP 为纯现场声（英文词级 ASR 命中 0 词，理由写在包内，词戳留档 landing-formula2/asr_film_words_en.json）。
+- copy.txt 自 origin/main 现行导入目录原文取用，未改字。
+- 修订路径：registry 声明 revision=formula2，走 import-approved →（语音闸）→ match-reel 正规链。
