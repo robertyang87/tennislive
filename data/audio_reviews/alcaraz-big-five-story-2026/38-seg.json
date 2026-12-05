@@ -1,0 +1,13 @@
+{
+  "schema": "tennislive.foreground-audio-packet.v1",
+  "reviewer": "claude-foreground-audio-review（alcaraz-big-five-story 完整版 v5 落地审听：对母带本体做；本轮以 faster-whisper small 对成片做中、英双遍词级 ASR，并以 medium 对五个原声窗与开场窗定点复核——旁白 38 句与锁定读稿逐句对应、五个原声节点逐句命中、法网段补登记字幕未收录的「He has done it.」、开场蒙太奇与法网现场段无成句前景英文；词戳留档 push/film_asr_zh.json、push/film_asr_en.json、push/window_asr_medium.json）另：中文旁白（云健 TTS，见 tts_bundle）与现场声垫底；本轮对成片以 faster-whisper small 中文词级 ASR 复核，本段转写与锁定读稿逐句对应（同音字形差异不计）。",
+  "method": "asr_cross_checked",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-alcaraz-big-five-story-2026/alcaraz-big-five-story-2026.mp4",
+  "source_sha256": "4c9208c84330a5d440fc690ed376bcb0332726159d6a84ce31d142c7859fcae2",
+  "reviewed_at": "2026-12-05T17:31:38+08:00",
+  "status": "complete",
+  "reviewed_from": 242.462,
+  "reviewed_to": 248.596,
+  "foreground_english": [],
+  "no_foreground_english_reason": "整段只有中文旁白（云健 TTS，见 tts_bundle）与现场声垫底，无前景英文语句"
+}

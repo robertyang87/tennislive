@@ -1176,6 +1176,70 @@
    },
    "dir": "alcaraz-big-five-2026",
    "request": "data/approved_reel_imports/alcaraz-big-five-2026/request.json"
+  },
+  {
+   "slug": "alcaraz-big-five-story-2026",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "native-rerun",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 247738149,
+    "sha256": "4c9208c84330a5d440fc690ed376bcb0332726159d6a84ce31d142c7859fcae2"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 30,
+    "duration": 291.9
+   },
+   "required_files": [
+    "spec.json",
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "copy.txt"
+   ],
+   "copy_files": [
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "tts_bundle.zip"
+   ],
+   "optional_files": [
+    "provenance.md",
+    "import-provenance.json",
+    "research.md",
+    "storyboard.md",
+    "manual-qc.json",
+    "subtitle_provenance.json",
+    "silence_repair.json",
+    "repair_review.json",
+    "qc_landed.txt",
+    "qc_before_repair.txt",
+    "silence_detection.txt",
+    "qc_contact.jpg"
+   ],
+   "release": {
+    "title": "网球有故事 · 五大冠军，他23岁全集齐了？",
+    "notes": "已审定竖版成片；按原生质检与微信发布门禁导入。",
+    "create": true,
+    "verify": "streaming-get",
+    "write_verification": false
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "changed"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "alcaraz-big-five-story-2026",
+   "request": "data/approved_reel_imports/alcaraz-big-five-story-2026/request.json",
+   "date": "2026-12-05"
   }
  ]
 }
