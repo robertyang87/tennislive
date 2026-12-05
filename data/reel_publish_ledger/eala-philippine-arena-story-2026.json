@@ -35,9 +35,9 @@
     {
       "key": "pushplus:reel:eala-philippine-arena-story-2026:1c9244080b0b2b6dc53d68e93f05de81c9468d1ec7b20f0ec11b173a59aea429",
       "fingerprint": "1c9244080b0b2b6dc53d68e93f05de81c9468d1ec7b20f0ec11b173a59aea429",
-      "status": "not_sent",
-      "at": "2026-12-05T06:18:37Z",
-      "run": "https://github.com/robertyang87/tennislive/actions/runs/47488130667",
+      "status": "sending",
+      "at": "2026-12-05T06:30:15Z",
+      "run": "https://github.com/robertyang87/tennislive/actions/runs/47489150032",
       "evidence": "改判（原 status uncertain）：formula2 首趟 push run 47488130667 的 job 日志 step 67 显示 push_reel.py 在发送前语音闸抛 waiting_voice_quality_review: Native speech inventory must be sealed by render_inputs artifacts（outdir 听审清单仍为 hd2 版、未被本次落地 render_inputs 封印），早于 PushPlus 请求，无流水号、无 receipt、无 message_url，消息未发出。处置：操作者补提交 outdir 听审支持文件（commit 19dfbe13）、重跑 voice-review run 47488664398 success、证据绑 formula2 身份（film 1c924408…、inventory 57760f04…）落仓后按此改判 not_sent，再重新 dispatch push。"
     }
   ]
