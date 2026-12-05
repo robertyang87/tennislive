@@ -13,7 +13,7 @@
     "master_file": "eala-arena-story-2026-formula2.mp4",
     "master_sha256": "1c9244080b0b2b6dc53d68e93f05de81c9468d1ec7b20f0ec11b173a59aea429",
     "master_bytes": 146629633,
-    "_why": "segments 的 source 一律记 approved_master，start/end 是母带自身时间轴的逻辑跨度（同本集 v3/v4/hd2/hd3 导入先例）：spec 描述的是这份已定版成片本身，审听证据也对母带本体做。formula2 是公式试点修订：旁白按四标注位重构（活人开场 ROP 温网现场声 1.12–3.32 无旁白无字幕；戳心提问定版问句 6.97s 起声；认知打脸两拍 43.87s／78.45s 立标签后事实翻案；价值真话 244.92s 原声金句 R9b＋251.57s 格言 R9c），新稿四段 R1F/R3F/R4F/R9c 云健新录，其余旁白段、采访原声、事实口径与 hd3 逐字同；再按所有者定规全局去掉台头背景遮罩（封面同步），首帧换新封面 cover-formula2。hd3 的字幕单行化、双语紧贴、右上卡 8 秒限时全部继承。spec 段表列 R0–R9c 共 17 段（逻辑跨度合计 257.60 秒），仓库固定片尾不入段表、由 render.json 的 outro_seconds 4.12 秒在片长恒等式里计入（261.72＝257.60＋4.12）。formula2 音频与公式版逐字一致（framemd5 同，见 rebuild/files/formula2-noshade-record.md），仅画面去遮罩层＋封面。现行线上版为 hd2；hd3 落地包从未推送、只作本包写法参考，baseline 钉 hd2 现状。"
+    "_why": "segments 的 source 一律记 approved_master，start/end 是母带自身时间轴的逻辑跨度（同本集 v3/v4/hd2/hd3 导入先例）：spec 描述的是这份已定版成片本身，审听证据也对母带本体做。formula2 是公式试点修订：旁白按四标注位重构（活人开场 ROP 温网现场声 1.12–3.32 无旁白无字幕；戳心提问定版问句 6.97s 起声；认知打脸两拍 43.87s／78.45s 立标签后事实翻案；价值真话 244.92s 原声金句 R9b＋251.57s 格言 R9c），新稿四段 R1F/R3F/R4F/R9c 云健新录，其余旁白段、采访原声、事实口径与 hd3 逐字同；再按所有者定规全局去掉台头背景遮罩（封面同步），首帧换新封面 cover-formula2。hd3 的字幕单行化、双语紧贴、右上卡 8 秒限时全部继承。spec 段表列 R0–R9c 共 17 段（逻辑跨度合计 257.60 秒），仓库固定片尾不入段表、由 render.json 的 outro_seconds 4.12 秒在片长恒等式里计入（261.72＝257.60＋4.12）。formula2 音频与公式版逐字一致（framemd5 同，见 rebuild/files/formula2-noshade-record.md），仅画面去遮罩层＋封面。推送标题沿用历次修订不变的「她要抢费纳的纪录？」（push.summary 同步沿用：仓库发布标题硬闸为整句 20 字位，定版问句全文放不进标题，按闸口口径全文入 lead 正文第一行与 editorial）。现行线上版为 hd2；hd3 落地包从未推送、只作本包写法参考，baseline 钉 hd2 现状。"
   },
   "_production_status": "finished_master_pending_pipeline_landing",
   "cover": {
@@ -28,7 +28,7 @@
   },
   "push": {
     "auto": true,
-    "summary": "她赢过卫冕冠军，也赢过世界第三，为什么还说她没证明自己？",
+    "summary": "她要抢费纳的纪录？",
     "lead": "她赢过卫冕冠军，也赢过世界第三，为什么还说她没证明自己？今年1月在马尼拉，她只坐得下两千人；12月8日，她要走进五万五千座的菲律宾体育馆，挑战费德勒与纳达尔的单场观众纪录。"
   },
   "editorial": {
