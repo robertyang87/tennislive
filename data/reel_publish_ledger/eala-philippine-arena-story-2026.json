@@ -31,6 +31,13 @@
       "evidence": "改判（原 status uncertain）：修订 hd2 首趟 push run 46909182274 的 job 日志 step 67 显示推送在发送前语音闸抛 waiting_voice_quality_review: Native speech inventory must be sealed by render_inputs artifacts（outdir 听审清单未被本次落地 render_inputs 封印），早于 PushPlus 请求，无流水号、无 receipt、无 message_url，消息未发出。处置：重跑 voice-review 把听审证据绑到 hd2 身份（film b25fe1c6…）后按此改判 not_sent，再重新 dispatch push。",
       "pushplus_receipt": "7fd5183eb18844ffbeeb3e379e48fde1",
       "message_url": "https://www.pushplus.plus/shortMessage/7fd5183eb18844ffbeeb3e379e48fde1"
+    },
+    {
+      "key": "pushplus:reel:eala-philippine-arena-story-2026:1c9244080b0b2b6dc53d68e93f05de81c9468d1ec7b20f0ec11b173a59aea429",
+      "fingerprint": "1c9244080b0b2b6dc53d68e93f05de81c9468d1ec7b20f0ec11b173a59aea429",
+      "status": "sending",
+      "at": "2026-12-05T06:18:35Z",
+      "run": "https://github.com/robertyang87/tennislive/actions/runs/47488130667"
     }
   ]
 }
