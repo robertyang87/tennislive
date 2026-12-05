@@ -10,4 +10,4 @@
 - 审听包：45 段逐段对母带本体审听；方法为 faster-whisper small 对成片做中英双遍词级 ASR 复核（词戳留档 push/film_asr_zh.json、push/film_asr_en.json）：旁白段与锁定读稿逐句核对，原声段引语逐句命中，M0 开场蒙太奇与 D3b 法网现场段无成句前景英文（理由写在各包内）。
 - 封面：cover_final_story（五次举杯拼图＋「五大冠军，他23岁全集齐了？」），即成片首帧；poster.jpg 为其 JPG 转制。
 - 发布文案（copy.txt）：五冠年表极简版＋结尾问句「这五座里，你觉得哪一座最难？」＋话题行五枚（#网球 #阿尔卡拉斯 #大满贯 #生涯全满贯 #ATP年终总决赛，所有者 2026-12-05 定版）＋BGM 署名行 Music: "Floating Cities" — Kevin MacLeod (CC BY 4.0)（正片配乐）。
-- 推送标题：所有者定版「12.5网球有故事|23岁集齐五大冠军」（render.json title）；push.summary 用封面钩子句（13 字位，仓库发布标题整句 20 字位硬闸内）。
+- 推送标题：所有者定版「12.5网球有故事|23岁集齐五大冠军」（render.json title）；push.summary 用短钩「23岁集齐五大冠军」。首趟 import（run 47505405230，2026-12-05 17:45 CST）step 8 原生 QC（push_reel --stage check）以「可复制标题 23 个字符，超过 20：12.5网球有故事|五大冠军他23岁全集齐了？／日期、栏目、分隔符、每个数字和标点都算字符；请精简主题，不能删前缀或硬截断」拦下——summary 初版挂封面钩子问句，派生标题超整句 20 字位硬闸（与 eala formula2 首趟同闸同因）。按闸口径修正：summary 改短钩、派生标题恰为所有者定版（19 字位），钩子问句全文保留在 push.lead 首行与 editorial.question；成片、封面、spec 展示标题、审听与语音证据均未动（push 不入 plan_hash 与渲染投影，render_inputs 仅 spec 字节哈希随之重记）。
