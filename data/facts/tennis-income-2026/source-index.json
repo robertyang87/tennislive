@@ -1,0 +1,201 @@
+{
+  "audio/narration-mix": {
+    "member": "resources/audio/narration-mix.wav",
+    "sha256": "4de2aefdf7891d96f44910a157724db3e4c97b1acd66f49846e6b48c2419b9d9",
+    "bytes": 46669476,
+    "credit": "中文口播与两段直播原声"
+  },
+  "cover/final": {
+    "member": "resources/cover/final.jpg",
+    "sha256": "08555b52afeee78ebc597492e14a1698016ff0b8d881481aea50513b3b955d23",
+    "bytes": 433772,
+    "credit": "网球有故事 · 成片首帧"
+  },
+  "source/gauff-cincinnati": {
+    "member": "resources/source/gauff-cincinnati.mp4",
+    "sha256": "fedb087893d072295fa555871ee879d771d0bcf40e4e904302f01b512601dc4d",
+    "bytes": 151033084,
+    "credit": "WTA · 女单决赛及颁奖",
+    "source_url": "https://www.wtatennis.com/videos/4565489/champions-reel_-how-coco-gauff-won-cincinnati-2026"
+  },
+  "source/gauff-miu-film": {
+    "member": "resources/source/gauff-miu-film.mp4",
+    "sha256": "8a4f2b9e2ff6bd8e3c08cddcad875b29e617bfba37ca5824b35418b5690e5d96",
+    "bytes": 5000088,
+    "credit": "Miu Miu · 联名系列官方短片",
+    "source_url": "https://www.miumiu.com/eu/en/miumiu-club/special-projects/new-balance-x-miu-miu-with-coco-gauff-2026.html"
+  },
+  "source/gauff-serena-opening": {
+    "member": "resources/source/gauff-serena-opening.mp4",
+    "sha256": "dbd00de9f4ac7c226e9251a2ff61402460f6b741074192adc5e517f1784e7557",
+    "bytes": 31355926,
+    "credit": "开场合成 · 高芙与小威，WTA转播原画",
+    "components": [
+      {
+        "asset": "source/gauff-cincinnati",
+        "from": 560.0,
+        "until": 565.3
+      },
+      {
+        "asset": "source/serena-cincinnati-doubles",
+        "from": 22.3,
+        "global_from": 192.3,
+        "url": "https://www.wtatennis.com/videos/4561679"
+      }
+    ]
+  },
+  "source/gauff-trophy": {
+    "member": "resources/source/gauff-trophy.jpg",
+    "sha256": "0ed62225fcbc4e7fce5c75182841aa74f2003289b1bcefcaedf0b2d80a2aa8db",
+    "bytes": 639418,
+    "credit": "WTA · 辛辛那提冠军",
+    "source_url": "https://www.wtatennis.com/videos/4565489/champions-reel_-how-coco-gauff-won-cincinnati-2026"
+  },
+  "source/gauff-us-open": {
+    "member": "resources/source/gauff-us-open.jpg",
+    "sha256": "f930740fe5ad593d5ea3b0ec3bae076a802f55fe9757770bc01de153893ee2f8",
+    "bytes": 30330014,
+    "credit": "Nrbelex / Wikimedia Commons · US Open 2026",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gauff_-_US_Open_2026.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "edits": "3:4 crop, motion and editorial typography"
+  },
+  "source/itf-w15": {
+    "member": "resources/source/itf-w15.png",
+    "sha256": "36ae0b3975b6723efcd7447e656f97af1b707b896b4f6a3cf3803d1fda880052",
+    "bytes": 170424,
+    "credit": "国际网联 2026 规程 · PDF第185页",
+    "source_url": "https://www.itftennis.com/media/15544/2026-wtt-regulations.pdf#page=185"
+  },
+  "source/itf-w15-winner-column": {
+    "member": "resources/source/itf-w15-winner-column.png",
+    "sha256": "cecc7b8f57f7b15e579e196559b359998c5c09636d7dbcd25ab284d9d15764a4",
+    "bytes": 47007,
+    "credit": "国际网联 2026 规程第185页 · 奖金分配原表裁片",
+    "source_url": "https://www.itftennis.com/media/15544/2026-wtt-regulations.pdf#page=185"
+  },
+  "source/rybakina-matchpoint": {
+    "member": "resources/source/rybakina-matchpoint.mp4",
+    "sha256": "45fba0a5780dcb4db93d5787844b258d14c771055ffedfea689cb7173081fb33",
+    "bytes": 23986108,
+    "credit": "WTA / US Open · 冠军点与赛后握手",
+    "source_url": "https://x.com/WTA/status/2098909665924874656",
+    "components": [
+      {
+        "asset": "source/rybakina-us-open",
+        "from": 0.0,
+        "until": 6.48
+      },
+      {
+        "asset": "source/rybakina-us-open",
+        "from": 16.75,
+        "until": 19.35
+      }
+    ]
+  },
+  "source/rybakina-ningbo": {
+    "member": "resources/source/rybakina-ningbo.mp4",
+    "sha256": "baaf5f48a9d09cb784f78c33492ecf0bf2a3439f33da0460d9049caf942e0dd1",
+    "bytes": 7648152,
+    "credit": "WTA · 宁波站莱巴金娜现场",
+    "source_url": "https://www.wtatennis.com/videos/4598572"
+  },
+  "source/rybakina-stuttgart": {
+    "member": "resources/source/rybakina-stuttgart.mp4",
+    "sha256": "4caab74c35649a11bd2be2d81629135c65db91cadce7a57b3a7aa3fb844c39c3",
+    "bytes": 10201988,
+    "credit": "WTA · 斯图加特站莱巴金娜现场",
+    "source_url": "https://www.wtatennis.com/videos/4490059"
+  },
+  "source/rybakina-us-open": {
+    "member": "resources/source/rybakina-us-open.mp4",
+    "sha256": "79a3f148f93d0a0ffe1828b870cf0280def879d271f2bd73900d7beb0f732750",
+    "bytes": 32892863,
+    "credit": "WTA / US Open · 冠军点",
+    "source_url": "https://x.com/WTA/status/2098909665924874656"
+  },
+  "source/rybakina-wimbledon": {
+    "member": "resources/source/rybakina-wimbledon.jpg",
+    "sha256": "603f4e25b5c42767b5a33f87e3beabc13735689d19c0cb52a3685c3ce5cfefe5",
+    "bytes": 721262,
+    "credit": "danielcooper850 / Wikimedia Commons · Wimbledon 2026",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Elena_Rybakina_at_the_2026_Wimbledon_Championships_%281%29_%28cropped%29.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "edits": "3:4 crop, motion and editorial typography"
+  },
+  "source/sabalenka-miami": {
+    "member": "resources/source/sabalenka-miami.mp4",
+    "sha256": "36382d039406a52661c1152bcda433aba18b757091e2d033a2881671d9e8738f",
+    "bytes": 132441774,
+    "credit": "WTA · 迈阿密女单决赛",
+    "source_url": "https://www.wtatennis.com/videos/4478393/champions-reel-how-aryna-sabalenka-won-miami-2026"
+  },
+  "source/serena-cincinnati-doubles": {
+    "member": "resources/source/serena-cincinnati-doubles.mp4",
+    "sha256": "d14407d833ac7c585477c281d6286a43a821182b791116aba91c9a45f777cd59",
+    "bytes": 12123329,
+    "credit": "WTA · 辛辛那提女双半决赛录像，自原片170.00秒起截取",
+    "source_url": "https://www.wtatennis.com/videos/4561679"
+  },
+  "source/serena-queens": {
+    "member": "resources/source/serena-queens.mp4",
+    "sha256": "b2b613806b8f3c5c1a9d81ab51f8f1b653517f9fdec9080398bdc756c8c0106e",
+    "bytes": 5414462,
+    "credit": "WTA · 女王杯双打",
+    "source_url": "https://www.wtatennis.com/videos/4516627"
+  },
+  "source/tea-order": {
+    "member": "resources/source/tea-order.jpg",
+    "sha256": "3c3f19a4d599b1a13081d9704490171e215b26ed4625b39c85790c82bdf58967",
+    "bytes": 64821,
+    "credit": "羊城晚报 · 消费者订单截图",
+    "source_url": "https://k.sina.com.cn/article_2131593523_7f0d893302001pcqg.html"
+  },
+  "source/tea-promotion": {
+    "member": "resources/source/tea-promotion.png",
+    "sha256": "7e8d6dc00fe7d15bf368d0db7116c9ce4d16696ab1132550efe5922e7a4cde22",
+    "bytes": 106352,
+    "credit": "霸王茶姬活动公告，凤凰网转载",
+    "source_url": "https://feng.ifeng.com/c/8x9bNZUT9LM"
+  },
+  "source/tea-shop": {
+    "member": "resources/source/tea-shop.mp4",
+    "sha256": "ca6cdf97ad07fec16b174ad2d7780d4e09f66d6c93fa0003e4ce813fc3f2f442",
+    "bytes": 6815492,
+    "credit": "三湘都市报 · 长沙门店实拍",
+    "source_url": "https://sxdsb.voc.com.cn/content/33964888"
+  },
+  "source/w15-gaborone": {
+    "member": "resources/source/w15-gaborone.jpg",
+    "sha256": "91eccacc7bf1d75c676c126b6a171ed32d9f065f929ba5b0d8f9382c9939bbeb",
+    "bytes": 630515,
+    "credit": "Notre Dame Athletics · Gaborone W15 冠军照",
+    "source_url": "https://fightingirish.com/news/2026/05/26/van-zyl-wins-15k-botswana"
+  },
+  "source/zheng-beijing": {
+    "member": "resources/source/zheng-beijing.mp4",
+    "sha256": "36eb0707f9549013238acf1e2ae51f3782029c284f31aa55c1bc654b2d6fc7e1",
+    "bytes": 13739288,
+    "credit": "WTA · 中网冠军集锦末段",
+    "source_url": "https://www.wtatennis.com/videos/4590656"
+  },
+  "source/zheng-beijing-trophy": {
+    "member": "resources/source/zheng-beijing-trophy.jpg",
+    "sha256": "3ccf4f1137d079b3a100f9f8245f12c5a9be693195436549e3b4bdc9b1e9a862",
+    "bytes": 253897,
+    "credit": "WTA · 中国网球公开赛颁奖",
+    "source_url": "https://www.wtatennis.com/news/4590546"
+  },
+  "source/zheng-olympics": {
+    "member": "resources/source/zheng-olympics.jpg",
+    "sha256": "ff75b65b3b90ec1a9b2603a2128d65e69e2cccef8b957144685a67e303e3292d",
+    "bytes": 14549552,
+    "credit": "Martin Terrien (Kuberzog) / Wikimedia Commons · 巴黎奥运会首轮对埃拉尼",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Qinwen_Zheng_-_2024_Olympics.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "edits": "3:4 crop, motion and editorial typography"
+  }
+}
