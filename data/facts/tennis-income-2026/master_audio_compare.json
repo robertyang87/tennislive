@@ -1,6 +1,93 @@
 {
-  "opening": 0.999884,
-  "gauff_cincinnati_live": 0.999847,
-  "serena_queens_live": 0.999577,
-  "narration_end": 0.999927
+  "filename": "tennis-income-HD.mp4",
+  "baseline_sha256": "ddc9299fd49c64f649604a8625565f8d6feab87c8d059230f7bba9ef20db42f6",
+  "audio_sha256": "ddc9299fd49c64f649604a8625565f8d6feab87c8d059230f7bba9ef20db42f6",
+  "aac_packet_payloads_identical": true,
+  "lags_and_similarity": [
+    {
+      "target_s": 2,
+      "offset_ms": 0.0,
+      "pcm_correlation": 1.0
+    },
+    {
+      "target_s": 22.3,
+      "offset_ms": 0.0,
+      "pcm_correlation": 1.0
+    },
+    {
+      "target_s": 48.5,
+      "offset_ms": 0.0,
+      "pcm_correlation": 0.999995
+    },
+    {
+      "target_s": 75.5,
+      "offset_ms": 0.0,
+      "pcm_correlation": 0.999998
+    },
+    {
+      "target_s": 86.75,
+      "offset_ms": 0.0,
+      "pcm_correlation": 1.0
+    },
+    {
+      "target_s": 102,
+      "offset_ms": 0.0,
+      "pcm_correlation": 1.0
+    },
+    {
+      "target_s": 138,
+      "offset_ms": 0.0,
+      "pcm_correlation": 0.999998
+    },
+    {
+      "target_s": 174,
+      "offset_ms": 0.0,
+      "pcm_correlation": 1.0
+    },
+    {
+      "target_s": 205,
+      "offset_ms": 0.0,
+      "pcm_correlation": 0.999999
+    },
+    {
+      "target_s": 235,
+      "offset_ms": 0.0,
+      "pcm_correlation": 1.0
+    },
+    {
+      "target_s": 244,
+      "offset_ms": 0.0,
+      "pcm_correlation": 1.0
+    }
+  ],
+  "streams": [
+    {
+      "codec_type": "video",
+      "codec_name": "h264",
+      "width": 1080,
+      "height": 1440,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "25/1",
+      "nb_frames": "6180",
+      "start_time": "0.000000",
+      "duration": "247.200000",
+      "channels": null,
+      "sample_rate": null
+    },
+    {
+      "codec_type": "audio",
+      "codec_name": "aac",
+      "width": null,
+      "height": null,
+      "pix_fmt": null,
+      "avg_frame_rate": "0/0",
+      "nb_frames": "11590",
+      "start_time": "0.000000",
+      "duration": "247.218000",
+      "channels": 2,
+      "sample_rate": "48000"
+    }
+  ],
+  "baseline_duration": "247.218000",
+  "runtime": "247.218000"
 }

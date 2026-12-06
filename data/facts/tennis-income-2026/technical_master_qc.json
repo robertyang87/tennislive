@@ -1,43 +1,111 @@
 {
-  "filename": "tennis-income-2026.mp4",
-  "sha256": "e8e613dc5dd8e3bf18d0df4bfafabf80fe1730ec8caa931da5b2a1720187138e",
-  "bytes": 184256854,
-  "duration": 247.218,
-  "streams": [
-    {
-      "codec_type": "video",
-      "codec_name": "h264",
-      "width": 1080,
-      "height": 1440,
-      "pix_fmt": "yuvj420p",
-      "avg_frame_rate": "25/1",
-      "start_time": "0.000000",
-      "duration": "247.200000",
-      "nb_frames": "6180"
-    },
-    {
-      "codec_type": "audio",
-      "codec_name": "aac",
-      "avg_frame_rate": "0/0",
-      "sample_rate": "48000",
-      "channels": 2,
-      "start_time": "0.000000",
+  "sha256": "c9dad82f3af6b8f741bbb479154f3a5e6aca8e0709bc9433733cbba82cad2920",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1440,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "25/1",
+        "duration": "247.200000",
+        "bit_rate": "6419178",
+        "nb_frames": "6180",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "avg_frame_rate": "0/0",
+        "duration": "247.218000",
+        "bit_rate": "198118",
+        "nb_frames": "11590"
+      }
+    ],
+    "format": {
       "duration": "247.218000",
-      "nb_frames": "11590"
+      "size": "204664006"
     }
-  ],
-  "loudness": {
-    "input_i": "-15.55",
-    "input_tp": "-1.21",
-    "input_lra": "3.10",
-    "input_thresh": "-25.91",
-    "output_i": "-24.04",
-    "output_tp": "-9.24",
-    "output_lra": "3.00",
-    "output_thresh": "-34.36",
-    "normalization_type": "dynamic",
-    "target_offset": "0.04"
   },
-  "black_frames_or_runs": [],
-  "n_five_second_samples": 51
+  "frame_clock": {
+    "frame_count": 6180,
+    "interval_ticks": [
+      1000
+    ],
+    "s0": 0,
+    "last": 6179000,
+    "packet_duration_ticks": [
+      1000
+    ],
+    "audio_unchanged": true,
+    "audio_sha256_adts": "298beeb28bd52979ca0ffc0642eb779f1476bcecfac7d8ba55fa7976df74d54d"
+  },
+  "native_pixel_budget": {
+    "source_files": 31,
+    "shots": 40,
+    "layers": 48,
+    "body_frames": 6077,
+    "expected_body_end": 243.08,
+    "active_motion_seconds": 145.32,
+    "photo_or_graphic_only_seconds": 97.76,
+    "maximum_linear_source_enlargement": 1.0,
+    "violations": [],
+    "unverified_renderer_receipts": 0,
+    "pixels_per_layer_sourced_from": "raw files inspected independently with ffprobe or ImageOps EXIF. Zoom expressed as upper bound. A compressed acquisition may resolve less than its mathematical sampling budget."
+  },
+  "photographic_detail_comparison": {
+    "same_source_affine_match": true,
+    "film_t": 50.56,
+    "original_source": "WTA Cincinnati 2026, final award close-up",
+    "wta_refs": [
+      {
+        "matrix": [
+          [
+            2.000053893846989,
+            8.721866811430881e-05,
+            -815.8092951625279
+          ],
+          [
+            -8.721866811430881e-05,
+            2.000053893846989,
+            0.30222509978001916
+          ]
+        ],
+        "inliers": 546,
+        "linear_pixel_map_from_old_source": 2.000053895748712,
+        "center": [
+          730.4933455937646,
+          481.2077549954115
+        ],
+        "same_source_affine_match": true
+      },
+      {
+        "matrix": [
+          [
+            0.844979043371756,
+            1.3089283203666403e-05,
+            0.02035304783356224
+          ],
+          [
+            -1.3089283203666403e-05,
+            0.844979043371756,
+            353.7913066113882
+          ]
+        ],
+        "inliers": 824,
+        "linear_pixel_map_from_old_source": 0.8449790434731368,
+        "center": [
+          653.2936987702303,
+          556.9817473747977
+        ],
+        "same_source_affine_match": true
+      }
+    ]
+  }
 }
