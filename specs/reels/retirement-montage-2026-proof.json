@@ -66,6 +66,17 @@
    ]
   }
  },
+ "_social_search": {
+  "x": "2026-12-08 以 site:x.com 检索孟菲尔斯、瓦林卡的退役告别帖，无可用结果；六人的告别都发生在赛事现场（告别仪式/官方采访），没有本人自录的告别视频可作素材，X 未采用。",
+  "instagram": "杰米·穆雷 2026-04-15 在本人 Instagram 发文宣布退役（图文帖，无视频；ATP 官方报道与戴维斯杯官方 IG 同日引其原话可证）；科斯蒂亚 2026-12-04 在本人 Instagram 发文推迟退役（片中字卡旁白即引其原话）；其余四人 IG 亦为图文帖，无本人出镜告别视频。故全片本人原声一律取官方仪式/官方访谈源（巴塞尔 RTS、布鲁塞尔仪式、巴黎大师赛、美网、克卢日颁奖、马德里仪式、Sky Sports News 访谈、美网名人堂仪式）。"
+ },
+ "_claims": {
+  "人们总说他是「安迪·穆雷的哥哥」。可这个哥哥，是英国历史上第一位双打世界第一，手里有两座男双大满贯、五座混双大满贯。": [
+   "http://www.atptour.com/en/news/jamie-murray-retirement-news-2026",
+   "https://www.skysports.com/tennis/news/13532072/british-doubles-legend-jamie-murray-announces-his-retirement-from-tennis"
+  ],
+  "_why": "「英国历史上第一位双打世界第一」是全称断言，双源穷举核：ATP 官方退役报道原文『became the first British player to rise to World No. 1 in the PIF ATP Doubles Rankings』；Sky Sports 退役报道原文『became the first British doubles player to rise to world No 1』。两源独立、措辞互证。男双 2 冠（2016 澳网+美网）与混双 5 冠（温网 2007/2017、美网 2017/2018/2019）为闭集计数，LTA 官方生涯清单同数。"
+ },
  "primary": "paris",
  "sources": {
   "paris": "https://www.youtube.com/watch?v=z3iBVSia2eo",
@@ -228,7 +239,9 @@
    },
    "_frame_why": "比赛与仪式画面，按 2026-09-29 全局规则固定球场中心，不跟随。",
    "_why": "冷开场：巴黎大师赛告别仪式整场球场被巨型横幅覆盖（MERCI GAËL，帧墙 100–120s 实证），掌声与现场声先行，旁白后入。窗口自 110 起：审听闸判 92.98–109.38 一句转写幻听句被原 104 起点切断，移至句尾之后（110s 正为横幅覆满全场帧，封面同帧）。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_quote_skip_why": "冷开场只有全场合唱与掌声，双档转写此窗无解说句（仅单档幻听残句），无解说可配字幕。",
+   "_ending_payoff_required": false
   },
   {
    "source": "ao14",
@@ -329,40 +342,21 @@
    "point_end_ok": true
   },
   {
-   "kind": "quote",
-   "source": "jamie26",
-   "start": 142.0,
-   "end": 157.2,
+   "source": "paris",
+   "start": 795.0,
+   "end": 825.0,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "",
+   "narration": "送走他的那一代人，也在这一年陆续放下了球拍。瓦林卡的反拍、戈芬的早半步、孟菲尔斯的飞翔、杰米的双打、巴乌蒂斯塔的沉默——还有科斯蒂亚，她决定再多留一年。一个时代谢幕的样子，就是这样：没有同一天，没有同一场，只有六次鞠躬，和一次反悔。这一代人里，你最舍不得谁？",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+6%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径），非单段改速；渲染派发同口径传参。"
    },
    "_frame_why": "比赛与仪式画面，按 2026-09-29 全局规则固定球场中心，不跟随。",
-   "quote": [
-    {
-     "at": 1.3,
-     "end": 5.22,
-     "text": "I didn't really want to play after that.\n那之后，我就不太想打了。"
-    },
-    {
-     "at": 5.22,
-     "end": 9.88,
-     "text": "I'll go home, I'll rest, I'll recover and I'll finish the season in Europe\n我想，回家休息恢复，把欧洲赛季打完"
-    },
-    {
-     "at": 9.88,
-     "end": 15.18,
-     "text": "and just never picked up a racket again. That kind of told me that that was it for me.\n结果再也没拿起过球拍。我就知道，到头了。"
-    }
-   ],
-   "_quote_kind": "interview",
-   "_why": "原声位：杰米·穆雷退役访谈（Sky Sports News 2026-04-29，退役宣布两周后，本人 2026 口头原声）；本地 ASR 逐词定界（asr/CYi220ryXqs.json）。画面为该访谈节目的本人比赛 B-roll（电视包装惯例，主体即本人）。",
+   "_why": "paris 795–825：巴黎仪式全员合影+孟菲尔斯绕场挥手（帧墙实证）；以群像画面收束全片并抛讨论问题，后接管线固定品牌片尾页。",
    "point_end_ok": true
   }
  ]
