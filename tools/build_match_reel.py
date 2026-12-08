@@ -10974,8 +10974,13 @@ def render(spec: dict, outdir: Path, *, voice: str, rate: str,
     # 竖版源片的窗口就是整幅宽度，横向一个像素都挪不动——`track` 和 `cx` 在
     # 这里没有意义。**不吭声地忽略掉是最坏的做法**（spec 里写着 track，成片
     # 却纹丝不动，看起来像跟踪失效），所以直接报错，让人去删掉那两个字段。
+    # 例外只有 `frame: person` 段：它的 cx 不是横摇，是 cx_face 证据算出的
+    # 人物中心（validate_spec 的 person_center_problem 已逐项验过，裁切时走
+    # person_frame 那条路、不吃这个 cx）——发言段在竖版源上必然带它，照样
+    # 拦的话这类片子永远渲不出来（eala-tjen 表演赛演讲段实测撞上）。
     if portrait:
-        bad = [i for i, seg in enumerate(segments) if seg.track or seg.cx is not None]
+        bad = [i for i, seg in enumerate(segments)
+               if seg.track or (seg.cx is not None and not seg.person_frame)]
         if bad:
             raise ReelError(
                 f"源片是竖版（{source_w}×{source_h}），裁切窗口就是整幅宽度，"
