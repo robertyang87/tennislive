@@ -3,7 +3,7 @@
   "source_sha256": "eaba8390a66ec148dcdcd1ed24097f76a9547caa7895f3b04666c80dc67ed932",
   "method": "asr_cross_checked",
   "reviewer": "tools/asr_plan.py（两档 ASR 交叉核对；未声称人工听审）",
-  "reviewed_at": "2026-12-08T13:58:49+00:00",
+  "reviewed_at": "2026-12-08T14:09:04+00:00",
   "reviewed_from": 257.4,
   "reviewed_to": 274.8,
   "status": "complete",
@@ -11,15 +11,27 @@
   "foreground_english": [
     {
       "start": 257.7,
+      "end": 261.9,
+      "en": "Joy for him and his teammates,",
+      "zh": "这是属于他和队友的喜悦，"
+    },
+    {
+      "start": 261.9,
       "end": 267.3,
-      "en": "Joy for him and his teammates, and for the many fans inside La Caja Mágica,",
-      "zh": "这是属于他和队友的喜悦，属于马德里这座球场里的球迷，"
+      "en": "and for the many fans inside La Caja Mágica,",
+      "zh": "属于这座球场里的球迷，"
     },
     {
       "start": 267.3,
+      "end": 270.4,
+      "en": "who are delighted for Roberto,",
+      "zh": "他们为罗伯托高兴，"
+    },
+    {
+      "start": 270.4,
       "end": 274.4,
-      "en": "who are delighted for Roberto, as much as they are for Spain's advantage in this final.",
-      "zh": "他们为罗伯托高兴，就像为西班牙在决赛中领先一样。"
+      "en": "as much as they are for Spain's advantage in this final.",
+      "zh": "就像为西班牙在决赛领先一样。"
     }
   ],
   "evidence": "两档 faster-whisper 转写（small.en / medium.en，逐词时间码，源片 sha256 eaba8390a66ec148dcdcd1ed24097f76a9547caa7895f3b04666c80dc67ed932，存于 data/source_asr/jn2ARkrL_Jw/small.en.json 与 data/source_asr/jn2ARkrL_Jw/medium.en.json），由 tools/asr_plan.py 逐句对照：窗口内转写听到的每一句都被一条中英字幕盖住、没有句子被切断、配音窗口里没有英文"
