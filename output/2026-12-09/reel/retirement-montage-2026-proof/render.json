@@ -1,0 +1,89 @@
+{
+  "scoreboard_qc_sha256": null,
+  "source_audio_policy": "unity_no_loudness_v1",
+  "tts_bundle": {
+    "schema": "tennislive.frozen-tts-bundle.v1",
+    "bundle_sha256": "313a3609772078be7244234d9cfc766606015c5243bd50c20e2f58cd7c17b730",
+    "request_count": 5,
+    "mode": "capture_export",
+    "strict_reused": false,
+    "artifact_kind": "native_tts_inputs",
+    "quality_approval": false,
+    "audio_decoding_verified": true,
+    "release_tag": "reel-tts-retirement-montage-2026-proof-313a3609772078be",
+    "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-retirement-montage-2026-proof-313a3609772078be/tts_bundle.zip",
+    "file_name": "tts_bundle.zip",
+    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48118459435"
+  },
+  "cover_seconds": 2.962,
+  "cover_narrated": true,
+  "outro_seconds": 4.554,
+  "layout": "full",
+  "segments_seconds": 62.6,
+  "topbar": null,
+  "film_seconds": 70.2,
+  "narration_voice": "zh-CN-YunjianNeural",
+  "narration_rate": "+6%",
+  "narration_backend": "edge-tts",
+  "narration_seconds": {
+    "1": 8.736,
+    "3": 14.496,
+    "4": 11.088
+  },
+  "face_checks": {
+    "cover": {
+      "status": "not_applicable",
+      "why": "封面不是抽帧"
+    },
+    "segments": {
+      "status": "ok",
+      "model": "buffalo_s-v0.7",
+      "report_only": true,
+      "segments": [],
+      "findings": [],
+      "frames": 0,
+      "faces": 0
+    }
+  },
+  "render_inputs_sha256": "8c36aff0b116b9818f6cf3f619bed17d9180e086164ee2893cf0d7e036bcec83",
+  "production_sla": {
+    "version": 2,
+    "pipeline": "match-reel",
+    "slug": "retirement-montage-2026-proof",
+    "received_at": "2026-12-08T17:27:23Z",
+    "artifact_ready_at": "2026-12-08T17:31:26Z",
+    "elapsed_seconds": 243.114,
+    "budget_seconds": 600,
+    "met": true,
+    "film_sha256": "0d57a8a4680fe3135100a17fc813157900e5011bd925e19765a43721cf2b65b4",
+    "spec_sha256": "1985d4b1452305398715e651182015b3ce6a5102edc15d599e05ac220217a72e",
+    "run_id": "48118459435",
+    "stage_events": [
+      {
+        "stage": "render",
+        "at": "2026-12-08T17:30:16Z",
+        "run_id": "48118459435"
+      }
+    ],
+    "render_seconds": 70.114,
+    "pre_render_seconds": 173.0
+  },
+  "film_sha256": "0d57a8a4680fe3135100a17fc813157900e5011bd925e19765a43721cf2b65b4",
+  "film_bytes": 41860766,
+  "qc_attestation_sha256": "b11303d33de7c557b151f06f0b504e7978434846e359b094dadc8d8786824d43",
+  "production_stage_events": [
+    {
+      "stage": "render",
+      "at": "2026-12-08T17:30:16Z",
+      "run_id": "48118459435"
+    },
+    {
+      "stage": "qc_passed",
+      "at": "2026-12-08T17:31:30Z",
+      "run_id": "48118459435"
+    }
+  ],
+  "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-retirement-montage-2026-proof/retirement-montage-2026-proof.mp4",
+  "video_bytes": 41860766,
+  "_release_tag_note": "2026-12-08T17:31:35Z run 48118459435 把这一份（video_bytes 41860766）传上 tag `reel-retirement-montage-2026-proof`（--clobber），那一刻 tag 上就是这一份；同一个 tag 还被 output/2026-12-08/reel/retirement-montage-2026-proof 共用，那几份记的是更早传上去的版本。之后再有重渲，以更晚传上去的那一份为准。要确认 tag 上现在是哪一份，量 Range: bytes=0-1 回来的 Content-Range 总长，和各份的 video_bytes 比。"
+}
