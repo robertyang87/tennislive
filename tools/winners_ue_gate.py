@@ -130,6 +130,34 @@ _APPROVED_MATCH_IDENTITIES[ITALY_DAVIS_2026_OMISSION["slug"]] = {
                 ["阿尔卡拉斯 / 格拉诺列尔斯", "C. Alcaraz / M. Granollers"]],
 }
 
+# 2026-12-08 owner approved both omissions for this film after disclosure
+# (「两道都放行：统计登记省略，封面去掉时长」). Disclosure on record: this
+# Philippine Arena exhibition has no full-match W/UE source — the set-1
+# broadcast statistics board is dual-verified (Eala 9 W / 14 UE, Tjen 7 / 22),
+# the set-2 board has a single source whose summary misnames Tjen, no set-3
+# board was found, Flashscore / Sofascore / TNNS carry no entry for the
+# exhibition, and per-set boards cannot sum to a full-match figure because
+# the total-games format adds a separate decider game. Like the earlier
+# exceptions, this is bound to one exact film and match identity.
+EALA_TJEN_OMISSION = {
+    "slug": "eala-tjen-philippine-arena-2026-exhibition",
+    "source_id": "alex-eala-live-game-set-celebrate-2026",
+    "match_date": "2026-12-08",
+    "winner_result": "6-3 7-6(8) 3-6",
+    "fields": ["winners", "ue"],
+    "decision": "omit_both_rows_for_this_film_only",
+    "authorization": "owner-approved-single-film-omission-2026-12-08",
+}
+APPROVED_WUE_OMISSIONS[EALA_TJEN_OMISSION["slug"]] = EALA_TJEN_OMISSION
+_APPROVED_MATCH_IDENTITIES[EALA_TJEN_OMISSION["slug"]] = {
+    "source": "organizer_and_broadcast",
+    "source_id": "alex-eala-live-game-set-celebrate-2026",
+    "winner": "伊埃拉", "loser": "曾丽美",
+    "participants": ["伊埃拉", "曾丽美"],
+    "sets": [[6, 3], [7, 6], [3, 6]], "result": "6-3 7-6(8) 3-6",
+    "matchup": [["伊埃拉", "Alex Eala"], ["曾丽美", "Janice Tjen"]],
+}
+
 
 def _omission_problem(spec: dict) -> str | None:
     """Only explicitly approved films may omit rows; unknown values stay unknown."""

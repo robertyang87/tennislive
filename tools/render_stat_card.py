@@ -540,6 +540,17 @@ def build(spec: dict, *, variant: str = "poster") -> str:
     if "a" not in stats or "b" not in stats:
         raise SystemExit("`stats` 必须同时给 `a`（对应 matchup[0]）和 `b`（对应 matchup[1]）。")
     a, b = stats["a"], stats["b"]
+    # 整张统计卡的单片省略（所有者逐片批准，登记在 stat_card_omission_gate）：
+    # 本片没有任何可核实的全场统计来源，整卡不生成。构建在这里当场拒绝，
+    # 是防着任何调用方绕过上层闸直接来渲——拒绝比拿零值/推测值填出一张
+    # 假图强。其余 spec 不带认领，`omitted` 恒为 False，行为逐字不变。
+    import stat_card_omission_gate  # noqa: PLC0415
+
+    if stat_card_omission_gate.omitted(spec):
+        raise SystemExit(
+            "本片已登记整张统计卡省略（所有者单片批准，见 "
+            "tools/stat_card_omission_gate.py），不生成 stat_card.jpg；"
+            "渲染路径应跳过本图，不要用零值或推测值填充。")
     for side, raw in (("a", a), ("b", b)):
         if "headshot" not in raw:
             raise SystemExit(f"stats.{side} 缺 `headshot`——先用 "

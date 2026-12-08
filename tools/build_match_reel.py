@@ -10656,6 +10656,16 @@ def _materialize_stat_card(spec: dict, segments: list[Segment], outdir: Path,
 
     if not any(s.image == STAT_CARD_PLACEHOLDER for s in segments):
         return segments
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import stat_card_omission_gate  # noqa: PLC0415
+
+    if stat_card_omission_gate.omitted(spec):
+        # 已登记整卡省略的片子又在段落里声明要把统计卡剪进片子，是 spec
+        # 自相矛盾：省略的含义是「这张图不存在」，没有图可剪。当场红，
+        # 别渲到一半才死在字段缺失上。
+        raise ReelError("本片已登记整张统计卡省略（见 "
+                        "tools/stat_card_omission_gate.py），段落里不能再声明 "
+                        "stat_card 段——省略与剪入二选一，先改 spec")
     full_canvas = bool(spec.get("stat_card_full_canvas"))
     variant = "film_band" if LAYOUT == "band" and not full_canvas else "film"
     # 默认（出片）走动态版：账号所有者 2026-10-27「好的接全局」，和章节卡
@@ -11551,7 +11561,15 @@ def render(spec: dict, outdir: Path, *, voice: str, rate: str,
         with stage("数据统计对照图"):
             sys.path.insert(0, str(Path(__file__).resolve().parent))
             import render_stat_card  # noqa: PLC0415
-            render_stat_card.render(spec, outdir / STAT_CARD_NAME)
+            import stat_card_omission_gate  # noqa: PLC0415
+
+            if stat_card_omission_gate.omitted(spec):
+                # 整张统计卡的单片省略（所有者逐片批准，登记在
+                # stat_card_omission_gate）：本片没有可核实的全场统计
+                # 来源，整卡不生成，成片照常交付；不许拿零值补假图。
+                print("[数据统计图] 本片已登记整张统计卡省略，跳过生成")
+            else:
+                render_stat_card.render(spec, outdir / STAT_CARD_NAME)
     report_timings()
     return final
 

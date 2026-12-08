@@ -728,6 +728,22 @@ def poster_url(outdir: Path, name: str = POSTER_NAME) -> str:
     return f"{jsdelivr_base(REPO, asset_ref())}/{outdir.as_posix()}/{name}"
 
 
+def stat_card_omitted_for_film(copy_path: Path) -> bool:
+    """本片是否已登记整张统计卡省略（所有者逐片批准）。
+
+    登记与身份核验只有一份出处：`tools/stat_card_omission_gate.py`。
+    spec 读不到、认领对不上，一律 False——回到「缺图拒发」的原闸，
+    读不出来不许当成批了（fail-closed）。
+    """
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import stat_card_omission_gate  # noqa: PLC0415
+
+        return stat_card_omission_gate.omitted(spec_of(copy_path))
+    except Exception:  # noqa: BLE001 - 读不到就照原闸拒发，不放行
+        return False
+
+
 def stat_card_url(outdir: Path, name: str = STAT_CARD_NAME) -> str:
     """数据统计对照图的图片链接，和海报同一条 CDN 路径规则（同样只有几百 KB）。"""
     return f"{jsdelivr_base(REPO, asset_ref())}/{outdir.as_posix()}/{name}"
@@ -1012,10 +1028,17 @@ def main() -> int:
     # 这道闸放在真正发送之前，查产物而不是查 spec：即使上游误删了 `stats`
     # 字段，也不能让一条缺数据图的消息静默发出去。其他栏目仍按原规则可选。
     if column == "赛场之上" and not (outdir / stat_name).is_file():
-        raise SystemExit(
-            f"赛场之上推微信必须带全场技术统计图：缺少 "
-            f"{outdir / stat_name}。补齐 spec.stats 和双方头像、重新 render 后再推。"
-        )
+        # 整张统计卡的单片省略（所有者逐片批准，登记在
+        # stat_card_omission_gate）：只有登记里那一部片、身份逐字相符时，
+        # 缺这张图才不拒发；其余任何片子照旧拒发。
+        if stat_card_omitted_for_film(Path(args.copy)):
+            print("[数据图] 本片已登记整张统计卡省略（所有者单片批准），"
+                  "这次推送不带数据图")
+        else:
+            raise SystemExit(
+                f"赛场之上推微信必须带全场技术统计图：缺少 "
+                f"{outdir / stat_name}。补齐 spec.stats 和双方头像、重新 render 后再推。"
+            )
     # 非赛场之上栏目仍是可选的一屏；有文件就带上。
     stat_card = ""
     if (outdir / stat_name).is_file():
