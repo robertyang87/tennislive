@@ -55,6 +55,7 @@
   "paris": "https://www.youtube.com/watch?v=z3iBVSia2eo",
   "cincy": "https://www.youtube.com/watch?v=lPpLK1IUk7E",
   "usoshort": "https://www.youtube.com/watch?v=URA50hs1IM0",
+  "usospeech": "https://www.youtube.com/watch?v=lATamG1C8EA",
   "cluj": "https://www.youtube.com/watch?v=_SjhiwSYdv0",
   "clujspeech": "https://www.youtube.com/watch?v=dMSXUiepsyE",
   "wim24": "https://www.youtube.com/watch?v=8cOGJJpVoRA",
@@ -77,6 +78,7 @@
   "paris": "https://github.com/robertyang87/tennislive/releases/download/source-z3iBVSia2eo/z3iBVSia2eo.mp4",
   "cincy": "https://github.com/robertyang87/tennislive/releases/download/source-lPpLK1IUk7E/lPpLK1IUk7E.mp4",
   "usoshort": "https://github.com/robertyang87/tennislive/releases/download/source-URA50hs1IM0/URA50hs1IM0.mp4",
+  "usospeech": "https://github.com/robertyang87/tennislive/releases/download/source-lATamG1C8EA/lATamG1C8EA.mp4",
   "cluj": "https://github.com/robertyang87/tennislive/releases/download/source-_SjhiwSYdv0/_SjhiwSYdv0.mp4",
   "clujspeech": "https://github.com/robertyang87/tennislive/releases/download/source-dMSXUiepsyE/dMSXUiepsyE.mp4",
   "wim24": "https://github.com/robertyang87/tennislive/releases/download/source-8cOGJJpVoRA/8cOGJJpVoRA.mp4",
@@ -93,6 +95,7 @@
   "paris": "实测原生50/1按实际时长转换主片25fps，不改变速度。",
   "cincy": "实测原生50/1按实际时长转换主片25fps，不改变速度。",
   "usoshort": "实测原生60000/1001按实际时长转换主片25fps，不改变速度。",
+  "usospeech": "实测原生60000/1001按实际时长转换主片25fps，不改变速度。",
   "hof": "实测原生60000/1001按实际时长转换主片25fps，不改变速度。",
   "jamie26": "实测原生24000/1001按实际时长转换主片25fps，不改变速度。"
  },
@@ -115,6 +118,12 @@
   },
   "usoshort": {
    "why": "官方实际源已下载实测并校SHA256 fe88c8a9c809698b30b23e16a66501bb60679ca2373549b4a72c57528b02e515；非最终成片QC。",
+   "width": 1920,
+   "height": 1080,
+   "fps": "60000/1001"
+  },
+  "usospeech": {
+   "why": "官方实际源已下载实测并校SHA256 41453daac7235f4eb3a7ba2d055f15ef339a21179fd18e3c59a76bd34ddc45f4；非最终成片QC。",
    "width": 1920,
    "height": 1080,
    "fps": "60000/1001"
@@ -189,8 +198,8 @@
  "segments": [
   {
    "source": "paris",
-   "start": 104.0,
-   "end": 112.0,
+   "start": 110.0,
+   "end": 118.0,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -202,31 +211,31 @@
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径），非单段改速；渲染派发同口径传参。"
    },
    "_frame_why": "比赛与仪式画面，按 2026-09-29 全局规则固定球场中心，不跟随。",
-   "_why": "冷开场：巴黎大师赛告别仪式整场球场被巨型横幅覆盖（MERCI GAËL，帧墙 100–120s 实证），掌声与现场声先行，旁白后入。",
+   "_why": "冷开场：巴黎大师赛告别仪式整场球场被巨型横幅覆盖（MERCI GAËL，帧墙 100–120s 实证），掌声与现场声先行，旁白后入。窗口自 110 起：审听闸判 92.98–109.38 一句转写幻听句被原 104 起点切断，移至句尾之后（110s 正为横幅覆满全场帧，封面同帧）。",
    "point_end_ok": true
   },
   {
-   "source": "ehr",
-   "start": 33.0,
-   "end": 44.7,
+   "source": "ao14",
+   "start": 600.2,
+   "end": 610.8,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "先从最年长的说起。斯坦·瓦林卡，四十一岁。在瑞士，他打了一辈子「另一个瑞士人」。",
+   "narration": "巴塞尔是费德勒的城，他打了十九次，从没进过决赛。可三次大满贯决赛，对面全是世界第一，他全赢了。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+6%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径），非单段改速；渲染派发同口径传参。"
    },
    "_frame_why": "比赛与仪式画面，按 2026-09-29 全局规则固定球场中心，不跟随。",
-   "_why": "存量 ehr 33–44.7（聚光下挥手、手抚胸口，basel-farewell 期 seg14 已验；止于 44.7，Blick 片尾卡 44.74 起）。",
+   "_why": "ao14 600.2–610.8：2014 澳网决赛第五盘相持（密帧实证记分牌决胜盘）；窗口按审听空当 600.20–611.54 定（解说句 611.12 起），旁白压第五盘、随即切冠军分原声段。",
    "point_end_ok": true
   },
   {
    "kind": "quote",
    "source": "rts90",
-   "start": 65.4,
+   "start": 62.2,
    "end": 84.3,
    "frame": "court",
    "cx": 0.5,
@@ -241,74 +250,104 @@
    "_frame_why": "比赛与仪式画面，按 2026-09-29 全局规则固定球场中心，不跟随。",
    "quote": [
     {
-     "at": 0.2,
-     "end": 2.98,
+     "at": 0.26,
+     "end": 3.3,
+     "text": "On voulait te remercier pour ce tournoi.\n我们想谢谢你，谢谢这站比赛。"
+    },
+    {
+     "at": 3.4,
+     "end": 6.18,
      "text": "Malheureusement, je n'ai jamais réussi à le gagner.\n可惜的是，我从来没能赢下它。"
     },
     {
-     "at": 3.38,
-     "end": 6.16,
+     "at": 6.58,
+     "end": 9.36,
      "text": "Roger est passé plus d'une fois ici, donc ça a été plus compliqué.\n罗杰来过不止一次，所以更难了。"
     },
     {
-     "at": 6.52,
-     "end": 8.5,
+     "at": 9.72,
+     "end": 11.7,
      "text": "Mais mes meilleurs souvenirs, pour moi,\n但对我来说，最好的回忆，"
     },
     {
-     "at": 8.6,
-     "end": 11.68,
+     "at": 11.8,
+     "end": 14.88,
      "text": "pour pouvoir terminer ici, en Suisse, c'est un rêve.\n是能在瑞士收官，像一场梦。"
     },
     {
-     "at": 11.68,
-     "end": 14.4,
+     "at": 14.88,
+     "end": 17.6,
      "text": "C'est un rêve, après plus de vingt ans de carrière,\n二十多年职业生涯之后，"
     },
     {
-     "at": 14.5,
-     "end": 17.64,
+     "at": 17.7,
+     "end": 20.84,
      "text": "finir une dernière fois à la maison, sur un tel tournoi.\n最后一次在家乡的这项大赛收官。"
     },
     {
-     "at": 17.92,
-     "end": 18.85,
+     "at": 21.12,
+     "end": 22.05,
      "text": "C'est exceptionnel. Merci beaucoup.\n太特别了。非常感谢。"
     }
    ],
    "_quote_kind": "ceremony",
-   "_why": "原声位：瓦林卡巴塞尔告别仪式本人致辞（RTS 正片，2026）。窗口自 basel-farewell 期 seg12 的 62.2–84.3 裁去主持人引言 3.2s，quotes 同步平移；原话经该期本地法语双档转写逐句实测。",
+   "_why": "原声位：瓦林卡巴塞尔告别仪式本人致辞（RTS 正片，2026）。窗口与 quotes 与 basel-farewell 期 seg12 逐字同（62.2–84.3，含主持人引言句——上一版裁去引言被审听闸判切句，已恢复原窗）。",
    "point_end_ok": true
   },
   {
    "source": "usoshort",
-   "start": 1.0,
+   "start": 3.2,
    "end": 26.5,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "二〇二六年九月一日，四十岁生日当天，他在美网赢下首轮。第四盘，他打出那记跳起正手。",
+   "narration": "二〇二六年九月一日，四十岁生日当天，他在美网赢下首轮。第四盘，他打出那记跳起正手。两天后，他输给二十岁的蒂恩——大满贯生涯，到此结束。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+6%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径），非单段改速；渲染派发同口径传参。"
    },
    "_frame_why": "比赛与仪式画面，按 2026-09-29 全局规则固定球场中心，不跟随。",
-   "_why": "usoshort 1–26.5：US Open 官方短片整分（记分牌实证第四盘第二局 30-15，与事实卡逐项合）；旁白止于跳起击球之前，制胜一拍纯画面。",
+   "_why": "usoshort 3.2–26.5：US Open 官方短片整分（记分牌实证第四盘第二局 30-15，与事实卡逐项合）；窗口自 3.2 起避开场 1.1–2.8 解说句（审听闸口径，密帧实证 0–2s 为发球前特写、3.2 起相持已展开）；旁白止于跳起击球之前，制胜一拍纯画面。",
    "point_end_ok": true
   },
   {
-   "title_card": "2027年\n球场上见",
-   "kicker": "科斯蒂亚 · 2026.12.04",
-   "seconds": 8.0,
-   "narration": "网球让我快乐。所以二〇二七年，球场上，再多见一阵。",
+   "kind": "quote",
+   "source": "jamie26",
+   "start": 142.0,
+   "end": 157.2,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+6%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径），非单段改速；渲染派发同口径传参。"
    },
-   "_why": "反转段收束卡：旁白读的是她 2026-12-04 推迟退役帖的本人原话（facts-cirstea 实证引文），以『只有她说——』领起、引文随后，属引述非杜撰。"
+   "_frame_why": "比赛与仪式画面，按 2026-09-29 全局规则固定球场中心，不跟随。",
+   "quote": [
+    {
+     "at": 1.3,
+     "end": 5.22,
+     "text": "I didn't really want to play after that.\n那之后，我就不太想打了。"
+    },
+    {
+     "at": 5.22,
+     "end": 9.88,
+     "text": "I'll go home, I'll rest, I'll recover and I'll finish the season in Europe\n我想，回家休息恢复，把欧洲赛季打完"
+    },
+    {
+     "at": 9.88,
+     "end": 15.18,
+     "text": "and just never picked up a racket again. That kind of told me that that was it for me.\n结果再也没拿起过球拍。我就知道，到头了。"
+    }
+   ],
+   "_quote_kind": "interview",
+   "_why": "原声位：杰米·穆雷退役访谈（Sky Sports News 2026-04-29，退役宣布两周后，本人 2026 口头原声）；本地 ASR 逐词定界（asr/CYi220ryXqs.json）。画面为该访谈节目的本人比赛 B-roll（电视包装惯例，主体即本人）。",
+   "point_end_ok": true
   }
  ]
 }
