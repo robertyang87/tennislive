@@ -3,7 +3,7 @@
   "source_sha256": "3ef45fe987aad084c79a509a91ad22deafd63ec90fdefd5e1d9a639c72e5966f",
   "method": "asr_cross_checked",
   "reviewer": "tools/asr_plan.py（两档 ASR 交叉核对；未声称人工听审）",
-  "reviewed_at": "2026-12-08T13:58:49+00:00",
+  "reviewed_at": "2026-12-08T14:09:04+00:00",
   "reviewed_from": 273.4,
   "reviewed_to": 293.4,
   "status": "complete",
@@ -11,21 +11,45 @@
   "foreground_english": [
     {
       "start": 273.44,
+      "end": 275.26,
+      "en": "This time she goes all the way.",
+      "zh": "这一次，她走到了最后。"
+    },
+    {
+      "start": 280.34,
       "end": 281.98,
-      "en": "This time she goes all the way. Now, the salute to the crowd,",
-      "zh": "这一次，她走到了最后。现在，向全场致意，"
+      "en": "Now, the salute to the crowd,",
+      "zh": "现在，向全场致意，"
     },
     {
       "start": 281.98,
+      "end": 283.9,
+      "en": "as she has done throughout this week,",
+      "zh": "就像这一周她一直做的那样，"
+    },
+    {
+      "start": 284.04,
       "end": 286.1,
-      "en": "as she has done throughout this week, accompanied by that smile.",
-      "zh": "就像这一周她一直做的那样，带着那抹微笑。"
+      "en": "accompanied by that smile.",
+      "zh": "带着那抹微笑。"
     },
     {
       "start": 287.98,
+      "end": 289.76,
+      "en": "In this, her last season on tour,",
+      "zh": "在她巡回赛的最后一个赛季，"
+    },
+    {
+      "start": 289.88,
+      "end": 290.98,
+      "en": "she does win at home.",
+      "zh": "她在家乡赢了。"
+    },
+    {
+      "start": 291.76,
       "end": 293.14,
-      "en": "In this, her last season on tour, she does win at home. Six love, 6-2.",
-      "zh": "在她巡回赛的最后一个赛季，她在家乡赢了。六比〇，六比二。"
+      "en": "Six love, 6-2.",
+      "zh": "六比〇，六比二。"
     }
   ],
   "evidence": "两档 faster-whisper 转写（small.en / medium.en，逐词时间码，源片 sha256 3ef45fe987aad084c79a509a91ad22deafd63ec90fdefd5e1d9a639c72e5966f，存于 data/source_asr/_SjhiwSYdv0/small.en.json 与 data/source_asr/_SjhiwSYdv0/medium.en.json），由 tools/asr_plan.py 逐句对照：窗口内转写听到的每一句都被一条中英字幕盖住、没有句子被切断、配音窗口里没有英文"
