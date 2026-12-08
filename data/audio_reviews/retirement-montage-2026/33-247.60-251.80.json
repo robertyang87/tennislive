@@ -1,0 +1,26 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=CZzBYEMTxSI",
+  "source_sha256": "e2b78eceb7e3ef707b73541b997582b6d7dc351193d6c03328c7a04ed9106c36",
+  "method": "asr_cross_checked",
+  "reviewer": "tools/asr_plan.py（两档 ASR 交叉核对；未声称人工听审）",
+  "reviewed_at": "2026-12-08T17:23:50+00:00",
+  "reviewed_from": 247.6,
+  "reviewed_to": 251.8,
+  "status": "complete",
+  "uncertain_spans": [],
+  "foreground_english": [
+    {
+      "start": 247.8,
+      "end": 248.5,
+      "en": "It was incredible.",
+      "zh": "太不可思议了。"
+    },
+    {
+      "start": 248.9,
+      "end": 251.6,
+      "en": "I loved every minute, and I'm a little sad it's over, actually.",
+      "zh": "我爱每一分钟，有点难过它结束了。"
+    }
+  ],
+  "evidence": "两档 faster-whisper 转写（small.en / medium.en，逐词时间码，源片 sha256 e2b78eceb7e3ef707b73541b997582b6d7dc351193d6c03328c7a04ed9106c36，存于 data/source_asr/CZzBYEMTxSI/small.en.json 与 data/source_asr/CZzBYEMTxSI/medium.en.json），由 tools/asr_plan.py 逐句对照：窗口内转写听到的每一句都被一条中英字幕盖住、没有句子被切断、配音窗口里没有英文"
+}
