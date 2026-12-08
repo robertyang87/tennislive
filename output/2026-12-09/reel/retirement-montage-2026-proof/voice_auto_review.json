@@ -1,0 +1,276 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "adc424376e0ad0599da15965a6096538416fedb76ec74da4854060d1df203521",
+    "render_inputs_sha256": "8c36aff0b116b9818f6cf3f619bed17d9180e086164ee2893cf0d7e036bcec83",
+    "spec_sha256": "1985d4b1452305398715e651182015b3ce6a5102edc15d599e05ac220217a72e",
+    "film_sha256": "0d57a8a4680fe3135100a17fc813157900e5011bd925e19765a43721cf2b65b4",
+    "inventory_sha256": "fcff30a0bc862ddace0f4a7b2b8e131a8bf13eec9a4d09e44af3b69e83e49660"
+  },
+  "asr_model": "faster-whisper small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-12-08T17:32:25+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:0254ff7457e4431890434922b918fbbd053d447b4dc900109135eafc1058c8c7",
+      "audio_sha256": "77a9e6b2df63d4ce90263fa4f64f01a5a62ca171586bee0b0374fed1cf2081f7",
+      "pass": true,
+      "result_of": "bundle:0254ff7457e4431890434922b918fbbd053d447b4dc900109135eafc1058c8c7"
+    },
+    {
+      "id": "bundle:2e163a90b605e0b4fcfb686db5cf4589c36813b818acade8433b961780db4ab8",
+      "audio_sha256": "60152708b25a795b75394e9091e1013a7e0416bdfa1f72461809d2dc602a16cf",
+      "pass": true,
+      "result_of": "bundle:2e163a90b605e0b4fcfb686db5cf4589c36813b818acade8433b961780db4ab8"
+    },
+    {
+      "id": "bundle:37ca166d35f71a0a5563cd4d40c4aa901ca3f55564c9b59fdf4bae86d4c0f170",
+      "audio_sha256": "9406049aa94c854e8d534ff4face471096360d39aa6e971e197ff6555436283f",
+      "pass": true,
+      "result_of": "bundle:37ca166d35f71a0a5563cd4d40c4aa901ca3f55564c9b59fdf4bae86d4c0f170"
+    },
+    {
+      "id": "bundle:7ce918689921292a650415e2035a85a91a473b0b294b562242ac8753bbd3f512",
+      "audio_sha256": "fb8723cc1df42efcdd3bd07c1b57171d32932667f38b79ba1b7f5a553fddd091",
+      "pass": true,
+      "result_of": "bundle:7ce918689921292a650415e2035a85a91a473b0b294b562242ac8753bbd3f512"
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "audio_sha256": "da6453fa00365e8f874f078ba0a550e7857340e469a98444fb6a87339cc7955b",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    },
+    {
+      "id": "voice_01.mp3",
+      "audio_sha256": "fb8723cc1df42efcdd3bd07c1b57171d32932667f38b79ba1b7f5a553fddd091",
+      "pass": true,
+      "result_of": "bundle:7ce918689921292a650415e2035a85a91a473b0b294b562242ac8753bbd3f512"
+    },
+    {
+      "id": "voice_03.mp3",
+      "audio_sha256": "9406049aa94c854e8d534ff4face471096360d39aa6e971e197ff6555436283f",
+      "pass": true,
+      "result_of": "bundle:37ca166d35f71a0a5563cd4d40c4aa901ca3f55564c9b59fdf4bae86d4c0f170"
+    },
+    {
+      "id": "voice_04.mp3",
+      "audio_sha256": "60152708b25a795b75394e9091e1013a7e0416bdfa1f72461809d2dc602a16cf",
+      "pass": true,
+      "result_of": "bundle:2e163a90b605e0b4fcfb686db5cf4589c36813b818acade8433b961780db4ab8"
+    },
+    {
+      "id": "voice_cover.mp3",
+      "audio_sha256": "77a9e6b2df63d4ce90263fa4f64f01a5a62ca171586bee0b0374fed1cf2081f7",
+      "pass": true,
+      "result_of": "bundle:0254ff7457e4431890434922b918fbbd053d447b4dc900109135eafc1058c8c7"
+    },
+    {
+      "id": "voice_outro.mp3",
+      "audio_sha256": "da6453fa00365e8f874f078ba0a550e7857340e469a98444fb6a87339cc7955b",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:0254ff7457e4431890434922b918fbbd053d447b4dc900109135eafc1058c8c7",
+      "text": "这一年，最舍不得谁？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 8,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这一年,最舍不得谁。"
+      },
+      "polyphones": [
+        {
+          "index": 7,
+          "char": "得",
+          "word": "舍不得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 8,
+        "speech_s": 1.84,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 一 ｜ 年 ｜ 最 ｜ 舍不得 ｜ 谁"
+      }
+    },
+    {
+      "id": "bundle:2e163a90b605e0b4fcfb686db5cf4589c36813b818acade8433b961780db4ab8",
+      "text": "一个时代谢幕的样子就是这样。没有同一天，没有同一场——只有六次鞠躬，和一次反悔。这一代人里，你最舍不得谁？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 45,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.022,
+        "longest_deletion": 0,
+        "transcript": "一个时代羡慕的样子就是这样。没有同一天、没有同一场, 只有六次居功和一次反悔。这一代人理,你最舍不得谁。"
+      },
+      "polyphones": [
+        {
+          "index": 50,
+          "char": "得",
+          "word": "舍不得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 45,
+        "speech_s": 10.212,
+        "cps": 4.41,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "一个 ｜ 时代 ｜ 谢幕 ｜ 的 ｜ 样子 ｜ 就 ｜ 是 ｜ 这样 ｜ 没有 ｜ 同 ｜ 一天 ｜ 没有 ｜ 同 ｜ 一 ｜ 场 ｜ 只有 ｜ 六次 ｜ 鞠躬 ｜ 和 ｜ 一次 ｜ 反悔 ｜ 这 ｜ 一代 ｜ 人里 ｜ 你 ｜ 最 ｜ 舍不得 ｜ 谁"
+      }
+    },
+    {
+      "id": "bundle:37ca166d35f71a0a5563cd4d40c4aa901ca3f55564c9b59fdf4bae86d4c0f170",
+      "text": "二零二六年九月一日，四十岁生日这一天，他在美网赢下首轮。第四盘，他打出这记跳起正手。两天后，他输给二十岁的蒂恩——大满贯生涯，到此结束。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 58,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.017,
+        "longest_deletion": 0,
+        "transcript": "2026年9月1日﹐40岁生日这一天﹐他在美网赢下首轮﹐第四盘﹐他打出这技﹐跳起正手﹐两天后﹐他输给20岁的蒂安﹐大满贯生涯﹐到此结束。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 58,
+        "speech_s": 13.609,
+        "cps": 4.26,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零二六年 ｜ 九月 ｜ 一日 ｜ 四十 ｜ 岁 ｜ 生日 ｜ 这 ｜ 一天 ｜ 他 ｜ 在 ｜ 美网 ｜ 赢 ｜ 下 ｜ 首 ｜ 轮 ｜ 第四盘 ｜ 他 ｜ 打 ｜ 出 ｜ 这 ｜ 记 ｜ 跳 ｜ 起 ｜ 正手 ｜ 两 ｜ 天后 ｜ 他 ｜ 输 ｜ 给 ｜ 二十 ｜ 岁 ｜ 的 ｜ 蒂恩 ｜ 大满贯 ｜ 生涯 ｜ 到 ｜ 此 ｜ 结束"
+      }
+    },
+    {
+      "id": "bundle:7ce918689921292a650415e2035a85a91a473b0b294b562242ac8753bbd3f512",
+      "text": "四十一岁。他打了一辈子「另一个瑞士人」。可三次大满贯决赛，对面全是世界第一——他全赢了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 36,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "四十一岁,他打了一辈子另一个瑞士人,可三次大满冠决赛,对面全是世界第一,他全赢了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 36,
+        "speech_s": 7.866,
+        "cps": 4.58,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "四十一 ｜ 岁 ｜ 他 ｜ 打 ｜ 了 ｜ 一辈子 ｜ 另 ｜ 一个 ｜ 瑞士 ｜ 人 ｜ 可 ｜ 三次 ｜ 大满贯 ｜ 决赛 ｜ 对面 ｜ 全 ｜ 是 ｜ 世界 ｜ 第一 ｜ 他 ｜ 全赢 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "text": "关注网球时插，时插归我，好球归你。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "关注网球时差,时差归我,好球归你。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 3.219,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "关注 ｜ 网球 ｜ 时 ｜ 插 ｜ 时 ｜ 插 ｜ 归 ｜ 我 ｜ 好 ｜ 球 ｜ 归 ｜ 你"
+      }
+    }
+  ]
+}
