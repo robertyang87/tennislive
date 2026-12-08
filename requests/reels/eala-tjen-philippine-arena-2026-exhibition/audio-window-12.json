@@ -1,0 +1,17 @@
+{
+ "method": "asr_cross_checked",
+ "reviewer": "current assistant: independent faster-whisper small.en and medium.en word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
+ "status": "complete",
+ "reviewed_at": "2026-12-08T22:18:58.372913+08:00",
+ "uncertain_spans": [],
+ "evidence_paths": [
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-small.en.json",
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-medium.en.json"
+ ],
+ "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-speech/eala26-speech.mp4",
+ "source_sha256": "5c6a05aa76429dff55340011e59dbf1a6eb4d2927e59ca91de696506b6912262",
+ "reviewed_from": 36.0,
+ "reviewed_to": 40.5,
+ "foreground_english": [],
+ "no_foreground_english_reason": "致辞前掌声段：small.en 在 18.6–44.0 整段无语句；medium.en 在 30–44 给出多句统一样式致谢短语（no_speech_prob 恒 0.52、措辞泛化重复），是持续掌声上的噪声幻听，与 small.en 零检出互斥，判为无可辨前景英文。伊埃拉正式致辞 44.0 才开始（下一段）。"
+}

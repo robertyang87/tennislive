@@ -1,0 +1,17 @@
+{
+ "method": "asr_cross_checked",
+ "reviewer": "current assistant: independent faster-whisper small.en and medium.en word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
+ "status": "complete",
+ "reviewed_at": "2026-12-08T22:18:58.372913+08:00",
+ "uncertain_spans": [],
+ "evidence_paths": [
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-small.en.json",
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-medium.en.json"
+ ],
+ "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-tiebreak/eala26-tiebreak.mp4",
+ "source_sha256": "d62ca91cd6dc4f596988983d63f66b4828555e51ebc9095f80259dc415616c1a",
+ "reviewed_from": 0,
+ "reviewed_to": 15.6,
+ "foreground_english": [],
+ "no_foreground_english_reason": "转播解说 15.70 才开口，本窗收在 15.6，窗内只有对拉与欢呼，无前景英文。"
+}

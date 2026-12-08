@@ -1,0 +1,24 @@
+{
+ "method": "asr_cross_checked",
+ "reviewer": "current assistant: independent faster-whisper small.en and medium.en word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
+ "status": "complete",
+ "reviewed_at": "2026-12-08T22:18:58.372913+08:00",
+ "uncertain_spans": [],
+ "evidence_paths": [
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-small.en.json",
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-medium.en.json"
+ ],
+ "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-tiebreak/eala26-tiebreak.mp4",
+ "source_sha256": "d62ca91cd6dc4f596988983d63f66b4828555e51ebc9095f80259dc415616c1a",
+ "reviewed_from": 15.6,
+ "reviewed_to": 23.7,
+ "foreground_english": [
+  {
+   "start": 15.7,
+   "end": 22.4,
+   "en": "Perfectly done. Yeah, that's a fantastic point from Eala coast to coast really went after her shots",
+   "zh": "太漂亮！伊埃拉满场飞奔，进攻坚决。"
+  }
+ ],
+ "review_basis": "转播解说整句，双模型逐词一致（medium.en no_speech_prob 0.09）；引语字幕与本 utterance 逐字对位。"
+}

@@ -1,0 +1,17 @@
+{
+ "method": "asr_cross_checked",
+ "reviewer": "current assistant: independent faster-whisper small.en and medium.en word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
+ "status": "complete",
+ "reviewed_at": "2026-12-08T22:18:58.372913+08:00",
+ "uncertain_spans": [],
+ "evidence_paths": [
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-small.en.json",
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-medium.en.json"
+ ],
+ "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-final/eala26-final.mp4",
+ "source_sha256": "b19f8b6a65b2e729b700852d7274e631ff44d828b2a9c4f885af6e541b080bef",
+ "reviewed_from": 6.8,
+ "reviewed_to": 13.0,
+ "foreground_english": [],
+ "no_foreground_english_reason": "整窗只有现场欢呼、掌声与击球声：small.en 与 medium.en 两套独立词级转写在本窗均无语句（或仅在本窗之外）。本窗为决胜局最后一分落地与握拳庆祝，场边机位无解说轨。"
+}

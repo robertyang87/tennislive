@@ -1,0 +1,17 @@
+{
+ "method": "asr_cross_checked",
+ "reviewer": "current assistant: independent faster-whisper small.en and medium.en word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
+ "status": "complete",
+ "reviewed_at": "2026-12-08T22:18:58.372913+08:00",
+ "uncertain_spans": [],
+ "evidence_paths": [
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-small.en.json",
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-medium.en.json"
+ ],
+ "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-clarinda/eala26-clarinda.mp4",
+ "source_sha256": "387af345db12078100031291fc09473f90497e858e768770a38a2b843aa3d241",
+ "reviewed_from": 19.9,
+ "reviewed_to": 26.1,
+ "foreground_english": [],
+ "no_foreground_english_reason": "球迷场边实拍，本窗只有分与分之间的现场声，无前景英文（双模型核）。"
+}

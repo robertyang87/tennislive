@@ -1,0 +1,54 @@
+{
+ "method": "asr_cross_checked",
+ "reviewer": "current assistant: independent faster-whisper small.en and medium.en word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
+ "status": "complete",
+ "reviewed_at": "2026-12-08T22:18:58.372913+08:00",
+ "uncertain_spans": [],
+ "evidence_paths": [
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-small.en.json",
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-medium.en.json"
+ ],
+ "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-speech/eala26-speech.mp4",
+ "source_sha256": "5c6a05aa76429dff55340011e59dbf1a6eb4d2927e59ca91de696506b6912262",
+ "reviewed_from": 43.8,
+ "reviewed_to": 67.8,
+ "foreground_english": [
+  {
+   "start": 44.0,
+   "end": 52.46,
+   "en": "Thank you so much to my team and all the organisers of this event.",
+   "zh": "谢谢我的团队，谢谢所有主办方。"
+  },
+  {
+   "start": 52.68,
+   "end": 53.92,
+   "en": "It is so much more than tennis.",
+   "zh": "这远远不只是网球。"
+  },
+  {
+   "start": 54.42,
+   "end": 56.08,
+   "en": "It means so much to all of us,",
+   "zh": "这对我们所有人，意义重大。"
+  },
+  {
+   "start": 60.22,
+   "end": 63.84,
+   "en": "to experience the love I have for tennis,",
+   "zh": "让大家感受到我对网球的爱，"
+  },
+  {
+   "start": 63.84,
+   "end": 65.74,
+   "en": "and the love Janice has for tennis.",
+   "zh": "还有曾丽美对网球的爱。"
+  },
+  {
+   "start": 65.74,
+   "end": 67.74,
+   "en": "and so many other amazing women.",
+   "zh": "还有这么多了不起的女性。"
+  }
+ ],
+ "review_basis": "致辞引语按已核定的已刊逐字引语分句，边界由 medium.en 词级时间戳对位（44.00/52.68/54.42/60.22/63.84/65.74/67.74）；窗口收在整句句末 67.8，不切句。第 6 条是第 5 条同一句的句尾补全。"
+}

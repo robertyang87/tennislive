@@ -1,0 +1,527 @@
+{
+ "slug": "eala-tjen-philippine-arena-2026-exhibition",
+ "_column": "赛场之上",
+ "date": "2026-12-08",
+ "sources": {
+  "final": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-final/eala26-final.mp4",
+  "entrance": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-entrance/eala26-entrance.mp4",
+  "wide": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-wide/eala26-wide.mp4",
+  "tiebreak": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-tiebreak/eala26-tiebreak.mp4",
+  "clarinda": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-clarinda/eala26-clarinda.mp4",
+  "speech": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-speech/eala26-speech.mp4",
+  "newswatch": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-newswatch/eala26-newswatch.mp4"
+ },
+ "primary": "final",
+ "mixed_fps": {
+  "entrance": "GMA News Shorts 原片 1080×1920@29.97，与主源同尺寸仅帧率不同；成片按主源 59.94 输出，逐帧复制不改时长与音画同步。",
+  "wide": "GMA Sports IG 原片 1080×1920@29.97，与主源同尺寸仅帧率不同；成片按主源 59.94 输出。",
+  "tiebreak": "Sports Unlimited FB 转播片段 720×1280@29.97；帧率差与分辨率差分别由 mixed_fps 与 archival 认领。",
+  "clarinda": "球迷场边实拍 928×1648@29.97；帧率差与分辨率差分别由 mixed_fps 与 archival 认领。",
+  "speech": "FB 现场大屏实拍 1080×1920@29.97，与主源同尺寸仅帧率不同；成片按主源 59.94 输出。",
+  "newswatch": "NewsWatch Plus FB 看台实拍 1080×1920@29.97，与主源同尺寸仅帧率不同；成片按主源 59.94 输出。"
+ },
+ "archival": {
+  "tiebreak": "本场唯一真转播信号片段（Sports Unlimited FB reel），原生 720×1280，无更高清版本可得（官方回放 Tennis Channel 订阅墙＋GMA Play 菲区，用户已决定不开订阅）；全段 fit contain 完整画面＋虚化填充，不放大裁切。",
+  "clarinda": "球迷场边实拍 928×1648，本场首盘对拉的唯一实拍；全段 fit contain 完整画面＋虚化填充。"
+ },
+ "_no_hit_data_why": "查过，没有：狠数据五类（总分差/一发摆动/破发点兑现/连续保发/H2H）全要全场技术统计，本场表演赛无任何全场统计来源——转播只有分盘 Winners/UE 板（第 1 盘双源互证、第 2 盘单源且摘要误名、第 3 盘无），Flashscore/Sofascore/TNNS 均无此表演赛条目，match_stat_hooks 无从取数；总局数 17-15 是赛制比分本身、已是全片主线，不冒充统计狠数据。详见 stats._stat_card_omission_why 与 tools/stat_card_omission_gate.py 的披露。",
+ "_no_probe_why": {
+  "final": {
+   "why": "One Sports IG 场边实拍，本场决胜局唯一完整实拍；已逐帧验真（蓝粉场、伊埃拉紫裙、源内字卡 FINAL 17-15）并以 sha256 绑定 Release 归档件，未跑 mode=probe（probe 只取元数据与切点，本片窗口已由人工密帧核定）。",
+   "width": 1080,
+   "height": 1920,
+   "fps": "60000/1001"
+  },
+  "entrance": {
+   "why": "GMA News YouTube Shorts 官方短片；已逐帧验真（入场、楼梯人群、手机灯海、网前挥手），窗口人工核定。",
+   "width": 1080,
+   "height": 1920,
+   "fps": "30000/1001"
+  },
+  "wide": {
+   "why": "GMA Sports IG 看台实拍（巨幕＋满场），已逐帧验真，窗口人工核定。",
+   "width": 1080,
+   "height": 1920,
+   "fps": "30000/1001"
+  },
+  "tiebreak": {
+   "why": "Sports Unlimited FB 真转播信号片段，已逐帧验真（转播全景、EALA CLUTCHES THE TIEBREAK 字卡），窗口人工核定。",
+   "width": 720,
+   "height": 1280,
+   "fps": "30000/1001"
+  },
+  "clarinda": {
+   "why": "球迷场边实拍，已逐帧验真（蓝粉场、伊埃拉紫裙底线对拉），窗口人工核定。",
+   "width": 928,
+   "height": 1648,
+   "fps": "30000/1001"
+  },
+  "speech": {
+   "why": "FB 现场大屏实拍（大屏内为 GMA 采访特写），已逐帧验真，致辞窗口由 small.en＋medium.en 双模型词级对位核定。",
+   "width": 1080,
+   "height": 1920,
+   "fps": "30000/1001"
+  },
+  "newswatch": {
+   "why": "NewsWatch Plus FB 看台实拍（赛后庆祝＋全场欢呼），已逐帧验真，窗口人工核定。",
+   "width": 1080,
+   "height": 1920,
+   "fps": "30000/1001"
+  }
+ },
+ "_source_archive_binding": {
+  "final": {
+   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-final/eala26-final.mp4",
+   "archive_release": "source-eala26-final",
+   "asset_name": "eala26-final.mp4",
+   "bytes": 4124884,
+   "sha256": "b19f8b6a65b2e729b700852d7274e631ff44d828b2a9c4f885af6e541b080bef",
+   "original_publisher_url": "https://www.instagram.com/reel/Dgr1hysym9U/",
+   "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48072269629"
+  },
+  "entrance": {
+   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-entrance/eala26-entrance.mp4",
+   "archive_release": "source-eala26-entrance",
+   "asset_name": "eala26-entrance.mp4",
+   "bytes": 39651891,
+   "sha256": "c8ec1d2ff687f90458d88f1d69f4b3367614e300767e406464e021e893947a14",
+   "original_publisher_url": "https://www.youtube.com/shorts/LtfJ9nS-kwg",
+   "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48072860365",
+   "_note": "youtube 模式在 runner 上下载失败（run 48072310479），改 staged 模式入仓，字节与本地验真原件一致。"
+  },
+  "wide": {
+   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-wide/eala26-wide.mp4",
+   "archive_release": "source-eala26-wide",
+   "asset_name": "eala26-wide.mp4",
+   "bytes": 6481231,
+   "sha256": "d988b53e027f060ece2ee80f6bb2b89936f44349e094f48d2b8d3bfbccd1ed74",
+   "original_publisher_url": "https://www.instagram.com/reel/DgrwqZAujvL/",
+   "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48072275694"
+  },
+  "tiebreak": {
+   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-tiebreak/eala26-tiebreak.mp4",
+   "archive_release": "source-eala26-tiebreak",
+   "asset_name": "eala26-tiebreak.mp4",
+   "bytes": 1029966,
+   "sha256": "d62ca91cd6dc4f596988983d63f66b4828555e51ebc9095f80259dc415616c1a",
+   "original_publisher_url": "https://www.facebook.com/reel/4577019299246108/",
+   "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48072289682"
+  },
+  "clarinda": {
+   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-clarinda/eala26-clarinda.mp4",
+   "archive_release": "source-eala26-clarinda",
+   "asset_name": "eala26-clarinda.mp4",
+   "bytes": 4031038,
+   "sha256": "387af345db12078100031291fc09473f90497e858e768770a38a2b843aa3d241",
+   "original_publisher_url": "https://www.facebook.com/groups/44025723386/permalink/10164330255273387/",
+   "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48072283734"
+  },
+  "speech": {
+   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-speech/eala26-speech.mp4",
+   "archive_release": "source-eala26-speech",
+   "asset_name": "eala26-speech.mp4",
+   "bytes": 26048531,
+   "sha256": "5c6a05aa76429dff55340011e59dbf1a6eb4d2927e59ca91de696506b6912262",
+   "original_publisher_url": "https://www.facebook.com/reel/2837760993288114/",
+   "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48072304238"
+  },
+  "newswatch": {
+   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-newswatch/eala26-newswatch.mp4",
+   "archive_release": "source-eala26-newswatch",
+   "asset_name": "eala26-newswatch.mp4",
+   "bytes": 3397719,
+   "sha256": "f80db54a047d0e1e4cd79fa08f0f36d87dde0ac8c229155f860a23abb5991ee2",
+   "original_publisher_url": "https://www.facebook.com/reel/1220312763659489/",
+   "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48072296337"
+  }
+ },
+ "cover": {
+  "eyebrow": "赛场之上",
+  "layout": "solo",
+  "subject": "伊埃拉",
+  "winner": "伊埃拉",
+  "result": "6-3 7-6(8) 3-6",
+  "topic": "表演赛 · 菲律宾体育馆 · 伊埃拉 VS 曾丽美",
+  "hook": "31,128人面前\n她差点被总局数翻盘？",
+  "_hook_why": "钩子只讲本场自己的事：31,128 是本场实际上座（菲律宾网球史纪录），悬念是总局数赛制下两盘在手仍被追到 16-15、被逼出决胜局——差点翻盘是实况，不是修辞。",
+  "matchup": [
+   {
+    "name": "伊埃拉",
+    "name_en": "Alex Eala",
+    "country": "PHI",
+    "rank": 15
+   },
+   {
+    "name": "曾丽美",
+    "name_en": "Janice Tjen",
+    "country": "INA",
+    "rank": 60
+   }
+  ],
+  "portrait": {
+   "image": "assets/reel/eala-tjen-philippine-arena-2026-exhibition/eala-trophy-onesports.jpg",
+   "focus": 0.36,
+   "focus_y": 0.3,
+   "zoom": 1.0,
+   "source_url": "https://www.instagram.com/p/Dgr4eLVksu_/",
+   "_portrait_why": "One Sports 官方社媒（@onesportsphl）本场照片组首图：伊埃拉亲吻本场水晶奖杯（杯身刻 ALEX EALA LIVE），紫色 Nike 比赛服、蓝粉场，1600×2000 原图铺 1080×1440 不放大。原计划用 One Sports 拥抱抽帧，但流水线封面闸对新 slug 不认抽帧（须官方高清实拍，抽帧认领表只许存量与所有者逐条批准），故按闸口径换官方实拍；拥抱帧仍在正片决胜局段内完整出现。"
+  },
+  "scoreboard": {
+   "court": "Philippine Arena",
+   "_court_why": "赛事官方名 Alex Eala Live: Game. Set. Celebrate，场地 Philippine Arena（Bocaue, Bulacan），GMA/Tatler Philippines 官方发布一致。表演赛无 WTA/ATP 官方 match id，比分板只印场馆，不走 duration_source 现拉。",
+   "_duration_omission": {
+    "slug": "eala-tjen-philippine-arena-2026-exhibition",
+    "match_date": "2026-12-08",
+    "winner": "伊埃拉",
+    "result": "6-3 7-6(8) 3-6",
+    "court": "Philippine Arena",
+    "decision": "omit_duration_for_this_film_only",
+    "authorization": "owner-approved-single-film-omission-2026-12-08"
+   },
+   "_duration_omission_why": "公开报道只有近似表述（Inquirer nearly three hours、Tribune three hours of play、Tennishead over two and a half hours），无可引用的确切比赛时长；用户 2026-12-08 披露后批准本片封面比分板去掉时长（「两道都放行」）。本地探闸用过的假 duration_source 占位已删除，绝不入提交。"
+  }
+ },
+ "topbar": {
+  "line1": "表演赛 · 菲律宾体育馆",
+  "line2": "伊埃拉 6-3 7-6(8) 3-6 曾丽美"
+ },
+ "_match": {
+  "status": "result_verified",
+  "source": "organizer_and_broadcast",
+  "source_id": "alex-eala-live-game-set-celebrate-2026",
+  "participants": [
+   "伊埃拉",
+   "曾丽美"
+  ],
+  "winner": "伊埃拉",
+  "loser": "曾丽美",
+  "set_scores_home_away": [
+   [
+    6,
+    3
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    3,
+    6
+   ]
+  ],
+  "tiebreaks_home_away": [
+   null,
+   [
+    10,
+    8
+   ],
+   null
+  ],
+  "total_games": "17-15",
+  "date": "2026-12-08",
+  "_note": "表演赛赛制：三盘全打、按总局数定胜负、总局数平局加打决胜局。比分经 GMA/One Sports 源内字卡（FINAL 17-15 / 6-3 7-6(8) 3-6）与多家菲媒报道交叉核定；上座 31,128 为主办方公布数。",
+  "winner_result": "6-3 7-6(8) 3-6",
+  "loser_result": "3-6 6-7(8) 6-3"
+ },
+ "stats": {
+  "a": {
+   "headshot": "assets/players/headshots/wta-330332.jpg"
+  },
+  "b": {
+   "headshot": "assets/players/headshots/wta-328818.png"
+  },
+  "tour": "wta",
+  "_source": "本场表演赛无任何全场技术统计来源（见 _winners_ue_why）；stats 块只登记双方头像与省略批准，不带任何统计数值。",
+  "_winners_ue_why": "双方全场 Winners/UE 未核实：仅第 1 盘转播统计板双源互证（伊埃拉 9 制胜分/14 UE、曾丽美 7/22），第 2 盘统计板单一来源且其摘要把曾丽美误写成他人，第 3 盘统计板多轮搜索未找到，Flashscore/Sofascore/TNNS 均无此表演赛条目；且分盘相加不含总局数赛制的单独决胜局，凑不出全场口径。用户 2026-12-08 披露后批准本片省略两行（「两道都放行：统计登记省略，封面去掉时长」），缺失不充零。",
+  "_winners_ue_omission": {
+   "slug": "eala-tjen-philippine-arena-2026-exhibition",
+   "source_id": "alex-eala-live-game-set-celebrate-2026",
+   "match_date": "2026-12-08",
+   "winner_result": "6-3 7-6(8) 3-6",
+   "fields": [
+    "winners",
+    "ue"
+   ],
+   "decision": "omit_both_rows_for_this_film_only",
+   "authorization": "owner-approved-single-film-omission-2026-12-08"
+  },
+  "_stat_card_omission": {
+   "slug": "eala-tjen-philippine-arena-2026-exhibition",
+   "source_id": "alex-eala-live-game-set-celebrate-2026",
+   "match_date": "2026-12-08",
+   "winner_result": "6-3 7-6(8) 3-6",
+   "decision": "omit_entire_stat_card_for_this_film_only",
+   "authorization": "owner-approved-single-film-stat-card-omission-2026-12-08"
+  },
+  "_stat_card_omission_why": "整张全场技术统计卡同样无来源：除 Winners/UE 外，render_stat_card 还必填 ACE、双误、一发总数/成功/得分、二发总数/得分、破发机会/转化、总得分七类，本场表演赛均无任何可核实出处（数据站无条目，转播只有分盘 W/UE 板且不全，分盘相加不含单独决胜局）。用户 2026-12-08 在 Winners/UE 与封面时长两道批准之后，另行批准本片整张统计卡省略、按单片豁免实现（「批准本片整张统计卡省略，按单片豁免实现」），登记见 tools/stat_card_omission_gate.py；本片不生成 stat_card.jpg，缺失不充零、不拿推测值填充。"
+ },
+ "editorial": {
+  "mode": "match_review",
+  "hook": [
+   "31,128人面前",
+   "她差点被总局数翻盘？"
+  ],
+  "question": "两盘在手、总局数领先的伊埃拉，为什么会被逼到决胜局一局定胜负？",
+  "thesis": "菲律宾体育馆 31,128 人创本国网球上座纪录（距世界纪录 51,954 还差 20,826）。总局数赛制下，伊埃拉 6-3、7-6(8) 两盘在手、总局数 13-9 领先，第三盘被曾丽美 5-2 反扑追到 16-15，只剩一局余量，被逼出决胜局；她拿下决胜局，总局数 17-15 完成对圣保罗失利的复仇。",
+  "beats": [
+   "决胜局最后一分冷开（发球＋对拉＋制胜）",
+   "入场：31,128 人起立",
+   "对手与圣保罗复仇线",
+   "纪录对照：51,954 对 31,128",
+   "赛制解释：三盘全打看总局数",
+   "首盘 6-3（球迷实拍对拉）",
+   "抢七 8-8 后连下两分 10-8（转播片段＋解说原声）",
+   "第三盘反扑追到 16-15（决胜局片段作背景，不冒充第三盘画面）",
+   "决胜局完整重播收尾，与冷开闭环",
+   "赛后致辞原声（ceremony）",
+   "17-15 落点：一月两千人对今晚 31,128 人"
+  ],
+  "narration": [
+   "十二月八日，菲律宾体育馆。伊埃拉走进球场时，全场31,128人站了起来——这是菲律宾网球史上，最大的一场球。",
+   "对面是印尼的曾丽美，世界第60。去年圣保罗，两人交过手，伊埃拉输了个4比6、1比6。这一晚，是主场，也是复仇局。",
+   "先说纪录。网球单场观众的世界纪录，是51,954人，费德勒和纳达尔2020年，在开普敦创下的。今晚31,128人，还差20,826人——纪录，没破。",
+   "但这场球的赛制，比纪录更拧巴：三盘全打，不看盘分，看总局数。谁赢下的局多，谁赢。两盘在手，照样能被翻。",
+   "首盘，伊埃拉6比3拿下。总局数6比3，领先。",
+   "第二盘，曾丽美把比赛拖进抢七。抢七打到8比8，伊埃拉连下两分，10比8收下。7比6，总局数13比9——换成普通赛制，比赛到这儿就结束了。",
+   "可总局数赛制不认盘分。第三盘，曾丽美突然加速，一度5比2领先，6比3扳回一盘。总局数追到15比14，再到16比15，伊埃拉只剩一局的余量。",
+   "于是，一场表演赛，被逼出了决胜局。一局，定胜负。",
+   "赛后，她站在场中央，说了这样一段话。",
+   "17比15。纪录没破，复仇完成。一月还在两千人的中心场，这一晚已是31,128人。下一回，她能冲过51,954人的世界纪录吗？"
+  ],
+  "human_context": {
+   "angle": "本场切口是赛制本身：三盘全打、只看总局数——两盘在手的人被逼到决胜局一局定胜负；纪录只差20,826人没破，反而是这场球的第二落点。",
+   "facts": [
+    "31,128 人上座（主办方公布，菲律宾网球史纪录）",
+    "世界纪录 51,954（费德勒-纳达尔 2020 开普敦），差 20,826",
+    "赛制：三盘全打按总局数定胜负，16-15 后加打决胜局，终局 17-15",
+    "第二盘抢七 8-8 后伊埃拉连下两分 10-8",
+    "第三盘曾丽美 5-2 领先、6-3 扳回，总局数 15-14 → 16-15",
+    "2025 圣保罗 1/4 决赛曾丽美 6-4 6-1 胜伊埃拉（复仇线）",
+    "2026 年 1 月伊埃拉在马尼拉里扎尔纪念体育场打 WTA125，中心场约 2,000 座"
+   ],
+   "sources": [
+    "https://www.gmanetwork.com/news/sports/othersports/1012028/alex-eala-defeats-janice-tjen-in-front-of-packed-home-crowd-in-exhibition-match/story/",
+    "https://pna.gov.ph/article/eala-wins-exhibition-match-vs-tjen-at-philippine-arena"
+   ]
+  }
+ },
+ "push": {
+  "auto": true,
+  "summary": "伊埃拉总局数险胜曾丽美",
+  "lead": "菲律宾体育馆，31,128人——菲律宾网球史上最大的一场球。伊埃拉6-3、7-6(8)两盘在手，却被总局数赛制逼到16比15，只剩一局余量，最后靠决胜局17比15拿下曾丽美，完成圣保罗失利的复仇。纪录没破，但这一晚属于菲律宾网球。",
+  "matchup": "伊埃拉 vs 曾丽美",
+  "score": "6-3 7-6(8) 3-6 · 总局数 17-15",
+  "event": "Alex Eala Live 表演赛 · 菲律宾体育馆"
+ },
+ "_ending_payoff_required": true,
+ "segments": [
+  {
+   "_id": "cold-open-decider-point",
+   "source": "final",
+   "start": 6.8,
+   "end": 13.0,
+   "cx": 0.5,
+   "_frame_why": "One Sports 场边机位：决胜局最后一分落地后伊埃拉握拳庆祝、笑着走向网前——赢球那一刻本身；从源片后段（相对本源其余段 0 起）抽出前置，只留现场声。",
+   "_ending_payoff_why": "冷开是决胜局最后一分落地＋握拳庆祝（源时 6.8–13.0）；结尾 decider-full 段完整重播同一源 0–17.2s（发球、对拉、制胜分、握拳、走向网前、握手拥抱），完整覆盖冷开窗口。",
+   "_ending_payoff_required": true,
+   "_quote_skip_why": "本段源片（One Sports 场边实拍）没有解说轨，只有现场欢呼与击球声——small.en＋medium.en 双模型全片转写零语句，无解说可配字幕，留纯现场声。"
+  },
+  {
+   "_id": "n1-entrance",
+   "source": "entrance",
+   "start": 8,
+   "end": 20.4,
+   "cx": 0.5,
+   "narration": "十二月八日，菲律宾体育馆。伊埃拉走进球场时，全场31,128人站了起来——这是菲律宾网球史上，最大的一场球。",
+   "_frame_why": "伊埃拉步入球场、全场起立，主体居中；源内 GMA NEWS 标与日期字卡为源自带。"
+  },
+  {
+   "_id": "n2-net-wave",
+   "source": "entrance",
+   "start": 50,
+   "end": 63.3,
+   "cx": 0.5,
+   "narration": "对面是印尼的曾丽美，世界第60。去年圣保罗，两人交过手，伊埃拉输了个4比6、1比6。这一晚，是主场，也是复仇局。",
+   "_frame_why": "伊埃拉在网前向全场挥手致意，单人中景，主体居中。"
+  },
+  {
+   "_id": "n3a-record-wide",
+   "source": "wide",
+   "start": 0,
+   "end": 14.6,
+   "cx": 0.5,
+   "narration": "先说纪录。网球单场观众的世界纪录，是51,954人，费德勒和纳达尔2020年，在开普敦创下的。",
+   "_frame_why": "看台位全景：巨幕与满场座席同框，是全片唯一能读出场馆规模的镜头；旁白讲世界纪录数字时画面给规模。"
+  },
+  {
+   "_id": "n3b-record-crowd",
+   "source": "entrance",
+   "start": 45.0,
+   "end": 51.8,
+   "cx": 0.5,
+   "narration": "今晚31,128人，还差20,826人——纪录，没破。",
+   "_frame_why": "全场手机灯海俯瞰，与上一段的巨幕全景同为规模证据；旁白落点『纪录，没破』压在灯海画面上。"
+  },
+  {
+   "_id": "n4-format-tiebreak-bg",
+   "source": "tiebreak",
+   "start": 0,
+   "end": 12.6,
+   "fit": "contain",
+   "narration": "但这场球的赛制，比纪录更拧巴：三盘全打，不看盘分，看总局数。谁赢下的局多，谁赢。两盘在手，照样能被翻。",
+   "_frame_why": "转播全景对拉（archival 源 contain 完整画面）；本段旁白只讲赛制，画面是同场转播信号，解说在 15.7s 后才开口，本窗无前景英文（双模型 ASR 核）。"
+  },
+  {
+   "_id": "n5-first-set-rally",
+   "source": "clarinda",
+   "start": 13.0,
+   "end": 19.9,
+   "fit": "contain",
+   "narration": "首盘，伊埃拉6比3拿下。总局数6比3，领先。",
+   "_frame_why": "球迷场边实拍对拉（archival 源 contain）；旁白只述首盘盘分，不逐分对应画面，不冒充某一分。"
+  },
+  {
+   "_id": "n6-tiebreak-rally",
+   "source": "tiebreak",
+   "start": 0,
+   "end": 15.6,
+   "fit": "contain",
+   "narration": "第二盘，曾丽美把比赛拖进抢七。抢七打到8比8，伊埃拉连下两分，10比8收下。7比6，总局数13比9——换成普通赛制，比赛到这儿就结束了。",
+   "_frame_why": "同一转播片段的对拉与伊埃拉反应段（解说开口前收窗）；旁白讲抢七 8-8 到 10-8 的过程，画面为该抢七制胜分回合。"
+  },
+  {
+   "_id": "tb-commentary",
+   "source": "tiebreak",
+   "start": 15.6,
+   "end": 23.7,
+   "fit": "contain",
+   "quote": [
+    {
+     "at": 0.1,
+     "end": 6.78,
+     "text": "Perfectly done. Yeah, that's a fantastic point from Eala. Coast to coast, really went after her shots.\n太漂亮！伊埃拉满场飞奔，进攻坚决。"
+    }
+   ],
+   "_quote_kind": "broadcast",
+   "_frame_why": "伊埃拉特写反应＋转播解说原声整句（15.70–22.38 源时），不切句。"
+  },
+  {
+   "_id": "n7-comeback-bg",
+   "source": "final",
+   "start": 0,
+   "end": 17.2,
+   "fit": "contain",
+   "narration": "可总局数赛制不认盘分。第三盘，曾丽美突然加速，一度5比2领先，6比3扳回一盘。总局数追到15比14，再到16比15，伊埃拉只剩一局的余量。",
+   "_frame_why": "第三盘反扑无真片：按口径用本场决胜局片段 contain 完整画面作背景（虚化填充），旁白只述总局数进程，不声称画面是第三盘；与紧随的决胜局全段形成『先讲逼到绝境、再完整看这一分』的衔接。"
+  },
+  {
+   "_id": "n8-decider-intro",
+   "source": "clarinda",
+   "start": 19.9,
+   "end": 26.1,
+   "fit": "contain",
+   "narration": "于是，一场表演赛，被逼出了决胜局。一局，定胜负。",
+   "_frame_why": "伊埃拉分与分之间走向底线重置的同场实拍，作决胜局前的气口；旁白落点后直接切决胜局全段。"
+  },
+  {
+   "_id": "decider-full",
+   "source": "final",
+   "start": 0,
+   "end": 17.2,
+   "cx": 0.5,
+   "_frame_why": "决胜局完整一分：发球、对拉、正手制胜、握拳、走向网前、握手拥抱（17.2s 后为 One Sports 台标卡，故收在 17.2）；完整覆盖冷开 0–6.0 窗口。",
+   "_quote_skip_why": "本段源片（One Sports 场边实拍）没有解说轨，只有现场欢呼与击球声——small.en＋medium.en 双模型全片转写零语句，无解说可配字幕，留纯现场声。"
+  },
+  {
+   "_id": "n9-speech-intro",
+   "source": "speech",
+   "start": 36.0,
+   "end": 40.5,
+   "cx": 0.5,
+   "narration": "赛后，她站在场中央，说了这样一段话。",
+   "_frame_why": "致辞前全场掌声段（大屏实拍），主持人提问已结束、伊埃拉尚未开口（双模型 ASR 核：18.6–44.0 无语音）；旁白引入后切致辞原声。"
+  },
+  {
+   "_id": "speech",
+   "source": "speech",
+   "start": 43.8,
+   "end": 67.8,
+   "cx": 0.5,
+   "quote": [
+    {
+     "at": 0.2,
+     "end": 8.66,
+     "text": "Thank you so much to my team and all the organisers of this event.\n谢谢我的团队，谢谢所有主办方。"
+    },
+    {
+     "at": 8.88,
+     "end": 10.12,
+     "text": "It is so much more than tennis.\n这远远不只是网球。"
+    },
+    {
+     "at": 10.62,
+     "end": 12.28,
+     "text": "It means so much to all of us,\n这对我们所有人，意义重大。"
+    },
+    {
+     "at": 16.42,
+     "end": 20.04,
+     "text": "to experience the love I have for tennis,\n让大家感受到我对网球的爱，"
+    },
+    {
+     "at": 20.04,
+     "end": 21.94,
+     "text": "and the love Janice has for tennis.\n还有曾丽美对网球的爱。"
+    },
+    {
+     "at": 21.94,
+     "end": 23.94,
+     "text": "and so many other amazing women.\n还有这么多了不起的女性。"
+    }
+   ],
+   "_quote_kind": "ceremony",
+   "frame": "person",
+   "_segment_why": "看台实拍场馆大屏（屏内为 GMA 采访特写）：伊埃拉手持奖杯致辞；窗口 43.8 起在她开口前、67.8 收在整句句末，不切句。引语按已核定的已刊逐字引语＋双模型词级 ASR 对位；第 6 条为同一句的句尾补全，避免把一句话切断在段中。",
+   "cx_face": {
+    "samples": [
+     0.3602,
+     0.4226,
+     0.3774,
+     0.4608,
+     0.4009,
+     0.4118,
+     0.4588,
+     0.3007,
+     0.459
+    ],
+    "frames": 9,
+    "detected": 9,
+    "source_size": [
+     1080,
+     1920
+    ],
+    "measured_with": "face_checks.largest_face（insightface buffalo_s）",
+    "measured_at": "2026-12-08T14:00:12+00:00",
+    "median": 0.4118,
+    "spread": 0.1601
+   }
+  },
+  {
+   "_id": "n10-closing",
+   "source": "newswatch",
+   "start": 0,
+   "end": 15.03,
+   "cx": 0.5,
+   "narration": "17比15。纪录没破，复仇完成。一月还在两千人的中心场，这一晚已是31,128人。下一回，她能冲过51,954人的世界纪录吗？",
+   "_frame_why": "看台实拍：伊埃拉赛后庆祝、全场欢呼、走向网前——氛围收尾，不冒充转播机位。"
+  }
+ ],
+ "_production": {
+  "kind": "manual_reel",
+  "status": "sources_verified_sha256_bound",
+  "publication_eligible": false,
+  "_note": "素材全部逐帧验真并以 sha256 绑定 Release 归档；官方原片（Tennis Channel/GMA Play）因订阅与区域限制不可得，用户 2026-12-08 决定以已验真片段成片。push 只备字段，本趟不执行 push。"
+ },
+ "_topbar_format_why": "本场是个人表演赛（Alex Eala Live: Game. Set. Celebrate），无巡回赛级别、无城市站、无轮次——顶栏赛事行按事实写「表演赛 · 菲律宾体育馆」，不套巡回赛格式。",
+ "_tactics_why": "本场无完整转播原片（Tennis Channel 订阅回放未订、GMA Play 地区限制），全部素材是竖屏 9:16 的官方短片与球迷场边实拍：画面裁掉大半个球场，对拉窗口只有抢七段与 Clarinda 段的十几秒，且是高位侧拍，球路的直线/斜线与落点深浅无法按「用画面核、不许凭通常编」的标准核实。本集锁稿的叙事主线是规模与赛制（总局数定胜负），唯一一处球路级表述（N6 抢七「对拉中抢先变线」）对应抢七实拍段可直接看到的相持与变线分；其余段落不硬编技战术。"
+}
