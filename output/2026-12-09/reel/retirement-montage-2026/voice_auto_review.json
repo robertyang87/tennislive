@@ -1,0 +1,1024 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "da4d05a392adadaeed87146b11098426f1a0d4f27cc6d8c5cddae67d5921832d",
+    "render_inputs_sha256": "72a9f0ba62c732ea648cb0e2390a72ecfdd5a9ee23e007ffa9a9258d14e96abd",
+    "spec_sha256": "6312972307c05b8ac31c700baa068e81eda8ca4b4f309fbaa4052575d5b2d2fb",
+    "film_sha256": "ff7084c4c9ebb410f9b3a741b65855d352cf40ebe4e8080b1d4666ba42fa4806",
+    "inventory_sha256": "1b8545259298d2cf1b0e0456050012d01a84c95485c052020a5d2360ac0d822d"
+  },
+  "asr_model": "faster-whisper small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-12-08T17:55:10+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:0254ff7457e4431890434922b918fbbd053d447b4dc900109135eafc1058c8c7",
+      "audio_sha256": "77a9e6b2df63d4ce90263fa4f64f01a5a62ca171586bee0b0374fed1cf2081f7",
+      "pass": true,
+      "result_of": "bundle:0254ff7457e4431890434922b918fbbd053d447b4dc900109135eafc1058c8c7"
+    },
+    {
+      "id": "bundle:0c5c5c65fc44c694b1dd5778df486d9c61806c19a199a966ebd8af62356513e6",
+      "audio_sha256": "e66579f4dc0afaf90eaa86c60b1a25bf67c8891a17254a9b425286c8ca0e8fc7",
+      "pass": true,
+      "result_of": "bundle:0c5c5c65fc44c694b1dd5778df486d9c61806c19a199a966ebd8af62356513e6"
+    },
+    {
+      "id": "bundle:285fd146cfcfda948595cf7357dc0dcbcd294a8126fc8ac17ddce41c31fb6277",
+      "audio_sha256": "e23d4a7bec846819eaff02b430aeee950aa9dfadd5492a73ed199ba58cb7b5d1",
+      "pass": true,
+      "result_of": "bundle:285fd146cfcfda948595cf7357dc0dcbcd294a8126fc8ac17ddce41c31fb6277"
+    },
+    {
+      "id": "bundle:2e163a90b605e0b4fcfb686db5cf4589c36813b818acade8433b961780db4ab8",
+      "audio_sha256": "60152708b25a795b75394e9091e1013a7e0416bdfa1f72461809d2dc602a16cf",
+      "pass": true,
+      "result_of": "bundle:2e163a90b605e0b4fcfb686db5cf4589c36813b818acade8433b961780db4ab8"
+    },
+    {
+      "id": "bundle:2fe80ba76f80b8ae7826e5557718676aa05e087a6b1e38de79b3da266fb8fb82",
+      "audio_sha256": "2ae227ecfe53ad75f0ade08b0bfb839847ec8a50d722f0bffd1f35f42cf9b3e8",
+      "pass": true,
+      "result_of": "bundle:2fe80ba76f80b8ae7826e5557718676aa05e087a6b1e38de79b3da266fb8fb82"
+    },
+    {
+      "id": "bundle:37ca166d35f71a0a5563cd4d40c4aa901ca3f55564c9b59fdf4bae86d4c0f170",
+      "audio_sha256": "9406049aa94c854e8d534ff4face471096360d39aa6e971e197ff6555436283f",
+      "pass": true,
+      "result_of": "bundle:37ca166d35f71a0a5563cd4d40c4aa901ca3f55564c9b59fdf4bae86d4c0f170"
+    },
+    {
+      "id": "bundle:4197eb4b6097d0caeea9d96df77ef846b011179b91d2bb58a10332b3f8d44585",
+      "audio_sha256": "75e4709fa85439c7a21ccf6f918320184d738e129b841829bfe7330d0de8ad4a",
+      "pass": true,
+      "result_of": "bundle:4197eb4b6097d0caeea9d96df77ef846b011179b91d2bb58a10332b3f8d44585"
+    },
+    {
+      "id": "bundle:4e441348319136849afa97fedddea67c73532861fe786d213eeaedd6772b8a81",
+      "audio_sha256": "e55e3f877f4ca35e7ce18b4e34472768ad00b6d3462159e3d6a587a90d0d5540",
+      "pass": true,
+      "result_of": "bundle:4e441348319136849afa97fedddea67c73532861fe786d213eeaedd6772b8a81"
+    },
+    {
+      "id": "bundle:657ff036134e5d9a3fb7968d97629e4f3fd2b81947605151fb39c5e43d821d60",
+      "audio_sha256": "4177ed8fe1430f975412df63f970634f098a9f541d5ddb436c2845a49c4ec06a",
+      "pass": true,
+      "result_of": "bundle:657ff036134e5d9a3fb7968d97629e4f3fd2b81947605151fb39c5e43d821d60"
+    },
+    {
+      "id": "bundle:699657d2e2eea187f61cb97346c61437b5e9cfd580726b1b3afb026b3ab81ade",
+      "audio_sha256": "c571bae23ebfb6dde61e02af51f9b8ec3b7fd07cdb9a20ccb5a0b9f3f29f8cb0",
+      "pass": true,
+      "result_of": "bundle:699657d2e2eea187f61cb97346c61437b5e9cfd580726b1b3afb026b3ab81ade"
+    },
+    {
+      "id": "bundle:69f4011b4c5ca1049403039ffdf0196e9a8a2f89a89f7d35e4ed87d4e9ed6a96",
+      "audio_sha256": "e42b8c4c0f61167095cc786f0ae4cac1f29169fd954d1b509cb1e3006f439079",
+      "pass": true,
+      "result_of": "bundle:69f4011b4c5ca1049403039ffdf0196e9a8a2f89a89f7d35e4ed87d4e9ed6a96"
+    },
+    {
+      "id": "bundle:756cfc365382471142fadcb51197eec005c13bc95478c3415640cbc0d7023acf",
+      "audio_sha256": "faf4d70e59ab3ae64e8e88d1514c979844dd3dbe214343331f7fdec65bffbd61",
+      "pass": true,
+      "result_of": "bundle:756cfc365382471142fadcb51197eec005c13bc95478c3415640cbc0d7023acf"
+    },
+    {
+      "id": "bundle:7ce918689921292a650415e2035a85a91a473b0b294b562242ac8753bbd3f512",
+      "audio_sha256": "fb8723cc1df42efcdd3bd07c1b57171d32932667f38b79ba1b7f5a553fddd091",
+      "pass": true,
+      "result_of": "bundle:7ce918689921292a650415e2035a85a91a473b0b294b562242ac8753bbd3f512"
+    },
+    {
+      "id": "bundle:932b3137fc8259c05b896851c5f049f2bec2ae650d6fae4f8ae6be741d525e47",
+      "audio_sha256": "4d5883242867aa5c4aa9428a677bd87597c7170a26a49398dd661e0f0a14b8ce",
+      "pass": true,
+      "result_of": "bundle:932b3137fc8259c05b896851c5f049f2bec2ae650d6fae4f8ae6be741d525e47"
+    },
+    {
+      "id": "bundle:a602878115f65655e45145811cba01b3aca7eb673d3021909775d49bacad1bd7",
+      "audio_sha256": "df04a954509db99f4542afdc00fa1e4563bb36ebde6001bee9c56e0ed82d602a",
+      "pass": true,
+      "result_of": "bundle:a602878115f65655e45145811cba01b3aca7eb673d3021909775d49bacad1bd7"
+    },
+    {
+      "id": "bundle:accac35de5368a35b05fd543986f530b9d69657869e591634ac46c320394ca1f",
+      "audio_sha256": "8c6b39542f603eaed3aa2c3832f534e04d2be13b07aeaf38424fcfc23363e135",
+      "pass": true,
+      "result_of": "bundle:accac35de5368a35b05fd543986f530b9d69657869e591634ac46c320394ca1f"
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "audio_sha256": "da6453fa00365e8f874f078ba0a550e7857340e469a98444fb6a87339cc7955b",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    },
+    {
+      "id": "bundle:b9e17ae3091b31762c5727091bf8dca9d539add48eade9b594e1de87dfaad288",
+      "audio_sha256": "7b5a5e76e2e8c3c03a177b441aef5364550ecacb1379b7d7501eccf43a3c9e34",
+      "pass": true,
+      "result_of": "bundle:b9e17ae3091b31762c5727091bf8dca9d539add48eade9b594e1de87dfaad288"
+    },
+    {
+      "id": "bundle:cb37da81946a01ddaffd792b3b1490e13deb2ca63691f1af4aa070de0a11c90d",
+      "audio_sha256": "66a16d207cd417c7812649cef11ab1f732bc9d00e37c5c1d5d66a3e697ae1649",
+      "pass": true,
+      "result_of": "bundle:cb37da81946a01ddaffd792b3b1490e13deb2ca63691f1af4aa070de0a11c90d"
+    },
+    {
+      "id": "bundle:feb28ce6cfb97ca7d996907da013ba1c5b93c0dfdadf3dc1cb7e9870786824a2",
+      "audio_sha256": "5233a0a0964aa529fdc2687d31267aff22a8f6230bd8a4f68672efcc0d877b02",
+      "pass": true,
+      "result_of": "bundle:feb28ce6cfb97ca7d996907da013ba1c5b93c0dfdadf3dc1cb7e9870786824a2"
+    },
+    {
+      "id": "voice_01.mp3",
+      "audio_sha256": "66a16d207cd417c7812649cef11ab1f732bc9d00e37c5c1d5d66a3e697ae1649",
+      "pass": true,
+      "result_of": "bundle:cb37da81946a01ddaffd792b3b1490e13deb2ca63691f1af4aa070de0a11c90d"
+    },
+    {
+      "id": "voice_03.mp3",
+      "audio_sha256": "fb8723cc1df42efcdd3bd07c1b57171d32932667f38b79ba1b7f5a553fddd091",
+      "pass": true,
+      "result_of": "bundle:7ce918689921292a650415e2035a85a91a473b0b294b562242ac8753bbd3f512"
+    },
+    {
+      "id": "voice_05.mp3",
+      "audio_sha256": "e42b8c4c0f61167095cc786f0ae4cac1f29169fd954d1b509cb1e3006f439079",
+      "pass": true,
+      "result_of": "bundle:69f4011b4c5ca1049403039ffdf0196e9a8a2f89a89f7d35e4ed87d4e9ed6a96"
+    },
+    {
+      "id": "voice_08.mp3",
+      "audio_sha256": "faf4d70e59ab3ae64e8e88d1514c979844dd3dbe214343331f7fdec65bffbd61",
+      "pass": true,
+      "result_of": "bundle:756cfc365382471142fadcb51197eec005c13bc95478c3415640cbc0d7023acf"
+    },
+    {
+      "id": "voice_09.mp3",
+      "audio_sha256": "df04a954509db99f4542afdc00fa1e4563bb36ebde6001bee9c56e0ed82d602a",
+      "pass": true,
+      "result_of": "bundle:a602878115f65655e45145811cba01b3aca7eb673d3021909775d49bacad1bd7"
+    },
+    {
+      "id": "voice_10.mp3",
+      "audio_sha256": "2ae227ecfe53ad75f0ade08b0bfb839847ec8a50d722f0bffd1f35f42cf9b3e8",
+      "pass": true,
+      "result_of": "bundle:2fe80ba76f80b8ae7826e5557718676aa05e087a6b1e38de79b3da266fb8fb82"
+    },
+    {
+      "id": "voice_11.mp3",
+      "audio_sha256": "7b5a5e76e2e8c3c03a177b441aef5364550ecacb1379b7d7501eccf43a3c9e34",
+      "pass": true,
+      "result_of": "bundle:b9e17ae3091b31762c5727091bf8dca9d539add48eade9b594e1de87dfaad288"
+    },
+    {
+      "id": "voice_14.mp3",
+      "audio_sha256": "75e4709fa85439c7a21ccf6f918320184d738e129b841829bfe7330d0de8ad4a",
+      "pass": true,
+      "result_of": "bundle:4197eb4b6097d0caeea9d96df77ef846b011179b91d2bb58a10332b3f8d44585"
+    },
+    {
+      "id": "voice_16.mp3",
+      "audio_sha256": "9406049aa94c854e8d534ff4face471096360d39aa6e971e197ff6555436283f",
+      "pass": true,
+      "result_of": "bundle:37ca166d35f71a0a5563cd4d40c4aa901ca3f55564c9b59fdf4bae86d4c0f170"
+    },
+    {
+      "id": "voice_18.mp3",
+      "audio_sha256": "e66579f4dc0afaf90eaa86c60b1a25bf67c8891a17254a9b425286c8ca0e8fc7",
+      "pass": true,
+      "result_of": "bundle:0c5c5c65fc44c694b1dd5778df486d9c61806c19a199a966ebd8af62356513e6"
+    },
+    {
+      "id": "voice_21.mp3",
+      "audio_sha256": "e23d4a7bec846819eaff02b430aeee950aa9dfadd5492a73ed199ba58cb7b5d1",
+      "pass": true,
+      "result_of": "bundle:285fd146cfcfda948595cf7357dc0dcbcd294a8126fc8ac17ddce41c31fb6277"
+    },
+    {
+      "id": "voice_22.mp3",
+      "audio_sha256": "e55e3f877f4ca35e7ce18b4e34472768ad00b6d3462159e3d6a587a90d0d5540",
+      "pass": true,
+      "result_of": "bundle:4e441348319136849afa97fedddea67c73532861fe786d213eeaedd6772b8a81"
+    },
+    {
+      "id": "voice_23.mp3",
+      "audio_sha256": "4177ed8fe1430f975412df63f970634f098a9f541d5ddb436c2845a49c4ec06a",
+      "pass": true,
+      "result_of": "bundle:657ff036134e5d9a3fb7968d97629e4f3fd2b81947605151fb39c5e43d821d60"
+    },
+    {
+      "id": "voice_25.mp3",
+      "audio_sha256": "5233a0a0964aa529fdc2687d31267aff22a8f6230bd8a4f68672efcc0d877b02",
+      "pass": true,
+      "result_of": "bundle:feb28ce6cfb97ca7d996907da013ba1c5b93c0dfdadf3dc1cb7e9870786824a2"
+    },
+    {
+      "id": "voice_27.mp3",
+      "audio_sha256": "8c6b39542f603eaed3aa2c3832f534e04d2be13b07aeaf38424fcfc23363e135",
+      "pass": true,
+      "result_of": "bundle:accac35de5368a35b05fd543986f530b9d69657869e591634ac46c320394ca1f"
+    },
+    {
+      "id": "voice_29.mp3",
+      "audio_sha256": "c571bae23ebfb6dde61e02af51f9b8ec3b7fd07cdb9a20ccb5a0b9f3f29f8cb0",
+      "pass": true,
+      "result_of": "bundle:699657d2e2eea187f61cb97346c61437b5e9cfd580726b1b3afb026b3ab81ade"
+    },
+    {
+      "id": "voice_32.mp3",
+      "audio_sha256": "4d5883242867aa5c4aa9428a677bd87597c7170a26a49398dd661e0f0a14b8ce",
+      "pass": true,
+      "result_of": "bundle:932b3137fc8259c05b896851c5f049f2bec2ae650d6fae4f8ae6be741d525e47"
+    },
+    {
+      "id": "voice_34.mp3",
+      "audio_sha256": "60152708b25a795b75394e9091e1013a7e0416bdfa1f72461809d2dc602a16cf",
+      "pass": true,
+      "result_of": "bundle:2e163a90b605e0b4fcfb686db5cf4589c36813b818acade8433b961780db4ab8"
+    },
+    {
+      "id": "voice_cover.mp3",
+      "audio_sha256": "77a9e6b2df63d4ce90263fa4f64f01a5a62ca171586bee0b0374fed1cf2081f7",
+      "pass": true,
+      "result_of": "bundle:0254ff7457e4431890434922b918fbbd053d447b4dc900109135eafc1058c8c7"
+    },
+    {
+      "id": "voice_outro.mp3",
+      "audio_sha256": "da6453fa00365e8f874f078ba0a550e7857340e469a98444fb6a87339cc7955b",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:0254ff7457e4431890434922b918fbbd053d447b4dc900109135eafc1058c8c7",
+      "text": "这一年，最舍不得谁？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 8,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这一年,最舍不得谁。"
+      },
+      "polyphones": [
+        {
+          "index": 7,
+          "char": "得",
+          "word": "舍不得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 8,
+        "speech_s": 1.84,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 一 ｜ 年 ｜ 最 ｜ 舍不得 ｜ 谁"
+      }
+    },
+    {
+      "id": "bundle:0c5c5c65fc44c694b1dd5778df486d9c61806c19a199a966ebd8af62356513e6",
+      "text": "三十六岁。二零二五年十二月，她宣布：二零二六，是自己的最后一季。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 27,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "三十六岁,二零二五年十二月,他宣布,二零二六是自己的最后一季。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 27,
+        "speech_s": 6.073,
+        "cps": 4.45,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "三十六岁 ｜ 二零二五年 ｜ 十二月 ｜ 她 ｜ 宣布 ｜ 二零二六 ｜ 是 ｜ 自己 ｜ 的 ｜ 最后 ｜ 一 ｜ 季"
+      }
+    },
+    {
+      "id": "bundle:285fd146cfcfda948595cf7357dc0dcbcd294a8126fc8ac17ddce41c31fb6277",
+      "text": "告别季，打成了她生涯最好的赛季：排名升到第十五，创了新高。十二月四日，她改了主意。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 35,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "告别记,打成了他生涯最好的赛季,排名升到第15,创了新高。12月4日,他改了主意。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 35,
+        "speech_s": 7.972,
+        "cps": 4.39,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "告别 ｜ 季 ｜ 打 ｜ 成 ｜ 了 ｜ 她 ｜ 生涯 ｜ 最好 ｜ 的 ｜ 赛季 ｜ 排名 ｜ 升 ｜ 到 ｜ 第十五 ｜ 创 ｜ 了 ｜ 新高 ｜ 十二月四日 ｜ 她 ｜ 改 ｜ 了 ｜ 主意"
+      }
+    },
+    {
+      "id": "bundle:2e163a90b605e0b4fcfb686db5cf4589c36813b818acade8433b961780db4ab8",
+      "text": "一个时代谢幕的样子就是这样。没有同一天，没有同一场——只有六次鞠躬，和一次反悔。这一代人里，你最舍不得谁？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 45,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.022,
+        "longest_deletion": 0,
+        "transcript": "一个时代羡慕的样子就是这样,没有同一天、没有同一场,只有六次鞠躬和一次反悔。这一代人理,你最舍不得谁。"
+      },
+      "polyphones": [
+        {
+          "index": 50,
+          "char": "得",
+          "word": "舍不得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 45,
+        "speech_s": 10.212,
+        "cps": 4.41,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "一个 ｜ 时代 ｜ 谢幕 ｜ 的 ｜ 样子 ｜ 就 ｜ 是 ｜ 这样 ｜ 没有 ｜ 同 ｜ 一天 ｜ 没有 ｜ 同 ｜ 一 ｜ 场 ｜ 只有 ｜ 六次 ｜ 鞠躬 ｜ 和 ｜ 一次 ｜ 反悔 ｜ 这 ｜ 一代 ｜ 人里 ｜ 你 ｜ 最 ｜ 舍不得 ｜ 谁"
+      }
+    },
+    {
+      "id": "bundle:2fe80ba76f80b8ae7826e5557718676aa05e087a6b1e38de79b3da266fb8fb82",
+      "text": "半决赛，又逆转了费德勒。同一年里赢遍三巨头的人，整个时代也没几个。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 29,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "半决赛,又逆转了费德勒,同一年里迎变三巨头的人,整个时代也没几个。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 29,
+        "speech_s": 6.557,
+        "cps": 4.42,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "半决赛 ｜ 又 ｜ 逆转 ｜ 了 ｜ 费德勒 ｜ 同 ｜ 一年 ｜ 里 ｜ 赢 ｜ 遍 ｜ 三 ｜ 巨头 ｜ 的 ｜ 人 ｜ 整个 ｜ 时代 ｜ 也 ｜ 没 ｜ 几个"
+      }
+    },
+    {
+      "id": "bundle:37ca166d35f71a0a5563cd4d40c4aa901ca3f55564c9b59fdf4bae86d4c0f170",
+      "text": "二零二六年九月一日，四十岁生日这一天，他在美网赢下首轮。第四盘，他打出这记跳起正手。两天后，他输给二十岁的蒂恩——大满贯生涯，到此结束。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 58,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.017,
+        "longest_deletion": 0,
+        "transcript": "2026年9月1日,40岁生日这一天,他在美网赢下首轮。第四盘,他打出这技,跳起正手。两天后,他输给20岁的蒂安,大满贯生涯,到此结束。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 58,
+        "speech_s": 13.609,
+        "cps": 4.26,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零二六年 ｜ 九月 ｜ 一日 ｜ 四十 ｜ 岁 ｜ 生日 ｜ 这 ｜ 一天 ｜ 他 ｜ 在 ｜ 美网 ｜ 赢 ｜ 下 ｜ 首 ｜ 轮 ｜ 第四盘 ｜ 他 ｜ 打 ｜ 出 ｜ 这 ｜ 记 ｜ 跳 ｜ 起 ｜ 正手 ｜ 两 ｜ 天后 ｜ 他 ｜ 输 ｜ 给 ｜ 二十 ｜ 岁 ｜ 的 ｜ 蒂恩 ｜ 大满贯 ｜ 生涯 ｜ 到 ｜ 此 ｜ 结束"
+      }
+    },
+    {
+      "id": "bundle:4197eb4b6097d0caeea9d96df77ef846b011179b91d2bb58a10332b3f8d44585",
+      "text": "四十岁。最后一个法国火枪手，也是这项运动最快乐的人。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 23,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "四十岁,最后一个法国火枪手,也是这项运动最快乐的人。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 23,
+        "speech_s": 5.106,
+        "cps": 4.5,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "四十岁 ｜ 最后 ｜ 一个 ｜ 法国 ｜ 火枪手 ｜ 也是 ｜ 这 ｜ 项 ｜ 运动 ｜ 最 ｜ 快乐的人"
+      }
+    },
+    {
+      "id": "bundle:4e441348319136849afa97fedddea67c73532861fe786d213eeaedd6772b8a81",
+      "text": "她说：网球让我快乐。所以二零二七年，球场上，再多见一阵。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 23,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.043,
+        "longest_deletion": 0,
+        "transcript": "他说,网球让我快乐,所以2027年球场上再多见一战。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 23,
+        "speech_s": 5.708,
+        "cps": 4.03,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "她 ｜ 说 ｜ 网球 ｜ 让我快乐 ｜ 所以 ｜ 二零二七年 ｜ 球场 ｜ 上 ｜ 再 ｜ 多 ｜ 见 ｜ 一阵"
+      }
+    },
+    {
+      "id": "bundle:657ff036134e5d9a3fb7968d97629e4f3fd2b81947605151fb39c5e43d821d60",
+      "text": "四十岁。六个人里，他的告别最安静：二零二六年四月十五日，他只发了一条动态——退役。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 34,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "四十岁﹑六个人里,他的告别最安静﹑二零二六年四月十五日,他只发了一条动态,退役。"
+      },
+      "polyphones": [
+        {
+          "index": 30,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.999,
+              "confidence": "low",
+              "near": "intended"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 34,
+        "speech_s": 7.83,
+        "cps": 4.34,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "四十岁 ｜ 六个 ｜ 人 ｜ 里 ｜ 他 ｜ 的 ｜ 告别 ｜ 最 ｜ 安静 ｜ 二零二六年四月十五日 ｜ 他 ｜ 只 ｜ 发 ｜ 了 ｜ 一条 ｜ 动态 ｜ 退役"
+      }
+    },
+    {
+      "id": "bundle:699657d2e2eea187f61cb97346c61437b5e9cfd580726b1b3afb026b3ab81ade",
+      "text": "二零一九年戴维斯杯决赛，他的父亲在三天前去世；他离队回家送别父亲，又赶回来，在决赛里为西班牙拿下第一分。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 47,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2019年戴维斯杯决赛,他的父亲在三天前去世,他离对回家送别父亲,又赶回来,在决赛里为西班牙拿下第一份。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 47,
+        "speech_s": 8.514,
+        "cps": 5.52,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零一九年 ｜ 戴维斯 ｜ 杯 ｜ 决赛 ｜ 他 ｜ 的 ｜ 父亲 ｜ 在 ｜ 三天 ｜ 前 ｜ 去世 ｜ 他 ｜ 离队 ｜ 回家 ｜ 送别 ｜ 父亲 ｜ 又 ｜ 赶 ｜ 回来 ｜ 在 ｜ 决赛 ｜ 里 ｜ 为 ｜ 西班牙 ｜ 拿下 ｜ 第一分"
+      }
+    },
+    {
+      "id": "bundle:69f4011b4c5ca1049403039ffdf0196e9a8a2f89a89f7d35e4ed87d4e9ed6a96",
+      "text": "二零二六年十月二十八日，巴塞尔首轮，决胜盘抢七——他输给年轻十九岁的莱赫奇卡。生涯最后一场，最后一拍，是反拍出界。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 49,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2026年10月28日,巴塞尔首轮《决胜盘抢期》,他属给年轻19岁的莱赫奇卡。生涯最后一场,最后一拍是反拍出界。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 49,
+        "speech_s": 10.377,
+        "cps": 4.72,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零二六年 ｜ 十月 ｜ 二十八日 ｜ 巴塞尔 ｜ 首轮 ｜ 决胜 ｜ 盘 ｜ 抢 ｜ 七 ｜ 他 ｜ 输 ｜ 给 ｜ 年轻 ｜ 十九岁 ｜ 的 ｜ 莱赫奇卡 ｜ 生涯 ｜ 最后 ｜ 一 ｜ 场 ｜ 最后 ｜ 一 ｜ 拍 ｜ 是 ｜ 反 ｜ 拍 ｜ 出界"
+      }
+    },
+    {
+      "id": "bundle:756cfc365382471142fadcb51197eec005c13bc95478c3415640cbc0d7023acf",
+      "text": "三十五岁。他没有大满贯，没有大师赛——他赢球，靠的是比所有人早半步。这一分，对面是德约科维奇。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 39,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "35岁。他没有大满冠、没有大失赛。他赢球靠的是比所有人早半步。这一分对面是德约科维奇。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 39,
+        "speech_s": 8.95,
+        "cps": 4.36,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "三十五岁 ｜ 他 ｜ 没有 ｜ 大满贯 ｜ 没有 ｜ 大师 ｜ 赛 ｜ 他 ｜ 赢 ｜ 球 ｜ 靠 ｜ 的 ｜ 是 ｜ 比 ｜ 所有 ｜ 人 ｜ 早 ｜ 半步 ｜ 这 ｜ 一 ｜ 分 ｜ 对面 ｜ 是 ｜ 德约科维奇"
+      }
+    },
+    {
+      "id": "bundle:7ce918689921292a650415e2035a85a91a473b0b294b562242ac8753bbd3f512",
+      "text": "四十一岁。他打了一辈子「另一个瑞士人」。可三次大满贯决赛，对面全是世界第一——他全赢了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 36,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "四十一岁,他打了一辈子另一个瑞士人,可三次大满冠决赛对面全是世界第一,他全赢了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 36,
+        "speech_s": 7.866,
+        "cps": 4.58,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "四十一 ｜ 岁 ｜ 他 ｜ 打 ｜ 了 ｜ 一辈子 ｜ 另 ｜ 一个 ｜ 瑞士 ｜ 人 ｜ 可 ｜ 三次 ｜ 大满贯 ｜ 决赛 ｜ 对面 ｜ 全 ｜ 是 ｜ 世界 ｜ 第一 ｜ 他 ｜ 全赢 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:932b3137fc8259c05b896851c5f049f2bec2ae650d6fae4f8ae6be741d525e47",
+      "text": "六个人里，没有费德勒——他二零二二年就告别了。可二零二六年，他还是回来了一次：不是回到球场，是走进名人堂。一代人退场，他来盖最后一枚印。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 58,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "六个人里没有费德勒,他2022年就告别了。可2026年,他还是回来了一次,不是回到球场,是走进名人堂。一代人退场,他来改最后一枚印。"
+      },
+      "polyphones": [
+        {
+          "index": 31,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "uncertain",
+              "score": 0.02,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 58,
+        "speech_s": 12.535,
+        "cps": 4.63,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "六个 ｜ 人 ｜ 里 ｜ 没有 ｜ 费德勒 ｜ 他 ｜ 二零二二年 ｜ 就 ｜ 告别 ｜ 了 ｜ 可 ｜ 二零二六年 ｜ 他 ｜ 还是 ｜ 回来 ｜ 了 ｜ 一次 ｜ 不是 ｜ 回到 ｜ 球场 ｜ 是 ｜ 走进 ｜ 名人堂 ｜ 一代 ｜ 人 ｜ 退场 ｜ 他 ｜ 来 ｜ 盖 ｜ 最后 ｜ 一 ｜ 枚 ｜ 印"
+      }
+    },
+    {
+      "id": "bundle:a602878115f65655e45145811cba01b3aca7eb673d3021909775d49bacad1bd7",
+      "text": "年终总决赛，小组赛，他又赢了纳达尔。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "年中总决赛、小组赛 他又赢了纳达尔。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 3.243,
+        "cps": 4.63,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "年终 ｜ 总决赛 ｜ 小组 ｜ 赛 ｜ 他 ｜ 又 ｜ 赢 ｜ 了 ｜ 纳达尔"
+      }
+    },
+    {
+      "id": "bundle:accac35de5368a35b05fd543986f530b9d69657869e591634ac46c320394ca1f",
+      "text": "三十八岁。十二个冠军，最高排名第九，可他几乎从没上过头条。德约科维奇说过，他是巡回赛里最被低估的球员之一。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 47,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "三十八岁,十二个冠军,最高排名第九,可他几乎从没上过头条。德约科维奇说过,他是巡回赛里最北低估的球员之一。"
+      },
+      "polyphones": [
+        {
+          "index": 20,
+          "char": "几",
+          "word": "几乎",
+          "intended": "ji1",
+          "wrong": [
+            "ji3"
+          ],
+          "tier": "A",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "ji3",
+              "verdict": "correct",
+              "score": 0.997,
+              "confidence": "high",
+              "near": "intended"
+            }
+          ],
+          "ok_refs": "击基箕"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 47,
+        "speech_s": 10.248,
+        "cps": 4.59,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "三十八岁 ｜ 十二个 ｜ 冠军 ｜ 最高 ｜ 排名 ｜ 第九 ｜ 可 ｜ 他 ｜ 几乎 ｜ 从没 ｜ 上 ｜ 过 ｜ 头条 ｜ 德约科维奇 ｜ 说 ｜ 过 ｜ 他 ｜ 是 ｜ 巡回 ｜ 赛 ｜ 里 ｜ 最 ｜ 被 ｜ 低估 ｜ 的 ｜ 球员 ｜ 之一"
+      }
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "text": "关注网球时插，时插归我，好球归你。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "关注网球时差,时差归我,好球归你。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 3.219,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "关注 ｜ 网球 ｜ 时 ｜ 插 ｜ 时 ｜ 插 ｜ 归 ｜ 我 ｜ 好 ｜ 球 ｜ 归 ｜ 你"
+      }
+    },
+    {
+      "id": "bundle:b9e17ae3091b31762c5727091bf8dca9d539add48eade9b594e1de87dfaad288",
+      "text": "二零二六年十月二十二日，他输给米克尔森——最后一战，在家乡比利时。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 28,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2026年10月22日,他输给米克尔森,最后一站,在家乡比利时。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 28,
+        "speech_s": 5.259,
+        "cps": 5.32,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零二六年 ｜ 十月 ｜ 二十二日 ｜ 他 ｜ 输 ｜ 给 ｜ 米克尔森 ｜ 最后一战 ｜ 在 ｜ 家乡 ｜ 比利时"
+      }
+    },
+    {
+      "id": "bundle:cb37da81946a01ddaffd792b3b1490e13deb2ca63691f1af4aa070de0a11c90d",
+      "text": "二零二六年，网球送走了一整代人。他们不是同一天离开的：有人在家乡的球场，有人在生日那天，有人在一块领奖牌匾前。还有人，连一场告别赛都没有。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 61,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.016,
+        "longest_deletion": 0,
+        "transcript": "2026年,网球送走了一整代人。他们不是同一天离开的,有人在家乡的球场,有人在生日那天,有人在一块领奖牌点钱。还有人,连一场告别赛都没有。"
+      },
+      "polyphones": [
+        {
+          "index": 55,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.301,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 61,
+        "speech_s": 13.09,
+        "cps": 4.66,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零二六年 ｜ 网球 ｜ 送 ｜ 走 ｜ 了 ｜ 一 ｜ 整代 ｜ 人 ｜ 他们 ｜ 不是 ｜ 同一天 ｜ 离开 ｜ 的 ｜ 有人 ｜ 在 ｜ 家乡 ｜ 的 ｜ 球场 ｜ 有人 ｜ 在 ｜ 生日那天 ｜ 有人 ｜ 在 ｜ 一块 ｜ 领 ｜ 奖牌 ｜ 匾 ｜ 前 ｜ 还有 ｜ 人 ｜ 连 ｜ 一 ｜ 场 ｜ 告别 ｜ 赛 ｜ 都 ｜ 没有"
+      }
+    },
+    {
+      "id": "bundle:feb28ce6cfb97ca7d996907da013ba1c5b93c0dfdadf3dc1cb7e9870786824a2",
+      "text": "二零一五年戴维斯杯决赛，兄弟俩一起，为英国拿下等了七十九年的冠军。有些人的名字不在头条里，但时代的奖杯上，有他的名字。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 53,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2015年戴维斯杯决赛,兄弟俩一起为英国拿下等了79年的冠军。有些人的名字不在头条里,但时代的奖杯上有他的名字。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 53,
+        "speech_s": 10.389,
+        "cps": 5.1,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零一五年 ｜ 戴维斯 ｜ 杯 ｜ 决赛 ｜ 兄弟 ｜ 俩 ｜ 一起 ｜ 为 ｜ 英国 ｜ 拿下 ｜ 等 ｜ 了 ｜ 七十九年 ｜ 的 ｜ 冠军 ｜ 有些 ｜ 人 ｜ 的 ｜ 名字 ｜ 不在 ｜ 头条 ｜ 里 ｜ 但 ｜ 时代 ｜ 的 ｜ 奖杯 ｜ 上 ｜ 有 ｜ 他 ｜ 的 ｜ 名字"
+      }
+    }
+  ]
+}

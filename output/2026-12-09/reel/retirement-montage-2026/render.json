@@ -1,0 +1,104 @@
+{
+  "scoreboard_qc_sha256": null,
+  "source_audio_policy": "unity_no_loudness_v1",
+  "tts_bundle": {
+    "schema": "tennislive.frozen-tts-bundle.v1",
+    "bundle_sha256": "7696206d329bbd0a11e344b42dfafd9eb4978df24c7c35f39442a2f88e4593c1",
+    "request_count": 20,
+    "mode": "capture_export",
+    "strict_reused": false,
+    "artifact_kind": "native_tts_inputs",
+    "quality_approval": false,
+    "audio_decoding_verified": true,
+    "release_tag": "reel-tts-retirement-montage-2026-7696206d329bbd0a",
+    "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-retirement-montage-2026-7696206d329bbd0a/tts_bundle.zip",
+    "file_name": "tts_bundle.zip",
+    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48121822651"
+  },
+  "cover_seconds": 2.962,
+  "cover_narrated": true,
+  "outro_seconds": 4.554,
+  "layout": "full",
+  "segments_seconds": 332.8,
+  "topbar": null,
+  "film_seconds": 340.4,
+  "narration_voice": "zh-CN-YunjianNeural",
+  "narration_rate": "+6%",
+  "narration_backend": "edge-tts",
+  "narration_seconds": {
+    "1": 13.944,
+    "3": 8.736,
+    "5": 11.256,
+    "8": 9.84,
+    "9": 4.128,
+    "10": 7.44,
+    "11": 6.144,
+    "14": 6.0,
+    "16": 14.496,
+    "18": 6.936,
+    "21": 8.856,
+    "22": 6.6,
+    "23": 8.712,
+    "25": 11.256,
+    "27": 11.136,
+    "29": 9.408,
+    "32": 13.416,
+    "34": 11.088
+  },
+  "face_checks": {
+    "cover": {
+      "status": "not_applicable",
+      "why": "封面不是抽帧"
+    },
+    "segments": {
+      "status": "ok",
+      "model": "buffalo_s-v0.7",
+      "report_only": true,
+      "segments": [],
+      "findings": [],
+      "frames": 0,
+      "faces": 0
+    }
+  },
+  "render_inputs_sha256": "72a9f0ba62c732ea648cb0e2390a72ecfdd5a9ee23e007ffa9a9258d14e96abd",
+  "production_sla": {
+    "version": 2,
+    "pipeline": "match-reel",
+    "slug": "retirement-montage-2026",
+    "received_at": "2026-12-08T17:44:12Z",
+    "artifact_ready_at": "2026-12-08T17:53:18Z",
+    "elapsed_seconds": 546.143,
+    "budget_seconds": 600,
+    "met": true,
+    "film_sha256": "ff7084c4c9ebb410f9b3a741b65855d352cf40ebe4e8080b1d4666ba42fa4806",
+    "spec_sha256": "6312972307c05b8ac31c700baa068e81eda8ca4b4f309fbaa4052575d5b2d2fb",
+    "run_id": "48121822651",
+    "stage_events": [
+      {
+        "stage": "render",
+        "at": "2026-12-08T17:48:00Z",
+        "run_id": "48121822651"
+      }
+    ],
+    "render_seconds": 318.143,
+    "pre_render_seconds": 228.0
+  },
+  "film_sha256": "ff7084c4c9ebb410f9b3a741b65855d352cf40ebe4e8080b1d4666ba42fa4806",
+  "film_bytes": 206598522,
+  "qc_attestation_sha256": "422188f546439c11e9e2582cea00ae6b8e33ce4e9a5e0a53571b80223e0636aa",
+  "production_stage_events": [
+    {
+      "stage": "render",
+      "at": "2026-12-08T17:48:00Z",
+      "run_id": "48121822651"
+    },
+    {
+      "stage": "qc_passed",
+      "at": "2026-12-08T17:53:22Z",
+      "run_id": "48121822651"
+    }
+  ],
+  "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-retirement-montage-2026/retirement-montage-2026.mp4",
+  "video_bytes": 206598522,
+  "_release_tag_note": "2026-12-08T17:53:30Z run 48121822651 把这一份（video_bytes 206598522）传上 tag `reel-retirement-montage-2026`（--clobber），那一刻 tag 上就是这一份；同一个 tag 还被 output/2026-12-08/reel/retirement-montage-2026 共用，那几份记的是更早传上去的版本。之后再有重渲，以更晚传上去的那一份为准。要确认 tag 上现在是哪一份，量 Range: bytes=0-1 回来的 Content-Range 总长，和各份的 video_bytes 比。"
+}
