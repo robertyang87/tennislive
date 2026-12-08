@@ -59,6 +59,7 @@ PRESETS: Mapping[str, Preset] = MappingProxyType({
     "memory": Preset("fadegrays", "褪色回忆", "切进历史画面：当年那场、多年以前"),
     "diagonal": Preset("diagtl", "斜切", "两个人、两条线对照着讲"),
     "reveal_left": Preset("wipeleft", "擦出", "干净利落的换场，换赛事、换人物"),
+    "white": Preset("fadewhite", "白闪", "情绪内心时刻专用：网前拥抱、授戒一类全片至多两处的段落；其余接缝不许用，滥用即失去分量"),
 })
 
 
