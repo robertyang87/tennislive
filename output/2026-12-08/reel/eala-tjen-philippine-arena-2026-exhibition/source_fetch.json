@@ -1,0 +1,12 @@
+{
+  "selector_first": "bv*[height<=1080][vcodec^=avc1]+ba[ext=m4a]",
+  "used": {
+    "final": "pipeline-download",
+    "entrance": "pipeline-download",
+    "wide": "pipeline-download",
+    "tiebreak": "pipeline-download",
+    "clarinda": "pipeline-download",
+    "speech": "pipeline-download",
+    "newswatch": "pipeline-download"
+  }
+}

@@ -1,0 +1,600 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "ae96e4ac0e0219e6b28289e865032d53e704c489d173c83a78d6082fb13552fc",
+    "render_inputs_sha256": "6499571a98cc9ef554e4fdc696e7aee51aec5af17f5d1458684b8b82423ea78c",
+    "spec_sha256": "51a87223a49755dc0aaee06bee51fee581e2dbaf666cf26504e0252b8901c87d",
+    "film_sha256": "560b9960424121c6a81bedd08b4a6483de3bbe0d60ac15f3d511e899994ca8b0",
+    "inventory_sha256": "28c17c49c0a6315b2ee094e79303c80aca395b00b59de452be030d1e934b558d"
+  },
+  "asr_model": "faster-whisper small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-12-08T15:35:48+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:07e1e79f5aab8a4cd9b03f86dd724f60fa3c3a8693908de7d34b5635ae365f81",
+      "audio_sha256": "f6f517b5ba93d355efecede29ab1172cf5e101c709ec080d632fa9d847edf72b",
+      "pass": true,
+      "result_of": "bundle:07e1e79f5aab8a4cd9b03f86dd724f60fa3c3a8693908de7d34b5635ae365f81"
+    },
+    {
+      "id": "bundle:15db903f54c39b33213366eb1f766dfe88845654a436981fece409f2daaf6f86",
+      "audio_sha256": "ba06ed7158d1343a6ad175535c35a8195b2aadd5413f02f3211b67866673aa8d",
+      "pass": true,
+      "result_of": "bundle:15db903f54c39b33213366eb1f766dfe88845654a436981fece409f2daaf6f86"
+    },
+    {
+      "id": "bundle:17dbbca907e4c1158804fc30d76f096a894f1978d683440f746d0f2694695f7b",
+      "audio_sha256": "0398d62f14f852c34502ede42383aa7298ab2df5fb2ace0357e969b55543bd4c",
+      "pass": true,
+      "result_of": "bundle:17dbbca907e4c1158804fc30d76f096a894f1978d683440f746d0f2694695f7b"
+    },
+    {
+      "id": "bundle:30f2715be33766439172221b16f019ca8c836f56748a4658ac9986056fdb8b19",
+      "audio_sha256": "72cadf3143d24742b7e1b8305cd07d6a60b8e9b44d030a5d3aa63e20297b2600",
+      "pass": true,
+      "result_of": "bundle:30f2715be33766439172221b16f019ca8c836f56748a4658ac9986056fdb8b19"
+    },
+    {
+      "id": "bundle:4ff58060be0972fb3b1c8b9a4a26097d8013a0c6ea67e9a882b52e8d01da83f4",
+      "audio_sha256": "987b1d8fd07734800053270b47ed8f4bd5b1fce23dd83c0760cc1cb4b3789844",
+      "pass": true,
+      "result_of": "bundle:4ff58060be0972fb3b1c8b9a4a26097d8013a0c6ea67e9a882b52e8d01da83f4"
+    },
+    {
+      "id": "bundle:7092d318140e4e4b38d8e6b50fa0a6183346e156cd57e74e8d924880a728bb36",
+      "audio_sha256": "fd4fe7b2b4eeb6dfe27584dc520d9f6ce7b8ff5d59fd2e30475afb932a1c1d15",
+      "pass": true,
+      "result_of": "bundle:7092d318140e4e4b38d8e6b50fa0a6183346e156cd57e74e8d924880a728bb36"
+    },
+    {
+      "id": "bundle:acfb09bad8c2a08e5023745ec8538fda44e092ec52b84cf0632ce2c8f346df03",
+      "audio_sha256": "9b2b35b4f443d83c97c868ef1cb91c8685eec7a4c2f466469396d55d4ab55054",
+      "pass": true,
+      "result_of": "bundle:acfb09bad8c2a08e5023745ec8538fda44e092ec52b84cf0632ce2c8f346df03"
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "audio_sha256": "4aeb7380211562be51540ee9dc36b6a6613e282180b1225b8fef7b236dec6e7e",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    },
+    {
+      "id": "bundle:c09d8406f9f8e3adafa0ebc19da46a711f9aa6b2580f654b7cc6860cd706309a",
+      "audio_sha256": "5dc1b8fbb08713d122bf517a20fd16d254551cf3d4409ba9632159637bf46c6b",
+      "pass": true,
+      "result_of": "bundle:c09d8406f9f8e3adafa0ebc19da46a711f9aa6b2580f654b7cc6860cd706309a"
+    },
+    {
+      "id": "bundle:c998c4b36517e4a4bd86dc81bcff4b6f89fe0bc6e1cb3a9f77d979a9935737b9",
+      "audio_sha256": "5c717a086258cc847554b8fe00269949c513ae6a04e579a6af89f36473cb8434",
+      "pass": true,
+      "result_of": "bundle:c998c4b36517e4a4bd86dc81bcff4b6f89fe0bc6e1cb3a9f77d979a9935737b9"
+    },
+    {
+      "id": "bundle:cdf9e6bd13c3e45fdb87a192eb6f1266e875af5ad793a142fb748c65268774ed",
+      "audio_sha256": "9606d203a1223513fa62f5dc3de1623c30c8e8c1f64bb19d2fbbe82fde9b8648",
+      "pass": true,
+      "result_of": "bundle:cdf9e6bd13c3e45fdb87a192eb6f1266e875af5ad793a142fb748c65268774ed"
+    },
+    {
+      "id": "bundle:db1d34d68535b3d269e72961b01f3c95fcb773565687c13c58827628ae348d78",
+      "audio_sha256": "74aa2f597de5e407228dd4837bf412f8c44a72bbad1fa9b0347616770bb97a64",
+      "pass": true,
+      "result_of": "bundle:db1d34d68535b3d269e72961b01f3c95fcb773565687c13c58827628ae348d78"
+    },
+    {
+      "id": "voice_01.mp3",
+      "audio_sha256": "9b2b35b4f443d83c97c868ef1cb91c8685eec7a4c2f466469396d55d4ab55054",
+      "pass": true,
+      "result_of": "bundle:acfb09bad8c2a08e5023745ec8538fda44e092ec52b84cf0632ce2c8f346df03"
+    },
+    {
+      "id": "voice_02.mp3",
+      "audio_sha256": "5c717a086258cc847554b8fe00269949c513ae6a04e579a6af89f36473cb8434",
+      "pass": true,
+      "result_of": "bundle:c998c4b36517e4a4bd86dc81bcff4b6f89fe0bc6e1cb3a9f77d979a9935737b9"
+    },
+    {
+      "id": "voice_03.mp3",
+      "audio_sha256": "f6f517b5ba93d355efecede29ab1172cf5e101c709ec080d632fa9d847edf72b",
+      "pass": true,
+      "result_of": "bundle:07e1e79f5aab8a4cd9b03f86dd724f60fa3c3a8693908de7d34b5635ae365f81"
+    },
+    {
+      "id": "voice_04.mp3",
+      "audio_sha256": "987b1d8fd07734800053270b47ed8f4bd5b1fce23dd83c0760cc1cb4b3789844",
+      "pass": true,
+      "result_of": "bundle:4ff58060be0972fb3b1c8b9a4a26097d8013a0c6ea67e9a882b52e8d01da83f4"
+    },
+    {
+      "id": "voice_05.mp3",
+      "audio_sha256": "ba06ed7158d1343a6ad175535c35a8195b2aadd5413f02f3211b67866673aa8d",
+      "pass": true,
+      "result_of": "bundle:15db903f54c39b33213366eb1f766dfe88845654a436981fece409f2daaf6f86"
+    },
+    {
+      "id": "voice_06.mp3",
+      "audio_sha256": "5dc1b8fbb08713d122bf517a20fd16d254551cf3d4409ba9632159637bf46c6b",
+      "pass": true,
+      "result_of": "bundle:c09d8406f9f8e3adafa0ebc19da46a711f9aa6b2580f654b7cc6860cd706309a"
+    },
+    {
+      "id": "voice_07.mp3",
+      "audio_sha256": "0398d62f14f852c34502ede42383aa7298ab2df5fb2ace0357e969b55543bd4c",
+      "pass": true,
+      "result_of": "bundle:17dbbca907e4c1158804fc30d76f096a894f1978d683440f746d0f2694695f7b"
+    },
+    {
+      "id": "voice_09.mp3",
+      "audio_sha256": "9606d203a1223513fa62f5dc3de1623c30c8e8c1f64bb19d2fbbe82fde9b8648",
+      "pass": true,
+      "result_of": "bundle:cdf9e6bd13c3e45fdb87a192eb6f1266e875af5ad793a142fb748c65268774ed"
+    },
+    {
+      "id": "voice_10.mp3",
+      "audio_sha256": "72cadf3143d24742b7e1b8305cd07d6a60b8e9b44d030a5d3aa63e20297b2600",
+      "pass": true,
+      "result_of": "bundle:30f2715be33766439172221b16f019ca8c836f56748a4658ac9986056fdb8b19"
+    },
+    {
+      "id": "voice_12.mp3",
+      "audio_sha256": "74aa2f597de5e407228dd4837bf412f8c44a72bbad1fa9b0347616770bb97a64",
+      "pass": true,
+      "result_of": "bundle:db1d34d68535b3d269e72961b01f3c95fcb773565687c13c58827628ae348d78"
+    },
+    {
+      "id": "voice_14.mp3",
+      "audio_sha256": "fd4fe7b2b4eeb6dfe27584dc520d9f6ce7b8ff5d59fd2e30475afb932a1c1d15",
+      "pass": true,
+      "result_of": "bundle:7092d318140e4e4b38d8e6b50fa0a6183346e156cd57e74e8d924880a728bb36"
+    },
+    {
+      "id": "voice_outro.mp3",
+      "audio_sha256": "4aeb7380211562be51540ee9dc36b6a6613e282180b1225b8fef7b236dec6e7e",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:07e1e79f5aab8a4cd9b03f86dd724f60fa3c3a8693908de7d34b5635ae365f81",
+      "text": "先说纪录。网球单场观众的世界纪录，是51954人，费德勒和纳达尔2020年，在开普敦创下的。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 46,
+        "deleted": 1,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 1,
+        "transcript": "先说纪录。网球单场观众的世界纪录是51954人,费德勒和纳达2020年在开普敦创下的。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 41,
+        "speech_s": 8.703,
+        "cps": 4.71,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "先 ｜ 说 ｜ 纪录 ｜ 网球 ｜ 单 ｜ 场 ｜ 观众 ｜ 的 ｜ 世界纪录 ｜ 是 ｜ 51954人 ｜ 费德勒 ｜ 和 ｜ 纳达尔 ｜ 2020 ｜ 年 ｜ 在 ｜ 开普敦 ｜ 创 ｜ 下 ｜ 的"
+      }
+    },
+    {
+      "id": "bundle:15db903f54c39b33213366eb1f766dfe88845654a436981fece409f2daaf6f86",
+      "text": "但这场球的赛制，比纪录更拧巴：三盘全打，不看盘分，看总局数。谁赢下的局多，谁赢。两盘在手，照样能被翻。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 42,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 2,
+        "sub_ratio": 0.048,
+        "longest_deletion": 0,
+        "transcript": "但这场球的赛指比记录更敏霸,三盘全打,不看盘分,看总局数。谁赢下的局多,谁赢。两盘再少,照样能被犯。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 42,
+        "speech_s": 10.743,
+        "cps": 3.91,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "但 ｜ 这 ｜ 场 ｜ 球 ｜ 的 ｜ 赛制 ｜ 比 ｜ 纪录 ｜ 更 ｜ 拧巴 ｜ 三盘 ｜ 全 ｜ 打 ｜ 不 ｜ 看 ｜ 盘 ｜ 分 ｜ 看 ｜ 总局 ｜ 数 ｜ 谁 ｜ 赢 ｜ 下 ｜ 的 ｜ 局 ｜ 多 ｜ 谁 ｜ 赢 ｜ 两盘 ｜ 在 ｜ 手 ｜ 照样 ｜ 能 ｜ 被 ｜ 翻"
+      }
+    },
+    {
+      "id": "bundle:17dbbca907e4c1158804fc30d76f096a894f1978d683440f746d0f2694695f7b",
+      "text": "第二盘，曾丽美把比赛拖进抢七。抢七打到8比8，伊埃拉连下两分，10比8收下。7比6，总局数13比9——换成普通赛制，比赛到这儿就结束了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 57,
+        "deleted": 1,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 1,
+        "transcript": "第二盘,曾丽美把比赛拖进抢七。抢七达到8比8,伊埃拉连下两分,失比8收下。7比6,总局数13比9,换成普通赛制,比赛到这就结束了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 58,
+        "speech_s": 12.5,
+        "cps": 4.64,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第二盘 ｜ 曾丽美 ｜ 把 ｜ 比赛 ｜ 拖 ｜ 进 ｜ 抢七 ｜ 抢 ｜ 七 ｜ 打 ｜ 到 ｜ 8比8 ｜ 伊埃拉 ｜ 连 ｜ 下 ｜ 两分 ｜ 10比8 ｜ 收下 ｜ 7比6 ｜ 总局 ｜ 数 ｜ 13 ｜ 比 ｜ 9 ｜ 换 ｜ 成 ｜ 普通 ｜ 赛制 ｜ 比赛 ｜ 到 ｜ 这儿 ｜ 就结束了"
+      }
+    },
+    {
+      "id": "bundle:30f2715be33766439172221b16f019ca8c836f56748a4658ac9986056fdb8b19",
+      "text": "于是，一场表演赛，被逼出了决胜局。一局，定胜负。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "于是,一场表演赛被逼出了决胜局,一局定胜负。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 19,
+        "speech_s": 4.741,
+        "cps": 4.01,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "于是 ｜ 一 ｜ 场 ｜ 表演赛 ｜ 被 ｜ 逼 ｜ 出 ｜ 了 ｜ 决胜 ｜ 局 ｜ 一 ｜ 局 ｜ 定 ｜ 胜负"
+      }
+    },
+    {
+      "id": "bundle:4ff58060be0972fb3b1c8b9a4a26097d8013a0c6ea67e9a882b52e8d01da83f4",
+      "text": "今晚31128人，还差20826人——纪录，没破。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 27,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.037,
+        "longest_deletion": 0,
+        "transcript": "今晚三万一千一百二十八人,还差两万零八百二十六人,记录没破。"
+      },
+      "polyphones": [
+        {
+          "index": 9,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.398,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 5.672,
+        "cps": 3.53,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "今晚 ｜ 31128人 ｜ 还 ｜ 差 ｜ 20826人 ｜ 纪录 ｜ 没 ｜ 破"
+      }
+    },
+    {
+      "id": "bundle:7092d318140e4e4b38d8e6b50fa0a6183346e156cd57e74e8d924880a728bb36",
+      "text": "17比15。纪录没破，复仇完成。一月还在两千人的中心场，这一晚已是31128人。下一回，她能冲过51954人的世界纪录吗？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 62,
+        "deleted": 1,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.016,
+        "longest_deletion": 1,
+        "transcript": "17比15。记录没破,复仇完成。1月还在2000人的中心场,这晚已是31128人。下一回,他能冲过51954人的世界记录吗?"
+      },
+      "polyphones": [
+        {
+          "index": 18,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.393,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 54,
+        "speech_s": 13.715,
+        "cps": 3.94,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "17比15 ｜ 纪录 ｜ 没 ｜ 破 ｜ 复仇 ｜ 完成 ｜ 一月 ｜ 还 ｜ 在 ｜ 两千 ｜ 人 ｜ 的 ｜ 中心 ｜ 场 ｜ 这 ｜ 一 ｜ 晚 ｜ 已 ｜ 是 ｜ 31128人 ｜ 下 ｜ 一 ｜ 回 ｜ 她 ｜ 能 ｜ 冲 ｜ 过 ｜ 51954人 ｜ 的 ｜ 世界纪录 ｜ 吗"
+      }
+    },
+    {
+      "id": "bundle:acfb09bad8c2a08e5023745ec8538fda44e092ec52b84cf0632ce2c8f346df03",
+      "text": "十二月八日，菲律宾体育馆。伊埃拉走进球场时，全场31128人站了起来——这是菲律宾网球史上，最大的一场球。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 50,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 2,
+        "sub_ratio": 0.04,
+        "longest_deletion": 0,
+        "transcript": "12月8日,菲律兵体预管。伊埃拉走进球场时,全场31128人站了起来,这是菲律甸网球史上最大的一场球。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 46,
+        "speech_s": 10.094,
+        "cps": 4.56,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "十二月八日 ｜ 菲律宾体育馆 ｜ 伊埃拉 ｜ 走进 ｜ 球场 ｜ 时 ｜ 全场 ｜ 31128人 ｜ 站 ｜ 了 ｜ 起来 ｜ 这是 ｜ 菲律宾 ｜ 网球 ｜ 史 ｜ 上 ｜ 最大 ｜ 的 ｜ 一 ｜ 场 ｜ 球"
+      }
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "text": "关注网球时插，时插归我，好球归你。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "关注网球时差,时差归我,好球归你。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 3.219,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "关注 ｜ 网球 ｜ 时 ｜ 插 ｜ 时 ｜ 插 ｜ 归 ｜ 我 ｜ 好 ｜ 球 ｜ 归 ｜ 你"
+      }
+    },
+    {
+      "id": "bundle:c09d8406f9f8e3adafa0ebc19da46a711f9aa6b2580f654b7cc6860cd706309a",
+      "text": "首盘，伊埃拉6比3拿下。总局数6比3，领先。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "手盘：伊埃拉6比3拿下。总局数6比3领线。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 4.611,
+        "cps": 3.9,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "首盘 ｜ 伊埃拉 ｜ 6比3 ｜ 拿下 ｜ 总局 ｜ 数 ｜ 6比3 ｜ 领先"
+      }
+    },
+    {
+      "id": "bundle:c998c4b36517e4a4bd86dc81bcff4b6f89fe0bc6e1cb3a9f77d979a9935737b9",
+      "text": "对面是印尼的曾丽美，世界第60。去年圣保罗，两人交过手，伊埃拉输了个4比6、1比6。这一晚，是主场，也是复仇局。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 47,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "对面是印尼的曾丽美：世界第六世。去年圣保罗,两人交过手,伊埃拉输了个四比六,一比六。这一晚,是主场,也是副筹局。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 47,
+        "speech_s": 10.719,
+        "cps": 4.38,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "对面 ｜ 是 ｜ 印尼 ｜ 的 ｜ 曾丽美 ｜ 世界 ｜ 第 ｜ 60 ｜ 去年 ｜ 圣保罗 ｜ 两 ｜ 人 ｜ 交 ｜ 过手 ｜ 伊埃拉 ｜ 输 ｜ 了 ｜ 个 ｜ 4比6 ｜ 1比6 ｜ 这 ｜ 一晚 ｜ 是 ｜ 主场 ｜ 也是 ｜ 复仇局"
+      }
+    },
+    {
+      "id": "bundle:cdf9e6bd13c3e45fdb87a192eb6f1266e875af5ad793a142fb748c65268774ed",
+      "text": "可总局数赛制不认盘分。第三盘，曾丽美突然加速，一度5比2领先，6比3扳回一盘。总局数追到15比14，再到16比15，伊埃拉只剩一局的余量。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 61,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "可总局数赛制不忍盘分。第三盘,曾丽美突然加速,一度5比20先,6比3般回一盘。总局数追到15比14,再到16比15,伊埃拉只剩一局的余量。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 61,
+        "speech_s": 13.868,
+        "cps": 4.4,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "可 ｜ 总局 ｜ 数 ｜ 赛制 ｜ 不 ｜ 认 ｜ 盘 ｜ 分 ｜ 第三盘 ｜ 曾丽美 ｜ 突然 ｜ 加速 ｜ 一度 ｜ 5比2 ｜ 领先 ｜ 6比3 ｜ 扳回 ｜ 一 ｜ 盘 ｜ 总局 ｜ 数 ｜ 追 ｜ 到 ｜ 15比14 ｜ 再 ｜ 到 ｜ 16比15 ｜ 伊埃拉 ｜ 只 ｜ 剩 ｜ 一 ｜ 局 ｜ 的 ｜ 余量"
+      }
+    },
+    {
+      "id": "bundle:db1d34d68535b3d269e72961b01f3c95fcb773565687c13c58827628ae348d78",
+      "text": "赛后，她站在场中央，说了这样一段话。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.067,
+        "longest_deletion": 0,
+        "transcript": "再后,她站在场中央,说了这样一段话。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 3.255,
+        "cps": 4.61,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "赛 ｜ 后 ｜ 她 ｜ 站 ｜ 在 ｜ 场 ｜ 中央 ｜ 说 ｜ 了 ｜ 这样 ｜ 一段 ｜ 话"
+      }
+    }
+  ]
+}
