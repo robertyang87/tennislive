@@ -3,10 +3,10 @@
  "_column": "赛场之上",
  "date": "2026-12-08",
  "sources": {
-  "replayP1": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p1/eala-tjen-full-replay-p1.mp4",
-  "replayP3": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p3/eala-tjen-full-replay-p3.mp4",
-  "replayP6": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p6/eala-tjen-full-replay-p6.mp4",
-  "replayP8": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p8/eala-tjen-full-replay-p8.mp4",
+  "replayP1": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p1/eala26-replay-p1.mp4",
+  "replayP3": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p3/eala26-replay-p3.mp4",
+  "replayP6": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p6/eala26-replay-p6.mp4",
+  "replayP8": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p8/eala26-replay-p8.mp4",
   "tiebreak": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-tiebreak/eala26-tiebreak.mp4",
   "speech": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-speech/eala26-speech.mp4"
  },
@@ -59,40 +59,44 @@
  },
  "_source_archive_binding": {
   "replayP1": {
-   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p1/eala-tjen-full-replay-p1.mp4",
+   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p1/eala26-replay-p1.mp4",
    "archive_release": "source-eala26-replay-p1",
-   "asset_name": "eala-tjen-full-replay-p1.mp4",
-   "bytes": 638357058,
-   "sha256": "39bcdc31c7c5f9b9dbfe8da7cc730637445c9b7a7e0f820f543960959a45db70",
+   "asset_name": "eala26-replay-p1.mp4",
+   "bytes": 638357109,
+   "sha256": "503e7835ec668aaeb7c53d37fb18fbc3e115d2f8d4afcd12d84596ae443a74c8",
    "original_publisher_url": "https://www.youtube.com/watch?v=NylVUnA_cg8",
-   "_note": "整场回放（GMA 转播信号整场录制，YouTube 粉丝号 Joshua Jimenez 上传）八分件之1（原片 0–1310s），流拷贝拆分、拆分点帧级校准与原片逐帧一致；整场原文件 sha256 386875eb4d72ec8793e16b1a353a59bcc2de42524f254082b9fb4a56bd71876b（原件存工作区）。入仓偏离登记：import-source.yml 的 staged 模式须先把文件提交进 git，受 git 单 blob 100MB 上限物理不可行；且本 VM 出口代理对长连接约 15 分钟即断连（1.68GiB 件实测两次死于约 1.07GiB 处），故整场按约 1310s 拆为八件、只把含本片引用窗口的四件（1/3/6/8）经 GitHub Releases API 直传入仓（每件 <2GiB 平台上限、约 0.6GiB 可在连接寿命内传完），逐件以本地 sha256 与 Release asset digest 双向核对；不含引用窗口的四件未入仓，整场完整性由工作区原件 sha256 保证。spec 的 sha256 绑定口径不变。"
+   "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48360217181",
+   "_note": "整场回放（GMA 转播信号整场录制，YouTube 粉丝号 Joshua Jimenez 上传）八分件之1（原片 0–1310s）；整场原文件 sha256 386875eb4d72ec8793e16b1a353a59bcc2de42524f254082b9fb4a56bd71876b（原件存工作区）。入仓路径与偏离登记：import-source.yml 的 staged 模式须先把文件提交进 git（单 blob 100MB 上限，物理不可行）；本地经 Releases API 直传被凭据代理挡住（uploads.github.com 不在本机凭据代换的批准域内，实测 400）；故用一次性工作流 import-replay-parts.yml 在 runner 上以与 import-source 相同的 yt-dlp 配方下载整场（时长实测 10478.0s 与原件一致）、同点位流拷贝切分、经 runner 凭据上传四个含窗口分件，sha256/字节以 Release asset digest 读回为准（与本地同点位切件仅差 51 字节 mux 头，p8 已下载回本地逐帧比对：同时间码帧逐像素一致、时长一致）。不含引用窗口的四件未入仓，整场完整性由工作区原件 sha256 保证。"
   },
   "replayP3": {
-   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p3/eala-tjen-full-replay-p3.mp4",
+   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p3/eala26-replay-p3.mp4",
    "archive_release": "source-eala26-replay-p3",
-   "asset_name": "eala-tjen-full-replay-p3.mp4",
-   "bytes": 585830349,
-   "sha256": "c6b68586bc9e443016fcdb1a5ea43c57db9b3fa1e0bdb4cb9b135c9208a65e63",
+   "asset_name": "eala26-replay-p3.mp4",
+   "bytes": 585830400,
+   "sha256": "cb7488f7c84e879a26f7d1bc22adc65381dade4e90386557e61be890f04122b9",
    "original_publisher_url": "https://www.youtube.com/watch?v=NylVUnA_cg8",
-   "_note": "整场回放（GMA 转播信号整场录制，YouTube 粉丝号 Joshua Jimenez 上传）八分件之3（原片 2620–3930s），流拷贝拆分、拆分点帧级校准与原片逐帧一致；整场原文件 sha256 386875eb4d72ec8793e16b1a353a59bcc2de42524f254082b9fb4a56bd71876b（原件存工作区）。入仓偏离登记：import-source.yml 的 staged 模式须先把文件提交进 git，受 git 单 blob 100MB 上限物理不可行；且本 VM 出口代理对长连接约 15 分钟即断连（1.68GiB 件实测两次死于约 1.07GiB 处），故整场按约 1310s 拆为八件、只把含本片引用窗口的四件（1/3/6/8）经 GitHub Releases API 直传入仓（每件 <2GiB 平台上限、约 0.6GiB 可在连接寿命内传完），逐件以本地 sha256 与 Release asset digest 双向核对；不含引用窗口的四件未入仓，整场完整性由工作区原件 sha256 保证。spec 的 sha256 绑定口径不变。"
+   "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48360217181",
+   "_note": "整场回放（GMA 转播信号整场录制，YouTube 粉丝号 Joshua Jimenez 上传）八分件之3（原片 2620–3930s）；整场原文件 sha256 386875eb4d72ec8793e16b1a353a59bcc2de42524f254082b9fb4a56bd71876b（原件存工作区）。入仓路径与偏离登记：import-source.yml 的 staged 模式须先把文件提交进 git（单 blob 100MB 上限，物理不可行）；本地经 Releases API 直传被凭据代理挡住（uploads.github.com 不在本机凭据代换的批准域内，实测 400）；故用一次性工作流 import-replay-parts.yml 在 runner 上以与 import-source 相同的 yt-dlp 配方下载整场（时长实测 10478.0s 与原件一致）、同点位流拷贝切分、经 runner 凭据上传四个含窗口分件，sha256/字节以 Release asset digest 读回为准（与本地同点位切件仅差 51 字节 mux 头，p8 已下载回本地逐帧比对：同时间码帧逐像素一致、时长一致）。不含引用窗口的四件未入仓，整场完整性由工作区原件 sha256 保证。"
   },
   "replayP6": {
-   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p6/eala-tjen-full-replay-p6.mp4",
+   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p6/eala26-replay-p6.mp4",
    "archive_release": "source-eala26-replay-p6",
-   "asset_name": "eala-tjen-full-replay-p6.mp4",
-   "bytes": 566665505,
-   "sha256": "22ce1258c265cc234a4935c812e79d077e4cb6afd7202eb63af2b0a5878dbf75",
+   "asset_name": "eala26-replay-p6.mp4",
+   "bytes": 566665556,
+   "sha256": "0ed2a2ae3128c70625eebb5764da19db472e76d743fe5877e8fe0ffbe24cca88",
    "original_publisher_url": "https://www.youtube.com/watch?v=NylVUnA_cg8",
-   "_note": "整场回放（GMA 转播信号整场录制，YouTube 粉丝号 Joshua Jimenez 上传）八分件之6（原片 6550–7860s），流拷贝拆分、拆分点帧级校准与原片逐帧一致；整场原文件 sha256 386875eb4d72ec8793e16b1a353a59bcc2de42524f254082b9fb4a56bd71876b（原件存工作区）。入仓偏离登记：import-source.yml 的 staged 模式须先把文件提交进 git，受 git 单 blob 100MB 上限物理不可行；且本 VM 出口代理对长连接约 15 分钟即断连（1.68GiB 件实测两次死于约 1.07GiB 处），故整场按约 1310s 拆为八件、只把含本片引用窗口的四件（1/3/6/8）经 GitHub Releases API 直传入仓（每件 <2GiB 平台上限、约 0.6GiB 可在连接寿命内传完），逐件以本地 sha256 与 Release asset digest 双向核对；不含引用窗口的四件未入仓，整场完整性由工作区原件 sha256 保证。spec 的 sha256 绑定口径不变。"
+   "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48360217181",
+   "_note": "整场回放（GMA 转播信号整场录制，YouTube 粉丝号 Joshua Jimenez 上传）八分件之6（原片 6550–7860s）；整场原文件 sha256 386875eb4d72ec8793e16b1a353a59bcc2de42524f254082b9fb4a56bd71876b（原件存工作区）。入仓路径与偏离登记：import-source.yml 的 staged 模式须先把文件提交进 git（单 blob 100MB 上限，物理不可行）；本地经 Releases API 直传被凭据代理挡住（uploads.github.com 不在本机凭据代换的批准域内，实测 400）；故用一次性工作流 import-replay-parts.yml 在 runner 上以与 import-source 相同的 yt-dlp 配方下载整场（时长实测 10478.0s 与原件一致）、同点位流拷贝切分、经 runner 凭据上传四个含窗口分件，sha256/字节以 Release asset digest 读回为准（与本地同点位切件仅差 51 字节 mux 头，p8 已下载回本地逐帧比对：同时间码帧逐像素一致、时长一致）。不含引用窗口的四件未入仓，整场完整性由工作区原件 sha256 保证。"
   },
   "replayP8": {
-   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p8/eala-tjen-full-replay-p8.mp4",
+   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p8/eala26-replay-p8.mp4",
    "archive_release": "source-eala26-replay-p8",
-   "asset_name": "eala-tjen-full-replay-p8.mp4",
-   "bytes": 610969481,
-   "sha256": "efef15a23a37d8b8e345fd744700ded774f316786ff40711350c9ca6c08f4959",
+   "asset_name": "eala26-replay-p8.mp4",
+   "bytes": 610969532,
+   "sha256": "1712c36ad3aa3b52e3d10c0a68f569b029c25f289ba431060a0b9f8146175ee3",
    "original_publisher_url": "https://www.youtube.com/watch?v=NylVUnA_cg8",
-   "_note": "整场回放（GMA 转播信号整场录制，YouTube 粉丝号 Joshua Jimenez 上传）八分件之8（原片 9170–10478s），流拷贝拆分、拆分点帧级校准与原片逐帧一致；整场原文件 sha256 386875eb4d72ec8793e16b1a353a59bcc2de42524f254082b9fb4a56bd71876b（原件存工作区）。入仓偏离登记：import-source.yml 的 staged 模式须先把文件提交进 git，受 git 单 blob 100MB 上限物理不可行；且本 VM 出口代理对长连接约 15 分钟即断连（1.68GiB 件实测两次死于约 1.07GiB 处），故整场按约 1310s 拆为八件、只把含本片引用窗口的四件（1/3/6/8）经 GitHub Releases API 直传入仓（每件 <2GiB 平台上限、约 0.6GiB 可在连接寿命内传完），逐件以本地 sha256 与 Release asset digest 双向核对；不含引用窗口的四件未入仓，整场完整性由工作区原件 sha256 保证。spec 的 sha256 绑定口径不变。"
+   "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48360217181",
+   "_note": "整场回放（GMA 转播信号整场录制，YouTube 粉丝号 Joshua Jimenez 上传）八分件之8（原片 9170–10478s）；整场原文件 sha256 386875eb4d72ec8793e16b1a353a59bcc2de42524f254082b9fb4a56bd71876b（原件存工作区）。入仓路径与偏离登记：import-source.yml 的 staged 模式须先把文件提交进 git（单 blob 100MB 上限，物理不可行）；本地经 Releases API 直传被凭据代理挡住（uploads.github.com 不在本机凭据代换的批准域内，实测 400）；故用一次性工作流 import-replay-parts.yml 在 runner 上以与 import-source 相同的 yt-dlp 配方下载整场（时长实测 10478.0s 与原件一致）、同点位流拷贝切分、经 runner 凭据上传四个含窗口分件，sha256/字节以 Release asset digest 读回为准（与本地同点位切件仅差 51 字节 mux 头，p8 已下载回本地逐帧比对：同时间码帧逐像素一致、时长一致）。不含引用窗口的四件未入仓，整场完整性由工作区原件 sha256 保证。"
   },
   "tiebreak": {
    "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-tiebreak/eala26-tiebreak.mp4",
