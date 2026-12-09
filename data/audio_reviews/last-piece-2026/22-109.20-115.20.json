@@ -1,0 +1,26 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=gMSHCvmGrfQ",
+  "source_sha256": "ac2014263bcdc9698de5708ce29ff30ba9e7b41ab0396ea6a8b11e4c599a24c2",
+  "method": "asr_cross_checked",
+  "reviewer": "tools/asr_plan.py（两档 ASR 交叉核对；未声称人工听审）",
+  "reviewed_at": "2026-12-09T19:29:50+00:00",
+  "reviewed_from": 109.2,
+  "reviewed_to": 115.2,
+  "status": "complete",
+  "uncertain_spans": [],
+  "foreground_english": [
+    {
+      "start": 109.4,
+      "end": 114.3,
+      "en": "Oh, just enough on it.",
+      "zh": "这一拍，处理得刚刚好。"
+    },
+    {
+      "start": 114.3,
+      "end": 115.0,
+      "en": "13.",
+      "zh": "十三。"
+    }
+  ],
+  "evidence": "两档 faster-whisper 转写（small.en / medium.en，逐词时间码，源片 sha256 ac2014263bcdc9698de5708ce29ff30ba9e7b41ab0396ea6a8b11e4c599a24c2，存于 data/source_asr/gMSHCvmGrfQ/small.en.json 与 data/source_asr/gMSHCvmGrfQ/medium.en.json），由 tools/asr_plan.py 逐句对照：窗口内转写听到的每一句都被一条中英字幕盖住、没有句子被切断、配音窗口里没有英文"
+}
