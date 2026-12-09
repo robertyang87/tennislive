@@ -1,17 +1,17 @@
 {
  "method": "asr_cross_checked",
- "reviewer": "current assistant: independent faster-whisper small.en and medium.en word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
+ "reviewer": "current assistant: independent faster-whisper small.en and small (multilingual) word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
  "status": "complete",
- "reviewed_at": "2026-12-08T22:18:58.372913+08:00",
+ "reviewed_at": "2026-12-10T01:59:18.781521+08:00",
  "uncertain_spans": [],
  "evidence_paths": [
-  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-small.en.json",
-  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-medium.en.json"
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-v2-small.en.json",
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-v2-small-multi.json"
  ],
- "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-clarinda/eala26-clarinda.mp4",
- "source_sha256": "387af345db12078100031291fc09473f90497e858e768770a38a2b843aa3d241",
- "reviewed_from": 13.0,
- "reviewed_to": 19.9,
+ "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p3/eala26-replay-p3.mp4",
+ "source_sha256": "cb7488f7c84e879a26f7d1bc22adc65381dade4e90386557e61be890f04122b9",
+ "reviewed_from": 495.0,
+ "reviewed_to": 520.0,
  "foreground_english": [],
- "no_foreground_english_reason": "球迷场边实拍：medium.en 检出的近机位人声在 1.61–4.27 与 8.44–8.92，均在本窗之外；本窗只有击球与欢呼。"
+ "no_foreground_english_reason": "small.en 在本窗无语句（静默段 495.38–518.34 覆盖全窗）；small 多语种把全段欢呼合并为一个 25 秒噪声块、文本为不可辨碎片，与 small.en 的零语句互不一致——按环境声口径（v1 窗 03 先例）判为现场欢呼与击球声。本窗为首盘曾丽美发球与对拉开局，无前景英文。"
 }
