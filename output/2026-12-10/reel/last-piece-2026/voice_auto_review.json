@@ -1,0 +1,1128 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "b5a8482f21cb2fc16e2da6d4d0e213548f3237e2c81cf80a61e09680b67c7265",
+    "render_inputs_sha256": "ea089eccc483bc36742880ce1641a03ee74211bc7a221a2047b46ad20ea0ce39",
+    "spec_sha256": "9ca127a6a4820e2fbbf66c839a662226a6cf89937bca0a4f54751b2c78d63116",
+    "film_sha256": "d79d70a15e43c0fd2ca7abc53bdff2741a7e173c027c7af47c9419fcab945964",
+    "inventory_sha256": "ed17aaf268206781639766ef148ebf2befd007225c566c704ec0ac2821f9cf96"
+  },
+  "asr_model": "faster-whisper small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-12-09T22:17:27+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:0215873a2510fdc402ad631980a2efd8c8c39178aa6339b01a4b72c69f7bcfd9",
+      "audio_sha256": "a515b6f16a78d1613f5807422e2d6f1e5acebf306066f347eb4b60399ad8eafc",
+      "pass": true,
+      "result_of": "bundle:0215873a2510fdc402ad631980a2efd8c8c39178aa6339b01a4b72c69f7bcfd9"
+    },
+    {
+      "id": "bundle:070d6451c688b87d8ce9a84fb2c694cc44dc73c76852668fb8ca51e5fd7ac80e",
+      "audio_sha256": "0f4143163ffb59b946d5f7a85f5b3cdac5546a609e91cb9a5d979c11f9dd1416",
+      "pass": true,
+      "result_of": "bundle:070d6451c688b87d8ce9a84fb2c694cc44dc73c76852668fb8ca51e5fd7ac80e"
+    },
+    {
+      "id": "bundle:15570f9ba8b2afdbc26b6e58bdc05da24e867f5c9fa9bd4b6aa8f86e80b6ecde",
+      "audio_sha256": "9f4e28b6cf5b7fac4f6357ca93a39b0d21b9e63aaa963d174367e59cbc380ac8",
+      "pass": true,
+      "result_of": "bundle:15570f9ba8b2afdbc26b6e58bdc05da24e867f5c9fa9bd4b6aa8f86e80b6ecde"
+    },
+    {
+      "id": "bundle:1c7f2f653dc53b5ad72153be90d6c0f09a55b37b9f09bba1d90fac965001408e",
+      "audio_sha256": "6d3e1436e19d2c0e7469d58792b799ec976aa2896055af93e6f1f9e753ca4d3d",
+      "pass": true,
+      "result_of": "bundle:1c7f2f653dc53b5ad72153be90d6c0f09a55b37b9f09bba1d90fac965001408e"
+    },
+    {
+      "id": "bundle:2773bd98b8cfc3ab6e2795b2973a14af9e226816bb76e62672e6ca087aa05af2",
+      "audio_sha256": "be5ca63d6dd6f3ef1556e9be7b8dbceb7d81446700e84520a46653a11e8a5bae",
+      "pass": true,
+      "result_of": "bundle:2773bd98b8cfc3ab6e2795b2973a14af9e226816bb76e62672e6ca087aa05af2"
+    },
+    {
+      "id": "bundle:2d3357aa121a5fd2462dbed09ebe61533ead68652186facf6d05e9ee920da4b4",
+      "audio_sha256": "8af3d85b780ab30e7d06ae754e0261c121db24cefe4e018c7a7b89fb67787dad",
+      "pass": true,
+      "result_of": "bundle:2d3357aa121a5fd2462dbed09ebe61533ead68652186facf6d05e9ee920da4b4"
+    },
+    {
+      "id": "bundle:43882b7e7f833156ada8631f739f8c2903f08275e660e2c271cda94b087ba3cf",
+      "audio_sha256": "895cb1ec23bf46e947c383f1795cf2621cbe970a9da8b722d624df2a37437817",
+      "pass": true,
+      "result_of": "bundle:43882b7e7f833156ada8631f739f8c2903f08275e660e2c271cda94b087ba3cf"
+    },
+    {
+      "id": "bundle:4664f9048ae3d7c7c2721b47d53c492f8e926df6d68c2ac7c6ff7edb7ef73aa3",
+      "audio_sha256": "db8f038bb717f12eabb6ff8a280d433e0a180e1f7bdc95ac5d539390022ad2c8",
+      "pass": true,
+      "result_of": "bundle:4664f9048ae3d7c7c2721b47d53c492f8e926df6d68c2ac7c6ff7edb7ef73aa3"
+    },
+    {
+      "id": "bundle:47a7e5f2d8f8504bef5e04d2894156f4c620741d9f05ca13265040965828cfef",
+      "audio_sha256": "5aac33efcd1c99237956e47f87151273e2203f17fd93f96ccc4558edf72210e6",
+      "pass": true,
+      "result_of": "bundle:47a7e5f2d8f8504bef5e04d2894156f4c620741d9f05ca13265040965828cfef"
+    },
+    {
+      "id": "bundle:4a5befb3d77be72b797417f2cd50525b6114e026ceac3aaafbf4b9a752df9a7d",
+      "audio_sha256": "529b696630bbd2c88e04e7e31a26150e8cafb7847150013b4725614c0ef6c44d",
+      "pass": true,
+      "result_of": "bundle:4a5befb3d77be72b797417f2cd50525b6114e026ceac3aaafbf4b9a752df9a7d"
+    },
+    {
+      "id": "bundle:5e586e90c26e7fecfeb55b76ff38af67a610d342345b06afd0a3fe2c6c0fea6d",
+      "audio_sha256": "da17afbab1fe1488e61c0701cbbf44c30eab996d18d897fdeb08190eabbd61ad",
+      "pass": true,
+      "result_of": "bundle:5e586e90c26e7fecfeb55b76ff38af67a610d342345b06afd0a3fe2c6c0fea6d"
+    },
+    {
+      "id": "bundle:788ca49594f6f9a709b0a324b18104d3304b400cf0bb8e6f6c8068ec5d3784f3",
+      "audio_sha256": "732a1f22d64899bf50be58a3a0fc707b48b7061cc4553cc992cfd30cd66196c0",
+      "pass": true,
+      "result_of": "bundle:788ca49594f6f9a709b0a324b18104d3304b400cf0bb8e6f6c8068ec5d3784f3"
+    },
+    {
+      "id": "bundle:79417eeb64fa424220eb5d4ba0b7a23e8ba577bfd813fea0823cfaa62dbed6ae",
+      "audio_sha256": "23b4cb2151cebb373770d92ae7f34a0fab79abb0479ea898eedc2d5cc52310bb",
+      "pass": true,
+      "result_of": "bundle:79417eeb64fa424220eb5d4ba0b7a23e8ba577bfd813fea0823cfaa62dbed6ae"
+    },
+    {
+      "id": "bundle:8e9d61af41a59b0ef9bed1523b9d1ab580210e639031b4aa2fb67c5a98b212c4",
+      "audio_sha256": "0cb516b97eea314e43dbe24583338708ace73e9ec538f967f59dc05a38477414",
+      "pass": true,
+      "result_of": "bundle:8e9d61af41a59b0ef9bed1523b9d1ab580210e639031b4aa2fb67c5a98b212c4"
+    },
+    {
+      "id": "bundle:95e4490de670980afde32f9c8d8172915473d6ad5ddd05d557e0b9c8cc236529",
+      "audio_sha256": "4a84f1fe37731492119d133a9e4f412bf031f297b4034c7f778d133b008300a0",
+      "pass": true,
+      "result_of": "bundle:95e4490de670980afde32f9c8d8172915473d6ad5ddd05d557e0b9c8cc236529"
+    },
+    {
+      "id": "bundle:98ecb75d9f19801b9824f2a0561dbb26792d4726f285737bbe6049232b79521d",
+      "audio_sha256": "3a11fb972e011a30132c83bb86e493bd56246302cabe109eb4f47cbac839afc9",
+      "pass": true,
+      "result_of": "bundle:98ecb75d9f19801b9824f2a0561dbb26792d4726f285737bbe6049232b79521d"
+    },
+    {
+      "id": "bundle:a4ffa440f99a8574bd5dbda9e20453247c439d4810afa993cd6aa41e667ef014",
+      "audio_sha256": "e026a27b32a6fc23b8b000e887d650108b08524ffb20fd50ced1bc898ec83b4a",
+      "pass": true,
+      "result_of": "bundle:a4ffa440f99a8574bd5dbda9e20453247c439d4810afa993cd6aa41e667ef014"
+    },
+    {
+      "id": "bundle:acd0f4e06e5fb1d57faada96b8e79b34db58ef48eea3974b57e7388ca18a8474",
+      "audio_sha256": "88fab0cfd30b44824442bf5f9887147bbbf0cfa7c35baa34cf662b86f37c9a85",
+      "pass": true,
+      "result_of": "bundle:acd0f4e06e5fb1d57faada96b8e79b34db58ef48eea3974b57e7388ca18a8474"
+    },
+    {
+      "id": "bundle:b63a9259c01482871746d65cb2ad79ca3991a490b2c7a033d8ccffbdc895e1df",
+      "audio_sha256": "7a18333f8b927efdbd97ca6a69cbd2a0eaab71bb9376c39466628ffecf98f534",
+      "pass": true,
+      "result_of": "bundle:b63a9259c01482871746d65cb2ad79ca3991a490b2c7a033d8ccffbdc895e1df"
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "audio_sha256": "f39a7e698d5c1fee2a5aa81e2680f6b4ed71d790bd90b75b39af90dace15205a",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    },
+    {
+      "id": "bundle:be935c4ef1bc614fd23a4f1c12f1f3b4a8ac42dbed9727ebcc2a34d546b173d5",
+      "audio_sha256": "1a417cf1d83d7bb4f8fd80774673d98fdeaa3987a5648fb678aed7c975510d87",
+      "pass": true,
+      "result_of": "bundle:be935c4ef1bc614fd23a4f1c12f1f3b4a8ac42dbed9727ebcc2a34d546b173d5"
+    },
+    {
+      "id": "bundle:da1b6438bcb5d4de30ef8e01c3234961849cc66a74895bb6ed045f884cc8c6e5",
+      "audio_sha256": "dac445bbf2dfec96b7062d321a4c5e97a3670312f4538ca2c2b73b9d5f07565e",
+      "pass": true,
+      "result_of": "bundle:da1b6438bcb5d4de30ef8e01c3234961849cc66a74895bb6ed045f884cc8c6e5"
+    },
+    {
+      "id": "bundle:e445afc5bb21b2203361dbdb4fe81b3617f3340d4bfc0d89cd130907df2897eb",
+      "audio_sha256": "3acfbad58de45a2acbc25693c45f2c5c8c69d90a4282f152705349ebd4132cf2",
+      "pass": true,
+      "result_of": "bundle:e445afc5bb21b2203361dbdb4fe81b3617f3340d4bfc0d89cd130907df2897eb"
+    },
+    {
+      "id": "bundle:e6466b3f3332d62c48020dbaeb65ce6d48709891420c1e4f17bb9c9bff39f70a",
+      "audio_sha256": "5562c457249c26457fee5f954e5481bd58d15112eec8b3de9b8a5815e1a3c959",
+      "pass": true,
+      "result_of": "bundle:e6466b3f3332d62c48020dbaeb65ce6d48709891420c1e4f17bb9c9bff39f70a"
+    },
+    {
+      "id": "voice_01.mp3",
+      "audio_sha256": "9f4e28b6cf5b7fac4f6357ca93a39b0d21b9e63aaa963d174367e59cbc380ac8",
+      "pass": true,
+      "result_of": "bundle:15570f9ba8b2afdbc26b6e58bdc05da24e867f5c9fa9bd4b6aa8f86e80b6ecde"
+    },
+    {
+      "id": "voice_03.mp3",
+      "audio_sha256": "732a1f22d64899bf50be58a3a0fc707b48b7061cc4553cc992cfd30cd66196c0",
+      "pass": true,
+      "result_of": "bundle:788ca49594f6f9a709b0a324b18104d3304b400cf0bb8e6f6c8068ec5d3784f3"
+    },
+    {
+      "id": "voice_04.mp3",
+      "audio_sha256": "3a11fb972e011a30132c83bb86e493bd56246302cabe109eb4f47cbac839afc9",
+      "pass": true,
+      "result_of": "bundle:98ecb75d9f19801b9824f2a0561dbb26792d4726f285737bbe6049232b79521d"
+    },
+    {
+      "id": "voice_06.mp3",
+      "audio_sha256": "3acfbad58de45a2acbc25693c45f2c5c8c69d90a4282f152705349ebd4132cf2",
+      "pass": true,
+      "result_of": "bundle:e445afc5bb21b2203361dbdb4fe81b3617f3340d4bfc0d89cd130907df2897eb"
+    },
+    {
+      "id": "voice_09.mp3",
+      "audio_sha256": "0f4143163ffb59b946d5f7a85f5b3cdac5546a609e91cb9a5d979c11f9dd1416",
+      "pass": true,
+      "result_of": "bundle:070d6451c688b87d8ce9a84fb2c694cc44dc73c76852668fb8ca51e5fd7ac80e"
+    },
+    {
+      "id": "voice_12.mp3",
+      "audio_sha256": "529b696630bbd2c88e04e7e31a26150e8cafb7847150013b4725614c0ef6c44d",
+      "pass": true,
+      "result_of": "bundle:4a5befb3d77be72b797417f2cd50525b6114e026ceac3aaafbf4b9a752df9a7d"
+    },
+    {
+      "id": "voice_13.mp3",
+      "audio_sha256": "5562c457249c26457fee5f954e5481bd58d15112eec8b3de9b8a5815e1a3c959",
+      "pass": true,
+      "result_of": "bundle:e6466b3f3332d62c48020dbaeb65ce6d48709891420c1e4f17bb9c9bff39f70a"
+    },
+    {
+      "id": "voice_14.mp3",
+      "audio_sha256": "88fab0cfd30b44824442bf5f9887147bbbf0cfa7c35baa34cf662b86f37c9a85",
+      "pass": true,
+      "result_of": "bundle:acd0f4e06e5fb1d57faada96b8e79b34db58ef48eea3974b57e7388ca18a8474"
+    },
+    {
+      "id": "voice_16.mp3",
+      "audio_sha256": "e026a27b32a6fc23b8b000e887d650108b08524ffb20fd50ced1bc898ec83b4a",
+      "pass": true,
+      "result_of": "bundle:a4ffa440f99a8574bd5dbda9e20453247c439d4810afa993cd6aa41e667ef014"
+    },
+    {
+      "id": "voice_18.mp3",
+      "audio_sha256": "da17afbab1fe1488e61c0701cbbf44c30eab996d18d897fdeb08190eabbd61ad",
+      "pass": true,
+      "result_of": "bundle:5e586e90c26e7fecfeb55b76ff38af67a610d342345b06afd0a3fe2c6c0fea6d"
+    },
+    {
+      "id": "voice_19.mp3",
+      "audio_sha256": "1a417cf1d83d7bb4f8fd80774673d98fdeaa3987a5648fb678aed7c975510d87",
+      "pass": true,
+      "result_of": "bundle:be935c4ef1bc614fd23a4f1c12f1f3b4a8ac42dbed9727ebcc2a34d546b173d5"
+    },
+    {
+      "id": "voice_21.mp3",
+      "audio_sha256": "7a18333f8b927efdbd97ca6a69cbd2a0eaab71bb9376c39466628ffecf98f534",
+      "pass": true,
+      "result_of": "bundle:b63a9259c01482871746d65cb2ad79ca3991a490b2c7a033d8ccffbdc895e1df"
+    },
+    {
+      "id": "voice_23.mp3",
+      "audio_sha256": "db8f038bb717f12eabb6ff8a280d433e0a180e1f7bdc95ac5d539390022ad2c8",
+      "pass": true,
+      "result_of": "bundle:4664f9048ae3d7c7c2721b47d53c492f8e926df6d68c2ac7c6ff7edb7ef73aa3"
+    },
+    {
+      "id": "voice_24.mp3",
+      "audio_sha256": "a515b6f16a78d1613f5807422e2d6f1e5acebf306066f347eb4b60399ad8eafc",
+      "pass": true,
+      "result_of": "bundle:0215873a2510fdc402ad631980a2efd8c8c39178aa6339b01a4b72c69f7bcfd9"
+    },
+    {
+      "id": "voice_27.mp3",
+      "audio_sha256": "8af3d85b780ab30e7d06ae754e0261c121db24cefe4e018c7a7b89fb67787dad",
+      "pass": true,
+      "result_of": "bundle:2d3357aa121a5fd2462dbed09ebe61533ead68652186facf6d05e9ee920da4b4"
+    },
+    {
+      "id": "voice_30.mp3",
+      "audio_sha256": "5aac33efcd1c99237956e47f87151273e2203f17fd93f96ccc4558edf72210e6",
+      "pass": true,
+      "result_of": "bundle:47a7e5f2d8f8504bef5e04d2894156f4c620741d9f05ca13265040965828cfef"
+    },
+    {
+      "id": "voice_32.mp3",
+      "audio_sha256": "6d3e1436e19d2c0e7469d58792b799ec976aa2896055af93e6f1f9e753ca4d3d",
+      "pass": true,
+      "result_of": "bundle:1c7f2f653dc53b5ad72153be90d6c0f09a55b37b9f09bba1d90fac965001408e"
+    },
+    {
+      "id": "voice_33.mp3",
+      "audio_sha256": "0cb516b97eea314e43dbe24583338708ace73e9ec538f967f59dc05a38477414",
+      "pass": true,
+      "result_of": "bundle:8e9d61af41a59b0ef9bed1523b9d1ab580210e639031b4aa2fb67c5a98b212c4"
+    },
+    {
+      "id": "voice_35.mp3",
+      "audio_sha256": "23b4cb2151cebb373770d92ae7f34a0fab79abb0479ea898eedc2d5cc52310bb",
+      "pass": true,
+      "result_of": "bundle:79417eeb64fa424220eb5d4ba0b7a23e8ba577bfd813fea0823cfaa62dbed6ae"
+    },
+    {
+      "id": "voice_36.mp3",
+      "audio_sha256": "4a84f1fe37731492119d133a9e4f412bf031f297b4034c7f778d133b008300a0",
+      "pass": true,
+      "result_of": "bundle:95e4490de670980afde32f9c8d8172915473d6ad5ddd05d557e0b9c8cc236529"
+    },
+    {
+      "id": "voice_38.mp3",
+      "audio_sha256": "be5ca63d6dd6f3ef1556e9be7b8dbceb7d81446700e84520a46653a11e8a5bae",
+      "pass": true,
+      "result_of": "bundle:2773bd98b8cfc3ab6e2795b2973a14af9e226816bb76e62672e6ca087aa05af2"
+    },
+    {
+      "id": "voice_40.mp3",
+      "audio_sha256": "895cb1ec23bf46e947c383f1795cf2621cbe970a9da8b722d624df2a37437817",
+      "pass": true,
+      "result_of": "bundle:43882b7e7f833156ada8631f739f8c2903f08275e660e2c271cda94b087ba3cf"
+    },
+    {
+      "id": "voice_cover.mp3",
+      "audio_sha256": "dac445bbf2dfec96b7062d321a4c5e97a3670312f4538ca2c2b73b9d5f07565e",
+      "pass": true,
+      "result_of": "bundle:da1b6438bcb5d4de30ef8e01c3234961849cc66a74895bb6ed045f884cc8c6e5"
+    },
+    {
+      "id": "voice_outro.mp3",
+      "audio_sha256": "f39a7e698d5c1fee2a5aa81e2680f6b4ed71d790bd90b75b39af90dace15205a",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:0215873a2510fdc402ad631980a2efd8c8c39178aa6339b01a4b72c69f7bcfd9",
+      "text": "九月十一日，纽约。先丢一盘，然后是最后十四局里赢下十二局。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 25,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "9月11日,纽约。先丢一盘,然后是最后14局里,赢下12局。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 25,
+        "speech_s": 5.861,
+        "cps": 4.27,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "九月十一日 ｜ 纽约 ｜ 先 ｜ 丢 ｜ 一 ｜ 盘 ｜ 然后 ｜ 是 ｜ 最后 ｜ 十四局 ｜ 里 ｜ 赢 ｜ 下 ｜ 十二局"
+      }
+    },
+    {
+      "id": "bundle:070d6451c688b87d8ce9a84fb2c694cc44dc73c76852668fb8ca51e5fd7ac80e",
+      "text": "第二盘抢七，他先三比零领先，又被连追六分——三比六，三个盘点，全在兹维列夫手里。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 33,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第二盘抢7,他先3比0领先,又被连追6分,3比6,三个盘点,全在自卫列夫手里。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 33,
+        "speech_s": 6.899,
+        "cps": 4.78,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第二盘 ｜ 抢 ｜ 七 ｜ 他 ｜ 先 ｜ 三比零 ｜ 领先 ｜ 又 ｜ 被 ｜ 连 ｜ 追 ｜ 六分 ｜ 三比六 ｜ 三个 ｜ 盘点 ｜ 全 ｜ 在 ｜ 兹维列夫 ｜ 手 ｜ 里"
+      }
+    },
+    {
+      "id": "bundle:15570f9ba8b2afdbc26b6e58bdc05da24e867f5c9fa9bd4b6aa8f86e80b6ecde",
+      "text": "二零二六年，是把拼图拼完的一年。有人等一块，等了半个职业生涯；也有人，集齐了所有——只差最后一块。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 41,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2026年是把拼圖拼完的一年,有人等一块等了半个职业生涯,也有人集齐了所有只差最后一块。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 41,
+        "speech_s": 9.458,
+        "cps": 4.34,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零二六年 ｜ 是 ｜ 把 ｜ 拼图 ｜ 拼 ｜ 完 ｜ 的 ｜ 一年 ｜ 有人 ｜ 等 ｜ 一块 ｜ 等 ｜ 了 ｜ 半个 ｜ 职业 ｜ 生涯 ｜ 也 ｜ 有人 ｜ 集 ｜ 齐 ｜ 了 ｜ 所有 ｜ 只 ｜ 差 ｜ 最后一块"
+      }
+    },
+    {
+      "id": "bundle:1c7f2f653dc53b5ad72153be90d6c0f09a55b37b9f09bba1d90fac965001408e",
+      "text": "今年五月，巴黎。她在第二轮打满三盘，倒在世界排名第五十五位的斯塔罗杜布采娃拍下。她在巴黎的最好成绩，到今天还停在八强。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 53,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "今年5月,巴黎,他在第二轮打满三盘,倒在世界排名第55位的斯塔罗杜布采娃拍下。他在巴黎的最好成绩,到今天还停在巴墙。"
+      },
+      "polyphones": [
+        {
+          "index": 53,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "uncertain",
+              "score": 0.074,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 53,
+        "speech_s": 11.203,
+        "cps": 4.73,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "今年五月 ｜ 巴黎 ｜ 她 ｜ 在 ｜ 第二轮 ｜ 打 ｜ 满 ｜ 三盘 ｜ 倒在 ｜ 世界 ｜ 排名 ｜ 第五十五位 ｜ 的 ｜ 斯塔罗杜布采娃 ｜ 拍 ｜ 下 ｜ 她 ｜ 在 ｜ 巴黎 ｜ 的 ｜ 最好 ｜ 成绩 ｜ 到 ｜ 今天 ｜ 还 ｜ 停 ｜ 在 ｜ 八 ｜ 强"
+      }
+    },
+    {
+      "id": "bundle:2773bd98b8cfc3ab6e2795b2973a14af9e226816bb76e62672e6ca087aa05af2",
+      "text": "别人的最后一块，是补全；他的最后一块，是把自己的纪录，再往前推一步。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 29,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "别人的最后一块是补权,他的最后一块是把自己的记录再往前推一步。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 29,
+        "speech_s": 6.132,
+        "cps": 4.73,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "别人 ｜ 的 ｜ 最后一块 ｜ 是 ｜ 补全 ｜ 他 ｜ 的 ｜ 最后一块 ｜ 是 ｜ 把 ｜ 自己 ｜ 的 ｜ 纪录 ｜ 再 ｜ 往前 ｜ 推 ｜ 一 ｜ 步"
+      }
+    },
+    {
+      "id": "bundle:2d3357aa121a5fd2462dbed09ebe61533ead68652186facf6d05e9ee920da4b4",
+      "text": "最后一块拼图，两个人一起，按了上去。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "最后一块拼图,两个人一起按了上去。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 3.172,
+        "cps": 4.73,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "最后一块 ｜ 拼图 ｜ 两个 ｜ 人 ｜ 一起 ｜ 按 ｜ 了 ｜ 上去"
+      }
+    },
+    {
+      "id": "bundle:43882b7e7f833156ada8631f739f8c2903f08275e660e2c271cda94b087ba3cf",
+      "text": "集齐的人，把名字刻进了历史；只差一块的人，把问题留给了明年。最后一块拼图，为什么最难拿？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 38,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "极其的人把名字刻进了历史,只差一块的人把问题留给了明年。最后一块拼图为什么最难拿。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 38,
+        "speech_s": 8.42,
+        "cps": 4.51,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "集 ｜ 齐 ｜ 的 ｜ 人 ｜ 把 ｜ 名字 ｜ 刻 ｜ 进 ｜ 了 ｜ 历史 ｜ 只 ｜ 差 ｜ 一块 ｜ 的 ｜ 人 ｜ 把 ｜ 问题 ｜ 留给 ｜ 了 ｜ 明年 ｜ 最后一块 ｜ 拼图 ｜ 为什么 ｜ 最 ｜ 难 ｜ 拿"
+      }
+    },
+    {
+      "id": "bundle:4664f9048ae3d7c7c2721b47d53c492f8e926df6d68c2ac7c6ff7edb7ef73aa3",
+      "text": "而汤森德，之前两次打进美网决赛，两次都输了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "而汤森德之前两次打进美网决赛,两次都输了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 19,
+        "speech_s": 4.163,
+        "cps": 4.56,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "而 ｜ 汤森德 ｜ 之前 ｜ 两次 ｜ 打 ｜ 进 ｜ 美 ｜ 网 ｜ 决赛 ｜ 两次 ｜ 都 ｜ 输 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:47a7e5f2d8f8504bef5e04d2894156f4c620741d9f05ca13265040965828cfef",
+      "text": "也有人，只差一块。温网、澳网、美网，她都拿过了——就差法网这一块。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 25,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "也有人只差一块,温王、奥王、梅王他都拿过了就差乏王这一块。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 25,
+        "speech_s": 6.734,
+        "cps": 3.71,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "也 ｜ 有人 ｜ 只 ｜ 差 ｜ 一块 ｜ 温 ｜ 网 ｜ 澳 ｜ 网 ｜ 美 ｜ 网 ｜ 她 ｜ 都 ｜ 拿 ｜ 过 ｜ 了 ｜ 就 ｜ 差 ｜ 法网 ｜ 这 ｜ 一块"
+      }
+    },
+    {
+      "id": "bundle:4a5befb3d77be72b797417f2cd50525b6114e026ceac3aaafbf4b9a752df9a7d",
+      "text": "他一分一分，全救了回来。二十二岁集齐四大满贯，二十三岁二百零一天，集齐五大冠军——史上第四个人。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 41,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "他一分一分,全救了回来。22岁及其四大满冠,23岁201天,及其五大冠军,史上第四个人。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 41,
+        "speech_s": 8.703,
+        "cps": 4.71,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "他 ｜ 一 ｜ 分 ｜ 一 ｜ 分 ｜ 全 ｜ 救 ｜ 了 ｜ 回来 ｜ 二十二岁 ｜ 集 ｜ 齐 ｜ 四 ｜ 大满贯 ｜ 二十三岁 ｜ 二百零一天 ｜ 集 ｜ 齐 ｜ 五 ｜ 大 ｜ 冠军 ｜ 史 ｜ 上 ｜ 第四个 ｜ 人"
+      }
+    },
+    {
+      "id": "bundle:5e586e90c26e7fecfeb55b76ff38af67a610d342345b06afd0a3fe2c6c0fea6d",
+      "text": "第九块拼图按上去——史上第二位金大师。排第一的德约科维奇，把这套拼图，拼过两遍。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 34,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第九块拼图按上去,史上第二尾金大师。排第一的德约科维奇,把这套拼图拼过两遍。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 34,
+        "speech_s": 7.276,
+        "cps": 4.67,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第九块 ｜ 拼图 ｜ 按 ｜ 上去 ｜ 史 ｜ 上 ｜ 第二位 ｜ 金大师 ｜ 排 ｜ 第一 ｜ 的 ｜ 德约科维奇 ｜ 把 ｜ 这 ｜ 套 ｜ 拼图 ｜ 拼 ｜ 过 ｜ 两遍"
+      }
+    },
+    {
+      "id": "bundle:788ca49594f6f9a709b0a324b18104d3304b400cf0bb8e6f6c8068ec5d3784f3",
+      "text": "二月一日，墨尔本。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 7,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.143,
+        "longest_deletion": 0,
+        "transcript": "2月1日 墨尔版"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 7,
+        "speech_s": 1.663,
+        "cps": 4.21,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二月一日 ｜ 墨尔本"
+      }
+    },
+    {
+      "id": "bundle:79417eeb64fa424220eb5d4ba0b7a23e8ba577bfd813fea0823cfaa62dbed6ae",
+      "text": "离集齐最近的人，是他。二十四座大满贯，只差第二十五座——他追了整整一年。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 30,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.033,
+        "longest_deletion": 0,
+        "transcript": "莱吉奇最近的人是他,24座大满冠,只差第25座,他追了整整一年。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 30,
+        "speech_s": 6.863,
+        "cps": 4.37,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "离 ｜ 集齐 ｜ 最近 ｜ 的 ｜ 人 ｜ 是 ｜ 他 ｜ 二十四座 ｜ 大满贯 ｜ 只 ｜ 差 ｜ 第二十五座 ｜ 他 ｜ 追 ｜ 了 ｜ 整整 ｜ 一年"
+      }
+    },
+    {
+      "id": "bundle:8e9d61af41a59b0ef9bed1523b9d1ab580210e639031b4aa2fb67c5a98b212c4",
+      "text": "三缺一。原来最难的那一块，常常就是最后那一块。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "三缺一 原来最难的那一块常常就是最后那一块。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 4.67,
+        "cps": 4.28,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "三 ｜ 缺一 ｜ 原来 ｜ 最 ｜ 难 ｜ 的 ｜ 那 ｜ 一块 ｜ 常常 ｜ 就 ｜ 是 ｜ 最后 ｜ 那 ｜ 一块"
+      }
+    },
+    {
+      "id": "bundle:95e4490de670980afde32f9c8d8172915473d6ad5ddd05d557e0b9c8cc236529",
+      "text": "一月，墨尔本决赛，他输给了阿尔卡拉斯——十一次澳网决赛，第一次输。十月，北京，第一百零二个冠军进了账。可那不是他要的那一座。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 52,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.019,
+        "longest_deletion": 0,
+        "transcript": "1月,莫尔本决赛,他输给了阿尔卡拉斯,11次澳网决赛,第一次输。10月,北京,第102个冠军进了仗。可那不是他要的那一做。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 52,
+        "speech_s": 11.25,
+        "cps": 4.62,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "一月 ｜ 墨尔本 ｜ 决赛 ｜ 他 ｜ 输 ｜ 给 ｜ 了 ｜ 阿尔卡拉 ｜ 斯 ｜ 十一次 ｜ 澳 ｜ 网 ｜ 决赛 ｜ 第一次 ｜ 输 ｜ 十月 ｜ 北京 ｜ 第一百零二个 ｜ 冠军 ｜ 进 ｜ 了 ｜ 账 ｜ 可 ｜ 那 ｜ 不是 ｜ 他 ｜ 要 ｜ 的 ｜ 那 ｜ 一 ｜ 座"
+      }
+    },
+    {
+      "id": "bundle:98ecb75d9f19801b9824f2a0561dbb26792d4726f285737bbe6049232b79521d",
+      "text": "决赛对面，是十次在这里夺冠的德约科维奇。先丢一盘，连扳三盘——第四盘五比六，对方的发球局里，他拿到了冠军点。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 46,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.022,
+        "longest_deletion": 0,
+        "transcript": "绝在对面,是十次在这里夺冠的德约科维奇。先丢一盘,连班三盘,第四盘5比6,对方的发球局里,他拿到了冠军点。"
+      },
+      "polyphones": [
+        {
+          "index": 41,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.259,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 46,
+        "speech_s": 9.729,
+        "cps": 4.73,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "决赛 ｜ 对面 ｜ 是 ｜ 十次 ｜ 在 ｜ 这里 ｜ 夺冠 ｜ 的 ｜ 德约科维奇 ｜ 先 ｜ 丢 ｜ 一 ｜ 盘 ｜ 连 ｜ 扳 ｜ 三盘 ｜ 第四盘 ｜ 五比六 ｜ 对方 ｜ 的 ｜ 发球 ｜ 局 ｜ 里 ｜ 他 ｜ 拿 ｜ 到 ｜ 了 ｜ 冠军 ｜ 点"
+      }
+    },
+    {
+      "id": "bundle:a4ffa440f99a8574bd5dbda9e20453247c439d4810afa993cd6aa41e667ef014",
+      "text": "六比四，六比四，赢下鲁德。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 10,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "6比4﹚6比4﹚赢下鲁德。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 10,
+        "speech_s": 2.547,
+        "cps": 3.93,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "六比四 ｜ 六比四 ｜ 赢 ｜ 下 ｜ 鲁德"
+      }
+    },
+    {
+      "id": "bundle:acd0f4e06e5fb1d57faada96b8e79b34db58ef48eea3974b57e7388ca18a8474",
+      "text": "大师赛，一共九站。集齐九站的人，此前只有一个。五月十七日，罗马——他差的最后一站，偏偏开在他的家门口。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 42,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.024,
+        "longest_deletion": 0,
+        "transcript": "大师在一共九战,及其九战的人此前只有一个,5月17日罗马他差的最后一战偏偏开在他的家门口。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 42,
+        "speech_s": 9.741,
+        "cps": 4.31,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "大师 ｜ 赛 ｜ 一共 ｜ 九站 ｜ 集 ｜ 齐 ｜ 九站 ｜ 的 ｜ 人 ｜ 此前 ｜ 只有 ｜ 一个 ｜ 五月十七日 ｜ 罗马 ｜ 他 ｜ 差 ｜ 的 ｜ 最后 ｜ 一 ｜ 站 ｜ 偏偏 ｜ 开 ｜ 在 ｜ 他 ｜ 的 ｜ 家 ｜ 门口"
+      }
+    },
+    {
+      "id": "bundle:b63a9259c01482871746d65cb2ad79ca3991a490b2c7a033d8ccffbdc895e1df",
+      "text": "温网、澳网、法网，她们都举过杯了——只差美网。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 17,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "温网、奥网、法网,他们都举过杯了,只差眉网。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 17,
+        "speech_s": 4.328,
+        "cps": 3.93,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "温 ｜ 网 ｜ 澳 ｜ 网 ｜ 法网 ｜ 她们 ｜ 都 ｜ 举 ｜ 过 ｜ 杯 ｜ 了 ｜ 只 ｜ 差 ｜ 美 ｜ 网"
+      }
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "text": "关注网球时插，时插归我，好球归你。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "关注网球时差,时差归我,好球归你。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 3.219,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "关注 ｜ 网球 ｜ 时 ｜ 插 ｜ 时 ｜ 插 ｜ 归 ｜ 我 ｜ 好 ｜ 球 ｜ 归 ｜ 你"
+      }
+    },
+    {
+      "id": "bundle:be935c4ef1bc614fd23a4f1c12f1f3b4a8ac42dbed9727ebcc2a34d546b173d5",
+      "text": "双打的拼图，是两个人一起拼的。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 13,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "双打的拼图是两个人一起拼的。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 13,
+        "speech_s": 2.583,
+        "cps": 5.03,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "双打 ｜ 的 ｜ 拼图 ｜ 是 ｜ 两个 ｜ 人 ｜ 一起 ｜ 拼 ｜ 的"
+      }
+    },
+    {
+      "id": "bundle:da1b6438bcb5d4de30ef8e01c3234961849cc66a74895bb6ed045f884cc8c6e5",
+      "text": "最后一块拼图，为什么最难拿？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 12,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "最后一块拼图,为什么最难拿?"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 12,
+        "speech_s": 2.583,
+        "cps": 4.65,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "最后一块 ｜ 拼图 ｜ 为什么 ｜ 最 ｜ 难 ｜ 拿"
+      }
+    },
+    {
+      "id": "bundle:e445afc5bb21b2203361dbdb4fe81b3617f3340d4bfc0d89cd130907df2897eb",
+      "text": "十一月，都灵。五大冠军，只差年终总决赛这一座。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.053,
+        "longest_deletion": 0,
+        "transcript": "11月《都灵》,五大冠军只差年中总决赛这一组。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 19,
+        "speech_s": 4.587,
+        "cps": 4.14,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "十一月 ｜ 都灵 ｜ 五 ｜ 大 ｜ 冠军 ｜ 只 ｜ 差 ｜ 年终 ｜ 总决赛 ｜ 这 ｜ 一 ｜ 座"
+      }
+    },
+    {
+      "id": "bundle:e6466b3f3332d62c48020dbaeb65ce6d48709891420c1e4f17bb9c9bff39f70a",
+      "text": "强如纳达尔，整个职业生涯，独缺这一座。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 16,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "强如纳达尔,整个职业生涯,独缺这一座。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 3.632,
+        "cps": 4.41,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "强 ｜ 如 ｜ 纳达尔 ｜ 整个 ｜ 职业 ｜ 生涯 ｜ 独 ｜ 缺 ｜ 这 ｜ 一 ｜ 座"
+      }
+    }
+  ]
+}
