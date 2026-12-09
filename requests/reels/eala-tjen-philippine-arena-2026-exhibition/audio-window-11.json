@@ -1,17 +1,59 @@
 {
  "method": "asr_cross_checked",
- "reviewer": "current assistant: independent faster-whisper small.en and medium.en word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
+ "reviewer": "current assistant: independent faster-whisper small.en and small (multilingual) word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
  "status": "complete",
- "reviewed_at": "2026-12-08T22:18:58.372913+08:00",
+ "reviewed_at": "2026-12-10T01:59:18.781521+08:00",
  "uncertain_spans": [],
  "evidence_paths": [
-  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-small.en.json",
-  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-medium.en.json"
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-v2-small.en.json",
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-v2-small-multi.json"
  ],
- "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-final/eala26-final.mp4",
- "source_sha256": "b19f8b6a65b2e729b700852d7274e631ff44d828b2a9c4f885af6e541b080bef",
- "reviewed_from": 0,
- "reviewed_to": 17.2,
- "foreground_english": [],
- "no_foreground_english_reason": "整窗只有现场欢呼、掌声与击球声：small.en 与 medium.en 两套独立词级转写在本窗均无语句（或仅在本窗之外）。决胜局完整一分原声段：发球、对拉、欢呼、握手拥抱，无解说轨。"
+ "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p8/eala26-replay-p8.mp4",
+ "source_sha256": "1712c36ad3aa3b52e3d10c0a68f569b029c25f289ba431060a0b9f8146175ee3",
+ "reviewed_from": 996.0,
+ "reviewed_to": 1049.0,
+ "foreground_english": [
+  {
+   "start": 996.41,
+   "end": 999.61,
+   "en": "And Eala takes the advantage.",
+   "zh": "伊埃拉抢到了领先。"
+  },
+  {
+   "start": 1001.37,
+   "end": 1002.87,
+   "en": "Another match point for Alex.",
+   "zh": "伊埃拉又一个赛点。"
+  },
+  {
+   "start": 1009.67,
+   "end": 1013.27,
+   "en": "Second chance for Alex to take the match.",
+   "zh": "伊埃拉第二次终结比赛的机会。"
+  },
+  {
+   "start": 1022.96,
+   "end": 1025.52,
+   "en": "And Eala wins it.",
+   "zh": "伊埃拉拿下了！"
+  },
+  {
+   "start": 1026.8,
+   "end": 1029.44,
+   "en": "Eala emerges victorious.",
+   "zh": "伊埃拉笑到了最后。"
+  },
+  {
+   "start": 1030.5,
+   "end": 1035.04,
+   "en": "And Alex Eala Live. Game. Set. Celebrate.",
+   "zh": "比赛、拿下、庆祝。"
+  },
+  {
+   "start": 1038.7,
+   "end": 1047.66,
+   "en": "What a moment for Filipinos attendance and for those who are watching all around the world.",
+   "zh": "菲律宾观众的时刻，全世界的时刻。"
+  }
+ ]
 }
