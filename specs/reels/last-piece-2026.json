@@ -152,7 +152,7 @@
       "fps": "50/1"
     }
   },
-  "_spec_stage_note": "渲染阶段 asr_plan 修复版（repair_spec.py）：原 25 段 → 42 段，正文 330.4s → 411.7s。旁白文字逐字未改；英文解说/演讲拆为独立纯原声段逐句配双语 quote；窗口按两档 ASR 句界与云健实测 TTS 时长修复。push.auto=false 锁死。",
+  "_spec_stage_note": "渲染阶段 asr_plan 修复版（repair_spec.py）：原 25 段 → 41 段。旁白文字逐字未改、句界不拆段（整句同段合成）；英文解说/演讲拆为独立纯原声段逐句配双语 quote；窗口按两档 ASR 句界与云健实测 TTS 时长修复。push.auto=false 锁死。",
   "segments": [
     {
       "source": "ao26m",
@@ -346,26 +346,6 @@
     },
     {
       "source": "turin26",
-      "start": 364.9,
-      "end": 369.3,
-      "frame": "court",
-      "cx": 0.5,
-      "track": false,
-      "fit": "crop",
-      "narration": "第二盘抢七，他先三比〇领先，",
-      "voice": {
-        "pitch": "+0Hz",
-        "rate": "+6%",
-        "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
-      },
-      "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-      "_why": "turin26 356–372：都灵决赛第二盘抢七前段（密帧实证记分牌抢七比分由 3-0 走向 3-6）。事实：第二盘抢七、三盘点（facts-locked 一，ATP 逐字；圣经原稿『决胜盘/赛点』已按终核废止）。",
-      "point_end_ok": true,
-      "_asr_repair": "旁白拆分 2/3（定版文字逐字）",
-      "_tts_measured": 3.22
-    },
-    {
-      "source": "turin26",
       "start": 369.3,
       "end": 372.0,
       "frame": "court",
@@ -392,13 +372,13 @@
     },
     {
       "source": "turin26",
-      "start": 372.0,
-      "end": 380.1,
+      "start": 385.0,
+      "end": 396.2,
       "frame": "court",
       "cx": 0.5,
       "track": false,
       "fit": "crop",
-      "narration": "又被连追六分——三比六，三个盘点，全在兹维列夫手里。",
+      "narration": "第二盘抢七，他先三比〇领先，又被连追六分——三比六，三个盘点，全在兹维列夫手里。",
       "voice": {
         "pitch": "+0Hz",
         "rate": "+6%",
@@ -407,8 +387,8 @@
       "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
       "_why": "turin26 356–372：都灵决赛第二盘抢七前段（密帧实证记分牌抢七比分由 3-0 走向 3-6）。事实：第二盘抢七、三盘点（facts-locked 一，ATP 逐字；圣经原稿『决胜盘/赛点』已按终核废止）。",
       "point_end_ok": true,
-      "_asr_repair": "旁白拆分 3/3（定版文字逐字）；窗口顺延至 380.1（下一解说句 380.32 起）",
-      "_tts_measured": 5.5
+      "_asr_repair": "整句不得拆段分开合成（dry-run 硬闸）：抢七整句并为一段，置于两档转写共同空当 385.0–396.2（抢七后重置画面上回述整段抢七），文字逐字不动",
+      "_tts_measured": 8.83
     },
     {
       "source": "turin26",
@@ -583,7 +563,7 @@
       "cx": 0.5,
       "track": false,
       "fit": "crop",
-      "narration": "六比四，六比四，赢下鲁德。第九块拼图按上去——",
+      "narration": "六比四，六比四，赢下鲁德。",
       "voice": {
         "pitch": "+0Hz",
         "rate": "+6%",
@@ -592,8 +572,8 @@
       "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
       "_why": "rome26 446–459：庆祝/颁奖动线（侦察窗，渲染前 proof 细定）。事实：比分 6-4 6-4、第二位金大师、德约双圈唯一（facts-locked 二）。",
       "point_end_ok": true,
-      "_asr_repair": "旁白拆分上半（定版文字逐字）",
-      "_tts_measured": 5.57
+      "_asr_repair": "旁白按句界拆分 1/2（整句不拆段分开合成，dry-run 硬闸；定版文字逐字）",
+      "_tts_measured": 3.77
     },
     {
       "source": "rome26",
@@ -624,12 +604,12 @@
     {
       "source": "rome26",
       "start": 463.4,
-      "end": 472.0,
+      "end": 473.5,
       "frame": "court",
       "cx": 0.5,
       "track": false,
       "fit": "crop",
-      "narration": "史上第二位金大师。排第一的德约科维奇，把这套拼图，拼过两遍。",
+      "narration": "第九块拼图按上去——史上第二位金大师。排第一的德约科维奇，把这套拼图，拼过两遍。",
       "voice": {
         "pitch": "+0Hz",
         "rate": "+6%",
@@ -638,29 +618,8 @@
       "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
       "_why": "rome26 446–459：庆祝/颁奖动线（侦察窗，渲染前 proof 细定）。事实：比分 6-4 6-4、第二位金大师、德约双圈唯一（facts-locked 二）。",
       "point_end_ok": true,
-      "_asr_repair": "旁白拆分下半（定版文字逐字）",
-      "_tts_measured": 6.58
-    },
-    {
-      "source": "rome26",
-      "start": 472.0,
-      "end": 473.7,
-      "frame": "court",
-      "cx": 0.5,
-      "track": false,
-      "fit": "crop",
-      "narration": "",
-      "voice": {
-        "pitch": "+0Hz",
-        "rate": "+6%",
-        "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
-      },
-      "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-      "_why": "段间留白 1.7s 纯现场声。",
-      "point_end_ok": true,
-      "_ending_payoff_required": false,
-      "_asr_repair": "留白随落点后移（原 459.0–460.7 已并入解说段）；源尾卡约 474.5 起，已避开",
-      "_quote_skip_why": "颁奖一刻的现场声，解说没有开口。"
+      "_asr_repair": "旁白按句界拆分 2/2（定版文字逐字）；窗口尾延至 473.5 容纳实测 TTS（源内容约 474.5 止）",
+      "_tts_measured": 9.21
     },
     {
       "source": "usodbl",
@@ -670,7 +629,7 @@
       "cx": 0.5,
       "track": false,
       "fit": "crop",
-      "narration": "双打的拼图，是两个人一起拼的。温网、澳网、法网，她们都举过杯了——",
+      "narration": "双打的拼图，是两个人一起拼的。",
       "voice": {
         "pitch": "+0Hz",
         "rate": "+6%",
@@ -697,8 +656,8 @@
           "event": "美网女双决赛"
         }
       },
-      "_asr_repair": "旁白拆分上半（定版文字逐字）；起点前移 101.4 容纳实测 TTS",
-      "_tts_measured": 7.27
+      "_asr_repair": "旁白按句界拆分 1/3（整句不拆段分开合成，dry-run 硬闸；定版文字逐字）",
+      "_tts_measured": 3.87
     },
     {
       "source": "usodbl",
@@ -752,7 +711,7 @@
       "cx": 0.5,
       "track": false,
       "fit": "crop",
-      "narration": "只差美网。而汤森德，之前两次打进美网决赛，两次都输了。",
+      "narration": "温网、澳网、法网，她们都举过杯了——只差美网。",
       "voice": {
         "pitch": "+0Hz",
         "rate": "+6%",
@@ -779,8 +738,8 @@
           "event": "美网女双决赛"
         }
       },
-      "_asr_repair": "旁白拆分下半（定版文字逐字）",
-      "_tts_measured": 6.34
+      "_asr_repair": "旁白按句界拆分 2/3（定版文字逐字）",
+      "_tts_measured": 5.88
     },
     {
       "source": "usodbl",
@@ -816,6 +775,44 @@
       "cx": 0.5,
       "track": false,
       "fit": "crop",
+      "narration": "而汤森德，之前两次打进美网决赛，两次都输了。",
+      "voice": {
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
+      },
+      "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+      "_why": "usodbl 102–119：美网女双决赛第三盘相持（帧墙实证记分牌 SINIAKOVA/TOWNSEND vs KRUEGER/MONTGOMERY）。事实：搭档四冠站序、汤森德 2022/2025 两次美网决赛告负（facts-locked 三）。段首挂名卡。",
+      "point_end_ok": true,
+      "inset": {
+        "image": "assets/reel/last-piece-2026/label-doubles.png",
+        "kind": "story_text",
+        "corner": "tr",
+        "width": 0.54,
+        "pad": 0.085,
+        "show_after": 0.3,
+        "show_for": 5.5,
+        "motion": "editorial",
+        "animate": false,
+        "label": {
+          "topic": "最后一块，两个人一起",
+          "date": "2026.09",
+          "place": "纽约",
+          "people": "西尼亚科娃 · 汤森德",
+          "event": "美网女双决赛"
+        }
+      },
+      "_asr_repair": "旁白按句界拆分 3/3（定版文字逐字）；置于冠军分前解说空当 128.6–137.2",
+      "_tts_measured": 5.62
+    },
+    {
+      "source": "usodbl",
+      "start": 8.0,
+      "end": 19.2,
+      "frame": "court",
+      "cx": 0.5,
+      "track": false,
+      "fit": "crop",
       "narration": "九月十一日，纽约。先丢一盘，然后是最后十四局里赢下十二局。",
       "voice": {
         "pitch": "+0Hz",
@@ -825,7 +822,7 @@
       "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
       "_why": "usodbl 150–162：网前握手＋全场致意（密帧实证）。事实：2026-09-11、5-7 6-0 6-2、最后 14 局赢 12 局（facts-locked 三）。",
       "point_end_ok": true,
-      "_asr_repair": "原第 15 段旁白上半前置于此（冠军分兑现前的解说空当 128.6–137.2，定版文字逐字）",
+      "_asr_repair": "原第 15 段旁白上半：129–136.9 已让给句界拆分 3/3，本段置于两档共同空当 7.92–19.26（本场开局相持）作冠军分后回望（定版文字逐字）",
       "_tts_measured": 6.77
     },
     {
@@ -857,26 +854,6 @@
     },
     {
       "source": "usodbl",
-      "start": 88.0,
-      "end": 92.6,
-      "frame": "court",
-      "cx": 0.5,
-      "track": false,
-      "fit": "crop",
-      "narration": "最后一块拼图，两个人一起，按了上去。",
-      "voice": {
-        "pitch": "+0Hz",
-        "rate": "+6%",
-        "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
-      },
-      "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-      "_why": "usodbl 150–162：网前握手＋全场致意（密帧实证）。事实：2026-09-11、5-7 6-0 6-2、最后 14 局赢 12 局（facts-locked 三）。",
-      "point_end_ok": true,
-      "_asr_repair": "旁白拆分下半（定版文字逐字）；源尾 188 起为社交尾卡、186.4 后无可用空当，置于本场相持空当窗作章末回望",
-      "_tts_measured": 4.13
-    },
-    {
-      "source": "usodbl",
       "start": 153.5,
       "end": 166.8,
       "frame": "court",
@@ -900,6 +877,26 @@
         }
       ],
       "_asr_repair": "原第 15 段窗口实为解说整句，改纯原声段配双语字幕"
+    },
+    {
+      "source": "usodbl",
+      "start": 87.8,
+      "end": 96.2,
+      "frame": "court",
+      "cx": 0.5,
+      "track": false,
+      "fit": "crop",
+      "narration": "最后一块拼图，两个人一起，按了上去。",
+      "voice": {
+        "pitch": "+0Hz",
+        "rate": "+6%",
+        "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
+      },
+      "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+      "_why": "usodbl 150–162：网前握手＋全场致意（密帧实证）。事实：2026-09-11、5-7 6-0 6-2、最后 14 局赢 12 局（facts-locked 三）。",
+      "point_end_ok": true,
+      "_asr_repair": "旁白拆分下半（定版文字逐字）；颁奖窗 166.9–177.6 两档均有解说句（169.05/174.71 起），改置本场相持共同空当作章末回望落点",
+      "_tts_measured": 4.13
     },
     {
       "source": "usodbl",
