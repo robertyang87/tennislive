@@ -1,17 +1,17 @@
 {
  "method": "asr_cross_checked",
- "reviewer": "current assistant: independent faster-whisper small.en and medium.en word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
+ "reviewer": "current assistant: independent faster-whisper small.en and small (multilingual) word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
  "status": "complete",
- "reviewed_at": "2026-12-08T22:18:58.372913+08:00",
+ "reviewed_at": "2026-12-10T01:59:18.781521+08:00",
  "uncertain_spans": [],
  "evidence_paths": [
-  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-small.en.json",
-  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-medium.en.json"
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-v2-small.en.json",
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-v2-small-multi.json"
  ],
- "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-tiebreak/eala26-tiebreak.mp4",
- "source_sha256": "d62ca91cd6dc4f596988983d63f66b4828555e51ebc9095f80259dc415616c1a",
- "reviewed_from": 0,
- "reviewed_to": 12.6,
+ "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p3/eala26-replay-p3.mp4",
+ "source_sha256": "cb7488f7c84e879a26f7d1bc22adc65381dade4e90386557e61be890f04122b9",
+ "reviewed_from": 585.0,
+ "reviewed_to": 612.0,
  "foreground_english": [],
- "no_foreground_english_reason": "转播片段解说在 15.70 才开口（双模型一致），本窗只有对拉与观众反应声，无前景英文。"
+ "no_foreground_english_reason": "small.en 在本窗无语句（其静默段 587.72–622.09 覆盖全窗）；small 多语种在本窗亦无语句（唯一语句止于 588.53、在窗外）；small.en 另一次整片扫描曾给出单字『Alex.』的长时段 VAD 块横跨本窗，与两模型在本窗的零语句互不一致，判为欢呼噪声误检。本窗为首盘 5-3 发球局对拉，只有击球与欢呼，无前景英文。"
 }
