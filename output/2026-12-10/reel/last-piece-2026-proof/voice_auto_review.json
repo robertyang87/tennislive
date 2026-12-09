@@ -1,0 +1,270 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "cb1aca7312711d791129253cc6f7577526a8cb4513c1963458b82152c5d9dce8",
+    "render_inputs_sha256": "f990b5531d331a0962261fd3d0b719d5a6ba3c1ce6561c3496bbad83bbf1f44f",
+    "spec_sha256": "96249eb1c2e325846648f4d811628487f56940fe135a5610994d12a4665c74f0",
+    "film_sha256": "a7b4fa2d9766516cc104d7622b34c51a17019413001a83a57c45d554624fa736",
+    "inventory_sha256": "c2a378f778aa7745fc2c7a41c9677f3532695c92a2a9508525b9d37385d1f1f0"
+  },
+  "asr_model": "faster-whisper small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-12-09T21:05:50+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:43882b7e7f833156ada8631f739f8c2903f08275e660e2c271cda94b087ba3cf",
+      "audio_sha256": "895cb1ec23bf46e947c383f1795cf2621cbe970a9da8b722d624df2a37437817",
+      "pass": true,
+      "result_of": "bundle:43882b7e7f833156ada8631f739f8c2903f08275e660e2c271cda94b087ba3cf"
+    },
+    {
+      "id": "bundle:788ca49594f6f9a709b0a324b18104d3304b400cf0bb8e6f6c8068ec5d3784f3",
+      "audio_sha256": "732a1f22d64899bf50be58a3a0fc707b48b7061cc4553cc992cfd30cd66196c0",
+      "pass": true,
+      "result_of": "bundle:788ca49594f6f9a709b0a324b18104d3304b400cf0bb8e6f6c8068ec5d3784f3"
+    },
+    {
+      "id": "bundle:98ecb75d9f19801b9824f2a0561dbb26792d4726f285737bbe6049232b79521d",
+      "audio_sha256": "3a11fb972e011a30132c83bb86e493bd56246302cabe109eb4f47cbac839afc9",
+      "pass": true,
+      "result_of": "bundle:98ecb75d9f19801b9824f2a0561dbb26792d4726f285737bbe6049232b79521d"
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "audio_sha256": "f39a7e698d5c1fee2a5aa81e2680f6b4ed71d790bd90b75b39af90dace15205a",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    },
+    {
+      "id": "bundle:da1b6438bcb5d4de30ef8e01c3234961849cc66a74895bb6ed045f884cc8c6e5",
+      "audio_sha256": "dac445bbf2dfec96b7062d321a4c5e97a3670312f4538ca2c2b73b9d5f07565e",
+      "pass": true,
+      "result_of": "bundle:da1b6438bcb5d4de30ef8e01c3234961849cc66a74895bb6ed045f884cc8c6e5"
+    },
+    {
+      "id": "voice_01.mp3",
+      "audio_sha256": "732a1f22d64899bf50be58a3a0fc707b48b7061cc4553cc992cfd30cd66196c0",
+      "pass": true,
+      "result_of": "bundle:788ca49594f6f9a709b0a324b18104d3304b400cf0bb8e6f6c8068ec5d3784f3"
+    },
+    {
+      "id": "voice_02.mp3",
+      "audio_sha256": "3a11fb972e011a30132c83bb86e493bd56246302cabe109eb4f47cbac839afc9",
+      "pass": true,
+      "result_of": "bundle:98ecb75d9f19801b9824f2a0561dbb26792d4726f285737bbe6049232b79521d"
+    },
+    {
+      "id": "voice_05.mp3",
+      "audio_sha256": "895cb1ec23bf46e947c383f1795cf2621cbe970a9da8b722d624df2a37437817",
+      "pass": true,
+      "result_of": "bundle:43882b7e7f833156ada8631f739f8c2903f08275e660e2c271cda94b087ba3cf"
+    },
+    {
+      "id": "voice_cover.mp3",
+      "audio_sha256": "dac445bbf2dfec96b7062d321a4c5e97a3670312f4538ca2c2b73b9d5f07565e",
+      "pass": true,
+      "result_of": "bundle:da1b6438bcb5d4de30ef8e01c3234961849cc66a74895bb6ed045f884cc8c6e5"
+    },
+    {
+      "id": "voice_outro.mp3",
+      "audio_sha256": "f39a7e698d5c1fee2a5aa81e2680f6b4ed71d790bd90b75b39af90dace15205a",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:43882b7e7f833156ada8631f739f8c2903f08275e660e2c271cda94b087ba3cf",
+      "text": "集齐的人，把名字刻进了历史；只差一块的人，把问题留给了明年。最后一块拼图，为什么最难拿？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 38,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "极其的人把名字刻进了历史,只差一块的人把问题留给了明年。最后一块拼图为什么最难拿。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 38,
+        "speech_s": 8.42,
+        "cps": 4.51,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "集 ｜ 齐 ｜ 的 ｜ 人 ｜ 把 ｜ 名字 ｜ 刻 ｜ 进 ｜ 了 ｜ 历史 ｜ 只 ｜ 差 ｜ 一块 ｜ 的 ｜ 人 ｜ 把 ｜ 问题 ｜ 留给 ｜ 了 ｜ 明年 ｜ 最后一块 ｜ 拼图 ｜ 为什么 ｜ 最 ｜ 难 ｜ 拿"
+      }
+    },
+    {
+      "id": "bundle:788ca49594f6f9a709b0a324b18104d3304b400cf0bb8e6f6c8068ec5d3784f3",
+      "text": "二月一日，墨尔本。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 7,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.143,
+        "longest_deletion": 0,
+        "transcript": "2月1日 墨尔版"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 7,
+        "speech_s": 1.663,
+        "cps": 4.21,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二月一日 ｜ 墨尔本"
+      }
+    },
+    {
+      "id": "bundle:98ecb75d9f19801b9824f2a0561dbb26792d4726f285737bbe6049232b79521d",
+      "text": "决赛对面，是十次在这里夺冠的德约科维奇。先丢一盘，连扳三盘——第四盘五比六，对方的发球局里，他拿到了冠军点。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 46,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.022,
+        "longest_deletion": 0,
+        "transcript": "绝在对面,是十次在这里夺冠的德约科维奇。先丢一盘,连班三盘,第四盘5比6,对方的发球局里,他拿到了冠军点。"
+      },
+      "polyphones": [
+        {
+          "index": 41,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.259,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 46,
+        "speech_s": 9.729,
+        "cps": 4.73,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "决赛 ｜ 对面 ｜ 是 ｜ 十次 ｜ 在 ｜ 这里 ｜ 夺冠 ｜ 的 ｜ 德约科维奇 ｜ 先 ｜ 丢 ｜ 一 ｜ 盘 ｜ 连 ｜ 扳 ｜ 三盘 ｜ 第四盘 ｜ 五比六 ｜ 对方 ｜ 的 ｜ 发球 ｜ 局 ｜ 里 ｜ 他 ｜ 拿 ｜ 到 ｜ 了 ｜ 冠军 ｜ 点"
+      }
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "text": "关注网球时插，时插归我，好球归你。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "关注网球时差,时差归我,好球归你。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 3.219,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "关注 ｜ 网球 ｜ 时 ｜ 插 ｜ 时 ｜ 插 ｜ 归 ｜ 我 ｜ 好 ｜ 球 ｜ 归 ｜ 你"
+      }
+    },
+    {
+      "id": "bundle:da1b6438bcb5d4de30ef8e01c3234961849cc66a74895bb6ed045f884cc8c6e5",
+      "text": "最后一块拼图，为什么最难拿？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 12,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "最后一块拼图,为什么最难拿?"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 12,
+        "speech_s": 2.583,
+        "cps": 4.65,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "最后一块 ｜ 拼图 ｜ 为什么 ｜ 最 ｜ 难 ｜ 拿"
+      }
+    }
+  ]
+}
