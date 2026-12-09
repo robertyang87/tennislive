@@ -59,7 +59,7 @@ jobs:
           done
           [ "$ok" = 1 ] || { echo "::error::all clients failed"; exit 1; }
           ls -la dl/
-          DUR=$("$SOURCE_FFMPEG" -i "dl/full.mp4" 2>&1 | grep -oP 'Duration: \K[0-9:.]+' | head -1)
+          DUR=$("$SOURCE_FFMPEG" -i "dl/full.mp4" 2>&1 | grep -oP 'Duration: \K[0-9:.]+' | head -1 || true)
           echo "duration: $DUR"
           python3 -c "
           import sys
