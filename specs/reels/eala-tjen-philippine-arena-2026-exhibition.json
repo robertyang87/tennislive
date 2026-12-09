@@ -8,12 +8,17 @@
   "replayP6": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p6/eala26-replay-p6.mp4",
   "replayP8": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p8/eala26-replay-p8.mp4",
   "tiebreak": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-tiebreak/eala26-tiebreak.mp4",
-  "speech": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-speech/eala26-speech.mp4"
+  "speech": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-speech/eala26-speech.mp4",
+  "wide": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-wide/eala26-wide.mp4",
+  "final": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-final/eala26-final.mp4",
+  "newswatch": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-newswatch/eala26-newswatch.mp4"
  },
  "primary": "replayP1",
  "mixed_fps": {
   "tiebreak": "Sports Unlimited FB 转播片段 720×1280@29.97；帧率差与分辨率差分别由 mixed_fps 与 archival 认领。",
-  "speech": "FB 现场大屏实拍 1080×1920@29.97，与主源同尺寸仅帧率不同；成片按主源 59.94 输出。"
+  "speech": "FB 现场大屏实拍 1080×1920@29.97，与主源同尺寸仅帧率不同；成片按主源 59.94 输出。",
+  "wide": "GMA Sports IG 原片 1080×1920@29.97，与主源同尺寸仅帧率不同；成片按主源 59.94 输出。",
+  "newswatch": "NewsWatch Plus FB 看台实拍 1080×1920@29.97，与主源同尺寸仅帧率不同；成片按主源 59.94 输出。"
  },
  "archival": {
   "tiebreak": "Sports Unlimited FB 转播编辑片段 720×1280；抢七解说整句在整场回放里不可得（回放抢七结束数秒即切广告，无完整解说句可用），该片段为同一场比赛另一转播编辑的解说原声，故解说段保留此源；其余段落已全部换整场回放窗口。原生低清，全段 fit contain 完整画面＋虚化填充，不放大裁切。"
@@ -52,6 +57,24 @@
   },
   "speech": {
    "why": "FB 现场大屏实拍（大屏内为 GMA 采访特写），已逐帧验真，致辞窗口由 small.en＋medium.en 双模型词级对位核定。",
+   "width": 1080,
+   "height": 1920,
+   "fps": "30000/1001"
+  },
+  "wide": {
+   "why": "GMA Sports IG 看台实拍（巨幕＋满场），已逐帧验真，窗口人工核定。",
+   "width": 1080,
+   "height": 1920,
+   "fps": "30000/1001"
+  },
+  "final": {
+   "why": "One Sports IG 场边实拍，本场决胜局唯一完整实拍；已逐帧验真（蓝粉场、伊埃拉紫裙、源内字卡 FINAL 17-15）并以 sha256 绑定 Release 归档件，未跑 mode=probe（probe 只取元数据与切点，本片窗口已由人工密帧核定）。",
+   "width": 1080,
+   "height": 1920,
+   "fps": "60000/1001"
+  },
+  "newswatch": {
+   "why": "NewsWatch Plus FB 看台实拍（赛后庆祝＋全场欢呼），已逐帧验真，窗口人工核定。",
    "width": 1080,
    "height": 1920,
    "fps": "30000/1001"
@@ -115,6 +138,33 @@
    "sha256": "5c6a05aa76429dff55340011e59dbf1a6eb4d2927e59ca91de696506b6912262",
    "original_publisher_url": "https://www.facebook.com/reel/2837760993288114/",
    "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48072304238"
+  },
+  "wide": {
+   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-wide/eala26-wide.mp4",
+   "archive_release": "source-eala26-wide",
+   "asset_name": "eala26-wide.mp4",
+   "bytes": 6481231,
+   "sha256": "d988b53e027f060ece2ee80f6bb2b89936f44349e094f48d2b8d3bfbccd1ed74",
+   "original_publisher_url": "https://www.instagram.com/reel/DgrwqZAujvL/",
+   "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48072275694"
+  },
+  "final": {
+   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-final/eala26-final.mp4",
+   "archive_release": "source-eala26-final",
+   "asset_name": "eala26-final.mp4",
+   "bytes": 4124884,
+   "sha256": "b19f8b6a65b2e729b700852d7274e631ff44d828b2a9c4f885af6e541b080bef",
+   "original_publisher_url": "https://www.instagram.com/reel/Dgr1hysym9U/",
+   "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48072269629"
+  },
+  "newswatch": {
+   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-newswatch/eala26-newswatch.mp4",
+   "archive_release": "source-eala26-newswatch",
+   "asset_name": "eala26-newswatch.mp4",
+   "bytes": 3397719,
+   "sha256": "f80db54a047d0e1e4cd79fa08f0f36d87dde0ac8c229155f860a23abb5991ee2",
+   "original_publisher_url": "https://www.facebook.com/reel/1220312763659489/",
+   "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48072296337"
   }
  },
  "cover": {
@@ -300,12 +350,24 @@
   {
    "_id": "cold-open-decider-point",
    "source": "replayP8",
-   "start": 1019.3,
-   "end": 1025.5,
-   "_frame_why": "整场回放转播机位：决胜局最后一分——伊埃拉 AD 赛点发球、对拉、正手制胜、握拳庆祝（比分牌 AD-40 → 17-15）；只留现场声与欢呼。",
-   "_ending_payoff_why": "冷开是决胜局最后一分（replayP8 源时 1019.3–1025.5）；结尾 decider-full 段完整重播同一源 996–1049（平局分、赛点分、制胜、握手、终场比分图），完整覆盖冷开窗口。",
+   "start": 1022.3,
+   "end": 1029.5,
+   "_frame_why": "整场回放转播机位：决胜局最后一分的收尾对拉、正手制胜、握拳庆祝。窗口后移（原 1019.3–1025.5）以完整收录两句转播解说整句——原窗会把『Can she do it…』与『And Eala wins it.』两句拦腰切断，按审听闸不切句口径改为整句入窗并配双语字幕（与 decider-full 段同句，冷开预告、终局完整重播）。",
+   "_ending_payoff_why": "冷开是决胜局最后一分收尾（replayP8 源时 1022.3–1029.5）；结尾 decider-full 段完整重播同一源 996–1049（平局分、赛点分、制胜、握手、终场比分图），完整覆盖冷开窗口。",
    "_ending_payoff_required": true,
-   "_quote_skip_why": "本窗内转播解说句跨窗边界（前句起于窗外 2586.8、落句压线），按不切句口径不配引语字幕；同一赛点的完整解说整句已在 decider-full 段配字幕呈现。本段只留现场声。"
+   "quote": [
+    {
+     "at": 0.84,
+     "end": 3.26,
+     "text": "And Eala wins it.\n伊埃拉拿下了！"
+    },
+    {
+     "at": 4.5,
+     "end": 7.14,
+     "text": "Eala emerges victorious.\n伊埃拉笑到了最后。"
+    }
+   ],
+   "_quote_kind": "broadcast"
   },
   {
    "_id": "n1-entrance",
@@ -325,11 +387,11 @@
   },
   {
    "_id": "n3a-record-wide",
-   "source": "replayP8",
-   "start": 301.0,
-   "end": 315.6,
+   "source": "wide",
+   "start": 0,
+   "end": 14.6,
    "narration": "先说纪录。网球单场观众的世界纪录，是51954人，费德勒和纳达尔2020年，在开普敦创下的。",
-   "_frame_why": "整场回放第三盘换边时的看台镜头：转播打出 31,128 GATE ATTENDANCE 官方字卡，满场看台同框；窗内有现场主持播报上座数的 PA 声（旁白轨压混），旁白讲世界纪录 51,954 时画面给本场实际上座的官方读数。"
+   "_frame_why": "沿用 v1 的 GMA Sports 看台全景原片（当晚满场看台实况，双模型审听无前景英文）。整场回放中带 31,128 官方上座字卡的窗口（replayP8 301–320）全程有现场 PA 播报上座数（前景英文），按审听闸口径旁白段不得压前景英文；回放其余场馆全景或为吉祥物间场段、或被仪式主持讲话覆盖，均不可用，故本段不换源。"
   },
   {
    "_id": "n3b-record-crowd",
@@ -350,10 +412,10 @@
   {
    "_id": "n5-first-set-rally",
    "source": "replayP3",
-   "start": 442.8,
-   "end": 449.7,
+   "start": 500.0,
+   "end": 506.9,
    "narration": "首盘，伊埃拉6比3拿下。总局数6比3，领先。",
-   "_frame_why": "整场回放首盘对拉：比分牌首盘 4-3、曾丽美发球局 0-30 落后，伊埃拉接发对拉；旁白只述首盘盘分，不逐分对应。"
+   "_frame_why": "整场回放首盘对拉：比分牌首盘 4-3、曾丽美发球局 15-40，曾丽美发球、伊埃拉接发对拉开局；双模型审听本窗无前景英文（small.en 静默段覆盖全窗，多语种仅给出与之互不一致的欢呼噪声块）。原窗（442.8–449.7）经审听复核全程有转播解说，弃用。旁白只述首盘盘分，不逐分对应。"
   },
   {
    "_id": "n6-tiebreak-rally",
@@ -381,11 +443,11 @@
   },
   {
    "_id": "n7-comeback-bg",
-   "source": "replayP8",
-   "start": 420.0,
-   "end": 437.2,
+   "source": "final",
+   "start": 0,
+   "end": 17.2,
    "narration": "可总局数赛制不认盘分。第三盘，曾丽美突然加速，一度5比2领先，6比3扳回一盘。总局数追到15比14，再到16比15，伊埃拉只剩一局的余量。",
-   "_frame_why": "整场回放第三盘实况（升版替换 v1 的决胜局背景段）：第三盘 2-5 落后时伊埃拉的发球局，比分牌总局数 15-14、第三盘 2-5；窗内转播解说讲的正是『曾丽美只差一分拿下第三盘、破发即追平总局数』，与旁白同题、压混处理。"
+   "_frame_why": "沿用 v1 的 One Sports 场边段（决胜局最后一分与庆祝，无解说轨）。整场回放第三盘全程有前景转播解说：双模型逐段核查 replayP8 第三盘全段（源时 0–880）与盘间段，无一处 ≥17.2 秒的无解说窗口（唯一静默段是吉祥物间场与第二盘统计图，不可用），按审听闸口径旁白段不得压前景英文，故本段不换源——与 v1 同拍同源同窗。"
   },
   {
    "_id": "n8-decider-intro",
@@ -516,24 +578,33 @@
   },
   {
    "_id": "n10-closing",
-   "source": "replayP8",
-   "start": 1115.5,
-   "end": 1130.5,
+   "source": "newswatch",
+   "start": 0,
+   "end": 15.03,
    "narration": "17比15。纪录没破，复仇完成。一月还在两千人的中心场，这一晚已是31128人。下一回，她能冲过51954人的世界纪录吗？",
-   "_frame_why": "整场回放赛后场边段：伊埃拉与团队庆祝、与官员握手，终场比分图 17-15（6-3 7-6 3-6）全程在屏；窗内转播解说正复述终场比分与加打决胜局，与旁白落点同题、压混处理。"
+   "_frame_why": "沿用 v1 的 NewsWatch Plus 看台庆祝实拍（终场后看台欢呼，无解说轨）。整场回放赛后段全程有转播解说收尾（含终场比分复述），唯一 ≥15 秒静默段经多语种模型复核实为颁奖主持讲话（small.en 漏检），按审听闸口径旁白段不得压前景英文，故本段不换源。"
   }
  ],
  "_production": {
   "kind": "manual_reel",
   "status": "sources_verified_sha256_bound",
   "publication_eligible": false,
-  "_note": "v2 升版（2026-12-09）：整场 GMA 转播回放已到手，按约 1310s 拆为八件、含本片窗口的四件（1/3/6/8）入仓并逐件 sha256 绑定（拆分与入仓偏离见各源 _source_archive_binding._note）。除抢七解说段（回放内无完整解说句，保留 SU 转播编辑片段）与致辞段（回放转播音轨不含伊埃拉致辞——仪式采访为场馆大屏内容、未进转播信号，ASR 全段核毕，故保留大屏实拍源）外，其余段落全部换整场回放真转播窗口；v1 的虚化背景段（第三盘反扑借用决胜局画面）已消除。锁稿未动（旁白与 v1 逐字一致；push.summary 因日期前缀变长按 20 字标题闸微调一字：『伊埃拉总局数险胜曾丽美』→『伊埃拉总局数胜曾丽美』，属推送字段非旁白）。push 只备字段，本趟不执行 push。"
+  "_note": "v2 升版（2026-12-09）：整场 GMA 转播回放已到手，按约 1310s 拆为八件、含本片窗口的四件（1/3/6/8）入仓并逐件 sha256 绑定（拆分与入仓偏离见各源 _source_archive_binding._note）。除抢七解说段（回放内无完整解说句，保留 SU 转播编辑片段）与致辞段（回放转播音轨不含伊埃拉致辞——仪式采访为场馆大屏内容、未进转播信号，ASR 全段核毕，故保留大屏实拍源）外，其余段落全部换整场回放真转播窗口；v1 的虚化背景段（第三盘反扑借用决胜局画面）已消除。锁稿未动（旁白与 v1 逐字一致；push.summary 因日期前缀变长按 20 字标题闸微调一字：『伊埃拉总局数险胜曾丽美』→『伊埃拉总局数胜曾丽美』，属推送字段非旁白）。push 只备字段，本趟不执行 push。 【审听闸修订 2026-12-10】渲染趟 48361946070 被审听证据前置检查拦截（v1 证据计划哈希与 v2 计划不符），按闸口径为 v2 逐窗重做双模型审听后连带修订四处窗口：n3a、n7、n10 因回放对应窗口全程有前景英文（PA 播报／第三盘解说／赛后收尾解说）回退 v1 已过闸源（wide／final／newswatch，源与窗均未变，v1 审听包原样复用）；n5 原窗全程有解说，移至 replayP3 500.0–506.9（双模型无前景英文）；冷开窗后移至 1022.3–1029.5 并补两句完整解说字幕（不切句）。旁白文本未动。"
  },
  "_topbar_format_why": "本场是个人表演赛（Alex Eala Live: Game. Set. Celebrate），无巡回赛级别、无城市站、无轮次——顶栏赛事行按事实写「表演赛 · 菲律宾体育馆」，不套巡回赛格式。",
  "_tactics_why": "v2 已有整场转播回放，画面为标准转播全景机位；但本集锁稿的叙事主线仍是规模与赛制（总局数定胜负），旁白不含球路级技战术表述（抢七解说引语的『满场飞奔』是转播解说原话的译文），故不另编技战术段。v1 的『无完整转播原片』口径自 v2 起作废。",
  "source_crop": {
   "speech": {
    "reason": "致辞段源为 FB 现场大屏实拍原生 1080×1920（屏内 GMA 采访特写），v1 即以其原生竖屏几何＋person 人脸框（cx_face）成段；v2 主源换成 1920×1080 整场回放后，本源按原生几何取窗，不与主源共享裁切窗口（共享必静默裁错）。致辞内容与构图与 v1 已过闸版本一致，未变。"
+  },
+  "wide": {
+   "reason": "GMA Sports IG 看台全景原片原生 1080×1920，v1 即以其原生竖屏几何成段；v2 主源换成 1920×1080 整场回放后，本源按原生几何取窗，不与主源共享裁切窗口（共享必静默裁错）。内容与构图与 v1 已过闸版本一致。"
+  },
+  "final": {
+   "reason": "One Sports IG 场边实拍原片原生 1080×1920，v1 即以其原生竖屏几何成段；v2 主源换成 1920×1080 整场回放后，本源按原生几何取窗，不与主源共享裁切窗口（共享必静默裁错）。内容与构图与 v1 已过闸版本一致。"
+  },
+  "newswatch": {
+   "reason": "NewsWatch Plus FB 看台实拍原片原生 1080×1920，v1 即以其原生竖屏几何成段；v2 主源换成 1920×1080 整场回放后，本源按原生几何取窗，不与主源共享裁切窗口（共享必静默裁错）。内容与构图与 v1 已过闸版本一致。"
   }
  }
 }
