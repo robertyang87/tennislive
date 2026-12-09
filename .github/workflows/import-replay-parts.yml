@@ -1,0 +1,89 @@
+name: import-replay-parts
+run-name: "import-replay-parts · eala26 full replay"
+
+# One-purpose ingest for the Eala-Tjen exhibition episode (2026-12-09):
+# the full-match GMA replay exists only as a 4.49 GiB YouTube upload.
+# It cannot enter the repo as one Release asset (2 GiB platform limit),
+# and this episode's spec references four time-window parts of it.
+# This workflow downloads the video once on the runner, stream-copy cuts
+# the four parts that contain spec windows, and uploads each part to its
+# own source-* Release (same archive convention as import-source).
+# Temporary file: delete from main after the parts are archived.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      URL: "https://www.youtube.com/watch?v=NylVUnA_cg8"
+    steps:
+      - name: Download full replay (same recipe as import-source youtube ladder)
+        env:
+          YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
+        run: |
+          set -uo pipefail
+          pip install -q "yt-dlp[default]" imageio-ffmpeg
+          SOURCE_FFMPEG=$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+          test -x "$SOURCE_FFMPEG"
+          if [ -n "$YT_COOKIES_TXT" ]; then
+            printf '%s' "$YT_COOKIES_TXT" > "$RUNNER_TEMP/yt-cookies.txt"
+            echo "cookies written"
+          fi
+          mkdir -p dl
+          ok=0
+          for client in "" "android_vr" "tv_simply" "web_embedded" "android,ios"; do
+            args=(--js-runtimes node --socket-timeout 30 --no-warnings
+                  --ffmpeg-location "$SOURCE_FFMPEG"
+                  -f "bv*[height<=1080]+ba/b[height<=1080]/bv*+ba/b"
+                  -S "res:1080,fps,vcodec:h264,acodec:m4a"
+                  --merge-output-format mp4 -o "dl/full.mp4")
+            if [ -s "$RUNNER_TEMP/yt-cookies.txt" ]; then
+              args+=(--cookies "$RUNNER_TEMP/yt-cookies.txt")
+            fi
+            if [ -n "$client" ]; then
+              args+=(--extractor-args "youtube:player_client=$client")
+            fi
+            echo "== attempt client='${client:-default}'"
+            if timeout 1500 yt-dlp "${args[@]}" "$URL" && [ -s "dl/full.mp4" ]; then
+              ok=1; break
+            fi
+            rm -f "dl/full.mp4"
+          done
+          [ "$ok" = 1 ] || { echo "::error::all clients failed"; exit 1; }
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 "dl/full.mp4"
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "dl/full.mp4")
+          python3 -c "import sys; d=float('$DUR'); sys.exit(0 if 10400 < d < 10560 else 1)" || { echo "::error::duration out of expected range: $DUR"; exit 1; }
+
+      - name: Cut the four spec-window parts (stream copy)
+        run: |
+          set -euo pipefail
+          mkdir -p parts
+          ffmpeg -v error -ss 0    -i dl/full.mp4 -t 1310 -c copy parts/eala26-replay-p1.mp4
+          ffmpeg -v error -ss 2620 -i dl/full.mp4 -t 1310 -c copy parts/eala26-replay-p3.mp4
+          ffmpeg -v error -ss 6550 -i dl/full.mp4 -t 1310 -c copy parts/eala26-replay-p6.mp4
+          ffmpeg -v error -ss 9170 -i dl/full.mp4         -c copy parts/eala26-replay-p8.mp4
+          cd parts
+          sha256sum *.mp4 | tee ../parts.sha256
+          ls -la
+
+      - name: Upload parts to source-* Releases
+        run: |
+          set -euo pipefail
+          for p in p1 p3 p6 p8; do
+            tag="source-eala26-replay-$p"
+            asset="eala26-replay-$p.mp4"
+            if ! gh release view "$tag" >/dev/null 2>&1; then
+              gh release create "$tag" --title "$tag" --notes "Full-match GMA broadcast replay (YouTube NylVUnA_cg8) split part $p for reel eala-tjen-philippine-arena-2026-exhibition v2. Whole-file reference sha256 386875eb4d72ec8793e16b1a353a59bcc2de42524f254082b9fb4a56bd71876b (workspace original)."
+            fi
+            gh release upload "$tag" "parts/$asset" --clobber
+            echo "uploaded $tag / $asset"
+          done
+          cat parts.sha256 >> "$GITHUB_STEP_SUMMARY"
