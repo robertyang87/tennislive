@@ -1,0 +1,88 @@
+{
+  "scoreboard_qc_sha256": null,
+  "source_audio_policy": "unity_no_loudness_v1",
+  "tts_bundle": {
+    "schema": "tennislive.frozen-tts-bundle.v1",
+    "bundle_sha256": "311fa9a19e904b33851c699b9c54565abf66851c6e046a9680eabb52cf762061",
+    "request_count": 5,
+    "mode": "capture_export",
+    "strict_reused": false,
+    "artifact_kind": "native_tts_inputs",
+    "quality_approval": false,
+    "audio_decoding_verified": true,
+    "release_tag": "reel-tts-last-piece-2026-proof-311fa9a19e904b33",
+    "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-last-piece-2026-proof-311fa9a19e904b33/tts_bundle.zip",
+    "file_name": "tts_bundle.zip",
+    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48404204072"
+  },
+  "cover_seconds": 3.706,
+  "cover_narrated": true,
+  "outro_seconds": 4.554,
+  "layout": "full",
+  "segments_seconds": 79.0,
+  "topbar": null,
+  "film_seconds": 87.28,
+  "narration_voice": "zh-CN-YunjianNeural",
+  "narration_rate": "+6%",
+  "narration_backend": "edge-tts",
+  "narration_seconds": {
+    "1": 2.544,
+    "2": 10.608,
+    "5": 9.288
+  },
+  "face_checks": {
+    "cover": {
+      "status": "not_applicable",
+      "why": "封面不是抽帧"
+    },
+    "segments": {
+      "status": "ok",
+      "model": "buffalo_s-v0.7",
+      "report_only": true,
+      "segments": [],
+      "findings": [],
+      "frames": 0,
+      "faces": 0
+    }
+  },
+  "render_inputs_sha256": "f990b5531d331a0962261fd3d0b719d5a6ba3c1ce6561c3496bbad83bbf1f44f",
+  "production_sla": {
+    "version": 2,
+    "pipeline": "match-reel",
+    "slug": "last-piece-2026-proof",
+    "received_at": "2026-12-09T21:00:57Z",
+    "artifact_ready_at": "2026-12-09T21:04:46Z",
+    "elapsed_seconds": 229.686,
+    "budget_seconds": 600,
+    "met": true,
+    "film_sha256": "a7b4fa2d9766516cc104d7622b34c51a17019413001a83a57c45d554624fa736",
+    "spec_sha256": "96249eb1c2e325846648f4d811628487f56940fe135a5610994d12a4665c74f0",
+    "run_id": "48404204072",
+    "stage_events": [
+      {
+        "stage": "render",
+        "at": "2026-12-09T21:03:40Z",
+        "run_id": "48404204072"
+      }
+    ],
+    "render_seconds": 66.686,
+    "pre_render_seconds": 163.0
+  },
+  "film_sha256": "a7b4fa2d9766516cc104d7622b34c51a17019413001a83a57c45d554624fa736",
+  "film_bytes": 30382470,
+  "qc_attestation_sha256": "cb5dbb5b5e383b11af2a92854b9b223db18293bfa0a68183a4454316b9a88baf",
+  "production_stage_events": [
+    {
+      "stage": "render",
+      "at": "2026-12-09T21:03:40Z",
+      "run_id": "48404204072"
+    },
+    {
+      "stage": "qc_passed",
+      "at": "2026-12-09T21:04:48Z",
+      "run_id": "48404204072"
+    }
+  ],
+  "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-last-piece-2026-proof/last-piece-2026-proof.mp4",
+  "video_bytes": 30382470
+}
