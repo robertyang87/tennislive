@@ -1,17 +1,17 @@
 {
  "method": "asr_cross_checked",
- "reviewer": "current assistant: independent faster-whisper small.en and medium.en word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
+ "reviewer": "current assistant: independent faster-whisper small.en and small (multilingual) word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
  "status": "complete",
- "reviewed_at": "2026-12-08T22:18:58.372913+08:00",
+ "reviewed_at": "2026-12-10T01:59:18.781521+08:00",
  "uncertain_spans": [],
  "evidence_paths": [
-  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-small.en.json",
-  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-medium.en.json"
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-v2-small.en.json",
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-v2-small-multi.json"
  ],
- "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-tiebreak/eala26-tiebreak.mp4",
- "source_sha256": "d62ca91cd6dc4f596988983d63f66b4828555e51ebc9095f80259dc415616c1a",
- "reviewed_from": 0,
- "reviewed_to": 15.6,
+ "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p6/eala26-replay-p6.mp4",
+ "source_sha256": "0ed2a2ae3128c70625eebb5764da19db472e76d743fe5877e8fe0ffbe24cca88",
+ "reviewed_from": 1170.0,
+ "reviewed_to": 1200.0,
  "foreground_english": [],
- "no_foreground_english_reason": "转播解说 15.70 才开口，本窗收在 15.6，窗内只有对拉与欢呼，无前景英文。"
+ "no_foreground_english_reason": "small 多语种在本窗无语句（唯一语句 1170.37–1178.35 在窗外、止于窗前 2 秒）；small.en 在窗内 1193.5–1194.2 给出 0.6 秒不可辨碎片，多语种未复现、非完整语句，系欢呼声下误检。本窗为抢七 9-8 的最后一分对拉与欢呼，无前景英文语句。"
 }
