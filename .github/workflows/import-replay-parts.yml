@@ -58,9 +58,15 @@ jobs:
             rm -f "dl/full.mp4"
           done
           [ "$ok" = 1 ] || { echo "::error::all clients failed"; exit 1; }
-          ffprobe -v error -show_entries format=duration,size -of default=nw=1 "dl/full.mp4"
-          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "dl/full.mp4")
-          python3 -c "import sys; d=float('$DUR'); sys.exit(0 if 10400 < d < 10560 else 1)" || { echo "::error::duration out of expected range: $DUR"; exit 1; }
+          ls -la dl/
+          DUR=$("$SOURCE_FFMPEG" -i "dl/full.mp4" 2>&1 | grep -oP 'Duration: \K[0-9:.]+' | head -1)
+          echo "duration: $DUR"
+          python3 -c "
+          import sys
+          h, m, s = '$DUR'.split(':')
+          d = int(h)*3600 + int(m)*60 + float(s)
+          print('seconds:', d)
+          sys.exit(0 if 10400 < d < 10560 else 1)" || { echo "::error::duration out of expected range: $DUR"; exit 1; }
 
       - name: Cut the four spec-window parts (stream copy)
         run: |
