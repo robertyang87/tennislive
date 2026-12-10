@@ -4150,12 +4150,21 @@ def parse_segments(spec: dict, sources: dict, primary: str) -> list[Segment]:
         # never reads a scorebox; requiring one contradicts the dead-key guard.
         # Ordinary full-bleed crops still require a box, and undeclared or
         # unjustified disabled insets remain blocked below.
+        # ⭐ 单片登记（2026-12-11 所有者「用 1:1 视频裁切」）：伊埃拉表演赛
+        # 改居中方形裁切，原板左半（名字/总局数列）被裁、只剩右列残条；
+        # 该转播板不在标定名单内、回贴会贴错，故按单片登记不回贴、不要求
+        # 顶层框，比分由顶栏/旁白/终场图形交代。登记与身份逐字核验在
+        # square_scoreboard_omission_gate；认领对不上当场红，不扩散他片。
+        import square_scoreboard_omission_gate  # noqa: PLC0415
+        if (square_problem := square_scoreboard_omission_gate.problem(spec)):
+            raise ReelError(square_problem)
         needs_box = any(raw.get("score_inset") is True
                         or raw.get("fit") not in ("contain", "full_source")
                         for raw in spec["segments"]
                         if not (raw.get("image") or raw.get("title_card")
                                 or raw.get("stat_card")))
-        missing_box = needs_box and scorebox is None and source_scorebox is None
+        missing_box = (needs_box and scorebox is None and source_scorebox is None
+                       and not square_scoreboard_omission_gate.omitted(spec))
         undeclared, unclaimed = [], []
         for i, raw in enumerate(spec["segments"]):
             if raw.get("image") or raw.get("title_card") or raw.get("stat_card"):
