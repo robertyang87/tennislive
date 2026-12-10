@@ -235,8 +235,8 @@
    "_ending_payoff_required": true,
    "_ending_payoff_why": "冷开为决胜局赛点分＋结果确认（449.0–459.4）；正文 decider-payoff 段完整重播同一窗口，其后 closing 与 hug 段继续走到源片 490.6s，完整覆盖冷开。",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "quote-entrance-pa",
@@ -258,19 +258,21 @@
    ],
    "_quote_kind": "broadcast",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。本段源片本无比分板（入场/赛后段），无板可回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "n1-entrance-crowd",
    "source": "tc",
    "start": 47.5,
    "end": 53.4,
-   "_frame_why": "伊埃拉穿过人群通道与球迷击掌、全场手机灯海；窗口止于 53.4，避开约54.5起的集锦自带 SUBSCRIBE 动画与53.65起的解说句。",
+   "_frame_why": "伊埃拉穿过人群通道与球迷击掌、全场手机灯海；窗口止于 53.4，避开约54.5起的集锦自带 SUBSCRIBE 动画与53.65起的解说句。v4 方形裁切逐段核：本段试过人物中心——measure_person_center 量得脸横向散开 0.623（人群中最大脸并非主体），超过一个固定框装得下的 0.2619，按政策退回画面中心 cx=0.5；方形窗口后半段伊埃拉贴右缘、部分出画，如实记录，不跟随、不偏移。",
    "narration": "十二月八日，菲律宾体育馆，31128人。",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。本段源片本无比分板（入场/赛后段），无板可回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。",
+   "frame": "court",
+   "cx": 0.5
   },
   {
    "_id": "n2-opponent-revenge",
@@ -280,8 +282,8 @@
    "_frame_why": "首盘1-0对拉全景，两人同框；旁白介绍曾丽美与圣保罗复仇线。窗口在解说句（止于62.46）之后、下一句（79.86）之前，两档 ASR 无英文。",
    "narration": "对面是印尼的曾丽美，世界第60。去年圣保罗，两人交过手，伊埃拉输了个4比6、1比6。这一晚，是主场，也是复仇局。",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "n3-record",
@@ -291,8 +293,8 @@
    "_frame_why": "首盘2-2局对拉（TC 选点拉锯簇）；旁白讲纪录对照。窗口避开107.34–109.32解说句与119.32起的下一句。",
    "narration": "这是菲律宾史上最大的一场球。世界纪录51954，今晚还差20826，没破。",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "n4-format",
@@ -302,8 +304,8 @@
    "_frame_why": "首盘2-2局对拉延续；旁白讲总局数赛制。窗口在 It's out（止于121.10）之后、下一句（129.50）之前。",
    "narration": "但赛制更拧巴：三盘全打，不看盘分，看总局数。两盘在手，照样能被翻。",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "quote-2all-point",
@@ -325,8 +327,8 @@
    ],
    "_quote_kind": "broadcast",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "n5-first-set",
@@ -336,8 +338,8 @@
    "_frame_why": "首盘5-3对拉全景；旁白述首盘盘分与总局数。窗口内两档 ASR 无英文（下一句144.54）。",
    "narration": "首盘从2比2拉开，伊埃拉6比3拿下。总局数6比3，领先。",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "quote-set1-point",
@@ -359,8 +361,8 @@
    ],
    "_quote_kind": "broadcast",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "n6-second-set",
@@ -370,8 +372,8 @@
    "_frame_why": "第二盘中段对拉（蒙太奇2-2一带）；旁白讲曾丽美3-2领先咬住总局数（TC 选点243.3的2-3领先段因解说覆盖改用紧邻无解说窗，事实由比分牌与拆解表核定）。",
    "narration": "第二盘曾丽美不退了。她一度3比2领先，咬住总局数，硬把比赛拖进抢七。",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "n7-tiebreak-intro",
@@ -381,8 +383,8 @@
    "_frame_why": "第二盘后段至抢七开局对拉（比分牌总局数12-9）；旁白讲抢七开局先丢一分又咬回（TC 选点抢七0-1开局）。窗口内无解说。",
    "narration": "抢七，两个人谁都不让。伊埃拉开局先丢一分，又一分分咬回来，抢七的每一分，都在改总局数。",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "quote-tb-fantastic",
@@ -404,8 +406,8 @@
    ],
    "_quote_kind": "broadcast",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "n8-tiebreak-88",
@@ -415,8 +417,8 @@
    "_frame_why": "抢七中段对拉（向7-7推进）；旁白讲7-7到8-8的余量之争。窗口在 Too good（止于311.02）之后、下一句（329.54）之前。",
    "narration": "抢七打到7比7，又打到8比8。谁先眨眼，谁就把余量交出去。",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "quote-tb-98",
@@ -433,8 +435,8 @@
    ],
    "_quote_kind": "broadcast",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "quote-tb-win",
@@ -451,8 +453,8 @@
    ],
    "_quote_kind": "broadcast",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "n9-format-bite",
@@ -462,8 +464,8 @@
    "_frame_why": "第三盘开局对拉（0-3坑的起点，比分牌总局数13-11向13-12推进）；旁白点破普通赛制已结束、总局数不认盘分。窗口止于357.4，避开357.60起解说句。",
    "narration": "7比6，总局数13比9。普通赛制已经结束了，可总局数不认盘分，第三盘还要打。",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "n10-third-set-pit",
@@ -473,8 +475,8 @@
    "_frame_why": "第三盘0-3后第4局对拉；旁白讲曾丽美开局3-0加速反扑（TC 从0-3的坑开始讲）。窗口内无解说。",
    "narration": "第三盘曾丽美突然加速，开局3比0领先。伊埃拉被压着打，总局数一点点被追近。",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "n11-comeback",
@@ -484,8 +486,8 @@
    "_frame_why": "第三盘2-5对拉（比分牌总局数15-14）；旁白讲5-2领先、6-3扳回、总局数追到16-15只剩一局余量。窗口内无解说（397.40–423.36空当）。",
    "narration": "她一度5比2领先，6比3扳回一盘。总局数从13比9追到15比14，再到16比15——只剩一局余量。",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "n12-decider-intro",
@@ -495,8 +497,8 @@
    "_frame_why": "决胜局15-15对拉全景（比分牌总局数16-15）；旁白讲一局定胜负与平分拉锯（集锦内决胜局仅3个分，拉锯过程靠旁白讲透，所有者已知悉单源上限）。窗口内无解说。",
    "narration": "于是表演赛被逼出了决胜局。16比15，一局定胜负。平分来回拉锯，谁都不肯先松手。",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "quote-decider-intensity",
@@ -518,8 +520,8 @@
    ],
    "_quote_kind": "broadcast",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "decider-payoff",
@@ -536,8 +538,8 @@
    ],
    "_quote_kind": "broadcast",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "n13-closing",
@@ -547,8 +549,8 @@
    "_frame_why": "赛后伊埃拉庆祝特写＋终场图形17-15（6-3、7-6、3-6）；旁白收束并抛下一问。窗口在解说句（止于459.18）之后、下一句（467.50）之前。",
    "narration": "17比15，纪录没破。下一回，能冲过51954吗？",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。本段源片本无比分板（入场/赛后段），无板可回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   },
   {
    "_id": "quote-hug-crowd",
@@ -590,22 +592,31 @@
    ],
    "_quote_kind": "broadcast",
    "score_inset": false,
-   "fit": "full_source",
-   "_score_inset_why": "本场为表演赛，TC/GMA 转播比分板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，强行回贴会贴错板；比分由顶栏、旁白与终场图形交代，改走 source_scorebox 保留原板：fit=full_source 完整源画面入画布（所有者 2026-12-09「可以不铺满画布」），比分板原样可见、不回贴。入场/赛后段源片本无比分板。"
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。本段源片本无比分板（入场/赛后段），无板可回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
   }
  ],
  "_production": {
   "kind": "manual_reel",
   "status": "sources_verified_sha256_bound",
   "publication_eligible": false,
-  "_note": "v3 重做（2026-12-10 所有者定规）：全片画面单源 TC 官方集锦 OZkdspvR2pE（清晰度高），整场回放/One Sports/GMA Shorts/球迷段一律不出画；封面沿用已过闸 One Sports 官方实拍照片（照片非视频画面）。完整故事弧＋入场（PA原声段）＋赛后(a)收束（庆祝/观众/网前拥抱原声），致辞段撤下（集锦内无颁奖/致辞，所有者确认不补）。决胜局集锦内仅3个分约26s，拉锯靠旁白讲透（单源上限已报所有者）。旁白以 v2 锁稿为底改稿，逐条对照见 QC 报告。push 只备字段，本趟不执行 push、不合 main。"
+  "_note": "v4 呈现改版（2026-12-11 所有者定规「用 1:1 视频裁切」）：23 段窗口、旁白文案与配音、字幕、封面、入场/赛后段、致辞已撤状态全部与 v3 一致，仅呈现由 fit=full_source（完整 16:9 入画布、原比分板可见）改为 fit=square（居中 1080×1080 方形裁切入 1080×1440 画布）；原比分板名字/总局数列被裁、只剩右列残条，不回贴（单片登记 _square_scoreboard_omission）。响度维持 v3 现状（所有者未裁决）。push 只备字段，本趟不执行 push、不合 main。"
  },
  "_topbar_format_why": "本场是个人表演赛（Alex Eala Live: Game. Set. Celebrate），无巡回赛级别、无城市站、无轮次——顶栏赛事行按事实写「表演赛 · 菲律宾体育馆」，不套巡回赛格式。",
  "_tactics_why": "v3 单源 TC 集锦，画面为转播全景机位；叙事主线仍是规模与总局数赛制，旁白不含球路级技战术表述（原声引语的截击/压线为转播解说原话译文），故不另编技战术段。",
- "source_scorebox": [
-  104,
-  863,
-  570,
-  964
- ]
+ "_square_scoreboard_omission": {
+  "slug": "eala-tjen-philippine-arena-2026-exhibition",
+  "source_id": "alex-eala-live-game-set-celebrate-2026",
+  "match_date": "2026-12-08",
+  "winner_result": "6-3 7-6(8) 3-6",
+  "decision": "square_crop_without_scoreboard_inset_for_this_film_only",
+  "authorization": "owner-ordered-1x1-crop-2026-12-11",
+  "source_scorebox": [
+   104,
+   863,
+   570,
+   964
+  ]
+ },
+ "_square_scoreboard_omission_why": "v3 以 fit=full_source 完整源画面保留 GMA 原比分板 [104,863,570,964]（顶层 source_scorebox 登记）。2026-12-11 所有者定规改 1:1 裁切：居中方形窗口 x=420–1500 裁掉原板名字/总局数列，只剩盘分/当前分右列残条；该表演赛转播板不在标定名单内、回贴会贴错，故 v4 撤下 source_scorebox 登记、不回贴，比分由顶栏、旁白与终场图形交代。逐段 _score_inset_why 已同步改口径，不假装原板还在。本登记仅限本片，闸见 tools/square_scoreboard_omission_gate.py。"
 }
