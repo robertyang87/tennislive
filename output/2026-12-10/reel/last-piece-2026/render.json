@@ -3,25 +3,25 @@
   "source_audio_policy": "unity_no_loudness_v1",
   "tts_bundle": {
     "schema": "tennislive.frozen-tts-bundle.v1",
-    "bundle_sha256": "2e34d70e57d8f3c6e9b715b4a8114f285e1a21d7f91ba16fa4c8c06b06cd042b",
-    "request_count": 24,
+    "bundle_sha256": "dde991bc77a7d9886e24b675568c7d175d0d1b1c0540d7447a00cb549bc80145",
+    "request_count": 21,
     "mode": "strict_import",
     "strict_reused": true,
     "artifact_kind": "native_tts_inputs",
     "quality_approval": false,
     "audio_decoding_verified": true,
-    "release_tag": "reel-tts-last-piece-2026-2e34d70e57d8f3c6",
-    "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-last-piece-2026-2e34d70e57d8f3c6/tts_bundle.zip",
+    "release_tag": "reel-tts-last-piece-2026-dde991bc77a7d988",
+    "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-last-piece-2026-dde991bc77a7d988/tts_bundle.zip",
     "file_name": "tts_bundle.zip",
-    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48444738750"
+    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48462244220"
   },
   "cover_seconds": 3.706,
   "cover_narrated": true,
   "outro_seconds": 4.554,
   "layout": "full",
-  "segments_seconds": 425.2,
+  "segments_seconds": 380.7,
   "topbar": null,
-  "film_seconds": 433.48,
+  "film_seconds": 389.0,
   "narration_voice": "zh-CN-YunjianNeural",
   "narration_rate": "+6%",
   "narration_backend": "edge-tts",
@@ -36,18 +36,15 @@
     "14": 10.608,
     "16": 3.432,
     "18": 8.16,
-    "19": 3.456,
-    "21": 5.184,
-    "23": 5.04,
-    "24": 6.744,
-    "27": 4.056,
-    "30": 7.584,
-    "32": 12.072,
-    "33": 5.544,
-    "35": 7.752,
-    "36": 12.12,
-    "38": 6.984,
-    "40": 9.288
+    "20": 5.904,
+    "23": 4.056,
+    "25": 7.584,
+    "27": 12.072,
+    "28": 5.544,
+    "30": 7.752,
+    "31": 12.12,
+    "33": 6.984,
+    "35": 9.288
   },
   "face_checks": {
     "cover": {
@@ -64,44 +61,44 @@
       "faces": 0
     }
   },
-  "render_inputs_sha256": "d4b32a51ccc6b51d695eacec5f45a888a4d68be651b8dd635a1b451a382d44d7",
+  "render_inputs_sha256": "aa241e025db923c1f2c666ddfe5c7bb88af36d4c8543188d7be01ea78c94ab40",
   "production_sla": {
     "version": 2,
     "pipeline": "match-reel",
     "slug": "last-piece-2026",
-    "received_at": "2026-12-10T01:00:49Z",
-    "artifact_ready_at": "2026-12-10T01:13:01Z",
-    "elapsed_seconds": 732.124,
+    "received_at": "2026-12-10T03:10:15Z",
+    "artifact_ready_at": "2026-12-10T03:19:51Z",
+    "elapsed_seconds": 576.057,
     "budget_seconds": 600,
-    "met": false,
-    "film_sha256": "6102ff302de540f57b260bc71b6da5350a7baf9639baa0b5a923dc0720766dfa",
-    "spec_sha256": "8b0f23f9af4680da6dc26d2247475ff444d3848d3b6e241ff31260409a2dc7fc",
-    "run_id": "48444738750",
+    "met": true,
+    "film_sha256": "65d4019b33bba3a6e94d82bf39aa39ceb6bb9cc1dfdd30962f288d510aac3ea8",
+    "spec_sha256": "44ea992fb778b3dd10193e893a6076ad72ce4c614427c1ffe0ffbe061f4a0e42",
+    "run_id": "48462244220",
     "stage_events": [
       {
         "stage": "render",
-        "at": "2026-12-10T01:03:36Z",
-        "run_id": "48444738750"
+        "at": "2026-12-10T03:13:11Z",
+        "run_id": "48462244220"
       }
     ],
-    "render_seconds": 565.124,
-    "pre_render_seconds": 167.0
+    "render_seconds": 400.057,
+    "pre_render_seconds": 176.0
   },
-  "film_sha256": "6102ff302de540f57b260bc71b6da5350a7baf9639baa0b5a923dc0720766dfa",
-  "film_bytes": 262978012,
-  "qc_attestation_sha256": "7d17a17c9d899338918676daa6f758e03308d0e7c43afa5d6ce81d2d9aab32ee",
+  "film_sha256": "65d4019b33bba3a6e94d82bf39aa39ceb6bb9cc1dfdd30962f288d510aac3ea8",
+  "film_bytes": 229797264,
+  "qc_attestation_sha256": "adfed398d29e970f9f1ae4a2a458350699d2938e4c5ec8f623fe0c9dcc4c5228",
   "production_stage_events": [
     {
       "stage": "render",
-      "at": "2026-12-10T01:03:36Z",
-      "run_id": "48444738750"
+      "at": "2026-12-10T03:13:11Z",
+      "run_id": "48462244220"
     },
     {
       "stage": "qc_passed",
-      "at": "2026-12-10T01:13:06Z",
-      "run_id": "48444738750"
+      "at": "2026-12-10T03:19:56Z",
+      "run_id": "48462244220"
     }
   ],
   "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-last-piece-2026/last-piece-2026.mp4",
-  "video_bytes": 262978012
+  "video_bytes": 229797264
 }
