@@ -13,7 +13,7 @@
     "release_tag": "reel-tts-last-piece-2026-d4de5476385c76cd",
     "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-last-piece-2026-d4de5476385c76cd/tts_bundle.zip",
     "file_name": "tts_bundle.zip",
-    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48484626307"
+    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48492131239"
   },
   "cover_seconds": 3.706,
   "cover_narrated": true,
@@ -61,44 +61,44 @@
       "faces": 0
     }
   },
-  "render_inputs_sha256": "f1891e331d8e179f944d2e44a129dcb447986a81f16fc5c615ed30184d55b526",
+  "render_inputs_sha256": "31d43726be04b48fbd61e9e8dd726d2f527f584c43ded054b83b0341ec9be1b0",
   "production_sla": {
     "version": 2,
     "pipeline": "match-reel",
     "slug": "last-piece-2026",
-    "received_at": "2026-12-10T06:06:15Z",
-    "artifact_ready_at": "2026-12-10T06:15:37Z",
-    "elapsed_seconds": 562.602,
+    "received_at": "2026-12-10T07:01:36Z",
+    "artifact_ready_at": "2026-12-10T07:10:27Z",
+    "elapsed_seconds": 531.686,
     "budget_seconds": 600,
     "met": true,
-    "film_sha256": "3b6019a807e38a4e106ca6829843ff3a9a908c32f66c4b465ef96afd81a0bd79",
-    "spec_sha256": "3d180e06f814949d07925e152be349e6c8faae16aed50d487f62a5e1711a7444",
-    "run_id": "48484626307",
+    "film_sha256": "89141e7e1c2c01defe03da5a881fcec14cf8e6b419d4d05ef980fd86586a3e1f",
+    "spec_sha256": "d86781a763b5714bfc2b96b3a09f4f6a0aed53b6b78a95f77ab299c7c338ba6c",
+    "run_id": "48492131239",
     "stage_events": [
       {
         "stage": "render",
-        "at": "2026-12-10T06:10:42Z",
-        "run_id": "48484626307"
+        "at": "2026-12-10T07:03:57Z",
+        "run_id": "48492131239"
       }
     ],
-    "render_seconds": 295.602,
-    "pre_render_seconds": 267.0
+    "render_seconds": 390.686,
+    "pre_render_seconds": 141.0
   },
-  "film_sha256": "3b6019a807e38a4e106ca6829843ff3a9a908c32f66c4b465ef96afd81a0bd79",
-  "film_bytes": 176556173,
-  "qc_attestation_sha256": "b1ed55b99d0f931e5f4a40d505f788107399c934176b768ab02ff007a7e98ca4",
+  "film_sha256": "89141e7e1c2c01defe03da5a881fcec14cf8e6b419d4d05ef980fd86586a3e1f",
+  "film_bytes": 176452347,
+  "qc_attestation_sha256": "542d2cd2a0138607161fcdd9af00727ba24c055eea8c4aebb77d38e11197378d",
   "production_stage_events": [
     {
       "stage": "render",
-      "at": "2026-12-10T06:10:42Z",
-      "run_id": "48484626307"
+      "at": "2026-12-10T07:03:57Z",
+      "run_id": "48492131239"
     },
     {
       "stage": "qc_passed",
-      "at": "2026-12-10T06:15:43Z",
-      "run_id": "48484626307"
+      "at": "2026-12-10T07:10:30Z",
+      "run_id": "48492131239"
     }
   ],
   "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-last-piece-2026/last-piece-2026.mp4",
-  "video_bytes": 176556173
+  "video_bytes": 176452347
 }
