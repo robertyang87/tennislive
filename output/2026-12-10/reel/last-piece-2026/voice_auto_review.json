@@ -3,10 +3,10 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "f251c204ecf539707b23007f421443a7da1f9f551ef9b858583cb0685e3cc2a1",
-    "render_inputs_sha256": "f1891e331d8e179f944d2e44a129dcb447986a81f16fc5c615ed30184d55b526",
-    "spec_sha256": "3d180e06f814949d07925e152be349e6c8faae16aed50d487f62a5e1711a7444",
-    "film_sha256": "3b6019a807e38a4e106ca6829843ff3a9a908c32f66c4b465ef96afd81a0bd79",
+    "render_sha256": "e6ee171ec836af4f7d58933ffbdd668f613051180ec6f0531551353a8814c986",
+    "render_inputs_sha256": "31d43726be04b48fbd61e9e8dd726d2f527f584c43ded054b83b0341ec9be1b0",
+    "spec_sha256": "d86781a763b5714bfc2b96b3a09f4f6a0aed53b6b78a95f77ab299c7c338ba6c",
+    "film_sha256": "89141e7e1c2c01defe03da5a881fcec14cf8e6b419d4d05ef980fd86586a3e1f",
     "inventory_sha256": "b46910a685111f4bffb603819597dd6135b8468b3c641f6dc7cc080bd485e8a2"
   },
   "asr_model": "faster-whisper small",
@@ -18,7 +18,7 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-12-10T06:17:38+00:00",
+  "reviewed_at": "2026-12-10T07:12:36+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
@@ -326,7 +326,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "也有人只差一块,温网、澳网、美网都拿过了,就差乏网。"
+        "transcript": "也有人只差一块,温网、奥网、美网都拿过了,就差乏网。"
       },
       "polyphones": [],
       "pauses": {
@@ -390,7 +390,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "极其的人把名字刻进了历史,只差一块的人把问题留给了明年。最后一块拼图为什么最难拿。"
+        "transcript": "极其的人把名字刻进了历史,只差一块的人把问题留给了明年。最后一块拼图为什么最难拿?"
       },
       "polyphones": [],
       "pauses": {
@@ -419,10 +419,10 @@
         "ref_syllables": 16,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
+        "substituted": 1,
+        "sub_ratio": 0.062,
         "longest_deletion": 0,
-        "transcript": "11月 都灵 五大冠军只差年中总决赛"
+        "transcript": "11月 都临 五大冠军只差年中总决赛"
       },
       "polyphones": [],
       "pauses": {
@@ -486,7 +486,7 @@
         "substituted": 1,
         "sub_ratio": 0.028,
         "longest_deletion": 0,
-        "transcript": "大师在酒站,极其的人此前只有一个。5月17日罗马,他差的最后一站,开在自己家门口。"
+        "transcript": "大师在九战,极其的人此前只有一个。5月17日罗马,他差的最后一站,开在自己家门口。"
       },
       "polyphones": [],
       "pauses": {
@@ -582,7 +582,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "三缺一 原来最难的那一块常常就是最后那一块。"
+        "transcript": "三缺一,原来最难的那一块,常常就是最后那一块。"
       },
       "polyphones": [],
       "pauses": {
@@ -614,7 +614,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "6比4﹑6比4﹑赢下鲁德。"
+        "transcript": "6比4 6比4 赢下鲁德。"
       },
       "polyphones": [],
       "pauses": {
@@ -643,10 +643,10 @@
         "ref_syllables": 29,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.034,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "莱吉奇最近的人是他,二十四座大满冠只差第二十五座追了整整一年。"
+        "transcript": "黎吉奇最近的人是他,24座大满冠只差第25座追了整整一年。"
       },
       "polyphones": [],
       "pauses": {
@@ -761,10 +761,10 @@
         "ref_syllables": 30,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.033,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "22岁及其四大网冠、23岁201天及其五大冠军时尚第四人。"
+        "transcript": "22岁及其四大满冠、23岁201天及其五大冠军史上第四人。"
       },
       "polyphones": [],
       "pauses": {
@@ -793,10 +793,10 @@
         "ref_syllables": 41,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.024,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "1月末尔本,十一次澳网决赛,他第一次输。10月北京,第一102个冠军进仗,可那不是他要的那一作。"
+        "transcript": "1月末尔本,十一次澳网决赛,他第一次输。十月北京,第一百零二个冠军进仗,可那不是他要的那一座。"
       },
       "polyphones": [],
       "pauses": {
@@ -828,7 +828,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "温网、澳网、法网都举过杯,只差眉网,汤森德两次决赛都输了。"
+        "transcript": "温网、傲网、罚网都举过杯,只差眉网,汤森德两次决赛都输了。"
       },
       "polyphones": [],
       "pauses": {
