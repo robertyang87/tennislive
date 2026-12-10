@@ -3,11 +3,11 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "344ba15519e971a4a5d64152ceeb76a550ae60e05781fb96a131cd194cde74fe",
-    "render_inputs_sha256": "aa241e025db923c1f2c666ddfe5c7bb88af36d4c8543188d7be01ea78c94ab40",
-    "spec_sha256": "44ea992fb778b3dd10193e893a6076ad72ce4c614427c1ffe0ffbe061f4a0e42",
-    "film_sha256": "65d4019b33bba3a6e94d82bf39aa39ceb6bb9cc1dfdd30962f288d510aac3ea8",
-    "inventory_sha256": "22f0118a8fd57929c0e6dcb518abec1270248c18fc722ad1fe3d7e971b678eb3"
+    "render_sha256": "f5802440da6d0ccb96ad61329595fa8396f9c7c93a82c41884a685533ec96ad5",
+    "render_inputs_sha256": "f10a18e96991d586d8876000b4d79e0c18f6e09ff5c6aaf9e88e52699ac38300",
+    "spec_sha256": "bc0d1add5741edb0436e65eb7101ccd8e1fe17d85ac921eb2b2d8a974c81a99d",
+    "film_sha256": "a561623c5ffaf474b1d861ff14320276db9b88fe1f8ad71ba0acbbf1d398840f",
+    "inventory_sha256": "3f18d0dfcf38346a045f6e269bd9a272101acd523f29124ccfcd358f1aa8d8a0"
   },
   "asr_model": "faster-whisper small",
   "thresholds": {
@@ -18,7 +18,7 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-12-10T03:21:53+00:00",
+  "reviewed_at": "2026-12-10T05:05:11+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
@@ -149,115 +149,115 @@
       "result_of": "bundle:e6466b3f3332d62c48020dbaeb65ce6d48709891420c1e4f17bb9c9bff39f70a"
     },
     {
-      "id": "voice_01.mp3",
+      "id": "voice_00.mp3",
       "audio_sha256": "9f4e28b6cf5b7fac4f6357ca93a39b0d21b9e63aaa963d174367e59cbc380ac8",
       "pass": true,
       "result_of": "bundle:15570f9ba8b2afdbc26b6e58bdc05da24e867f5c9fa9bd4b6aa8f86e80b6ecde"
     },
     {
-      "id": "voice_03.mp3",
+      "id": "voice_02.mp3",
       "audio_sha256": "732a1f22d64899bf50be58a3a0fc707b48b7061cc4553cc992cfd30cd66196c0",
       "pass": true,
       "result_of": "bundle:788ca49594f6f9a709b0a324b18104d3304b400cf0bb8e6f6c8068ec5d3784f3"
     },
     {
-      "id": "voice_04.mp3",
+      "id": "voice_03.mp3",
       "audio_sha256": "3a11fb972e011a30132c83bb86e493bd56246302cabe109eb4f47cbac839afc9",
       "pass": true,
       "result_of": "bundle:98ecb75d9f19801b9824f2a0561dbb26792d4726f285737bbe6049232b79521d"
     },
     {
-      "id": "voice_06.mp3",
+      "id": "voice_05.mp3",
       "audio_sha256": "3acfbad58de45a2acbc25693c45f2c5c8c69d90a4282f152705349ebd4132cf2",
       "pass": true,
       "result_of": "bundle:e445afc5bb21b2203361dbdb4fe81b3617f3340d4bfc0d89cd130907df2897eb"
     },
     {
-      "id": "voice_09.mp3",
+      "id": "voice_06.mp3",
       "audio_sha256": "0f4143163ffb59b946d5f7a85f5b3cdac5546a609e91cb9a5d979c11f9dd1416",
       "pass": true,
       "result_of": "bundle:070d6451c688b87d8ce9a84fb2c694cc44dc73c76852668fb8ca51e5fd7ac80e"
     },
     {
-      "id": "voice_12.mp3",
+      "id": "voice_10.mp3",
       "audio_sha256": "529b696630bbd2c88e04e7e31a26150e8cafb7847150013b4725614c0ef6c44d",
       "pass": true,
       "result_of": "bundle:4a5befb3d77be72b797417f2cd50525b6114e026ceac3aaafbf4b9a752df9a7d"
     },
     {
-      "id": "voice_13.mp3",
+      "id": "voice_11.mp3",
       "audio_sha256": "5562c457249c26457fee5f954e5481bd58d15112eec8b3de9b8a5815e1a3c959",
       "pass": true,
       "result_of": "bundle:e6466b3f3332d62c48020dbaeb65ce6d48709891420c1e4f17bb9c9bff39f70a"
     },
     {
-      "id": "voice_14.mp3",
+      "id": "voice_12.mp3",
       "audio_sha256": "88fab0cfd30b44824442bf5f9887147bbbf0cfa7c35baa34cf662b86f37c9a85",
       "pass": true,
       "result_of": "bundle:acd0f4e06e5fb1d57faada96b8e79b34db58ef48eea3974b57e7388ca18a8474"
     },
     {
-      "id": "voice_16.mp3",
+      "id": "voice_14.mp3",
       "audio_sha256": "e026a27b32a6fc23b8b000e887d650108b08524ffb20fd50ced1bc898ec83b4a",
       "pass": true,
       "result_of": "bundle:a4ffa440f99a8574bd5dbda9e20453247c439d4810afa993cd6aa41e667ef014"
     },
     {
-      "id": "voice_18.mp3",
+      "id": "voice_16.mp3",
       "audio_sha256": "da17afbab1fe1488e61c0701cbbf44c30eab996d18d897fdeb08190eabbd61ad",
       "pass": true,
       "result_of": "bundle:5e586e90c26e7fecfeb55b76ff38af67a610d342345b06afd0a3fe2c6c0fea6d"
     },
     {
-      "id": "voice_20.mp3",
+      "id": "voice_18.mp3",
       "audio_sha256": "17daeccd95c5ba2b373d83878493bf40d27e287fe57968ca3400d235f3e938e6",
       "pass": true,
       "result_of": "bundle:d5a761de93cea81369ee0549d67e2148e91ef8780990f2900664288b8af84993"
     },
     {
-      "id": "voice_23.mp3",
+      "id": "voice_21.mp3",
       "audio_sha256": "8af3d85b780ab30e7d06ae754e0261c121db24cefe4e018c7a7b89fb67787dad",
       "pass": true,
       "result_of": "bundle:2d3357aa121a5fd2462dbed09ebe61533ead68652186facf6d05e9ee920da4b4"
     },
     {
-      "id": "voice_25.mp3",
+      "id": "voice_22.mp3",
       "audio_sha256": "5aac33efcd1c99237956e47f87151273e2203f17fd93f96ccc4558edf72210e6",
       "pass": true,
       "result_of": "bundle:47a7e5f2d8f8504bef5e04d2894156f4c620741d9f05ca13265040965828cfef"
     },
     {
-      "id": "voice_27.mp3",
+      "id": "voice_24.mp3",
       "audio_sha256": "6d3e1436e19d2c0e7469d58792b799ec976aa2896055af93e6f1f9e753ca4d3d",
       "pass": true,
       "result_of": "bundle:1c7f2f653dc53b5ad72153be90d6c0f09a55b37b9f09bba1d90fac965001408e"
     },
     {
-      "id": "voice_28.mp3",
+      "id": "voice_25.mp3",
       "audio_sha256": "0cb516b97eea314e43dbe24583338708ace73e9ec538f967f59dc05a38477414",
       "pass": true,
       "result_of": "bundle:8e9d61af41a59b0ef9bed1523b9d1ab580210e639031b4aa2fb67c5a98b212c4"
     },
     {
-      "id": "voice_30.mp3",
+      "id": "voice_27.mp3",
       "audio_sha256": "23b4cb2151cebb373770d92ae7f34a0fab79abb0479ea898eedc2d5cc52310bb",
       "pass": true,
       "result_of": "bundle:79417eeb64fa424220eb5d4ba0b7a23e8ba577bfd813fea0823cfaa62dbed6ae"
     },
     {
-      "id": "voice_31.mp3",
+      "id": "voice_28.mp3",
       "audio_sha256": "4a84f1fe37731492119d133a9e4f412bf031f297b4034c7f778d133b008300a0",
       "pass": true,
       "result_of": "bundle:95e4490de670980afde32f9c8d8172915473d6ad5ddd05d557e0b9c8cc236529"
     },
     {
-      "id": "voice_33.mp3",
+      "id": "voice_31.mp3",
       "audio_sha256": "be5ca63d6dd6f3ef1556e9be7b8dbceb7d81446700e84520a46653a11e8a5bae",
       "pass": true,
       "result_of": "bundle:2773bd98b8cfc3ab6e2795b2973a14af9e226816bb76e62672e6ca087aa05af2"
     },
     {
-      "id": "voice_35.mp3",
+      "id": "voice_32.mp3",
       "audio_sha256": "895cb1ec23bf46e947c383f1795cf2621cbe970a9da8b722d624df2a37437817",
       "pass": true,
       "result_of": "bundle:43882b7e7f833156ada8631f739f8c2903f08275e660e2c271cda94b087ba3cf"
@@ -294,7 +294,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "第二盘抢7,他先3比0领先,又被连追6分,3比6,三个盘点,全在自卫列夫手里。"
+        "transcript": "第二盘抢7,他先3比0领先,又被连追6分,3比6,3个盘点,全在自卫列夫手里。"
       },
       "polyphones": [],
       "pauses": {
@@ -326,7 +326,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "2026年是把拼圖拼完的一年,有人等一块等了半个职业生涯,也有人集齐了所有只差最后一块。"
+        "transcript": "二零二六年是把拼图拼完的一年。有人等一块等了半个职业生涯,也有人集齐了所有只差最后一块。"
       },
       "polyphones": [],
       "pauses": {
@@ -508,7 +508,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "也有人只差一块,温王、奥王、梅王他都拿过了,就差乏王这一块。"
+        "transcript": "也有人只差一块,温王、澳王、梅王他都拿过了,就差乏王这一块。"
       },
       "polyphones": [],
       "pauses": {
@@ -572,7 +572,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "第九块拼图按上去,史上第二位金大师。排第一的德约科维奇,把这套拼图拼过两遍。"
+        "transcript": "第九块拼图暗上去,史上第二位金大师。排第一的德约科维奇,把这套拼图拼过两遍。"
       },
       "polyphones": [],
       "pauses": {
@@ -636,7 +636,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "黎吉奇最近的人是他,24座大满冠,只差第25座,他追了整整一年。"
+        "transcript": "李吉奇最近的人是他。二十四座大满冠,只差第二十五座,他追了整整一年。"
       },
       "polyphones": [],
       "pauses": {
@@ -668,7 +668,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "三缺一 原来最难的那一块常常就是最后那一块。"
+        "transcript": "三缺一,原来最难的那一块,常常就是最后那一块。"
       },
       "polyphones": [],
       "pauses": {
@@ -729,10 +729,10 @@
         "ref_syllables": 46,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.022,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "绝在对面,是十次在这里夺冠的德约科维奇。先丢一盘,连班三盘,第四盘5比6,对方的发球局里,他拿到了冠军点。"
+        "transcript": "决赛对面是十次在这里夺冠的德约科维奇,先丢一盘、连班三盘、第四盘5比6,对方的发球局里他拿到了冠军点。"
       },
       "polyphones": [
         {
@@ -818,7 +818,7 @@
         "substituted": 1,
         "sub_ratio": 0.024,
         "longest_deletion": 0,
-        "transcript": "大师在一共九战,及其九战的人此前只有一个。5月17日,罗马他差的最后一战偏偏开在他的家门口。"
+        "transcript": "大师在一共九战,及其九战的人此前只有一个。5月17日罗马他差的最后一战偏偏开在他的家门口。"
       },
       "polyphones": [],
       "pauses": {
@@ -882,7 +882,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "温网、澳网、法网都举过杯,只差眉网,汤森德两次决赛都输了。"
+        "transcript": "温网、傲网、罚网都举过杯,只差眉网,汤森德两次决赛都输了。"
       },
       "polyphones": [],
       "pauses": {
@@ -946,7 +946,7 @@
         "substituted": 1,
         "sub_ratio": 0.053,
         "longest_deletion": 0,
-        "transcript": "11月《都灵》,五大冠军只差年中总决赛这一套。"
+        "transcript": "11月,都临。五大冠军只差年中总决赛这一座。"
       },
       "polyphones": [],
       "pauses": {
@@ -978,7 +978,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "强如纳达尔,整个职业生涯独缺这一座。"
+        "transcript": "强如纳达尔,整个职业生涯,独缺这一座。"
       },
       "polyphones": [],
       "pauses": {

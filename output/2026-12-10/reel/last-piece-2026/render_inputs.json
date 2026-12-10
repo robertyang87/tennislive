@@ -2,12 +2,12 @@
   "version": 2,
   "rules": "523e4424d232045ef36a1795b9a0b3efa9ee9610db32ff56e3e95a74911c9c5a",
   "slug": "last-piece-2026",
-  "written_at": "2026-12-10T03:19:49Z",
-  "code_sha": "f013b6ff514d86d8aadd812f1d55eefdaf95f004",
-  "spec_sha256": "44ea992fb778b3dd10193e893a6076ad72ce4c614427c1ffe0ffbe061f4a0e42",
-  "film_sha256": "65d4019b33bba3a6e94d82bf39aa39ceb6bb9cc1dfdd30962f288d510aac3ea8",
-  "film_bytes": 229797264,
-  "projection_sha256": "aab33c3f3e6ef8a73567d57ee559a181157eb2a2bd4b846a1c39ea23844b7265",
+  "written_at": "2026-12-10T05:02:43Z",
+  "code_sha": "725e38278bbc8cf39b274394743cc71873656a75",
+  "spec_sha256": "bc0d1add5741edb0436e65eb7101ccd8e1fe17d85ac921eb2b2d8a974c81a99d",
+  "film_sha256": "a561623c5ffaf474b1d861ff14320276db9b88fe1f8ad71ba0acbbf1d398840f",
+  "film_bytes": 196802189,
+  "projection_sha256": "27ea04b54803f95e9103b2bd72f4b9596fec1273f81e947b87f389e345c1a296",
   "claims": [
     [
       "_claims"
@@ -187,37 +187,17 @@
     ],
     [
       "segments",
-      33,
-      "_frame_why"
-    ],
-    [
-      "segments",
-      34,
-      "_frame_why"
-    ],
-    [
-      "segments",
-      35,
-      "_frame_why"
-    ],
-    [
-      "segments",
-      0,
+      4,
       "_quote_skip_why"
     ],
     [
       "segments",
-      5,
+      7,
       "_quote_skip_why"
     ],
     [
       "segments",
-      24,
-      "_quote_skip_why"
-    ],
-    [
-      "segments",
-      29,
+      26,
       "_quote_skip_why"
     ],
     [
@@ -423,24 +403,6 @@
       32,
       "voice",
       "_why"
-    ],
-    [
-      "segments",
-      33,
-      "voice",
-      "_why"
-    ],
-    [
-      "segments",
-      34,
-      "voice",
-      "_why"
-    ],
-    [
-      "segments",
-      35,
-      "voice",
-      "_why"
     ]
   ],
   "assets": {
@@ -452,10 +414,10 @@
     "assets/reel/last-piece-2026/label-sinner.png": "072342e91bd07c7c984f7110344cc818ec99ab27c67e40ac7cc8618a5737eec8"
   },
   "artifacts": {
-    "audio_review_binding.json": "18b7e88ac89d21d255230daeb81ac85ca318ef5f603a51740406fd796bec453c",
-    "subtitles.ass": "5ba0ccdd2bda695049bbcc6a08c16e83f36e72391bc9fab3826e64d73b8bc76e",
+    "audio_review_binding.json": "a37cb39dbe186d882b19eca03651e9a4a6ae080cadb3003fb1f3479e848d7feb",
+    "subtitles.ass": "e3d13e02c1ebc18b687714b919919e2e3db80b33421be769572776ba90bdd8ca",
     "poster.jpg": "87b57a3b591edb3b8e08c9d42e76ca2d532550c63e56c2d8bf0b0b180976b9bb",
-    "voice_quality_inventory.json": "22f0118a8fd57929c0e6dcb518abec1270248c18fc722ad1fe3d7e971b678eb3"
+    "voice_quality_inventory.json": "3f18d0dfcf38346a045f6e269bd9a272101acd523f29124ccfcd358f1aa8d8a0"
   },
   "projection": {
     "slug": "last-piece-2026",
@@ -547,21 +509,6 @@
     },
     "archival": {},
     "segments": [
-      {
-        "source": "ao26m",
-        "start": 398.0,
-        "end": 403.0,
-        "frame": "court",
-        "cx": 0.5,
-        "track": false,
-        "fit": "crop",
-        "narration": "",
-        "voice": {
-          "pitch": "+0Hz",
-          "rate": "+6%"
-        },
-        "point_end_ok": true
-      },
       {
         "source": "ao26m",
         "start": 306.0,
@@ -680,50 +627,6 @@
       },
       {
         "source": "turin26",
-        "start": 362.0,
-        "end": 364.9,
-        "frame": "court",
-        "cx": 0.5,
-        "track": false,
-        "fit": "crop",
-        "narration": "",
-        "voice": {
-          "pitch": "+0Hz",
-          "rate": "+6%"
-        },
-        "point_end_ok": true,
-        "quote": [
-          {
-            "at": 0.1,
-            "end": 2.8,
-            "text": "Oh, it didn't go there that time!\n这一拍，没能打过去！"
-          }
-        ]
-      },
-      {
-        "source": "turin26",
-        "start": 369.3,
-        "end": 372.0,
-        "frame": "court",
-        "cx": 0.5,
-        "track": false,
-        "fit": "crop",
-        "narration": "",
-        "voice": {
-          "pitch": "+0Hz",
-          "rate": "+6%"
-        },
-        "point_end_ok": true,
-        "quote": [
-          {
-            "at": 0.2,
-            "end": 2.3,
-            "text": "That's two gone!\n又丢了，两个了！"
-          }
-        ]
-      },
-      {
-        "source": "turin26",
         "start": 385.0,
         "end": 396.2,
         "frame": "court",
@@ -740,6 +643,21 @@
       {
         "source": "turin26",
         "start": 404.0,
+        "end": 407.2,
+        "frame": "court",
+        "cx": 0.5,
+        "track": false,
+        "fit": "crop",
+        "narration": "",
+        "voice": {
+          "pitch": "+0Hz",
+          "rate": "+6%"
+        },
+        "point_end_ok": true
+      },
+      {
+        "source": "turin26",
+        "start": 412.3,
         "end": 436.0,
         "frame": "court",
         "cx": 0.5,
@@ -753,13 +671,8 @@
         "point_end_ok": true,
         "quote": [
           {
-            "at": 4.8,
-            "end": 8.0,
-            "text": "He's used that drop shot an awful lot, hasn't he, in the last few minutes.\n这几分钟，他的小球用得真是多。"
-          },
-          {
-            "at": 25.2,
-            "end": 31.8,
+            "at": 16.9,
+            "end": 23.5,
             "text": "Yes! He's done it!\n是的，他做到了！"
           }
         ]
@@ -823,7 +736,7 @@
       },
       {
         "source": "rome26",
-        "start": 404.0,
+        "start": 407.0,
         "end": 420.0,
         "frame": "court",
         "cx": 0.5,
@@ -856,7 +769,7 @@
       },
       {
         "source": "rome26",
-        "start": 422.0,
+        "start": 423.0,
         "end": 444.8,
         "frame": "court",
         "cx": 0.5,
@@ -870,8 +783,8 @@
         "point_end_ok": true,
         "quote": [
           {
-            "at": 13.3,
-            "end": 22.6,
+            "at": 12.3,
+            "end": 21.6,
             "text": "Yannik Sinner ends Italy's 50-year wait for a champion in Rome.\n辛纳终结了罗马五十年的等待。"
           }
         ]
@@ -916,7 +829,7 @@
       {
         "source": "rome26",
         "start": 463.4,
-        "end": 473.5,
+        "end": 473.2,
         "frame": "court",
         "cx": 0.5,
         "track": false,
@@ -1031,7 +944,7 @@
       {
         "source": "usodbltrophy",
         "start": 334.2,
-        "end": 340.2,
+        "end": 339.7,
         "frame": "court",
         "cx": 0.5,
         "track": false,
@@ -1044,24 +957,9 @@
         "point_end_ok": true
       },
       {
-        "source": "usodbl",
-        "start": 177.7,
-        "end": 179.4,
-        "frame": "court",
-        "cx": 0.5,
-        "track": false,
-        "fit": "crop",
-        "narration": "",
-        "voice": {
-          "pitch": "+0Hz",
-          "rate": "+6%"
-        },
-        "point_end_ok": true
-      },
-      {
         "source": "aowf",
         "start": 446.0,
-        "end": 456.0,
+        "end": 454.5,
         "frame": "court",
         "cx": 0.5,
         "track": false,
@@ -1094,7 +992,7 @@
       {
         "source": "rybuso",
         "start": 0.0,
-        "end": 13.6,
+        "end": 13.1,
         "frame": "court",
         "cx": 0.5,
         "track": false,
@@ -1131,7 +1029,7 @@
       {
         "source": "rg26",
         "start": 185.0,
-        "end": 197.0,
+        "end": 193.5,
         "frame": "court",
         "cx": 0.5,
         "track": false,
@@ -1161,7 +1059,7 @@
       {
         "source": "ao26m",
         "start": 60.0,
-        "end": 69.6,
+        "end": 68.9,
         "frame": "court",
         "cx": 0.5,
         "track": false,
@@ -1209,7 +1107,7 @@
       {
         "source": "beijing26",
         "start": 449.5,
-        "end": 472.5,
+        "end": 459.0,
         "frame": "court",
         "cx": 0.5,
         "track": false,
@@ -1225,15 +1123,27 @@
             "at": 0.2,
             "end": 9.2,
             "text": "They know what we've been through the last few years, particularly this year. This trophy means much more than one trophy, one tournament, for all of us — so very, very happy for that.\n这几年太难了，这奖杯意义非凡。"
-          },
+          }
+        ]
+      },
+      {
+        "source": "beijing26",
+        "start": 465.9,
+        "end": 472.5,
+        "frame": "court",
+        "cx": 0.5,
+        "track": false,
+        "fit": "crop",
+        "narration": "",
+        "voice": {
+          "pitch": "+0Hz",
+          "rate": "+6%"
+        },
+        "point_end_ok": true,
+        "quote": [
           {
-            "at": 9.4,
-            "end": 15.3,
-            "text": "The heartbreak for de Minaur as well — so disappointed to have to leave that final when he did.\n德米纳尔也很遗憾，只能离开。"
-          },
-          {
-            "at": 17.0,
-            "end": 22.6,
+            "at": 0.6,
+            "end": 6.2,
             "text": "He felt a bit guilty as well, for the fans that came out and watched — but nothing that could be done.\n他对球迷很抱歉，但没办法。"
           }
         ]
@@ -1252,28 +1162,6 @@
           "rate": "+6%"
         },
         "point_end_ok": true
-      },
-      {
-        "source": "turin26",
-        "start": 458.0,
-        "end": 468.6,
-        "frame": "court",
-        "cx": 0.5,
-        "track": false,
-        "fit": "crop",
-        "narration": "",
-        "voice": {
-          "pitch": "+0Hz",
-          "rate": "+6%"
-        },
-        "point_end_ok": true,
-        "quote": [
-          {
-            "at": 0.0,
-            "end": 10.2,
-            "text": "And only the third Spanish champion in the 57 — and time to celebrate.\n五十七年里第三位西班牙冠军。"
-          }
-        ]
       },
       {
         "source": "ao26m",
