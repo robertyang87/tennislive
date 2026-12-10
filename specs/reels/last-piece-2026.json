@@ -162,28 +162,8 @@
    "fps": "60000/1001"
   }
  },
- "_spec_stage_note": "渲染阶段 asr_plan 修复版（repair_spec.py）：原 25 段 → 41 段。旁白文字逐字未改、句界不拆段（整句同段合成）；英文解说/演讲拆为独立纯原声段逐句配双语 quote；窗口按两档 ASR 句界与云健实测 TTS 时长修复。push.auto=false 锁死。 2026-12-10 所有者 R1 双打章返工：原双打 11 段换为冠军分＋庆祝＋颁奖举杯 6 段；S1/S4 删除、S2+S3 按所有者批准句并句、S5 留举杯段；其余段与封面 v2 不动，push.auto=false。",
+ "_spec_stage_note": "v4 精简（所有者 2026-12-10 11:40 令）：36 段/正文 380.7s → 33 段/正文 334.8s。旁白文字逐字未改、旁白段集合未变（冻结 TTS 包沿用）；删 5 段（冷开场重复窗、都灵两句无金句解说插话、双打尾留白、收束前重复庆祝 quote）、拆 2 段删中段（都灵救盘点段分后走动＋drop shot 句、北京演讲段解说句＋列队走动）、收窗 7 处；剪点全经本地源片密帧核（分已完/切点在镜头边界），详见 EP2-TRIM-REPORT.md。push.auto=false 锁死。",
  "segments": [
-  {
-   "source": "ao26m",
-   "start": 398.0,
-   "end": 403.0,
-   "frame": "court",
-   "cx": 0.5,
-   "track": false,
-   "fit": "crop",
-   "narration": "",
-   "voice": {
-    "pitch": "+0Hz",
-    "rate": "+6%",
-    "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
-   },
-   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "冷开场：2026 澳网男单决赛第四盘最后一局开局（密帧实证 398–403 为该局相持），现场声先行。",
-   "point_end_ok": true,
-   "_ending_payoff_required": false,
-   "_quote_skip_why": "冠军点前的相持与全场声浪，解说没有开口（两档 ASR 在窗内均无句子）。"
-  },
   {
    "source": "ao26m",
    "start": 306.0,
@@ -330,58 +310,6 @@
   },
   {
    "source": "turin26",
-   "start": 362.0,
-   "end": 364.9,
-   "frame": "court",
-   "cx": 0.5,
-   "track": false,
-   "fit": "crop",
-   "narration": "",
-   "voice": {
-    "pitch": "+0Hz",
-    "rate": "+6%",
-    "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
-   },
-   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "turin26 356–372：都灵决赛第二盘抢七前段（密帧实证记分牌抢七比分由 3-0 走向 3-6）。事实：第二盘抢七、三盘点（facts-locked 一，ATP 逐字；圣经原稿『决胜盘/赛点』已按终核废止）。",
-   "point_end_ok": true,
-   "quote": [
-    {
-     "at": 0.1,
-     "end": 2.8,
-     "text": "Oh, it didn't go there that time!\n这一拍，没能打过去！"
-    }
-   ],
-   "_asr_repair": "解说插话独立成段配双语字幕"
-  },
-  {
-   "source": "turin26",
-   "start": 369.3,
-   "end": 372.0,
-   "frame": "court",
-   "cx": 0.5,
-   "track": false,
-   "fit": "crop",
-   "narration": "",
-   "voice": {
-    "pitch": "+0Hz",
-    "rate": "+6%",
-    "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
-   },
-   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "turin26 356–372：都灵决赛第二盘抢七前段（密帧实证记分牌抢七比分由 3-0 走向 3-6）。事实：第二盘抢七、三盘点（facts-locked 一，ATP 逐字；圣经原稿『决胜盘/赛点』已按终核废止）。",
-   "point_end_ok": true,
-   "quote": [
-    {
-     "at": 0.2,
-     "end": 2.3,
-     "text": "That's two gone!\n又丢了，两个了！"
-    }
-   ],
-   "_asr_repair": "解说插话独立成段配双语字幕"
-  },
-  {
-   "source": "turin26",
    "start": 385.0,
    "end": 396.2,
    "frame": "court",
@@ -403,6 +331,25 @@
   {
    "source": "turin26",
    "start": 404.0,
+   "end": 407.2,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+6%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "经典窗：抢七 6-7 后连救盘点至 9-7 兑现第二冠军点（反拍制胜分）＋倒地庆祝（密帧实证：410 抢七 7-7、426 8-8、435 倒地）。解说原声保留，字幕定界留待渲染阶段审听包。",
+   "point_end_ok": true,
+   "_asr_repair": "所有者 2026-12-10 精简令（v4）：原段拆分上半：救盘点相持整分收尾；原 drop shot 解说句随中段走动一并整段拿掉"
+  },
+  {
+   "source": "turin26",
+   "start": 412.3,
    "end": 436.0,
    "frame": "court",
    "cx": 0.5,
@@ -419,17 +366,12 @@
    "point_end_ok": true,
    "quote": [
     {
-     "at": 4.8,
-     "end": 8.0,
-     "text": "He's used that drop shot an awful lot, hasn't he, in the last few minutes.\n这几分钟，他的小球用得真是多。"
-    },
-    {
-     "at": 25.2,
-     "end": 31.8,
+     "at": 16.9,
+     "end": 23.5,
      "text": "Yes! He's done it!\n是的，他做到了！"
     }
    ],
-   "_asr_repair": "补解说双语字幕两条（逐词定界）"
+   "_asr_repair": "所有者 2026-12-10 精简令（v4）：原段拆分下半：自下一分发球前接起，『Yes! He's done it!』quote 按新段首重定界（原句逐字未改）"
   },
   {
    "source": "turin26",
@@ -504,7 +446,7 @@
   },
   {
    "source": "rome26",
-   "start": 404.0,
+   "start": 407.0,
    "end": 420.0,
    "frame": "court",
    "cx": 0.5,
@@ -537,11 +479,12 @@
      "event": "罗马大师赛决赛胜鲁德"
     }
    },
-   "_tts_measured": 10.61
+   "_tts_measured": 10.61,
+   "_asr_repair": "所有者 2026-12-10 精简令（v4）：窗头收 3.0s（上一分余韵与对手特写），旁白与名卡不动"
   },
   {
    "source": "rome26",
-   "start": 422.0,
+   "start": 423.0,
    "end": 444.8,
    "frame": "court",
    "cx": 0.5,
@@ -558,12 +501,12 @@
    "point_end_ok": true,
    "quote": [
     {
-     "at": 13.3,
-     "end": 22.6,
+     "at": 12.3,
+     "end": 21.6,
      "text": "Yannik Sinner ends Italy's 50-year wait for a champion in Rome.\n辛纳终结了罗马五十年的等待。"
     }
    ],
-   "_asr_repair": "窗口尾延 444.0→444.8 纳入完整解说句并配双语字幕"
+   "_asr_repair": "所有者 2026-12-10 精简令（v4）：窗头收 1.0s 走动，quote 随段首平移（原句逐字未改）；冠军分整分不动"
   },
   {
    "source": "rome26",
@@ -614,7 +557,7 @@
   {
    "source": "rome26",
    "start": 463.4,
-   "end": 473.5,
+   "end": 473.2,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -628,7 +571,7 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "rome26 446–459：庆祝/颁奖动线（侦察窗，渲染前 proof 细定）。事实：比分 6-4 6-4、第二位金大师、德约双圈唯一（facts-locked 二）。",
    "point_end_ok": true,
-   "_asr_repair": "旁白按句界拆分 2/2（定版文字逐字）；窗口尾延至 473.5 容纳实测 TTS（源内容约 474.5 止）",
+   "_asr_repair": "所有者 2026-12-10 精简令（v4）：窗尾收 0.3s",
    "_tts_measured": 9.21
   },
   {
@@ -750,7 +693,7 @@
   {
    "source": "usodbltrophy",
    "start": 334.2,
-   "end": 340.2,
+   "end": 339.7,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -764,34 +707,13 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "R1 返工 D4b：新源 4O_Pi5T4JiA 334.2–340.2 纯举杯——两人双手高举奖杯过顶（333.3 起举、340.2 仍高举，340.5 起 US Open 片尾卡已避开）；起点按双档 ASR 定界（small.en dollars 尾词至 334.1、medium.en 整句止 333.36），334.2 起两档零词。旁白 S5 原句保留。",
    "point_end_ok": true,
-   "_asr_repair": "所有者 R1 改稿：S5 留本段；原 usodbl 相持窗改置新源纯举杯窗。",
+   "_asr_repair": "所有者 2026-12-10 精简令（v4）：举杯保持镜窗尾收 0.5s（结构不动）",
    "_tts_measured": 4.13
-  },
-  {
-   "source": "usodbl",
-   "start": 177.7,
-   "end": 179.4,
-   "frame": "court",
-   "cx": 0.5,
-   "track": false,
-   "fit": "crop",
-   "narration": "",
-   "voice": {
-    "pitch": "+0Hz",
-    "rate": "+6%",
-    "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
-   },
-   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "段间留白 1.7s 纯现场声。",
-   "point_end_ok": true,
-   "_ending_payoff_required": false,
-   "_asr_repair": "留白移位至解说空当（原 162.0–163.7 已并入解说段）",
-   "_quote_skip_why": "颁奖前的掌声与现场声，解说没有开口（前后句界已按两档转写核过）。"
   },
   {
    "source": "aowf",
    "start": 446.0,
-   "end": 456.0,
+   "end": 454.5,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -823,12 +745,13 @@
      "event": "美网决赛胜萨巴伦卡"
     }
    },
-   "_tts_measured": 7.54
+   "_tts_measured": 7.54,
+   "_asr_repair": "所有者 2026-12-10 精简令（v4）：窗尾收 1.5s，收在莱巴金娜特写（旁白实测 7.54s 仍留 0.96s 余量）"
   },
   {
    "source": "rybuso",
    "start": 0.0,
-   "end": 13.6,
+   "end": 13.1,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -849,7 +772,7 @@
      "text": "Game, set and match — Rybakina!\n比赛结束——莱巴金娜赢了！"
     }
    ],
-   "_asr_repair": "补解说双语字幕（small 档分句实证句界 12.46；medium 连读为单档切分差异，QC 备案）"
+   "_asr_repair": "所有者 2026-12-10 精简令（v4）：窗尾收 0.5s（冠军分整分与 quote 不动）"
   },
   {
    "source": "rg26",
@@ -873,7 +796,7 @@
   {
    "source": "rg26",
    "start": 185.0,
-   "end": 197.0,
+   "end": 193.5,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -887,7 +810,8 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "rg26 185–197：网前握手＋斯塔罗杜布采娃举臂庆祝＋莱巴金娜离场背影（密帧实证 186 握手、194–198 庆祝）。修辞落点，无外部事实。避开 206s 后 RG 尾卡。",
    "point_end_ok": true,
-   "_tts_measured": 5.59
+   "_tts_measured": 5.59,
+   "_asr_repair": "所有者 2026-12-10 精简令（v4）：窗尾收 3.5s（对手庆祝尾巴），握手与离场背影保留"
   },
   {
    "source": "rg26",
@@ -912,7 +836,7 @@
   {
    "source": "ao26m",
    "start": 60.0,
-   "end": 69.6,
+   "end": 68.9,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -944,7 +868,7 @@
      "event": "澳网决赛"
     }
    },
-   "_asr_repair": "窗口 62.0–75.0 内 69.88–74.90 有解说句（两档实证）：整体前移至 60.0–69.6 同盘相持",
+   "_asr_repair": "所有者 2026-12-10 精简令（v4）：窗尾收 0.7s（分已完、特写保留主体）",
    "_tts_measured": 7.87
   },
   {
@@ -970,7 +894,7 @@
   {
    "source": "beijing26",
    "start": 449.5,
-   "end": 472.5,
+   "end": 459.0,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -989,19 +913,35 @@
      "at": 0.2,
      "end": 9.2,
      "text": "They know what we've been through the last few years, particularly this year. This trophy means much more than one trophy, one tournament, for all of us — so very, very happy for that.\n这几年太难了，这奖杯意义非凡。"
-    },
+    }
+   ],
+   "_asr_repair": "所有者 2026-12-10 精简令（v4）：演讲拆分上半：只留德约金句整句；中段解说句整段拿掉"
+  },
+  {
+   "source": "beijing26",
+   "start": 465.9,
+   "end": 472.5,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+6%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "beijing26 448–464：北京颁奖仪式全场＋列队（密帧实证 458–462 仪式广角）。事实：澳网决赛首败；北京第 102 冠（决赛德米纳尔退赛——本段只取仪式画面、不写比分，facts-locked 四）。",
+   "point_end_ok": true,
+   "quote": [
     {
-     "at": 9.4,
-     "end": 15.3,
-     "text": "The heartbreak for de Minaur as well — so disappointed to have to leave that final when he did.\n德米纳尔也很遗憾，只能离开。"
-    },
-    {
-     "at": 17.0,
-     "end": 22.6,
+     "at": 0.6,
+     "end": 6.2,
      "text": "He felt a bit guilty as well, for the fans that came out and watched — but nothing that could be done.\n他对球迷很抱歉，但没办法。"
     }
    ],
-   "_asr_repair": "德约北京夺冠演讲原声独立成段，三句配双语字幕（两档转写交叉核对）"
+   "_asr_repair": "所有者 2026-12-10 精简令（v4）：演讲拆分下半：奖杯特写＋举杯（保护镜）＋对球迷歉意一句，quote 按新段首重定界（原句逐字未改）"
   },
   {
    "source": "beijing26",
@@ -1022,32 +962,6 @@
    "point_end_ok": true,
    "_asr_repair": "原窗 464–474.5 压演讲尾段：旁白移至北京决赛相持解说空当（帧墙实证），文字逐字不动",
    "_tts_measured": 7.03
-  },
-  {
-   "source": "turin26",
-   "start": 458.0,
-   "end": 468.6,
-   "frame": "court",
-   "cx": 0.5,
-   "track": false,
-   "fit": "crop",
-   "narration": "",
-   "voice": {
-    "pitch": "+0Hz",
-    "rate": "+6%",
-    "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
-   },
-   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "turin26 458–472：网前拥抱＋阿尔卡拉斯向观众怒吼庆祝＋看台互动（密帧实证 460 怒吼、465 看台）。钩子回扣系列圣经定版问句；后接管线固定品牌片尾页。",
-   "point_end_ok": true,
-   "quote": [
-    {
-     "at": 0.0,
-     "end": 10.2,
-     "text": "And only the third Spanish champion in the 57 — and time to celebrate.\n五十七年里第三位西班牙冠军。"
-    }
-   ],
-   "_asr_repair": "原收束段头部解说独立成段配双语字幕"
   },
   {
    "source": "ao26m",
