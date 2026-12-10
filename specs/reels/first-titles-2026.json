@@ -50,8 +50,15 @@
   "human_context": {
    "angle": "第一座奖杯最难拿，因为在它之前，你什么都证明不了。",
    "sources": [
-    "facts-locked.md（EP7 事实卡锁版）",
-    "script/script-locked-v1.md（锁稿）"
+    "https://www.wtatennis.com/news/4553903",
+    "https://www.atptour.com/en/news/jodar-year-end-top-10-record-2026"
+   ],
+   "facts": [
+    "伊埃拉 2026-08-03 华盛顿 WTA500 决赛 4-6 6-4 6-0 胜头号种子佩古拉，生涯首冠、菲律宾球员史上第一座巡回赛奖杯；决赛因雨跨两日、周一重启；佩古拉 2019 年正是在同一片场地拿下生涯首冠。",
+    "霍达尔 2026-04-05 马拉喀什 ATP250 决赛 6-3 6-2 胜特伦格利蒂（仅第 7 站巡回赛正赛、19 岁）；2026-11-02 首进 Top10，年终 No.10（年初官方 No.165，升 155 位为史上最大跨幅升进年终前十，巡回赛首秀后仅 287 天）。",
+    "赫瓦林斯卡 2026-10 武汉 WTA1000 决赛 2-6 6-4 6-2 逆转卡尔塔尔（次盘一度 0-2），生涯首冠即 1000 级、2009 年以来第四人；年初 No.146 → 年末 No.11；法网资格赛九连胜打进决赛为史上首位。",
+    "福基纳此前五次巡回赛决赛全败（蒙特卡洛 2022＋2025 德拉海滩/阿卡普尔科/华盛顿/巴塞尔，两次握有冠军点）；2026-06-27 马略卡首冠、09-29 成都第二冠、10-18 上海大师赛决赛 1-6 7-6(5) 6-4 逆转霍达尔夺第三冠（首个大师赛冠）。",
+    "2026 年共 24 位巡回赛单打首冠者（ATP 11＋WTA 13，普查定版）；最年轻柳托娃 16 岁（孟菲斯，正赛首秀周夺冠），最年长迈赫扎克与达特同为 30 岁。"
    ]
   }
  },
@@ -162,7 +169,7 @@
   },
   {
    "source": "marr",
-   "start": 470.0,
+   "start": 464.15,
    "end": 473.5,
    "frame": "court",
    "cx": 0.5,
@@ -176,7 +183,14 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "冷开场闪镜2：霍达尔马拉喀什捧杯（帧墙实证 471 授杯、474 举杯金纸）。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "quote": [
+    {
+     "at": 0.25,
+     "end": 9.02,
+     "text": "with an absolutely supreme display in the final, full of exquisite balls striking and power. with an absolutely supreme display in the final, full of exquisite ball striking and power.\n以绝对统治级的决赛表现——击球精妙，力量十足。"
+    }
+   ]
   },
   {
    "source": "wf",
@@ -582,8 +596,8 @@
   },
   {
    "source": "marr",
-   "start": 424.0,
-   "end": 435.2,
+   "start": 410.7,
+   "end": 421.9,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -596,11 +610,12 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "marr 424–440：马拉喀什决赛冠军分前后（帧墙实证约 433 分终、445 握手）。编年段。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 424.0–435.2 移至 410.7–421.9（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "marr",
-   "start": 474.0,
+   "start": 473.12,
    "end": 482.0,
    "frame": "court",
    "cx": 0.5,
@@ -614,12 +629,24 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "马拉喀什举杯延续＋金纸广角（帧墙实证 474–482；与冷开场闪镜 470–473.5 不重叠）。现场声。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "quote": [
+    {
+     "at": 0.25,
+     "end": 1.47,
+     "text": "What a challenge! What a talent!\n多大的挑战！多惊人的天赋！"
+    },
+    {
+     "at": 6.08,
+     "end": 6.78,
+     "text": "You\n你"
+    }
+   ]
   },
   {
    "source": "shsf",
-   "start": 85.0,
-   "end": 95.2,
+   "start": 80.56,
+   "end": 90.76,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -632,7 +659,8 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "shsf 85–103：上海 SF 赛点＋庆祝（侦察已验窗）。编年段。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 85.0–95.2 移至 80.6–90.8（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "turin",
@@ -708,26 +736,69 @@
   },
   {
    "source": "shsf",
-   "start": 0.0,
-   "end": 15.4,
+   "start": 33.0,
+   "end": 41.2,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "上海第四轮，他错失破发点之后，对递毛巾的球童爆了粗口——主裁听得懂西班牙语，一次警告当场落下，他的第一反应是争辩。",
+   "narration": "上海第四轮，他错失破发点之后，对递毛巾的球童爆了粗口——",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+6%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "shsf 0–16：上海大师赛同赛事霍达尔比赛画面（R16 事件本体无公开视频源，以同赛事氛围镜承载、旁白明述——偏差已登记）。球童线主线（事实卡 §2b-A）。",
+   "_why": "shsf 33–44.5：上海大师赛同赛事霍达尔比赛画面（R16 事件本体无公开视频源，以同赛事氛围镜承载、旁白明述——偏差已登记）。球童线主线（事实卡 §2b-A）。ASR 审听：本段落解说空当。",
+   "point_end_ok": true
+  },
+  {
+   "source": "shsf",
+   "start": 46.6,
+   "end": 55.1,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "主裁听得懂西班牙语，一次警告当场落下，他的第一反应是争辩。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+6%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "shsf 46.6–59.7：同上，落解说空当。",
    "point_end_ok": true
   },
   {
    "source": "apol",
-   "start": 8.0,
-   "end": 27.6,
+   "start": 44.8,
+   "end": 62.77,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+6%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "原声位：霍达尔胜鲁德后场上采访原声（『还有很多要改进……能成为更好的球员』）——锁稿原声位以本人真实原声填充；道歉原句在发布会、无公开视频（ASAP 实录 172181 存证），由下段旁白引述。双语字幕逐句。",
+   "point_end_ok": true,
+   "quote": [
+    {
+     "at": 0.16,
+     "end": 17.92,
+     "text": "Well, I mean, I'm super happy how the season is going, very high level, I think, and Well, I mean, I'm super happy how the season is going. Yeah, very high level I think and see a lot of things to improve, see a lot of things to improve which is very good because that means that I can you know become a that I can become a better player in the future. a better player in the future so I just want more things and this first year on tour and there's so I just want more things and this first year on tour and there's still a\n我对这个赛季的进展非常满意，水平很高；而且我看到自己还有很多地方可以改进——这很好，因为这意味着我将来能成为更好的球员。"
+    }
+   ]
+  },
+  {
+   "source": "turin",
+   "start": 231.0,
+   "end": 250.6,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -739,7 +810,7 @@
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "apol 8–30：胜鲁德后场上采访特写（ATP 官方采访片，ASR 全文实证——采访本体不含道歉句）。原声位说明：道歉发生在赛后发布会、无公开视频（ASAP 文字实录 172181 存证），本段以同日采访画面＋旁白引述承载（偏差已登记，报告所有者）。",
+   "_why": "turin 231–250.6：都灵网前握手＋离场（侦察窗，ASR 落地后由 fixer 落空当）。道歉旁白引述段。",
    "point_end_ok": true
   },
   {
@@ -762,8 +833,8 @@
   },
   {
    "source": "shsf",
-   "start": 100.0,
-   "end": 106.7,
+   "start": 126.04,
+   "end": 132.74,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -776,7 +847,8 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "shsf 100–110：上海 SF 庆祝余韵（侦察窗，与编年段 85–103 相邻不重叠）。开口段。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 100.0–106.7 移至 126.0–132.7（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "wsf",
