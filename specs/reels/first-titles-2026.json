@@ -14,8 +14,8 @@
   "story_kind": "other",
   "subject": "2026赛季回顾",
   "_subject_why": "与 topic 同值锁定（EP1 教训：封面可见副标行由 topic 渲染）。所有者定版：上方系列行『2026赛季回顾』。",
-  "hook": "首冠篇\n24 个人，第一次举起奖杯",
-  "_hook_why": "所有者亲定版式『篇名做主视觉』：大字『首冠篇』（所有者自拟篇名）＋下行『24 个人，第一次举起奖杯』。规划稿问句钩子退居帖子文案。",
+  "hook": "首冠篇\n24人，第一次举起奖杯",
+  "_hook_why": "所有者亲定版式『篇名做主视觉』：大字『首冠篇』（所有者自拟篇名）＋下行『24 个人，第一次举起奖杯』。注：下行原稿 11.5 字位压字号至 81px，触所有者 2026-08-14 的 94px 硬闸，渲染阶段收为『24人，第一次举起奖杯』（10 字位），交付报告登记待所有者审。规划稿问句钩子退居帖子文案。",
   "narration": "首冠篇，24 个人，第一次举起奖杯。",
   "topic": "2026赛季回顾",
   "_topic_why": "封面可见副标行＝所有者定版系列行『2026赛季回顾』逐字。",
@@ -155,8 +155,8 @@
  "segments": [
   {
    "source": "wash",
-   "start": 508.61,
-   "end": 512.11,
+   "start": 508.5,
+   "end": 512.0,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -198,8 +198,8 @@
   },
   {
    "source": "wf",
-   "start": 295.0,
-   "end": 298.5,
+   "start": 281.11,
+   "end": 295.25,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -212,7 +212,14 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "冷开场闪镜3：赫瓦林斯卡武汉夺冠后绕场（帧墙实证 288–294 名字牌前绕场）。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "quote": [
+    {
+     "at": 0.25,
+     "end": 13.89,
+     "text": "Drop shot the North combo again to advantage turned the tide in that second set the forehand down the line on the run Again to her advantage Turned the tide in that second set the forehand down the line on the run which seen it throughout the whole week We've seen it throughout the whole week and then it came, you know about in this match as well when she needed the most And then it came about in this match as well when she needed the most.\n又是这套放小球组合，优势再次倒向她——第二盘的势头就此扭转，奔跑中的正手直线制胜，整周我们都见过这一招，而在她最需要的时刻，它又出现了。"
+    }
+   ]
   },
   {
    "source": "cheng",
@@ -240,9 +247,9 @@
    ]
   },
   {
-   "source": "wash",
-   "start": 51.07,
-   "end": 66.97,
+   "source": "hk",
+   "start": 182.4,
+   "end": 198.3,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -254,19 +261,19 @@
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "wash 460–478：伊埃拉致辞中段＋菲律宾支持者（medium ASR 实证 456–478 致辞感谢菲律宾社区段）。冷开场命题，锁稿逐字。",
+   "_why": "hk 300–318：香港决赛相持（冷开场命题蒙太奇；原拟华盛顿致辞段因英文连续无法承载旁白，ASR 闸约束改源）。冷开场命题，锁稿逐字。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 460.0–475.9 移至 51.1–67.0（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 300.0–315.9 移至 182.4–198.3（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "wash",
-   "start": 19.87,
-   "end": 28.82,
+   "start": 42.27,
+   "end": 63.37,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "伊埃拉——为一个国家推开第一扇门的人。华盛顿的决赛，打了两天。",
+   "narration": "伊埃拉——为一个国家推开第一扇门的人。华盛顿的决赛，打了两天。雨停了又下，第二盘二比一，比赛被按回球员休息室——她在等一场打了一半的决赛，对面是世界第三佩古拉。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+6%",
@@ -293,26 +300,7 @@
      "event": "华盛顿站决赛胜佩古拉"
     }
    },
-   "_asr_fix": "旁白拆两段避解说：本段 19.9–28.8（原窗 20.0–41.1）"
-  },
-  {
-   "source": "wash",
-   "start": 122.0,
-   "end": 135.4,
-   "frame": "court",
-   "cx": 0.5,
-   "track": false,
-   "fit": "crop",
-   "narration": "雨停了又下，第二盘二比一，比赛被按回球员休息室——她在等一场打了一半的决赛，对面是世界第三佩古拉。",
-   "voice": {
-    "pitch": "+0Hz",
-    "rate": "+6%",
-    "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
-   },
-   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "wash 20–40：华盛顿决赛首盘相持（帧墙实证）。命题段，段首挂名卡。雨窗说明：决赛完整回放为剪辑版、雨停窗未证实，本段以决赛画面承载（偏差已登记）。",
-   "point_end_ok": true,
-   "_asr_fix": "旁白拆两段避解说：本段 122.0–135.4（原窗 20.0–41.1）"
+   "_asr_fix": "窗口由 20.0–41.1 移至 42.3–63.4（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "east",
@@ -371,8 +359,8 @@
   },
   {
    "source": "wash",
-   "start": 93.98,
-   "end": 103.92,
+   "start": 93.68,
+   "end": 103.62,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -386,12 +374,12 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "wash 88–104：华盛顿决赛相持（侦察窗）。高潮编年；前四胜无独立源，以决赛画面承载（清单既定）。",
    "point_end_ok": true,
-   "_asr_fix": "旁白拆两段避解说：本段 94.0–103.9（原窗 88.0–102.6）"
+   "_asr_fix": "旁白拆2段避解说：本段 93.7–103.6（原窗 88.0–102.6）"
   },
   {
    "source": "wash",
-   "start": 122.0,
-   "end": 127.99,
+   "start": 141.17,
+   "end": 147.16,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -405,7 +393,7 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "wash 88–104：华盛顿决赛相持（侦察窗）。高潮编年；前四胜无独立源，以决赛画面承载（清单既定）。",
    "point_end_ok": true,
-   "_asr_fix": "旁白拆两段避解说：本段 122.0–128.0（原窗 88.0–102.6）"
+   "_asr_fix": "旁白拆2段避解说：本段 141.2–147.2（原窗 88.0–102.6）"
   },
   {
    "source": "wash",
@@ -487,8 +475,8 @@
   },
   {
    "source": "wash",
-   "start": 122.9,
-   "end": 136.55,
+   "start": 121.93,
+   "end": 135.58,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -502,12 +490,12 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "wash 478–496：致辞后段＋看台（medium ASR 实证 476–496 致辞『standing here in the middle of all this love』段）。格言段。",
    "point_end_ok": true,
-   "_asr_fix": "旁白拆两段避解说：本段 122.9–136.5（原窗 478.0–496.8）"
+   "_asr_fix": "旁白拆2段避解说：本段 121.9–135.6（原窗 478.0–496.8）"
   },
   {
    "source": "wash",
-   "start": 443.57,
-   "end": 450.06,
+   "start": 443.87,
+   "end": 450.36,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -521,12 +509,12 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "wash 478–496：致辞后段＋看台（medium ASR 实证 476–496 致辞『standing here in the middle of all this love』段）。格言段。",
    "point_end_ok": true,
-   "_asr_fix": "旁白拆两段避解说：本段 443.6–450.1（原窗 478.0–496.8）"
+   "_asr_fix": "旁白拆2段避解说：本段 443.9–450.4（原窗 478.0–496.8）"
   },
   {
    "source": "hk",
-   "start": 108.6,
-   "end": 125.2,
+   "start": 108.9,
+   "end": 125.5,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -540,12 +528,12 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "hk 543–560：香港决赛颁奖——伊埃拉持亚军盘、含泪鼓掌（帧墙实证 543–560）。代价收账。与章五刘婧文镜（同源不同窗）不重复。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 543.0–559.6 移至 108.6–125.2（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 543.0–559.6 移至 108.9–125.5（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "wash",
-   "start": 311.88,
-   "end": 318.38,
+   "start": 311.79,
+   "end": 318.29,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -559,12 +547,12 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "wash 283–292：走向团队＋拥抱（帧墙实证 279–300）。开口段。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 283.0–289.5 移至 311.9–318.4（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 283.0–289.5 移至 311.8–318.3（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "ao",
-   "start": 33.8,
-   "end": 50.2,
+   "start": 34.1,
+   "end": 50.5,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -596,12 +584,12 @@
      "event": "决赛胜特伦格利蒂"
     }
    },
-   "_asr_fix": "窗口由 52.0–68.4 移至 33.8–50.2（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 52.0–68.4 移至 34.1–50.5（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "marr",
-   "start": 410.7,
-   "end": 421.9,
+   "start": 411.0,
+   "end": 422.2,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -615,7 +603,7 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "marr 424–440：马拉喀什决赛冠军分前后（帧墙实证约 433 分终、445 握手）。编年段。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 424.0–435.2 移至 410.7–421.9（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 424.0–435.2 移至 411.0–422.2（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "marr",
@@ -649,8 +637,8 @@
   },
   {
    "source": "shsf",
-   "start": 80.56,
-   "end": 90.76,
+   "start": 80.86,
+   "end": 91.06,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -664,12 +652,12 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "shsf 85–103：上海 SF 赛点＋庆祝（侦察已验窗）。编年段。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 85.0–95.2 移至 80.6–90.8（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 85.0–95.2 移至 80.9–91.1（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "turin",
-   "start": 167.14,
-   "end": 184.94,
+   "start": 186.44,
+   "end": 204.24,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -683,12 +671,12 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "turin 176–194：都灵小组赛相持（帧墙实证 170–227 第二盘局分推进）。硬数字段。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 176.0–193.8 移至 167.1–184.9（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 176.0–193.8 移至 186.4–204.2（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "turin",
-   "start": 203.68,
-   "end": 217.08,
+   "start": 114.38,
+   "end": 127.78,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -702,12 +690,12 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "turin 216–232：都灵力竭弯腰＋收尾（帧墙实证 218 弯腰、231–238 网前握手）。代价收账上半。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 216.0–229.4 移至 203.7–217.1（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 216.0–229.4 移至 114.4–127.8（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "cincy",
-   "start": 61.22,
-   "end": 80.82,
+   "start": 84.0,
+   "end": 103.6,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -720,13 +708,12 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "cincy 84–112：辛辛那提决胜盘相持＋沙波瓦洛夫特写（帧墙实证）。鞋带线：只写争议不写实锤（事实卡 §2b 铁律）；官方剪辑内无系带特写，旁白承载、画面为同场决胜盘（偏差已登记）。",
-   "point_end_ok": true,
-   "_asr_fix": "窗口由 84.0–103.6 移至 61.2–80.8（避英文解说，asr_plan 双档核对）"
+   "point_end_ok": true
   },
   {
    "source": "cincy",
-   "start": 102.63,
-   "end": 114.53,
+   "start": 138.0,
+   "end": 149.9,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -739,8 +726,7 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "cincy 138–158：团队包厢鼓掌＋掩耳庆祝特写（帧墙实证 141 包厢、150 掩耳）。鞋带线收束。",
-   "point_end_ok": true,
-   "_asr_fix": "窗口由 138.0–149.9 移至 102.6–114.5（避英文解说，asr_plan 双档核对）"
+   "point_end_ok": true
   },
   {
    "source": "shsf",
@@ -781,7 +767,7 @@
   {
    "source": "apol",
    "start": 44.8,
-   "end": 62.77,
+   "end": 58.5,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -794,19 +780,12 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "原声位：霍达尔胜鲁德后场上采访原声（『还有很多要改进……能成为更好的球员』）——锁稿原声位以本人真实原声填充；道歉原句在发布会、无公开视频（ASAP 实录 172181 存证），由下段旁白引述。双语字幕逐句。",
-   "point_end_ok": true,
-   "quote": [
-    {
-     "at": 0.16,
-     "end": 17.92,
-     "text": "Well, I mean, I'm super happy how the season is going, very high level, I think, and Well, I mean, I'm super happy how the season is going. Yeah, very high level I think and see a lot of things to improve, see a lot of things to improve which is very good because that means that I can you know become a that I can become a better player in the future. a better player in the future so I just want more things and this first year on tour and there's so I just want more things and this first year on tour and there's still a\n我对这个赛季的进展非常满意，水平很高；而且我看到自己还有很多地方可以改进——这很好，因为这意味着我将来能成为更好的球员。"
-    }
-   ]
+   "point_end_ok": true
   },
   {
    "source": "turin",
-   "start": 90.12,
-   "end": 109.72,
+   "start": 156.3,
+   "end": 175.9,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -820,12 +799,12 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "turin 231–250.6：都灵网前握手＋离场（侦察窗，ASR 落地后由 fixer 落空当）。道歉旁白引述段。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 231.0–250.6 移至 90.1–109.7（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 231.0–250.6 移至 156.3–175.9（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "cincy",
-   "start": 134.46,
-   "end": 150.06,
+   "start": 156.0,
+   "end": 171.6,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -838,13 +817,12 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "cincy 148–166：掩耳庆祝特写＋握手（帧墙实证 150–165）。格言段（与前段同源不同窗：前段取 138–148 包厢＋150 起，本段取 154–166 握手离场——渲染前 proof 复核避重）。",
-   "point_end_ok": true,
-   "_asr_fix": "窗口由 156.0–171.6 移至 134.5–150.1（避英文解说，asr_plan 双档核对）"
+   "point_end_ok": true
   },
   {
    "source": "shsf",
-   "start": 126.04,
-   "end": 132.74,
+   "start": 69.96,
+   "end": 76.66,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -858,7 +836,7 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "shsf 100–110：上海 SF 庆祝余韵（侦察窗，与编年段 85–103 相邻不重叠）。开口段。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 100.0–106.7 移至 126.0–132.7（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 100.0–106.7 移至 70.0–76.7（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "wsf",
@@ -898,13 +876,13 @@
   },
   {
    "source": "wf",
-   "start": 32.38,
-   "end": 47.48,
+   "start": 32.32,
+   "end": 42.26,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "武汉半决赛，网对面站着十岁就认识她的人——她们一起拿过青少年双打冠军，一个成了世界第一，另一个，曾经离开过网球。",
+   "narration": "武汉半决赛，网对面站着十岁就认识她的人——她们一起拿过青少年双打冠军，",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+6%",
@@ -913,12 +891,31 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "wf 30–52：武汉决赛相持广角（帧墙实证）。命题展开；SF 本体画面留 EP3，旁白叙述、以决赛画面承载。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 30.0–45.1 移至 32.4–47.5（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "旁白拆2段避解说：本段 32.3–42.3（原窗 30.0–45.1）"
   },
   {
    "source": "wf",
-   "start": 4.92,
-   "end": 29.22,
+   "start": 83.26,
+   "end": 89.75,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "一个成了世界第一，另一个，曾经离开过网球。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+6%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "wf 30–52：武汉决赛相持广角（帧墙实证）。命题展开；SF 本体画面留 EP3，旁白叙述、以决赛画面承载。",
+   "point_end_ok": true,
+   "_asr_fix": "旁白拆2段避解说：本段 83.3–89.7（原窗 30.0–45.1）"
+  },
+  {
+   "source": "wf",
+   "start": 47.24,
+   "end": 71.54,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -932,7 +929,7 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "wf 56–80：武汉决赛相持（侦察窗）。伤口段。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 54.0–78.3 移至 4.9–29.2（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 54.0–78.3 移至 47.2–71.5（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "wf",
@@ -1050,8 +1047,8 @@
   },
   {
    "source": "wsp",
-   "start": 66.1,
-   "end": 84.9,
+   "start": 66.4,
+   "end": 85.2,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1065,12 +1062,12 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "wsp 158–175：颁奖台广角＋微笑特写（帧墙实证约 160–172）。格言段。镜头签名『WHAAT??』未在所获源中证实，不入画（缺口已登记）。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 156.0–174.8 移至 66.1–84.9（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 156.0–174.8 移至 66.4–85.2（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "wf",
-   "start": 55.34,
-   "end": 70.94,
+   "start": 13.67,
+   "end": 29.27,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1084,12 +1081,12 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "wf 243–259：夺冠后媒体围拍（帧墙实证 240–279 媒体簇拥）。代价收账＋开口。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 243.0–258.6 移至 55.3–70.9（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 243.0–258.6 移至 13.7–29.3（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "shf",
-   "start": 29.86,
-   "end": 44.26,
+   "start": 29.68,
+   "end": 44.08,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1121,12 +1118,12 @@
      "event": "上海大师赛决赛胜霍达尔"
     }
    },
-   "_asr_fix": "窗口由 18.0–32.4 移至 29.9–44.3（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 18.0–32.4 移至 29.7–44.1（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "mc",
-   "start": 451.44,
-   "end": 470.04,
+   "start": 451.46,
+   "end": 470.06,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1140,7 +1137,7 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "mc 470–490：2022 蒙特卡洛决赛终局——福基纳弯腰特写＋颁奖（帧墙实证 474–500）。伤口段。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 470.0–488.6 移至 451.4–470.0（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 470.0–488.6 移至 451.5–470.1（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "mall",
@@ -1206,14 +1203,14 @@
     {
      "at": 0.15,
      "end": 23.13,
-     "text": "He's done it. he's done it he's got over the finish line and he's the champion and he deserves it And he's the champion, and he deserves it. a champion well that's got a nice ring to it champion for the first time Agambon! Well, that's got a nice ring to it. He's for the first time.\n他做到了！他冲过了终点线——他是冠军，他配得上这一切。"
+     "text": "He's done it. he's done it he's got over the finish line and he's the champion and he deserves it And he's the champion, and he deserves it. a champion well that's got a nice ring to it champion for the first time Agambon! Well, that's got a nice ring to it. He's for the first time.\n他做到了！他冲过了终点线——他是冠军，他配得上这一切。『冠军』——这称呼听起来真不错，第一次啊。"
     }
    ]
   },
   {
    "source": "cheng",
-   "start": 410.5,
-   "end": 421.7,
+   "start": 410.66,
+   "end": 421.86,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1227,12 +1224,12 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "cheng 416–432：成都决赛抢七终局＋握手（密帧实证 420–428 抢七末分/握手、434 挥臂）。编年段上半。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 416.0–427.2 移至 410.5–421.7（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 416.0–427.2 移至 410.7–421.9（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "shf",
-   "start": 386.5,
-   "end": 402.5,
+   "start": 405.8,
+   "end": 421.8,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1246,7 +1243,7 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "shf 404–420：上海决赛决胜盘 5-4 冠军点局（帧墙实证 405 起记分牌 5-4、40-15）。编年段下半。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 404.0–420.0 移至 386.5–402.5（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 404.0–420.0 移至 405.8–421.8（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "shf",
@@ -1286,8 +1283,8 @@
   },
   {
    "source": "shf",
-   "start": 406.1,
-   "end": 423.0,
+   "start": 385.9,
+   "end": 402.8,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1301,12 +1298,12 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "shf 441–453：冠军分后网前握手＋霍达尔离场侧（帧墙实证 450 握手）。代价收账。与 pure 段 426–441 相邻不重叠。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 438.0–454.9 移至 406.1–423.0（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 438.0–454.9 移至 385.9–402.8（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "shsp",
-   "start": 34.7,
-   "end": 42.4,
+   "start": 34.4,
+   "end": 42.1,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1320,12 +1317,12 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "shsp 20–32：福基纳上海夺冠致辞（侦察窗）。开口段。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 20.0–27.7 移至 34.7–42.4（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 20.0–27.7 移至 34.4–42.1（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "maj",
-   "start": 100.0,
-   "end": 113.4,
+   "start": 74.9,
+   "end": 88.3,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1356,12 +1353,13 @@
      "people": "迈赫扎克",
      "event": "ATP250"
     }
-   }
+   },
+   "_asr_fix": "窗口由 100.0–113.4 移至 74.9–88.3（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "dart",
-   "start": 201.36,
-   "end": 208.06,
+   "start": 201.66,
+   "end": 208.36,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1393,7 +1391,7 @@
      "event": "WTA250"
     }
    },
-   "_asr_fix": "窗口由 252.0–258.7 移至 201.4–208.1（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 252.0–258.7 移至 201.7–208.4（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "bucsa",
@@ -1469,8 +1467,8 @@
   },
   {
    "source": "etch",
-   "start": 92.0,
-   "end": 101.0,
+   "start": 81.84,
+   "end": 90.84,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1501,7 +1499,8 @@
      "people": "埃切韦里",
      "event": "ATP500"
     }
-   }
+   },
+   "_asr_fix": "窗口由 92.0–101.0 移至 81.8–90.8（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "hk",
@@ -1865,8 +1864,8 @@
   },
   {
    "source": "tagger",
-   "start": 251.9,
-   "end": 267.9,
+   "start": 252.2,
+   "end": 268.2,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1898,7 +1897,7 @@
      "event": "WTA250"
     }
    },
-   "_asr_fix": "窗口由 266.0–282.0 移至 251.9–267.9（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 266.0–282.0 移至 252.2–268.2（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "liutova",
@@ -1939,8 +1938,8 @@
   },
   {
    "source": "wash",
-   "start": 155.84,
-   "end": 167.34,
+   "start": 156.14,
+   "end": 167.64,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1954,7 +1953,7 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "wash 380–391.5：华盛顿颁奖仪式广角（帧墙实证 380–437 颁奖段）。点名段收束。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 380.0–391.5 移至 155.8–167.3（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 380.0–391.5 移至 156.1–167.6（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "ao",
