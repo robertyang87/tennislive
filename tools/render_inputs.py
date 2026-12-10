@@ -350,6 +350,13 @@ GATE_ANNOTATIONS: dict[str, Gate] = {
         "social_search_problem", "_social_search", truthy),
     "_social_search_why": _gate("reel_facts.social_search_problem：标题层命中、其实不是声明类的认领",
                                 "social_search_problem", "_social_search_why"),
+    "_square_scoreboard_omission": _gate(
+        "square_scoreboard_omission_gate：仅限已登记单片的 1:1 方形裁切不回贴比分板"
+        "决定（所有者 2026-12-11 定规），身份/原板框/逐段 fit 由原闸逐项核验",
+        "problem omitted", "_square_scoreboard_omission", truthy),
+    "_square_scoreboard_omission_why": _gate(
+        "square_scoreboard_omission_gate 登记的披露说明（原板被裁的几何与比分交代方式）",
+        "problem omitted", "_square_scoreboard_omission_why", text),
     "_source": _gate(
         "taste_gates_extra.uses_tennistv：和 `_editing_why` 一起，写着 Tennis TV 就要求认领 "
         "`_tennistv_trim`（dry-run）——**触发**不是认领；源片本身在 `sources` / `source_url`"
