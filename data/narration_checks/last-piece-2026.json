@@ -1,27 +1,27 @@
 {
-  "slug": "last-piece-2026",
-  "checked_at": "2026-12-10T02:58:59Z",
-  "voice": "zh-CN-YunjianNeural",
-  "rate": "+6%",
-  "backend": "edge-tts",
-  "base_style": [
-    "",
-    ""
-  ],
-  "_why": "--check-narration 量到的真 TTS 时长（run 48460614989，mode=narration）；2026-12-10 双打章 R1 改稿后旁白变更，冻结包随之更新并发布。逐段时长表见该 run 日志。",
-  "segments": {},
-  "tts_bundle": {
-    "schema": "tennislive.frozen-tts-bundle.v1",
-    "bundle_sha256": "dde991bc77a7d9886e24b675568c7d175d0d1b1c0540d7447a00cb549bc80145",
-    "request_count": 21,
-    "mode": "capture_export",
-    "strict_reused": false,
-    "artifact_kind": "native_tts_inputs",
-    "quality_approval": false,
-    "audio_decoding_verified": true,
-    "release_tag": "reel-tts-last-piece-2026-dde991bc77a7d988",
-    "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-last-piece-2026-dde991bc77a7d988/tts_bundle.zip",
-    "file_name": "tts_bundle.zip",
-    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48460614989"
-  }
+ "slug": "last-piece-2026",
+ "checked_at": "2026-12-10T05:45:03Z",
+ "voice": "zh-CN-YunjianNeural",
+ "rate": "+6%",
+ "backend": "edge-tts",
+ "base_style": [
+  "",
+  ""
+ ],
+ "_why": "--check-narration 量到的真 TTS 时长（run 48481672395，mode=narration）；2026-12-10 v5 继续精简（旁白 683→613 字精炼）后旁白变更，冻结包随之更新并发布。逐段时长表见该 run 日志（19 段全装得下）。main 上跑 narration 不自动落账，本文件由主线按日志快照手工落账（同 v3 R1 口径）。",
+ "segments": {},
+ "tts_bundle": {
+  "schema": "tennislive.frozen-tts-bundle.v1",
+  "bundle_sha256": "d4de5476385c76cd310e81d0bc46645770f34603873b2559a81bc9521c0e53df",
+  "request_count": 21,
+  "mode": "capture_export",
+  "strict_reused": false,
+  "artifact_kind": "native_tts_inputs",
+  "quality_approval": false,
+  "audio_decoding_verified": true,
+  "release_tag": "reel-tts-last-piece-2026-d4de5476385c76cd",
+  "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-last-piece-2026-d4de5476385c76cd/tts_bundle.zip",
+  "file_name": "tts_bundle.zip",
+  "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48481672395"
+ }
 }
