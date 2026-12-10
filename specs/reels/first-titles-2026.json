@@ -155,8 +155,8 @@
  "segments": [
   {
    "source": "wash",
-   "start": 508.5,
-   "end": 512.0,
+   "start": 489.04,
+   "end": 508.5,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -169,7 +169,16 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "冷开场闪镜1：伊埃拉华盛顿举杯（帧墙实证 509–521 国旗前举杯）。现场声先行。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_ending_payoff_required": true,
+   "_ending_payoff_why": "举杯结局预告：正文章一完整重放冠军分＋庆祝＋捧杯长镜（503–518）＋致辞第一句。",
+   "quote": [
+    {
+     "at": 0.25,
+     "end": 19.41,
+     "text": "my first chance at the title knowing it won't be my last and already having achieved this and already having achieved this feat and this milestone for my career I feat and this milestone for my career I knew that whatever would have happened after this knew that whatever would have happened after this match it would all would match it with all would have already been a win for me. already been a win for me, so thank you everybody and I really look forward to seeing you guys again. So thank you,\n第一次冲击冠军，我知道这不会是最后一次"
+    }
+   ]
   },
   {
    "source": "marr",
@@ -188,6 +197,8 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "冷开场闪镜2：霍达尔马拉喀什捧杯（帧墙实证 471 授杯、474 举杯金纸）。",
    "point_end_ok": true,
+   "_ending_payoff_required": true,
+   "_ending_payoff_why": "捧杯结局预告：正文章二编年段完整重放授杯＋举杯（470–482）。",
    "quote": [
     {
      "at": 0.25,
@@ -213,6 +224,8 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "冷开场闪镜3：赫瓦林斯卡武汉夺冠后绕场（帧墙实证 288–294 名字牌前绕场）。",
    "point_end_ok": true,
+   "_ending_payoff_required": false,
+   "_ending_payoff_why": "只是后段高光（夺冠后绕场），不含最后一球/结果确认；结局本体在正文章三冠军点＋致辞完整呈现。",
    "quote": [
     {
      "at": 0.25,
@@ -238,6 +251,8 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "冷开场闪镜4：福基纳成都挥臂庆祝（密帧实证 434–438）。",
    "point_end_ok": true,
+   "_ending_payoff_required": false,
+   "_ending_payoff_why": "只是后段高光（成都庆祝），不承担结局；福基纳结局本体（上海冠军分＋举杯）在正文章四完整呈现。",
    "quote": [
     {
      "at": 0.0,
@@ -440,6 +455,36 @@
   },
   {
    "source": "wash",
+   "start": 487.03,
+   "end": 523.16,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+6%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "捧杯长镜：国旗前举杯＋广角人群（帧墙实证 509–521）。现场声；致辞尾句与解说以双语字幕覆盖（ASR 审听）。",
+   "point_end_ok": true,
+   "quote": [
+    {
+     "at": 0.25,
+     "end": 21.58,
+     "text": "of all this love my first chance at the title knowing it won't be my last my first chance at the title knowing it won't be my last and already having achieved this and already having achieved this feat and this milestone for my career I feat and this milestone for my career I knew that whatever would have happened after this knew that whatever would have happened after this match it would all would match it with all would have already been a win for me. already been a win for me, so thank you everybody and I really look forward to seeing you guys again. So thank you,\n置身于这份爱之中，这是我第一次冲击冠军"
+    },
+    {
+     "at": 27.61,
+     "end": 35.88,
+     "text": "And what a day, I mean we talked about at the start how you know that overnight break What a day. I mean, we talked about at the start how, you know, that overnight break might affect the players.\n多么难忘的一天"
+    }
+   ]
+  },
+  {
+   "source": "wash",
    "start": 320.8,
    "end": 339.4,
    "frame": "court",
@@ -607,7 +652,7 @@
   },
   {
    "source": "marr",
-   "start": 473.12,
+   "start": 464.15,
    "end": 482.0,
    "frame": "court",
    "cx": 0.5,
@@ -625,12 +670,12 @@
    "quote": [
     {
      "at": 0.25,
-     "end": 1.47,
-     "text": "What a challenge! What a talent!\n多大的挑战，多惊人的天赋"
+     "end": 10.44,
+     "text": "with an absolutely supreme display in the final, full of exquisite balls striking and power. with an absolutely supreme display in the final, full of exquisite ball striking and power. What a challenge! What a talent!\n统治级的决赛表现"
     },
     {
-     "at": 6.08,
-     "end": 6.78,
+     "at": 15.05,
+     "end": 15.75,
      "text": "You\n你"
     }
    ]
@@ -694,8 +739,8 @@
   },
   {
    "source": "cincy",
-   "start": 84.0,
-   "end": 103.6,
+   "start": 101.42,
+   "end": 121.02,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -708,7 +753,8 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "cincy 84–112：辛辛那提决胜盘相持＋沙波瓦洛夫特写（帧墙实证）。鞋带线：只写争议不写实锤（事实卡 §2b 铁律）；官方剪辑内无系带特写，旁白承载、画面为同场决胜盘（偏差已登记）。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 84.0–103.6 移至 101.4–121.0（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "cincy",
@@ -785,7 +831,7 @@
     {
      "at": 0.16,
      "end": 17.92,
-     "text": "Well, I mean, I'm super happy how the season is going, very high level, I think, and Well, I mean, I'm super happy how the season is going. Yeah, very high level I think and see a lot of things to improve, see a lot of things to improve which is very good because that means that I can you know become a that I can become a better player in the future. a better player in the future so I just want more things and this first year on tour and there's so I just want more things and this first year on tour and there's still a\nTODO"
+     "text": "Well, I mean, I'm super happy how the season is going, very high level, I think, and Well, I mean, I'm super happy how the season is going. Yeah, very high level I think and see a lot of things to improve, see a lot of things to improve which is very good because that means that I can you know become a that I can become a better player in the future. a better player in the future so I just want more things and this first year on tour and there's so I just want more things and this first year on tour and there's still a\n我对这个赛季的进展非常满意，水平很高"
     }
    ]
   },
@@ -810,8 +856,8 @@
   },
   {
    "source": "cincy",
-   "start": 156.0,
-   "end": 171.6,
+   "start": 60.06,
+   "end": 75.66,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -824,7 +870,8 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "cincy 148–166：掩耳庆祝特写＋握手（帧墙实证 150–165）。格言段（与前段同源不同窗：前段取 138–148 包厢＋150 起，本段取 154–166 握手离场——渲染前 proof 复核避重）。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 156.0–171.6 移至 60.1–75.7（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "shsf",
@@ -1656,7 +1703,7 @@
     {
      "at": 5.26,
      "end": 10.26,
-     "text": "Oh, he's missed it, what defence from Paul in the forehand corner. oh he's missed it what defense from paul in the forehand corner\nTODO"
+     "text": "Oh, he's missed it, what defence from Paul in the forehand corner. oh he's missed it what defense from paul in the forehand corner\n他打丢了！保罗的防守太出色了"
     }
    ]
   },
@@ -1734,8 +1781,8 @@
   },
   {
    "source": "merida",
-   "start": 196.0,
-   "end": 205.0,
+   "start": 195.37,
+   "end": 208.19,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1766,7 +1813,19 @@
      "people": "梅里达",
      "event": "ATP250"
     }
-   }
+   },
+   "quote": [
+    {
+     "at": 0.25,
+     "end": 2.39,
+     "text": "in Merida's game right now. earlier.\n梅里达的发球局里"
+    },
+    {
+     "at": 3.15,
+     "end": 12.57,
+     "text": "Daniel Merida takes the first set in 28 minutes. Daniel Marita takes the first set in 28 minutes, ever addition. Ever edition.\n梅里达 28 分钟拿下首盘"
+    }
+   ]
   },
   {
    "source": "gea",
