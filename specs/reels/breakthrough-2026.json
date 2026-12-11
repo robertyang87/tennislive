@@ -127,8 +127,8 @@
  "segments": [
   {
    "source": "chengdu25",
-   "start": 440,
-   "end": 443.5,
+   "start": 439.84,
+   "end": 443.34,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -144,12 +144,13 @@
    "point_end_ok": true,
    "_quote_skip_why": "纯镜段：现场声与画面本身承载，无英文原声金句需双语字幕。",
    "_ending_payoff_required": false,
-   "_ending_payoff_why": "冷开场为三人倒在门前的命题闪切，非结局预告；正文各章按时间顺序重新兑现，收束以三捧杯闪切+讨论问句收口。"
+   "_ending_payoff_why": "冷开场为三人倒在门前的命题闪切，非结局预告；正文各章按时间顺序重新兑现，收束以三捧杯闪切+讨论问句收口。",
+   "_asr_fix": "窗口由 440.0 移至 439.8（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "wimf",
-   "start": 208,
-   "end": 211.5,
+   "start": 207.18,
+   "end": 210.68,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -165,7 +166,8 @@
    "point_end_ok": true,
    "_quote_skip_why": "纯镜段：现场声与画面本身承载，无英文原声金句需双语字幕。",
    "_ending_payoff_required": false,
-   "_ending_payoff_why": "冷开场为三人倒在门前的命题闪切，非结局预告；正文各章按时间顺序重新兑现，收束以三捧杯闪切+讨论问句收口。"
+   "_ending_payoff_why": "冷开场为三人倒在门前的命题闪切，非结局预告；正文各章按时间顺序重新兑现，收束以三捧杯闪切+讨论问句收口。",
+   "_asr_fix": "窗口由 208.0 移至 207.2（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "rg22",
@@ -210,8 +212,8 @@
   },
   {
    "source": "lyon",
-   "start": 78,
-   "end": 81.77,
+   "start": 74.37,
+   "end": 78.14,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -242,12 +244,13 @@
      "people": "穆塞蒂",
      "event": "里昂站决赛胜弗里茨"
     }
-   }
+   },
+   "_asr_fix": "窗口由 78.0 移至 74.4（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "hamburg",
-   "start": 470,
-   "end": 483.07,
+   "start": 452.91,
+   "end": 465.98,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -260,12 +263,13 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "汉堡2022决赛尾段+捧杯。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 470.0 移至 452.9（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "mc25",
-   "start": 436,
-   "end": 447.09,
+   "start": 410.57,
+   "end": 421.66,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -278,12 +282,13 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "蒙特卡洛2025决赛尾段。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 436.0 移至 410.6（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "chengdu25",
-   "start": 452,
-   "end": 460.32,
+   "start": 453.78,
+   "end": 462.1,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -319,12 +324,13 @@
       "source": "https://www.atptour.com/en/news/tabilo-musetti-chengdu-2025-final"
      }
     }
-   }
+   },
+   "_asr_fix": "窗口由 452.0 移至 453.8（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "athens25",
-   "start": 448,
-   "end": 458.3,
+   "start": 443.04,
+   "end": 453.34,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -337,12 +343,13 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "雅典2025德约捧杯尾段承载计数收束（香港无官方源，偏差登记）。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 448.0 移至 443.0（避英文解说，asr_plan 双档核对）"
   },
   {
-   "source": "ao26m",
-   "start": 60,
-   "end": 69.11,
+   "source": "lyonsf",
+   "start": 54.29,
+   "end": 63.4,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -354,13 +361,14 @@
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz（字数预算反推，首冠篇 v4 定版语速）。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "澳网2026八强穆塞蒂伤退（官方源 maOc-ilo3Hs，窗口待 probe 墙复核）。",
-   "point_end_ok": true
+   "_why": "澳网伤退旁白，画面为里昂半决赛穆塞蒂特写（澳网官方源 maOc-ilo3Hs 无存档/ASR，偏差登记）。",
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 64.0 移至 54.3（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "lyonsf",
-   "start": 252,
-   "end": 262.7,
+   "start": 239.24,
+   "end": 249.94,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -396,7 +404,8 @@
       "source": "https://www.atptour.com/en/news/musetti-lyon-2026-final"
      }
     }
-   }
+   },
+   "_asr_fix": "窗口由 252.0 移至 239.2（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "lyon",
@@ -419,8 +428,8 @@
   },
   {
    "source": "lyon",
-   "start": 466,
-   "end": 469.96,
+   "start": 470.16,
+   "end": 474.12,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -433,12 +442,13 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "里昂捧杯窗，dream 金句旁白引述（无赛事官方原声单条，缺口登记）。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 466.0 移至 470.2（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "davisS",
-   "start": 596,
-   "end": 606.21,
+   "start": 590.19,
+   "end": 600.4,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -469,12 +479,13 @@
      "people": "意大利 vs 西班牙",
      "event": "决胜双打定冠军"
     }
-   }
+   },
+   "_asr_fix": "窗口由 596.0 移至 590.2（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "davisD",
-   "start": 388,
-   "end": 396.12,
+   "start": 406.32,
+   "end": 414.44,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -487,12 +498,13 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "戴杯决胜双打冠军点+簇拥。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 388.0 移至 406.3（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "lyon",
-   "start": 210,
-   "end": 227.43,
+   "start": 214.36,
+   "end": 231.79,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -505,7 +517,8 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "里昂决赛相持承载代价账。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 210.0 移至 214.4（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "davisD",
@@ -563,8 +576,8 @@
   },
   {
    "source": "doha",
-   "start": 130,
-   "end": 137.53,
+   "start": 118.71,
+   "end": 126.24,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -577,12 +590,13 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "多哈相持承载（首尔2019无官方集锦，缺口登记）。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 130.0 移至 118.7（避英文解说，asr_plan 双档核对）"
   },
   {
-   "source": "rg23",
-   "start": 1560,
-   "end": 1571.49,
+   "source": "wimf",
+   "start": 99.79,
+   "end": 111.28,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -594,7 +608,7 @@
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz（字数预算反推，首冠篇 v4 定版语速）。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "法网2023决赛尾段双误赛点（窗口待 probe 墙复核）。",
+   "_why": "四决赛全输旁白，画面为温网决赛穆霍娃特写+法网2023卡（法网2023官方源无存档/ASR，偏差登记）。",
    "point_end_ok": true,
    "inset": {
     "image": "assets/reel/breakthrough-2026/card-rg23.png",
@@ -618,12 +632,13 @@
       "source": "https://www.rolandgarros.com/en-us/article/rg2023-swiatek-muchova-womens-final-report"
      }
     }
-   }
+   },
+   "_asr_fix": "窗口由 136.0 移至 99.8（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "doha",
-   "start": 160,
-   "end": 170.5,
+   "start": 165.64,
+   "end": 176.14,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -636,12 +651,13 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "多哈慢镜相持承载伤病账。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 160.0 移至 165.6（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "wimsf",
-   "start": 330,
-   "end": 342.08,
+   "start": 319.9,
+   "end": 331.98,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -654,12 +670,13 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "温网半决赛相持承载硬数字。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 330.0 移至 319.9（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "wimsf",
-   "start": 390,
-   "end": 402.08,
+   "start": 388.52,
+   "end": 400.6,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -672,12 +689,13 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "温网半决赛切削网前相持。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 390.0 移至 388.5（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "doha",
-   "start": 225,
-   "end": 237.28,
+   "start": 216.1,
+   "end": 228.38,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -713,12 +731,13 @@
       "source": "https://www.wtatennis.com/news/4450588/muchova-reigns-in-doha-for-first-wta-1000-first-title-since-2019"
      }
     }
-   }
+   },
+   "_asr_fix": "窗口由 225.0 移至 216.1（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "doha",
-   "start": 252,
-   "end": 260,
+   "start": 249.82,
+   "end": 257.82,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -732,12 +751,13 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "多哈冠军点整分纯镜现场声。",
    "point_end_ok": true,
-   "_quote_skip_why": "纯镜段：现场声与画面本身承载，无英文原声金句需双语字幕。"
+   "_quote_skip_why": "纯镜段：现场声与画面本身承载，无英文原声金句需双语字幕。",
+   "_asr_fix": "窗口由 252.0 移至 249.8（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "doha",
-   "start": 268,
-   "end": 271.77,
+   "start": 254.05,
+   "end": 257.82,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -750,12 +770,13 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "多哈赛后窗，原声金句旁白引述（颁奖演讲单条未核，缺口登记）。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 268.0 移至 254.1（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "wimsf",
-   "start": 540,
-   "end": 545.16,
+   "start": 550.04,
+   "end": 555.2,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -791,12 +812,13 @@
       "source": "https://www.wimbledon.com/en_GB/news/wimbledon_2026_sf_muchova_gauff"
      }
     }
-   }
+   },
+   "_asr_fix": "窗口由 540.0 移至 550.0（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "wimf",
-   "start": 120,
-   "end": 132.28,
+   "start": 99.0,
+   "end": 111.28,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -832,12 +854,13 @@
       "source": "https://www.wimbledon.com/en_GB/news/wimbledon_2026_final_muchova_noskova"
      }
     }
-   }
+   },
+   "_asr_fix": "窗口由 120.0 移至 99.0（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "wimf",
-   "start": 204,
-   "end": 212,
+   "start": 202.68,
+   "end": 210.68,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -851,12 +874,13 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "温网决赛赛点整分纯镜。",
    "point_end_ok": true,
-   "_quote_skip_why": "纯镜段：现场声与画面本身承载，无英文原声金句需双语字幕。"
+   "_quote_skip_why": "纯镜段：现场声与画面本身承载，无英文原声金句需双语字幕。",
+   "_asr_fix": "窗口由 204.0 移至 202.7（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "wimsf",
-   "start": 596,
-   "end": 608.08,
+   "start": 612.54,
+   "end": 624.62,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -869,12 +893,13 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "温网半决赛庆祝窗承载收账。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 596.0 移至 612.5（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "wimf",
-   "start": 132,
-   "end": 142.31,
+   "start": 100.97,
+   "end": 111.28,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -887,12 +912,13 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "温网决赛穆霍娃特写格言+开口。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 132.0 移至 101.0（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "rg26",
-   "start": 870,
-   "end": 874.36,
+   "start": 870.44,
+   "end": 874.8,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -923,12 +949,13 @@
      "people": "兹维列夫",
      "event": "法网决赛胜科博利"
     }
-   }
+   },
+   "_asr_fix": "窗口由 870.0 移至 870.4（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "uso20",
-   "start": 1500,
-   "end": 1515.65,
+   "start": 1445.25,
+   "end": 1460.9,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -941,7 +968,8 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "美网2020决赛尾段（窗口待复核，避已推集窗）。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 1500.0 移至 1445.2（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "rg22",
@@ -999,8 +1027,8 @@
   },
   {
    "source": "ao26",
-   "start": 400,
-   "end": 414.86,
+   "start": 322.58,
+   "end": 337.44,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1013,7 +1041,8 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "澳网2026半决赛尾段。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 400.0 移至 322.6（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "rg26",
@@ -1035,8 +1064,8 @@
   },
   {
    "source": "rg26",
-   "start": 1018,
-   "end": 1028,
+   "start": 1010.4,
+   "end": 1020.4,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1050,37 +1079,32 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "法网2026冠军点整分+倒地纯镜现场声。",
    "point_end_ok": true,
-   "_quote_skip_why": "纯镜段：现场声与画面本身承载，无英文原声金句需双语字幕。"
+   "_quote_skip_why": "纯镜段：现场声与画面本身承载，无英文原声金句需双语字幕。",
+   "_asr_fix": "窗口由 1018.0 移至 1010.4（避英文解说，asr_plan 双档核对）"
   },
   {
-   "source": "rgceremony",
-   "start": 100,
-   "end": 108,
+   "source": "rg26",
+   "start": 1076.54,
+   "end": 1080.5,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "",
+   "narration": "颁奖时他说：终于，是一个圆满的结局。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz（字数预算反推，首冠篇 v4 定版语速）。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "法网颁奖原声：finally, it is a happy ending（窗口待 ASR 定窗）。",
+   "_why": "法网捧杯窗，原声金句旁白引述（颁奖演讲源无存档/ASR，缺口登记；原句经 Olympics.com 核实）。",
    "point_end_ok": true,
-   "quote": [
-    {
-     "at": 0.2,
-     "end": 9.8,
-     "text": "But now, finally, it is a happy ending.\n但现在，终于，是一个圆满的结局。"
-    }
-   ]
+   "_asr_fix": "窗口由 1076.0 移至 1076.5（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "uso26",
-   "start": 640,
-   "end": 657.03,
+   "start": 543.99,
+   "end": 561.02,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1093,12 +1117,13 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "美网2026决赛尾段承载收账。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 640.0 移至 544.0（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "wim26",
-   "start": 600,
-   "end": 610.3,
+   "start": 607.56,
+   "end": 617.86,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1111,7 +1136,8 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "温网2026决赛段（窗口待复核）。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 600.0 移至 607.6（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "rg26",
@@ -1133,8 +1159,8 @@
   },
   {
    "source": "davisD",
-   "start": 470,
-   "end": 473,
+   "start": 465.1,
+   "end": 468.1,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1148,12 +1174,13 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "收束闪切1：戴杯捧杯。",
    "point_end_ok": true,
-   "_quote_skip_why": "纯镜段：现场声与画面本身承载，无英文原声金句需双语字幕。"
+   "_quote_skip_why": "纯镜段：现场声与画面本身承载，无英文原声金句需双语字幕。",
+   "_asr_fix": "窗口由 470.0 移至 465.1（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "doha",
-   "start": 264,
-   "end": 267,
+   "start": 254.82,
+   "end": 257.82,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1167,7 +1194,8 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "收束闪切2：多哈赛后。",
    "point_end_ok": true,
-   "_quote_skip_why": "纯镜段：现场声与画面本身承载，无英文原声金句需双语字幕。"
+   "_quote_skip_why": "纯镜段：现场声与画面本身承载，无英文原声金句需双语字幕。",
+   "_asr_fix": "窗口由 264.0 移至 254.8（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "rg26",
@@ -1190,8 +1218,8 @@
   },
   {
    "source": "lyon",
-   "start": 366,
-   "end": 385.61,
+   "start": 351.83,
+   "end": 371.44,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1204,7 +1232,8 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "里昂决赛弗里茨特写承载收束（巴黎句为旁白叙述，画面为弗里茨本人，偏差登记）。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_asr_fix": "窗口由 366.0 移至 351.8（避英文解说，asr_plan 双档核对）"
   },
   {
    "source": "rg26",
