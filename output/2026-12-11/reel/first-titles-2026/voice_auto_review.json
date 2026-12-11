@@ -3,11 +3,11 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "65c4c2a4bbbd6a5670634d01783633de9db899346b7d212c01b42043158e88d0",
-    "render_inputs_sha256": "42679e7867ca8af09729dde314a906923c61cc1ef7d0a95c022d0c8bd8a3bebd",
-    "spec_sha256": "01dbe79997a5eac7e2226e32d25407b659470b8b62cd9748403241040eff658f",
-    "film_sha256": "d3edef15f7e1617661bfa536b6286914c34827a226d6077852a50dd07b6f8980",
-    "inventory_sha256": "6e8d9253cf84f27df879d7cec537151e9f8200992dc61b8d354712b6576b9c98"
+    "render_sha256": "ada1b30af682e020cbd3a29cedd4541a22eb69bbef53a240e5d2db533756254a",
+    "render_inputs_sha256": "1d47c2ee9590bb4f24cd47913f85588f0fae86e280bd70353e0716f2881b6558",
+    "spec_sha256": "0eda6a2b4a24f1702b57600c493fb7f1c6f09d2968325bc350be86ddb48bbd41",
+    "film_sha256": "5fcd1f106ac58d9fc3b03509fd409ed5a9004cca232bd36704f5572b01e7700d",
+    "inventory_sha256": "d7dec940f5eae3b222fbf92c672e434a5e422dbee84680683b4efdd7d34c9511"
   },
   "asr_model": "faster-whisper small",
   "thresholds": {
@@ -18,7 +18,7 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-12-11T10:24:12+00:00",
+  "reviewed_at": "2026-12-11T13:51:52+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
@@ -27,6 +27,12 @@
       "audio_sha256": "128717fca6c8b7e2133bfef1fb107fdd8bae9002bb6b14a519fbf14ca485760c",
       "pass": true,
       "result_of": "bundle:068fad480814ef86f26c752d4d442c7ca7d45919e8c67ab6e6bee6fd985b65cf"
+    },
+    {
+      "id": "bundle:08bfe73f03e0a3e1a05ca2e21450d328ed760e416aca7f109d6a77a4149adb51",
+      "audio_sha256": "8b5f6e7f7f7cd0cd76544bd705846c972e758e1cbed866b8c8fae77407a2b695",
+      "pass": true,
+      "result_of": "bundle:08bfe73f03e0a3e1a05ca2e21450d328ed760e416aca7f109d6a77a4149adb51"
     },
     {
       "id": "bundle:0e8a38c9706fd70e305a2e316fc9ed88c95b1b3660c0708867f0d6db688d4eab",
@@ -39,12 +45,6 @@
       "audio_sha256": "87cecace5ae65c427458955adfc54628c30c2d6a948936ca3e8081ee9ef21a0b",
       "pass": true,
       "result_of": "bundle:0f56e16428e36ff68644e00df34a75f59450f0aac10bc142b0def0dde225a45c"
-    },
-    {
-      "id": "bundle:11a79eabac0c99d7b6c4028d034c136123e1e9a3d4d05c9f1903f603d0ec8fa3",
-      "audio_sha256": "504884dd5ba1219a4d46c0a4fb7769bfe053640cbf93af7c7f56dc960569cee8",
-      "pass": true,
-      "result_of": "bundle:11a79eabac0c99d7b6c4028d034c136123e1e9a3d4d05c9f1903f603d0ec8fa3"
     },
     {
       "id": "bundle:19aec080b443790d8a91e1764ed805cad7656ca94e9b0cd6485df8325b432a82",
@@ -65,28 +65,16 @@
       "result_of": "bundle:1d3d6dae17f90fe61b8cd4d39175b90d8d11903773be0950950d1bc0ec074d09"
     },
     {
-      "id": "bundle:24865ba8a157c93e26aff2522b97f5b36c64139f3b8661c2c6dec89463b8d6c1",
-      "audio_sha256": "cd0c26dee69a106c36cf768253c76bda0c0cac307ecc83582cdd353d5d4c2a6b",
-      "pass": true,
-      "result_of": "bundle:24865ba8a157c93e26aff2522b97f5b36c64139f3b8661c2c6dec89463b8d6c1"
-    },
-    {
       "id": "bundle:2f34188466c9fd67a99af6833be0a41d0ffffc0aed05e40b2ffd302cdc4a4b6f",
       "audio_sha256": "06646cff923b61566e0e79ae72c57087a4479ad945264afabe6c7b827630b75a",
       "pass": true,
       "result_of": "bundle:2f34188466c9fd67a99af6833be0a41d0ffffc0aed05e40b2ffd302cdc4a4b6f"
     },
     {
-      "id": "bundle:385bca30fb1914e4d7f49be6c9b16bccb68f0358ca3398dba9f805faf5855653",
-      "audio_sha256": "6b360b60460495b45a0461e93bfeee5f79d86de27346d0f8c0c3ec5aa5329ab8",
+      "id": "bundle:37670b31cf0da8dbdbf22e1f8d8d044ab2d932c37cbec64553aeadc25d744c95",
+      "audio_sha256": "8ed7cbf848ce781ac9d04729395f7f4886b96088fcde30c393c80d4a1bf706de",
       "pass": true,
-      "result_of": "bundle:385bca30fb1914e4d7f49be6c9b16bccb68f0358ca3398dba9f805faf5855653"
-    },
-    {
-      "id": "bundle:40d286c70fa44d1396dd8047b55e8014f166c84d40f259437b30a48b10620928",
-      "audio_sha256": "b2630a1551c8360d1fd24870435f619c5dd6e20447028cb0fa472c3cc3862e3a",
-      "pass": true,
-      "result_of": "bundle:40d286c70fa44d1396dd8047b55e8014f166c84d40f259437b30a48b10620928"
+      "result_of": "bundle:37670b31cf0da8dbdbf22e1f8d8d044ab2d932c37cbec64553aeadc25d744c95"
     },
     {
       "id": "bundle:448e1eb8fab13d6004652b2b1f4b308fd65dcaf2b9c3b4c146650c99276a50c5",
@@ -119,34 +107,28 @@
       "result_of": "bundle:51923bcd62814e12f2684cc10f4f319fe4115437d2dfd5f771b5a0e90505ff26"
     },
     {
-      "id": "bundle:529ee4d62e8c3d73453acdcfe62964da081b67670d27d0cd08cf498b75b738ae",
-      "audio_sha256": "5f1b97e4e621cc9527a871e474d2e339ccc67084259ac0f3a749c318c3292537",
+      "id": "bundle:6383ba348f0c231b7179d8ef1e38cfe4ac6006dca0da4ec46b90ddf497f6d1d8",
+      "audio_sha256": "7e07daafb198268dc679bb98a7a3f7c13482f6df8b4903f9d92af429b83d1ef2",
       "pass": true,
-      "result_of": "bundle:529ee4d62e8c3d73453acdcfe62964da081b67670d27d0cd08cf498b75b738ae"
-    },
-    {
-      "id": "bundle:560832b243a3e86695cf2cc14b5acd03592cd4045caeaef75049fd8e23a1ba3b",
-      "audio_sha256": "e6db102823c2bcc114f4af7e72877d3dfbb4d156c2c526720b567a83d9cb499e",
-      "pass": true,
-      "result_of": "bundle:560832b243a3e86695cf2cc14b5acd03592cd4045caeaef75049fd8e23a1ba3b"
-    },
-    {
-      "id": "bundle:5afc7ef344f3e1a30aee386e3cef7882e31ba548106dd8a1dae634b3e011c878",
-      "audio_sha256": "e5e4778fea879477e589b33f3cf3aac587bedd1ee55e26c50065b0bd177cd026",
-      "pass": true,
-      "result_of": "bundle:5afc7ef344f3e1a30aee386e3cef7882e31ba548106dd8a1dae634b3e011c878"
-    },
-    {
-      "id": "bundle:6a49beaec7ede750724ca01db6198c4428f9efd7ff42172e1e337d7fe639f027",
-      "audio_sha256": "6c97f46a205e2dd0db2d5cf5a9a5e143059aa3f9dbe64f20c4520387307cdf67",
-      "pass": true,
-      "result_of": "bundle:6a49beaec7ede750724ca01db6198c4428f9efd7ff42172e1e337d7fe639f027"
+      "result_of": "bundle:6383ba348f0c231b7179d8ef1e38cfe4ac6006dca0da4ec46b90ddf497f6d1d8"
     },
     {
       "id": "bundle:72b9589e5dbd830a98f4ef4a5a54267a9936b710306c0744f27754a42297252f",
       "audio_sha256": "1531690972a1fd82c35bafae35e05d17e993df9079f413eea1cfcf0cc36295a0",
       "pass": true,
       "result_of": "bundle:72b9589e5dbd830a98f4ef4a5a54267a9936b710306c0744f27754a42297252f"
+    },
+    {
+      "id": "bundle:77e06f07dad69693fc657ffe663a80e7266462ef86bb65be8e8d8a83f25786f2",
+      "audio_sha256": "a7e952aa8da9ff4df34a64b635de1f2164265dbbf5174425440cdf05540ada53",
+      "pass": true,
+      "result_of": "bundle:77e06f07dad69693fc657ffe663a80e7266462ef86bb65be8e8d8a83f25786f2"
+    },
+    {
+      "id": "bundle:77f4a57c8228061d64a93b47f0e254c639110d9e6775ca97bd38b33923d0c136",
+      "audio_sha256": "0bc8f4856d11ffc24b6e0605f8fbf6a84351460b3a11d4678c587a0df525fb65",
+      "pass": true,
+      "result_of": "bundle:77f4a57c8228061d64a93b47f0e254c639110d9e6775ca97bd38b33923d0c136"
     },
     {
       "id": "bundle:7e6cf2cace3679f7b0e69b9981e2c7ddac88724aebfbfdb5340cfea790f39589",
@@ -173,6 +155,12 @@
       "result_of": "bundle:8679b88727a7a8a7ef4d73b9ff645969bff5d2dd533807ddb2b466baf6235dc0"
     },
     {
+      "id": "bundle:88738ed2ff0415dd1b4072161e09dcd54cf7f8d74f478a1a151bdea9b2c3f885",
+      "audio_sha256": "63b72439885217f287d0c7d15418b0a1cad0d1990b6ac8470b39a3e831f9b99d",
+      "pass": true,
+      "result_of": "bundle:88738ed2ff0415dd1b4072161e09dcd54cf7f8d74f478a1a151bdea9b2c3f885"
+    },
+    {
       "id": "bundle:88d756f6b57fef658f0b258a90780202716d5a96fbd12e08e91be2497a99490f",
       "audio_sha256": "5d3f0d6309b70e1f6cc2aca1ae4dd5d427ca4b134238bddbc4976962294191fa",
       "pass": true,
@@ -185,34 +173,28 @@
       "result_of": "bundle:891f07ad4fc375d7d0d274a17d5be0bccefeb428e855949e2629b99ed29e9721"
     },
     {
-      "id": "bundle:8ee1f55e4b424cd6eef60bb112db779a6f6859bc0071b0329cfa42bdd373dbf0",
-      "audio_sha256": "0d61438a179c687d71fbc47c06f78eb4482d7e5a279fba851f82cc177ccf1039",
-      "pass": true,
-      "result_of": "bundle:8ee1f55e4b424cd6eef60bb112db779a6f6859bc0071b0329cfa42bdd373dbf0"
-    },
-    {
       "id": "bundle:91240de3865dbc8e85b57507f73e45a594dc4a9c8428ee3d08f6a0f34d26e7df",
       "audio_sha256": "0bd56d87539fb08be0ad957daef18f35c0eddded7200de6b2fdad0c65b1d0948",
       "pass": true,
       "result_of": "bundle:91240de3865dbc8e85b57507f73e45a594dc4a9c8428ee3d08f6a0f34d26e7df"
     },
     {
-      "id": "bundle:91822c4257d448d934e4a909663ff5e848c18fb872529fee989c34950e77faa2",
-      "audio_sha256": "cc38d628af3c94672fb9b0d10e1854e0b725542a9d7ef4d3170989790657a37d",
+      "id": "bundle:93e18f004c7ab41fae8a8171c160d381206b5430d05d2e83bbe4aa07be9633e5",
+      "audio_sha256": "f32a3c396390c6152ac4718adf4bb6be6d7f80432c8af5d0d518d43b5ed3b021",
       "pass": true,
-      "result_of": "bundle:91822c4257d448d934e4a909663ff5e848c18fb872529fee989c34950e77faa2"
-    },
-    {
-      "id": "bundle:91af22c8a1dbb059d367b21fa27a7fb317ef47626e840ab360adbb92d4c0dc04",
-      "audio_sha256": "591d3cd2913cad52f3738dab105809bbbea38f2485353795551ebaac46b5294c",
-      "pass": true,
-      "result_of": "bundle:91af22c8a1dbb059d367b21fa27a7fb317ef47626e840ab360adbb92d4c0dc04"
+      "result_of": "bundle:93e18f004c7ab41fae8a8171c160d381206b5430d05d2e83bbe4aa07be9633e5"
     },
     {
       "id": "bundle:9e5aa1e1b72ef36ab728f26f9e7362e8f061e7e5c8729995d815dc3fe0a70e23",
       "audio_sha256": "f549c4a280ca4a60efd4543a6b7f2161808ef9d1006260dce1c9eaa39eff5191",
       "pass": true,
       "result_of": "bundle:9e5aa1e1b72ef36ab728f26f9e7362e8f061e7e5c8729995d815dc3fe0a70e23"
+    },
+    {
+      "id": "bundle:a328ba8e6750e765fe22467bb127b6014344d1fb180988eba081fd701b589fc8",
+      "audio_sha256": "923e44e8a6baf442c1486e537ef731e469cfc73ba90cf079f3269223cf6f58fb",
+      "pass": true,
+      "result_of": "bundle:a328ba8e6750e765fe22467bb127b6014344d1fb180988eba081fd701b589fc8"
     },
     {
       "id": "bundle:a32bc0c8b0e94a9faabd6ba34e74e971842ff096c0452ec36e3d963ac806d194",
@@ -239,10 +221,10 @@
       "result_of": "bundle:acb0035f2b677d90e5d5860690d5dda6dfe720346f640086f9fa7af1bb2b7cfa"
     },
     {
-      "id": "bundle:ad8932500ab3ba8de1a38ff8418ad10ff2ee7cc912aed5771972f8b6a213fa1b",
-      "audio_sha256": "497b1ceb076faa68d300e94a9ee56b2795b33ecfdca0ac0c312d902a30192e4b",
+      "id": "bundle:ad493b450837f5f1ca245e4c81b33e9b008c20daf0afa70fe97ba975c7d86936",
+      "audio_sha256": "79ca50a0de8217c61fbef8da304fdd6eaec31d775755ee40707f32ea2b5c2776",
       "pass": true,
-      "result_of": "bundle:ad8932500ab3ba8de1a38ff8418ad10ff2ee7cc912aed5771972f8b6a213fa1b"
+      "result_of": "bundle:ad493b450837f5f1ca245e4c81b33e9b008c20daf0afa70fe97ba975c7d86936"
     },
     {
       "id": "bundle:aeae57026b8c407f67cd4a7b28613e8c6e1aeda303ece67c567b498f8acadbad",
@@ -263,10 +245,16 @@
       "result_of": "bundle:b2cb198e900da475fbbccf0b3c67ba26335bb73bddc3160957270f9bed76d646"
     },
     {
-      "id": "bundle:b48c1cda54492851c9a41e05307efce9cdc8e80c1fac0f13ec8fca74265a92a3",
-      "audio_sha256": "c281b5477594d9cb11eb2c4ec576dd690cd4692ee6e98985002640bf8cf09a27",
+      "id": "bundle:b3907549579cebd7e0335afd30e8c0898dfd1b07d92455ae32ba69fc3fcd499f",
+      "audio_sha256": "b543c81e06a223157abb8720d1548e988e76a0c9aacec3b3cd9c08e029adcc48",
       "pass": true,
-      "result_of": "bundle:b48c1cda54492851c9a41e05307efce9cdc8e80c1fac0f13ec8fca74265a92a3"
+      "result_of": "bundle:b3907549579cebd7e0335afd30e8c0898dfd1b07d92455ae32ba69fc3fcd499f"
+    },
+    {
+      "id": "bundle:b5d6fe4689a496d6577254be1154197dd44014eaf3b2c7423e829d0109c2a0a7",
+      "audio_sha256": "86e939eb686a5227d492e98f7ac1d5917df49f656e2801fd7b9f984f8ddd9f30",
+      "pass": true,
+      "result_of": "bundle:b5d6fe4689a496d6577254be1154197dd44014eaf3b2c7423e829d0109c2a0a7"
     },
     {
       "id": "bundle:c3af1e7eeeb04a485be88959de2681c06c7913c0ccbdc06a7bd119454a09ccc3",
@@ -281,10 +269,10 @@
       "result_of": "bundle:c3b40662df402827c87e55f417a33d10c45a0dbdbe26d242f612d862fb362059"
     },
     {
-      "id": "bundle:c99f091645f0c469ec287781886216ef43159947f386584480698298405c9c1c",
-      "audio_sha256": "865dfda5bb1e8cff9b91587aae1a2a4974fc3e588c3bceea6b3eeea882d11a49",
+      "id": "bundle:c989be310fb1bedbd48d9c169ef4234d1bdbbdb10fb0c869c55196444c30e4b4",
+      "audio_sha256": "bde2cc31950a3cec8af66cf84f662a78b8762ed7e13523d358fa2c7f07b12858",
       "pass": true,
-      "result_of": "bundle:c99f091645f0c469ec287781886216ef43159947f386584480698298405c9c1c"
+      "result_of": "bundle:c989be310fb1bedbd48d9c169ef4234d1bdbbdb10fb0c869c55196444c30e4b4"
     },
     {
       "id": "bundle:d48a10a05db2a0fffb81f9f3406fb33337d8b1cfc5ce3fe3406ea5404124981b",
@@ -299,12 +287,6 @@
       "result_of": "bundle:e113430f8bba26ebd176c77722de70e2c13bbb5bb0430f780507954457ba2a53"
     },
     {
-      "id": "bundle:e8bba3081a7320fa4c9a17bd67cd57039e2cd9052aff5ef48d43b940197a61dd",
-      "audio_sha256": "715473fda4ec7499526bfd0c6d632f4d07eed98fc5e81b65ca7c2489dc85b556",
-      "pass": true,
-      "result_of": "bundle:e8bba3081a7320fa4c9a17bd67cd57039e2cd9052aff5ef48d43b940197a61dd"
-    },
-    {
       "id": "bundle:eaf64b766ed7e6b36d31921517b98fbf24a60537654d5069f216db75bf955345",
       "audio_sha256": "b06466e0ac537ee8ae1c1f7d0b511cca0a5cbc465db3fd54e53ec95278eb5b95",
       "pass": true,
@@ -317,6 +299,24 @@
       "result_of": "bundle:ebc4045bf0c87bbcb6f6e8c4028f5a670a334bd13c7d76fa19557d5f5d89eed1"
     },
     {
+      "id": "bundle:ee59fc157999efe62ab62b2b80ed6ea6a950fb3cbad8ea870349f5b47a29e548",
+      "audio_sha256": "901e9fd2503ad7e34db56cfa6a0e33de84cd6b30b2c80be9524b4612fa58a9de",
+      "pass": true,
+      "result_of": "bundle:ee59fc157999efe62ab62b2b80ed6ea6a950fb3cbad8ea870349f5b47a29e548"
+    },
+    {
+      "id": "bundle:ef6fc4aea4c5b3fba775f47bab5cd276a3749aa854587bbb7632c64477806731",
+      "audio_sha256": "a1ea39a9a2fca8b13f19a4b43c8b56c168a8c0491c0d065c592beae83a7225ea",
+      "pass": true,
+      "result_of": "bundle:ef6fc4aea4c5b3fba775f47bab5cd276a3749aa854587bbb7632c64477806731"
+    },
+    {
+      "id": "bundle:f4201bdf23a676c53000d0b7b0f774d3301dcb4a4834fef3e4344cfc50eed93b",
+      "audio_sha256": "47caabb6badab5ae34c807bb7a759aef6fc7eb8c740183e480a734d16d831e29",
+      "pass": true,
+      "result_of": "bundle:f4201bdf23a676c53000d0b7b0f774d3301dcb4a4834fef3e4344cfc50eed93b"
+    },
+    {
       "id": "bundle:f469866e3cc566b0c68c740f0f30c18139100b07aeb86a7d43a9524d0a99a09d",
       "audio_sha256": "0799a1c3ffa160b34d8b67818ec3f531084d2651fc5ad313f17512acf468000d",
       "pass": true,
@@ -327,6 +327,12 @@
       "audio_sha256": "fd779e79fd07149ee90f3df0455072a1a31cecf00d2e8cb5db7348e4facafbff",
       "pass": true,
       "result_of": "bundle:f4c671d5190548b7376d000c24c97da872006d5c5f521c014c1341a2db1f1aa6"
+    },
+    {
+      "id": "bundle:f6beff9d39b467827a396402db5c9030f9a7d79e7cb4f501efc730e5e30b03ba",
+      "audio_sha256": "0e2bbdacb882719b2a6444308dfe5958ea42bed2d7a691e53c962defe9a89adc",
+      "pass": true,
+      "result_of": "bundle:f6beff9d39b467827a396402db5c9030f9a7d79e7cb4f501efc730e5e30b03ba"
     },
     {
       "id": "bundle:f6e48a0871f155e7ecb281531706b0aefd7789c9c096b21a1792ec42bfd35383",
@@ -342,21 +348,21 @@
     },
     {
       "id": "voice_00.mp3",
-      "audio_sha256": "5f1b97e4e621cc9527a871e474d2e339ccc67084259ac0f3a749c318c3292537",
+      "audio_sha256": "923e44e8a6baf442c1486e537ef731e469cfc73ba90cf079f3269223cf6f58fb",
       "pass": true,
-      "result_of": "bundle:529ee4d62e8c3d73453acdcfe62964da081b67670d27d0cd08cf498b75b738ae"
+      "result_of": "bundle:a328ba8e6750e765fe22467bb127b6014344d1fb180988eba081fd701b589fc8"
     },
     {
       "id": "voice_01.mp3",
-      "audio_sha256": "715473fda4ec7499526bfd0c6d632f4d07eed98fc5e81b65ca7c2489dc85b556",
+      "audio_sha256": "63b72439885217f287d0c7d15418b0a1cad0d1990b6ac8470b39a3e831f9b99d",
       "pass": true,
-      "result_of": "bundle:e8bba3081a7320fa4c9a17bd67cd57039e2cd9052aff5ef48d43b940197a61dd"
+      "result_of": "bundle:88738ed2ff0415dd1b4072161e09dcd54cf7f8d74f478a1a151bdea9b2c3f885"
     },
     {
       "id": "voice_02.mp3",
-      "audio_sha256": "cd0c26dee69a106c36cf768253c76bda0c0cac307ecc83582cdd353d5d4c2a6b",
+      "audio_sha256": "8b5f6e7f7f7cd0cd76544bd705846c972e758e1cbed866b8c8fae77407a2b695",
       "pass": true,
-      "result_of": "bundle:24865ba8a157c93e26aff2522b97f5b36c64139f3b8661c2c6dec89463b8d6c1"
+      "result_of": "bundle:08bfe73f03e0a3e1a05ca2e21450d328ed760e416aca7f109d6a77a4149adb51"
     },
     {
       "id": "voice_03.mp3",
@@ -408,9 +414,9 @@
     },
     {
       "id": "voice_11.mp3",
-      "audio_sha256": "cc38d628af3c94672fb9b0d10e1854e0b725542a9d7ef4d3170989790657a37d",
+      "audio_sha256": "bde2cc31950a3cec8af66cf84f662a78b8762ed7e13523d358fa2c7f07b12858",
       "pass": true,
-      "result_of": "bundle:91822c4257d448d934e4a909663ff5e848c18fb872529fee989c34950e77faa2"
+      "result_of": "bundle:c989be310fb1bedbd48d9c169ef4234d1bdbbdb10fb0c869c55196444c30e4b4"
     },
     {
       "id": "voice_12.mp3",
@@ -419,100 +425,106 @@
       "result_of": "bundle:51923bcd62814e12f2684cc10f4f319fe4115437d2dfd5f771b5a0e90505ff26"
     },
     {
-      "id": "voice_14.mp3",
-      "audio_sha256": "591d3cd2913cad52f3738dab105809bbbea38f2485353795551ebaac46b5294c",
+      "id": "voice_13.mp3",
+      "audio_sha256": "8ed7cbf848ce781ac9d04729395f7f4886b96088fcde30c393c80d4a1bf706de",
       "pass": true,
-      "result_of": "bundle:91af22c8a1dbb059d367b21fa27a7fb317ef47626e840ab360adbb92d4c0dc04"
+      "result_of": "bundle:37670b31cf0da8dbdbf22e1f8d8d044ab2d932c37cbec64553aeadc25d744c95"
+    },
+    {
+      "id": "voice_14.mp3",
+      "audio_sha256": "47caabb6badab5ae34c807bb7a759aef6fc7eb8c740183e480a734d16d831e29",
+      "pass": true,
+      "result_of": "bundle:f4201bdf23a676c53000d0b7b0f774d3301dcb4a4834fef3e4344cfc50eed93b"
     },
     {
       "id": "voice_15.mp3",
-      "audio_sha256": "b2630a1551c8360d1fd24870435f619c5dd6e20447028cb0fa472c3cc3862e3a",
-      "pass": true,
-      "result_of": "bundle:40d286c70fa44d1396dd8047b55e8014f166c84d40f259437b30a48b10620928"
-    },
-    {
-      "id": "voice_16.mp3",
       "audio_sha256": "87cecace5ae65c427458955adfc54628c30c2d6a948936ca3e8081ee9ef21a0b",
       "pass": true,
       "result_of": "bundle:0f56e16428e36ff68644e00df34a75f59450f0aac10bc142b0def0dde225a45c"
     },
     {
-      "id": "voice_17.mp3",
-      "audio_sha256": "e5e4778fea879477e589b33f3cf3aac587bedd1ee55e26c50065b0bd177cd026",
+      "id": "voice_16.mp3",
+      "audio_sha256": "f32a3c396390c6152ac4718adf4bb6be6d7f80432c8af5d0d518d43b5ed3b021",
       "pass": true,
-      "result_of": "bundle:5afc7ef344f3e1a30aee386e3cef7882e31ba548106dd8a1dae634b3e011c878"
+      "result_of": "bundle:93e18f004c7ab41fae8a8171c160d381206b5430d05d2e83bbe4aa07be9633e5"
     },
     {
-      "id": "voice_18.mp3",
+      "id": "voice_17.mp3",
       "audio_sha256": "7cc9b925ed2b6a4dcd35064336de9d83ca6e208e1f293bbca4caf70c1b6e8853",
       "pass": true,
       "result_of": "bundle:b2cb198e900da475fbbccf0b3c67ba26335bb73bddc3160957270f9bed76d646"
     },
     {
-      "id": "voice_19.mp3",
+      "id": "voice_18.mp3",
       "audio_sha256": "5d3f0d6309b70e1f6cc2aca1ae4dd5d427ca4b134238bddbc4976962294191fa",
       "pass": true,
       "result_of": "bundle:88d756f6b57fef658f0b258a90780202716d5a96fbd12e08e91be2497a99490f"
     },
     {
-      "id": "voice_20.mp3",
-      "audio_sha256": "865dfda5bb1e8cff9b91587aae1a2a4974fc3e588c3bceea6b3eeea882d11a49",
+      "id": "voice_19.mp3",
+      "audio_sha256": "901e9fd2503ad7e34db56cfa6a0e33de84cd6b30b2c80be9524b4612fa58a9de",
       "pass": true,
-      "result_of": "bundle:c99f091645f0c469ec287781886216ef43159947f386584480698298405c9c1c"
+      "result_of": "bundle:ee59fc157999efe62ab62b2b80ed6ea6a950fb3cbad8ea870349f5b47a29e548"
     },
     {
-      "id": "voice_22.mp3",
+      "id": "voice_21.mp3",
       "audio_sha256": "226c3056664adc91bf8ccdbc0f2060297e4ea1edd1225a955951b68c26d14d1e",
       "pass": true,
       "result_of": "bundle:acb0035f2b677d90e5d5860690d5dda6dfe720346f640086f9fa7af1bb2b7cfa"
     },
     {
-      "id": "voice_23.mp3",
+      "id": "voice_22.mp3",
       "audio_sha256": "b61598deb48c50438368d8d5cf6d6bc0a44a1622bd59c770d1acd0fdb25055e0",
       "pass": true,
       "result_of": "bundle:ac1126f98fa339dfd2e2e61475af26f13fda9e414db319679b435ec67e959bf0"
     },
     {
-      "id": "voice_24.mp3",
+      "id": "voice_23.mp3",
       "audio_sha256": "9c898df9df13144002dc999658725e79f182efcaba23ad4a3f28d0325f8179cd",
       "pass": true,
       "result_of": "bundle:8474906ab0142b2a9aa34df31ac8329c1d0df9516c2b8ef2d4d870bb1b9b2339"
     },
     {
-      "id": "voice_25.mp3",
+      "id": "voice_24.mp3",
       "audio_sha256": "39238a3d1c724ccdb7cb9784da4a173ef445540d5b9b42fd22b52da45b24b573",
       "pass": true,
       "result_of": "bundle:ebc4045bf0c87bbcb6f6e8c4028f5a670a334bd13c7d76fa19557d5f5d89eed1"
     },
     {
-      "id": "voice_26.mp3",
+      "id": "voice_25.mp3",
       "audio_sha256": "b06466e0ac537ee8ae1c1f7d0b511cca0a5cbc465db3fd54e53ec95278eb5b95",
       "pass": true,
       "result_of": "bundle:eaf64b766ed7e6b36d31921517b98fbf24a60537654d5069f216db75bf955345"
     },
     {
-      "id": "voice_27.mp3",
+      "id": "voice_26.mp3",
       "audio_sha256": "cd6267122673e8e56d9c9d54b08fa06bd0c6aeda4e183aeda5481f13c6766be1",
       "pass": true,
       "result_of": "bundle:19f3f707dcf9eadfdcf37dba0f04db3f2828a1c1e805e59f20d1ce2cd9b50505"
     },
     {
-      "id": "voice_28.mp3",
-      "audio_sha256": "e6db102823c2bcc114f4af7e72877d3dfbb4d156c2c526720b567a83d9cb499e",
+      "id": "voice_27.mp3",
+      "audio_sha256": "0e2bbdacb882719b2a6444308dfe5958ea42bed2d7a691e53c962defe9a89adc",
       "pass": true,
-      "result_of": "bundle:560832b243a3e86695cf2cc14b5acd03592cd4045caeaef75049fd8e23a1ba3b"
+      "result_of": "bundle:f6beff9d39b467827a396402db5c9030f9a7d79e7cb4f501efc730e5e30b03ba"
     },
     {
-      "id": "voice_29.mp3",
+      "id": "voice_28.mp3",
       "audio_sha256": "0bd56d87539fb08be0ad957daef18f35c0eddded7200de6b2fdad0c65b1d0948",
       "pass": true,
       "result_of": "bundle:91240de3865dbc8e85b57507f73e45a594dc4a9c8428ee3d08f6a0f34d26e7df"
     },
     {
-      "id": "voice_30.mp3",
-      "audio_sha256": "c281b5477594d9cb11eb2c4ec576dd690cd4692ee6e98985002640bf8cf09a27",
+      "id": "voice_29.mp3",
+      "audio_sha256": "b543c81e06a223157abb8720d1548e988e76a0c9aacec3b3cd9c08e029adcc48",
       "pass": true,
-      "result_of": "bundle:b48c1cda54492851c9a41e05307efce9cdc8e80c1fac0f13ec8fca74265a92a3"
+      "result_of": "bundle:b3907549579cebd7e0335afd30e8c0898dfd1b07d92455ae32ba69fc3fcd499f"
+    },
+    {
+      "id": "voice_30.mp3",
+      "audio_sha256": "79ca50a0de8217c61fbef8da304fdd6eaec31d775755ee40707f32ea2b5c2776",
+      "pass": true,
+      "result_of": "bundle:ad493b450837f5f1ca245e4c81b33e9b008c20daf0afa70fe97ba975c7d86936"
     },
     {
       "id": "voice_31.mp3",
@@ -522,9 +534,9 @@
     },
     {
       "id": "voice_33.mp3",
-      "audio_sha256": "0d61438a179c687d71fbc47c06f78eb4482d7e5a279fba851f82cc177ccf1039",
+      "audio_sha256": "7e07daafb198268dc679bb98a7a3f7c13482f6df8b4903f9d92af429b83d1ef2",
       "pass": true,
-      "result_of": "bundle:8ee1f55e4b424cd6eef60bb112db779a6f6859bc0071b0329cfa42bdd373dbf0"
+      "result_of": "bundle:6383ba348f0c231b7179d8ef1e38cfe4ac6006dca0da4ec46b90ddf497f6d1d8"
     },
     {
       "id": "voice_34.mp3",
@@ -540,9 +552,9 @@
     },
     {
       "id": "voice_36.mp3",
-      "audio_sha256": "497b1ceb076faa68d300e94a9ee56b2795b33ecfdca0ac0c312d902a30192e4b",
+      "audio_sha256": "a7e952aa8da9ff4df34a64b635de1f2164265dbbf5174425440cdf05540ada53",
       "pass": true,
-      "result_of": "bundle:ad8932500ab3ba8de1a38ff8418ad10ff2ee7cc912aed5771972f8b6a213fa1b"
+      "result_of": "bundle:77e06f07dad69693fc657ffe663a80e7266462ef86bb65be8e8d8a83f25786f2"
     },
     {
       "id": "voice_37.mp3",
@@ -570,9 +582,9 @@
     },
     {
       "id": "voice_42.mp3",
-      "audio_sha256": "6c97f46a205e2dd0db2d5cf5a9a5e143059aa3f9dbe64f20c4520387307cdf67",
+      "audio_sha256": "a1ea39a9a2fca8b13f19a4b43c8b56c168a8c0491c0d065c592beae83a7225ea",
       "pass": true,
-      "result_of": "bundle:6a49beaec7ede750724ca01db6198c4428f9efd7ff42172e1e337d7fe639f027"
+      "result_of": "bundle:ef6fc4aea4c5b3fba775f47bab5cd276a3749aa854587bbb7632c64477806731"
     },
     {
       "id": "voice_43.mp3",
@@ -636,15 +648,15 @@
     },
     {
       "id": "voice_65.mp3",
-      "audio_sha256": "504884dd5ba1219a4d46c0a4fb7769bfe053640cbf93af7c7f56dc960569cee8",
+      "audio_sha256": "0bc8f4856d11ffc24b6e0605f8fbf6a84351460b3a11d4678c587a0df525fb65",
       "pass": true,
-      "result_of": "bundle:11a79eabac0c99d7b6c4028d034c136123e1e9a3d4d05c9f1903f603d0ec8fa3"
+      "result_of": "bundle:77f4a57c8228061d64a93b47f0e254c639110d9e6775ca97bd38b33923d0c136"
     },
     {
       "id": "voice_66.mp3",
-      "audio_sha256": "6b360b60460495b45a0461e93bfeee5f79d86de27346d0f8c0c3ec5aa5329ab8",
+      "audio_sha256": "86e939eb686a5227d492e98f7ac1d5917df49f656e2801fd7b9f984f8ddd9f30",
       "pass": true,
-      "result_of": "bundle:385bca30fb1914e4d7f49be6c9b16bccb68f0358ca3398dba9f805faf5855653"
+      "result_of": "bundle:b5d6fe4689a496d6577254be1154197dd44014eaf3b2c7423e829d0109c2a0a7"
     },
     {
       "id": "voice_cover.mp3",
@@ -693,6 +705,38 @@
       }
     },
     {
+      "id": "bundle:08bfe73f03e0a3e1a05ca2e21450d328ed760e416aca7f109d6a77a4149adb51",
+      "text": "一年前在伊斯特本，她的第一次巡回赛决赛，四个冠军点，一个都没兑现；决赛前她说过，自己不是力量最大的那个，菲律宾连一块草地球场都没有，她是在兼作篮球场的地上练出来的。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 74,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "一年前在伊斯特本,他的第一次巡回赛决赛,四个冠军点,一个都没兑现。决赛前他说过,自己不是力量最大的那个,菲律宾连一块草地球场都没有,他是在尖座篮球场的地上练出来的。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 74,
+        "speech_s": 12.957,
+        "cps": 5.71,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "一年 ｜ 前 ｜ 在 ｜ 伊斯特本 ｜ 她 ｜ 的 ｜ 第一次 ｜ 巡回 ｜ 赛 ｜ 决赛 ｜ 四个 ｜ 冠军 ｜ 点 ｜ 一个 ｜ 都 ｜ 没 ｜ 兑现 ｜ 决赛 ｜ 前 ｜ 她 ｜ 说 ｜ 过 ｜ 自己 ｜ 不是 ｜ 力量 ｜ 最大 ｜ 的 ｜ 那个 ｜ 菲律宾 ｜ 连 ｜ 一块 ｜ 草地 ｜ 球场 ｜ 都 ｜ 没有 ｜ 她 ｜ 是 ｜ 在 ｜ 兼 ｜ 作 ｜ 篮球场 ｜ 的 ｜ 地上 ｜ 练 ｜ 出来 ｜ 的"
+      }
+    },
+    {
       "id": "bundle:0e8a38c9706fd70e305a2e316fc9ed88c95b1b3660c0708867f0d6db688d4eab",
       "text": "十八岁的塔格尔。",
       "pass": true,
@@ -710,7 +754,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "18岁的塔格尔。"
+        "transcript": "18岁的塔戈尔"
       },
       "polyphones": [],
       "pauses": {
@@ -742,7 +786,7 @@
         "substituted": 2,
         "sub_ratio": 0.049,
         "longest_deletion": 0,
-        "transcript": "独临的年中总决赛：他三场全败：上海决赛：他先赢一盘：又被弗吉娜逆转：跑得太快的人：帐单也来得快。"
+        "transcript": "独临的年中总决赛﹑他三场全败﹑上海决赛﹑他先赢一盘﹑又被弗基纳逆转﹑跑得太快的人﹑账单也来得快。"
       },
       "polyphones": [
         {
@@ -802,38 +846,6 @@
       }
     },
     {
-      "id": "bundle:11a79eabac0c99d7b6c4028d034c136123e1e9a3d4d05c9f1903f603d0ec8fa3",
-      "text": "二三十岁的人等了半生，十几岁的人才刚刚开始——二十四座奖杯，在二零二六年，第一次有了主人。",
-      "pass": true,
-      "checks": {
-        "completeness": true,
-        "polyphones": true,
-        "pauses": true,
-        "speed": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 39,
-        "deleted": 0,
-        "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
-        "longest_deletion": 0,
-        "transcript": "二三十岁的人等了半生,十几岁的人才刚刚开始,二十四座奖杯,在二零二六年,第一次有了主人。"
-      },
-      "polyphones": [],
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 39,
-        "speech_s": 7.188,
-        "cps": 5.43,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "二三十岁 ｜ 的 ｜ 人 ｜ 等 ｜ 了 ｜ 半生 ｜ 十几岁 ｜ 的 ｜ 人才 ｜ 刚刚 ｜ 开始 ｜ 二十四座 ｜ 奖杯 ｜ 在 ｜ 二零二六年 ｜ 第一次 ｜ 有 ｜ 了 ｜ 主人"
-      }
-    },
-    {
       "id": "bundle:19aec080b443790d8a91e1764ed805cad7656ca94e9b0cd6485df8325b432a82",
       "text": "还有二十个人，也在这一年第一次举起奖杯。三十岁的迈赫扎克，在斯海尔托亨博斯，一周连克三位世界前十。",
       "pass": true,
@@ -851,7 +863,7 @@
         "substituted": 1,
         "sub_ratio": 0.023,
         "longest_deletion": 0,
-        "transcript": "还有20个人也在这一年第一次举起奖杯,30岁的麦赫扎克在斯哈尔托亨伯斯一周联克三位世界前时。"
+        "transcript": "还有20个人也在这一年第一次举起奖杯,30岁的麦赫扎克在斯哈尔托亨博斯一周联克三位世界前时。"
       },
       "polyphones": [
         {
@@ -974,38 +986,6 @@
       }
     },
     {
-      "id": "bundle:24865ba8a157c93e26aff2522b97f5b36c64139f3b8661c2c6dec89463b8d6c1",
-      "text": "一年前在伊斯特本，她的第一次巡回赛决赛，四个冠军点，一个都没兑现；决赛前她说过，自己不是力量最大的那个，菲律宾连一块草地球场都没有，她小时候在兼作篮球场的地上练球。",
-      "pass": true,
-      "checks": {
-        "completeness": true,
-        "polyphones": true,
-        "pauses": true,
-        "speed": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 74,
-        "deleted": 0,
-        "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
-        "longest_deletion": 0,
-        "transcript": "一年前在伊斯特本,他的第一次巡迴赛决赛,四个冠军点,一个都没兑现。决赛前他说过,自己不是力量最大的那个,菲律宾连一块草地球场都没有,他小时候在尖座篮球场的地上练球。"
-      },
-      "polyphones": [],
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 74,
-        "speech_s": 13.08,
-        "cps": 5.66,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "一年 ｜ 前 ｜ 在 ｜ 伊斯特本 ｜ 她 ｜ 的 ｜ 第一次 ｜ 巡回 ｜ 赛 ｜ 决赛 ｜ 四个 ｜ 冠军 ｜ 点 ｜ 一个 ｜ 都 ｜ 没 ｜ 兑现 ｜ 决赛 ｜ 前 ｜ 她 ｜ 说 ｜ 过 ｜ 自己 ｜ 不是 ｜ 力量 ｜ 最大 ｜ 的 ｜ 那个 ｜ 菲律宾 ｜ 连 ｜ 一块 ｜ 草地 ｜ 球场 ｜ 都 ｜ 没有 ｜ 她 ｜ 小时候 ｜ 在 ｜ 兼 ｜ 作 ｜ 篮球场 ｜ 的 ｜ 地上 ｜ 练 ｜ 球"
-      }
-    },
-    {
       "id": "bundle:2f34188466c9fd67a99af6833be0a41d0ffffc0aed05e40b2ffd302cdc4a4b6f",
       "text": "摘了帽的人停不下来：九月成都，第二冠；十月回到上海，决赛对面是二十岁的霍达尔。",
       "pass": true,
@@ -1038,8 +1018,8 @@
       }
     },
     {
-      "id": "bundle:385bca30fb1914e4d7f49be6c9b16bccb68f0358ca3398dba9f805faf5855653",
-      "text": "第一座奖杯最难拿，因为在它之前，你什么都证明不了。明年一月，墨尔本——这二十四个人里，谁会先拿到第二座？",
+      "id": "bundle:37670b31cf0da8dbdbf22e1f8d8d044ab2d932c37cbec64553aeadc25d744c95",
+      "text": "法网打进八强，秋天在上海成了最年轻的决赛选手，半决赛赢了梅德韦德夫。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -1049,56 +1029,24 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 44,
+        "ref_syllables": 31,
         "deleted": 0,
         "inserted": 0,
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "第一座奖杯最难拿,因为在它之前,你什么都证明不了。明年1月,莫尔本,这24个人里,谁会先拿到第二座?"
+        "transcript": "发王打进八墙,秋天在上海成了最年轻的决赛选手,半决赛赢了梅德维德夫。"
       },
       "polyphones": [],
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 44,
-        "speech_s": 8.85,
-        "cps": 4.97,
+        "chars": 31,
+        "speech_s": 5.982,
+        "cps": 5.18,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "第一座 ｜ 奖杯 ｜ 最 ｜ 难 ｜ 拿 ｜ 因为 ｜ 在 ｜ 它 ｜ 之前 ｜ 你 ｜ 什么 ｜ 都 ｜ 证明 ｜ 不了 ｜ 明年一月 ｜ 墨尔本 ｜ 这 ｜ 二十四个 ｜ 人 ｜ 里 ｜ 谁 ｜ 会 ｜ 先 ｜ 拿 ｜ 到 ｜ 第二座"
-      }
-    },
-    {
-      "id": "bundle:40d286c70fa44d1396dd8047b55e8014f166c84d40f259437b30a48b10620928",
-      "text": "十一月二日，世界第十。从一百六十五到第十，一百五十五位——升进年终前十的最大跨幅，阿加西保持了二十八年的纪录，被他用二百八十七天破掉。",
-      "pass": true,
-      "checks": {
-        "completeness": true,
-        "polyphones": true,
-        "pauses": true,
-        "speed": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 59,
-        "deleted": 0,
-        "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
-        "longest_deletion": 0,
-        "transcript": "11月2日,世界地时。从165到地时,155位,升进年中前十的最大跨幅,阿加西保持了28年的记录,被他用287天破掉。"
-      },
-      "polyphones": [],
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 59,
-        "speech_s": 11.127,
-        "cps": 5.3,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "十一月二日 ｜ 世界 ｜ 第十 ｜ 从 ｜ 一百六十五 ｜ 到 ｜ 第十 ｜ 一百五十五位 ｜ 升 ｜ 进 ｜ 年终 ｜ 前十 ｜ 的 ｜ 最大 ｜ 跨幅 ｜ 阿加西 ｜ 保持 ｜ 了 ｜ 二十八年 ｜ 的 ｜ 纪录 ｜ 被 ｜ 他 ｜ 用 ｜ 二百八十七天 ｜ 破 ｜ 掉"
+        "tokens": "法网 ｜ 打 ｜ 进 ｜ 八 ｜ 强 ｜ 秋天 ｜ 在 ｜ 上海 ｜ 成 ｜ 了 ｜ 最 ｜ 年轻 ｜ 的 ｜ 决赛 ｜ 选手 ｜ 半决赛 ｜ 赢 ｜ 了 ｜ 梅德韦德夫"
       }
     },
     {
@@ -1116,10 +1064,10 @@
         "ref_syllables": 13,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
+        "substituted": 1,
+        "sub_ratio": 0.077,
         "longest_deletion": 0,
-        "transcript": "挨切为礼第四次决赛,终于赢了。"
+        "transcript": "埃茄维里第四次决赛,终于赢了。"
       },
       "polyphones": [],
       "pauses": {
@@ -1202,10 +1150,10 @@
         "ref_syllables": 22,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.045,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "16岁的纽托娃,循回赛正赛的第一周,就把冠军拿走。"
+        "transcript": "16岁的柳托娃,循回赛正赛的第一周,就把冠军拿走。"
       },
       "polyphones": [],
       "pauses": {
@@ -1237,7 +1185,7 @@
         "substituted": 1,
         "sub_ratio": 0.02,
         "longest_deletion": 0,
-        "transcript": "这一贯之后,他要守的东西变了。从前书球没人看,现在,每一战都有人等着看他是不是唐花。明年,他的棋,对手们要开始拆了。"
+        "transcript": "这一贯之后,他要守的东西变了。从前书球没人看,现在,每一站都有人等着看他是不是唐花。明年,他的棋,对手们要开始拆了。"
       },
       "polyphones": [],
       "pauses": {
@@ -1284,8 +1232,8 @@
       }
     },
     {
-      "id": "bundle:529ee4d62e8c3d73453acdcfe62964da081b67670d27d0cd08cf498b75b738ae",
-      "text": "这一年，二十四个人，第一次举起巡回赛的奖杯。有人等了六次决赛，有人正赛第一周就拿走冠军——第一座奖杯，为什么这么难拿？",
+      "id": "bundle:6383ba348f0c231b7179d8ef1e38cfe4ac6006dca0da4ec46b90ddf497f6d1d8",
+      "text": "生涯第一冠，直接就是一千分的大冠——她是二零零九年以来第四个做到的人。年初一百四十六位，年末第十一位。慢，不等于没到，她只是把每一步都走完了。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -1295,236 +1243,24 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 51,
+        "ref_syllables": 62,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.02,
-        "longest_deletion": 0,
-        "transcript": "这一年,二十四个人第一次举起循回赛的奖杯。有人等了六次决赛,有人正在第一周就拿走冠军,第一座奖杯,为什么这么难拿?"
-      },
-      "polyphones": [],
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 51,
-        "speech_s": 10.134,
-        "cps": 5.03,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "这 ｜ 一 ｜ 年 ｜ 二十四个 ｜ 人 ｜ 第一次 ｜ 举起 ｜ 巡回 ｜ 赛 ｜ 的 ｜ 奖杯 ｜ 有人 ｜ 等 ｜ 了 ｜ 六次 ｜ 决赛 ｜ 有人 ｜ 正 ｜ 赛 ｜ 第一周 ｜ 就 ｜ 拿 ｜ 走 ｜ 冠军 ｜ 第一座 ｜ 奖杯 ｜ 为什么 ｜ 这么 ｜ 难 ｜ 拿"
-      }
-    },
-    {
-      "id": "bundle:560832b243a3e86695cf2cc14b5acd03592cd4045caeaef75049fd8e23a1ba3b",
-      "text": "二零二一年，十九岁的她因为抑郁停赛，不知道自己还会不会回来。回来之后，是漫长的低级别巡回：去年年底，她排在第一百五十位。今年四月，她对自己的理疗师说，我觉得我没有兑现潜力，而我正在变老。",
-      "pass": true,
-      "checks": {
-        "completeness": true,
-        "polyphones": true,
-        "pauses": true,
-        "speed": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 82,
-        "deleted": 0,
-        "inserted": 1,
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "2021年,19岁的他因为一语停赛,不知道自己还会不会回来。回来之后,是漫长的第一级别巡回,去年年底他排在第一百五十位。今年四月,他对自己的理疗师说,我觉得我没有兑现潜力,而我正在变老。"
-      },
-      "polyphones": [
-        {
-          "index": 23,
-          "char": "还",
-          "word": "还",
-          "intended": "hai2",
-          "wrong": [
-            "huan2"
-          ],
-          "tier": "B",
-          "verdict": "correct",
-          "runs": [
-            {
-              "wrong": "huan2",
-              "verdict": "correct",
-              "score": 0.314,
-              "confidence": "medium",
-              "near": null
-            }
-          ],
-          "ok_refs": "孩骸"
-        },
-        {
-          "index": 37,
-          "char": "长",
-          "word": "漫长",
-          "intended": "chang2",
-          "wrong": [
-            "zhang3"
-          ],
-          "tier": "B",
-          "verdict": "correct",
-          "runs": [
-            {
-              "wrong": "zhang3",
-              "verdict": "correct",
-              "score": 0.549,
-              "confidence": "medium",
-              "near": null
-            }
-          ],
-          "ok_refs": "偿尝常"
-        },
-        {
-          "index": 77,
-          "char": "得",
-          "word": "觉得",
-          "intended": "de5",
-          "wrong": [
-            "de2",
-            "dei3"
-          ],
-          "tier": "B",
-          "verdict": "uncertain",
-          "runs": [
-            {
-              "wrong": "de2",
-              "verdict": "unreliable",
-              "score": -0.342,
-              "confidence": null,
-              "near": null
-            }
-          ],
-          "ok_refs": "的"
-        }
-      ],
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 82,
-        "speech_s": 15.826,
-        "cps": 5.18,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "二零二一年 ｜ 十九岁 ｜ 的 ｜ 她 ｜ 因为 ｜ 抑郁 ｜ 停赛 ｜ 不 ｜ 知道 ｜ 自己 ｜ 还 ｜ 会不会 ｜ 回来 ｜ 回来 ｜ 之后 ｜ 是 ｜ 漫长 ｜ 的 ｜ 低 ｜ 级别 ｜ 巡回 ｜ 去年 ｜ 年底 ｜ 她 ｜ 排 ｜ 在 ｜ 第一百五十位 ｜ 今年四月 ｜ 她 ｜ 对 ｜ 自己 ｜ 的 ｜ 理疗师 ｜ 说 ｜ 我 ｜ 觉得 ｜ 我 ｜ 没有 ｜ 兑现 ｜ 潜力 ｜ 而 ｜ 我 ｜ 正在 ｜ 变 ｜ 老"
-      }
-    },
-    {
-      "id": "bundle:5afc7ef344f3e1a30aee386e3cef7882e31ba548106dd8a1dae634b3e011c878",
-      "text": "辛辛那提决胜盘一比五落后，他先后两次因为鞋带断了停下比赛，对手当场向主裁抗议，说他借停顿重整旗鼓；没有判罚降下，他却在两个赛点上活了下来，完成逆转。",
-      "pass": true,
-      "checks": {
-        "completeness": true,
-        "polyphones": true,
-        "pauses": true,
-        "speed": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 67,
-        "deleted": 0,
-        "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.015,
-        "longest_deletion": 0,
-        "transcript": "新西纳提决胜盘一比五落后,他先后两次因为鞋带断了停下比赛,对手当场向主才抗议,说他借停顿重整旗鼓,没有判罚降下,他却在两个赛点上活了下来,完成逆转。"
-      },
-      "polyphones": [
-        {
-          "index": 44,
-          "char": "重",
-          "word": "重整旗鼓",
-          "intended": "chong2",
-          "wrong": [
-            "zhong4"
-          ],
-          "tier": "A",
-          "verdict": "correct",
-          "runs": [
-            {
-              "wrong": "zhong4",
-              "verdict": "correct",
-              "score": 0.541,
-              "confidence": "medium",
-              "near": null
-            }
-          ],
-          "ok_refs": "崇虫"
-        },
-        {
-          "index": 10,
-          "char": "落",
-          "word": "落后",
-          "intended": "luo4",
-          "wrong": [
-            "la4",
-            "lao4"
-          ],
-          "tier": "B",
-          "verdict": "uncertain",
-          "runs": [
-            {
-              "wrong": "la4",
-              "verdict": "correct",
-              "score": 0.371,
-              "confidence": "medium",
-              "near": null
-            },
-            {
-              "wrong": "lao4",
-              "verdict": "unreliable",
-              "score": 0.307,
-              "confidence": null,
-              "near": null
-            }
-          ],
-          "ok_refs": "洛骆摞"
-        }
-      ],
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 67,
-        "speech_s": 12.556,
-        "cps": 5.34,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "辛辛那提 ｜ 决胜 ｜ 盘 ｜ 一比五 ｜ 落后 ｜ 他 ｜ 先后 ｜ 两次 ｜ 因为 ｜ 鞋带 ｜ 断 ｜ 了 ｜ 停下 ｜ 比赛 ｜ 对手 ｜ 当场 ｜ 向 ｜ 主 ｜ 裁 ｜ 抗议 ｜ 说 ｜ 他 ｜ 借 ｜ 停顿 ｜ 重整旗鼓 ｜ 没有 ｜ 判罚 ｜ 降下 ｜ 他 ｜ 却 ｜ 在 ｜ 两个 ｜ 赛点 ｜ 上 ｜ 活 ｜ 了 ｜ 下来 ｜ 完成 ｜ 逆转"
-      }
-    },
-    {
-      "id": "bundle:6a49beaec7ede750724ca01db6198c4428f9efd7ff42172e1e337d7fe639f027",
-      "text": "这一冠的另一面，是网对面那个二十岁年轻人这一周丢掉的球迷缘——上海的掌声里，有一半在替他出气。赢家的故事，从来都连着输家的账。",
-      "pass": true,
-      "checks": {
-        "completeness": true,
-        "polyphones": true,
-        "pauses": true,
-        "speed": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 56,
-        "deleted": 0,
-        "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.018,
-        "longest_deletion": 0,
-        "transcript": "这一贯的另一面,是往对面耐个二十岁年轻人,这一周丢掉的球迷员,上海的掌声里,有一半在替他出气。赢家的故事,从来都连着书家的仗。"
+        "transcript": "生涯第一罐,直接就是一千份的大罐,它是2009年以来第四个做到的人。年初一百四十六位,年末第十一位。慢,不等于没到,它只是把每一步都走完了。"
       },
       "polyphones": [],
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 56,
-        "speech_s": 10.58,
-        "cps": 5.29,
+        "chars": 62,
+        "speech_s": 12.589,
+        "cps": 4.92,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "这 ｜ 一 ｜ 冠 ｜ 的 ｜ 另 ｜ 一面 ｜ 是 ｜ 网 ｜ 对面 ｜ 那个 ｜ 二十岁 ｜ 年轻人 ｜ 这 ｜ 一周 ｜ 丢掉 ｜ 的 ｜ 球迷 ｜ 缘 ｜ 上海 ｜ 的 ｜ 掌声 ｜ 里 ｜ 有 ｜ 一半 ｜ 在 ｜ 替 ｜ 他 ｜ 出气 ｜ 赢家 ｜ 的 ｜ 故事 ｜ 从来 ｜ 都 ｜ 连着 ｜ 输家 ｜ 的 ｜ 账"
+        "tokens": "生涯 ｜ 第一 ｜ 冠 ｜ 直接 ｜ 就 ｜ 是 ｜ 一千分 ｜ 的 ｜ 大 ｜ 冠 ｜ 她 ｜ 是 ｜ 二零零九年 ｜ 以来 ｜ 第四个 ｜ 做到 ｜ 的 ｜ 人 ｜ 年初 ｜ 一百四十六位 ｜ 年末 ｜ 第十一位 ｜ 慢 ｜ 不 ｜ 等于 ｜ 没 ｜ 到 ｜ 她 ｜ 只是 ｜ 把 ｜ 每 ｜ 一 ｜ 步 ｜ 都 ｜ 走 ｜ 完 ｜ 了"
       }
     },
     {
@@ -1557,6 +1293,70 @@
         "pause_ok": true,
         "speed_ok": true,
         "tokens": "可 ｜ 就是 ｜ 这样 ｜ 的 ｜ 她 ｜ 今年 ｜ 温网 ｜ 在 ｜ 中央球场 ｜ 淘汰 ｜ 了 ｜ 卫冕 ｜ 冠军 ｜ 斯瓦泰克"
+      }
+    },
+    {
+      "id": "bundle:77e06f07dad69693fc657ffe663a80e7266462ef86bb65be8e8d8a83f25786f2",
+      "text": "五次决赛，五次亚军。蒙特卡洛、德拉海滩、阿卡普尔科、华盛顿、巴塞尔——其中两次，冠军点就在拍子底下，溜走了。巡回赛叫他：现役最强的无冠者。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 56,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "五次决赛、五次亚军。蒙特卡洛、德拉海滩、阿卡普尔科、华盛顿、巴塞尔其中两次冠军点就在拍子底下溜走了。巡迴赛叫他《现役最强的乌冠者》。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 56,
+        "speech_s": 12.824,
+        "cps": 4.37,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "五次 ｜ 决赛 ｜ 五 ｜ 次 ｜ 亚军 ｜ 蒙特卡洛 ｜ 德拉 ｜ 海滩 ｜ 阿卡普尔科 ｜ 华盛顿 ｜ 巴塞尔 ｜ 其中 ｜ 两 ｜ 次 ｜ 冠军 ｜ 点 ｜ 就 ｜ 在 ｜ 拍子 ｜ 底下 ｜ 溜走 ｜ 了 ｜ 巡回赛 ｜ 叫 ｜ 他 ｜ 现役 ｜ 最 ｜ 强 ｜ 的 ｜ 无冠者"
+      }
+    },
+    {
+      "id": "bundle:77f4a57c8228061d64a93b47f0e254c639110d9e6775ca97bd38b33923d0c136",
+      "text": "二三十岁的人等了半生，十几岁的人才刚刚开始——二十四个人，在二零二六年，第一次举起了奖杯。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 39,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "二三十岁的人等了半生,十几岁的人才刚刚开始,二十四个人在二零二六年第一次举起了奖杯。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 39,
+        "speech_s": 7.221,
+        "cps": 5.4,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二三十岁 ｜ 的 ｜ 人 ｜ 等 ｜ 了 ｜ 半生 ｜ 十几岁 ｜ 的 ｜ 人才 ｜ 刚刚 ｜ 开始 ｜ 二十四个 ｜ 人 ｜ 在 ｜ 二零二六年 ｜ 第一次 ｜ 举起 ｜ 了 ｜ 奖杯"
       }
     },
     {
@@ -1609,7 +1409,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "弗吉娜在门外站的最久的人,上海决赛第一盘他只拿到一局一比六,向他前五次决赛的剧本又要再演一遍。"
+        "transcript": "弗吉纳在门外站的最久的人,上海决赛第一盘,他只拿到一局,一比六。向他前五次决赛的剧本又要再演一遍。"
       },
       "polyphones": [
         {
@@ -1724,6 +1524,38 @@
       }
     },
     {
+      "id": "bundle:88738ed2ff0415dd1b4072161e09dcd54cf7f8d74f478a1a151bdea9b2c3f885",
+      "text": "伊埃拉——为一个国家推开第一扇门的人。华盛顿的决赛，打了两天。雨停了又下，第二盘二比一，比赛被按回球员休息室——她等着把这场决赛打完，对面是世界第三佩古拉。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 67,
+        "deleted": 1,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 1,
+        "transcript": "伊艾拉为一个国家推开第一扇门的人,华盛顿的决赛打了两天,雨停了右下,第二盘二鼻,比赛被按回球员休息室,他等着把这场决赛打完,对面是世界第三配古拉。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 67,
+        "speech_s": 13.359,
+        "cps": 5.02,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "伊埃拉 ｜ 为 ｜ 一个 ｜ 国家 ｜ 推开 ｜ 第一扇 ｜ 门 ｜ 的 ｜ 人 ｜ 华盛顿 ｜ 的 ｜ 决赛 ｜ 打 ｜ 了 ｜ 两天 ｜ 雨 ｜ 停 ｜ 了 ｜ 又 ｜ 下 ｜ 第二盘 ｜ 二比一 ｜ 比赛 ｜ 被 ｜ 按 ｜ 回 ｜ 球员 ｜ 休息室 ｜ 她 ｜ 等 ｜ 着 ｜ 把 ｜ 这 ｜ 场 ｜ 决赛 ｜ 打 ｜ 完 ｜ 对面 ｜ 是 ｜ 世界 ｜ 第三 ｜ 佩古拉"
+      }
+    },
+    {
       "id": "bundle:88d756f6b57fef658f0b258a90780202716d5a96fbd12e08e91be2497a99490f",
       "text": "上海第四轮，他错失破发点之后，对递毛巾的球童爆了粗口。",
       "pass": true,
@@ -1741,7 +1573,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "上海第四轮,他措施破发点之后,对地毛巾的球铜爆了粗口。"
+        "transcript": "上海第四轮,他措施破发点之后,对地毛巾的球铜抱了粗口。"
       },
       "polyphones": [
         {
@@ -1810,38 +1642,6 @@
       }
     },
     {
-      "id": "bundle:8ee1f55e4b424cd6eef60bb112db779a6f6859bc0071b0329cfa42bdd373dbf0",
-      "text": "生涯第一冠，直接就是一千分的大冠——她是二零零九年以来第四个做到的人。年初一百四十六位，年末第十一位。慢的人不是没到，她只是把每一步都走完了。",
-      "pass": true,
-      "checks": {
-        "completeness": true,
-        "polyphones": true,
-        "pauses": true,
-        "speed": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 63,
-        "deleted": 0,
-        "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
-        "longest_deletion": 0,
-        "transcript": "生涯第一罐,直接就是一千份的大罐,他是2009年以来第四个做到的人,年初一百四十六位,年末第十一位。慢的人不是美道,他只是把每一步都走完了。"
-      },
-      "polyphones": [],
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 63,
-        "speech_s": 12.4,
-        "cps": 5.08,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "生涯 ｜ 第一 ｜ 冠 ｜ 直接 ｜ 就 ｜ 是 ｜ 一千分 ｜ 的 ｜ 大 ｜ 冠 ｜ 她 ｜ 是 ｜ 二零零九年 ｜ 以来 ｜ 第四个 ｜ 做到 ｜ 的 ｜ 人 ｜ 年初 ｜ 一百四十六位 ｜ 年末 ｜ 第十一位 ｜ 慢 ｜ 的 ｜ 人 ｜ 不是 ｜ 没 ｜ 到 ｜ 她 ｜ 只是 ｜ 把 ｜ 每 ｜ 一 ｜ 步 ｜ 都 ｜ 走 ｜ 完 ｜ 了"
-      }
-    },
-    {
       "id": "bundle:91240de3865dbc8e85b57507f73e45a594dc4a9c8428ee3d08f6a0f34d26e7df",
       "text": "她一米六五，左手，没有力量——她的高弧线、削球和小球被笑了多少年，可纳芙拉蒂洛娃们说，那不是被动防守，那是棋。",
       "pass": true,
@@ -1859,7 +1659,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "他一米六五,左手,没有力量。他的高弧线,消球和小球,被笑了多少年。可纳弗拉蒂洛娃们说,那不是被动防守,那时期。"
+        "transcript": "他一米六五,左手,没有力量。他的高弧线,小球和小球,被笑了多少年。可那弗拉蒂洛娃们说,那不是被动防守,那是其。"
       },
       "polyphones": [
         {
@@ -1896,8 +1696,8 @@
       }
     },
     {
-      "id": "bundle:91822c4257d448d934e4a909663ff5e848c18fb872529fee989c34950e77faa2",
-      "text": "霍达尔——快得让人来不及喜欢的闪电。去年最后一天，他还是弗吉尼亚大学的学生，排名一百六十八；今年一月，官方排名一百六十五。",
+      "id": "bundle:93e18f004c7ab41fae8a8171c160d381206b5430d05d2e83bbe4aa07be9633e5",
+      "text": "辛辛那提决胜盘一比五落后，他先后两次因为鞋带断了停下比赛，对手当场向主裁抗议，说他借停顿重整旗鼓；主裁没有判罚，他却在两个赛点上活了下来，完成逆转。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -1907,91 +1707,75 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 53,
+        "ref_syllables": 67,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
+        "substituted": 1,
+        "sub_ratio": 0.015,
         "longest_deletion": 0,
-        "transcript": "霍达尔,快得让人来不及喜欢的闪电。去年最后一天,他还是福吉尼亚大学的学生,排名168。今年1月,官方排名165。"
+        "transcript": "新西纳踢决胜盘1比5落后,他先后两次因为鞋带断了停下比赛,对手当场向主才抗议,说他借停顿重整旗鼓。主才没有判法,他却在两个赛点上活了下来,完成逆转。"
       },
       "polyphones": [
         {
-          "index": 6,
-          "char": "得",
-          "word": "得",
-          "intended": "de2",
+          "index": 44,
+          "char": "重",
+          "word": "重整旗鼓",
+          "intended": "chong2",
           "wrong": [
-            "dei3"
+            "zhong4"
           ],
-          "tier": "B",
-          "verdict": "unmeasurable",
-          "runs": [],
-          "ok_refs": "德锝"
+          "tier": "A",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "zhong4",
+              "verdict": "correct",
+              "score": 0.473,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "崇虫"
         },
         {
-          "index": 26,
-          "char": "还",
-          "word": "还是",
-          "intended": "hai2",
+          "index": 10,
+          "char": "落",
+          "word": "落后",
+          "intended": "luo4",
           "wrong": [
-            "huan2"
+            "la4",
+            "lao4"
           ],
           "tier": "B",
           "verdict": "correct",
           "runs": [
             {
-              "wrong": "huan2",
+              "wrong": "la4",
               "verdict": "correct",
-              "score": 0.271,
+              "score": 0.402,
+              "confidence": "medium",
+              "near": null
+            },
+            {
+              "wrong": "lao4",
+              "verdict": "correct",
+              "score": 0.33,
               "confidence": "low",
               "near": null
             }
           ],
-          "ok_refs": "孩骸"
+          "ok_refs": "洛骆摞"
         }
       ],
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 53,
-        "speech_s": 9.732,
-        "cps": 5.45,
+        "chars": 67,
+        "speech_s": 12.422,
+        "cps": 5.39,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "霍达尔 ｜ 快 ｜ 得 ｜ 让 ｜ 人 ｜ 来不及 ｜ 喜欢 ｜ 的 ｜ 闪电 ｜ 去年 ｜ 最后 ｜ 一天 ｜ 他 ｜ 还是 ｜ 弗吉尼亚大学 ｜ 的 ｜ 学生 ｜ 排名 ｜ 一百六十八 ｜ 今年一月 ｜ 官方 ｜ 排名 ｜ 一百六十五"
-      }
-    },
-    {
-      "id": "bundle:91af22c8a1dbb059d367b21fa27a7fb317ef47626e840ab360adbb92d4c0dc04",
-      "text": "秋天，法网打进四分之一决赛、上海最年轻的决赛选手，半决赛赢了梅德韦德夫。",
-      "pass": true,
-      "checks": {
-        "completeness": true,
-        "polyphones": true,
-        "pauses": true,
-        "speed": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 32,
-        "deleted": 0,
-        "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
-        "longest_deletion": 0,
-        "transcript": "秋天,法王打进四分之一决赛,上海最年轻的决赛选手,半决赛赢了梅德韦德夫。"
-      },
-      "polyphones": [],
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 32,
-        "speech_s": 6.071,
-        "cps": 5.27,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "秋天 ｜ 法网 ｜ 打 ｜ 进 ｜ 四分之一 ｜ 决赛 ｜ 上海 ｜ 最 ｜ 年轻 ｜ 的 ｜ 决赛 ｜ 选手 ｜ 半决赛 ｜ 赢 ｜ 了 ｜ 梅德韦德夫"
+        "tokens": "辛辛那 ｜ 提决 ｜ 胜盘 ｜ 一 ｜ 比 ｜ 五 ｜ 落后 ｜ 他 ｜ 先后 ｜ 两次 ｜ 因为 ｜ 鞋 ｜ 带断 ｜ 了 ｜ 停下 ｜ 比赛 ｜ 对手 ｜ 当场 ｜ 向 ｜ 主裁 ｜ 抗议 ｜ 说 ｜ 他 ｜ 借 ｜ 停顿 ｜ 重整旗鼓 ｜ 主裁 ｜ 没有 ｜ 判罚 ｜ 他 ｜ 却 ｜ 在 ｜ 两个 ｜ 赛点 ｜ 上 ｜ 活 ｜ 了 ｜ 下来 ｜ 完成 ｜ 逆转"
       }
     },
     {
@@ -2027,6 +1811,38 @@
       }
     },
     {
+      "id": "bundle:a328ba8e6750e765fe22467bb127b6014344d1fb180988eba081fd701b589fc8",
+      "text": "这一年，二十四个人，第一次举起巡回赛的奖杯。有人等了五次亚军，有人正赛第一周就拿走冠军——第一座奖杯，为什么这么难拿？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 51,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这一年,二十四个人第一次举起循回赛的奖杯。有人等了五次亚军,有人正赛第一周就拿走冠军,第一座奖杯,为什么这么难拿?"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 51,
+        "speech_s": 10.112,
+        "cps": 5.04,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 一 ｜ 年 ｜ 二十四 ｜ 个 ｜ 人 ｜ 第一次 ｜ 举起 ｜ 巡回赛 ｜ 的 ｜ 奖杯 ｜ 有人 ｜ 等 ｜ 了 ｜ 五次 ｜ 亚军 ｜ 有人 ｜ 正 ｜ 赛 ｜ 第一 ｜ 周 ｜ 就 ｜ 拿走 ｜ 冠军 ｜ 第一座 ｜ 奖杯 ｜ 为什么 ｜ 这么 ｜ 难 ｜ 拿"
+      }
+    },
+    {
       "id": "bundle:a32bc0c8b0e94a9faabd6ba34e74e971842ff096c0452ec36e3d963ac806d194",
       "text": "阿利斯，布克沙，比雷尔，贝尔赫斯。",
       "pass": true,
@@ -2041,10 +1857,10 @@
         "ref_syllables": 13,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
+        "substituted": 1,
+        "sub_ratio": 0.077,
         "longest_deletion": 0,
-        "transcript": "阿里斯·布克沙·比雷尔·贝尔赫斯。"
+        "transcript": "阿蒂斯、布克沙、比雷尔、贝尔赫斯"
       },
       "polyphones": [],
       "pauses": {
@@ -2175,7 +1991,7 @@
         "substituted": 1,
         "sub_ratio": 0.016,
         "longest_deletion": 0,
-        "transcript": "两天后迎夏鲁德,他在发布会上说,那是我的错,我不应该那样对球铜警告完全证据。他说,他还在学正手、反手、发球,也在学怎么在场上做人,我是人会犯错。"
+        "transcript": "两天后迎夏鲁德,他在发布会上说,那是我的错,我不应该那样对球铜警告完全证据。他说,他还在学正手、反手、发球,也在学怎么在场上做人,我是人,会犯错。"
       },
       "polyphones": [
         {
@@ -2254,8 +2070,8 @@
       }
     },
     {
-      "id": "bundle:ad8932500ab3ba8de1a38ff8418ad10ff2ee7cc912aed5771972f8b6a213fa1b",
-      "text": "五次决赛，五次亚军。蒙特卡洛、德拉海滩、阿卡普尔科、华盛顿、巴塞尔——其中两次，冠军点就在他拍子底下，溜走了。巡回赛叫他：现役最强的无冠者。",
+      "id": "bundle:ad493b450837f5f1ca245e4c81b33e9b008c20daf0afa70fe97ba975c7d86936",
+      "text": "武汉半决赛三比五落后，救下两个盘点，连赢十一局里的十局，赢了发小斯瓦泰克。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -2265,24 +2081,75 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 57,
+        "ref_syllables": 33,
         "deleted": 0,
         "inserted": 0,
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "五次决赛、五次亚军。蒙特卡洛、德拉海滩、阿卡普尔科、华盛顿、巴塞尔其中两次冠军点就在他拍子底下溜走了。巡迴赛叫他《现役最强的巫冠者》。"
+        "transcript": "武汉半决赛3比5落后,就下两个盘点,连赢11局里的10局,赢了发小斯瓦泰克。"
       },
-      "polyphones": [],
+      "polyphones": [
+        {
+          "index": 8,
+          "char": "落",
+          "word": "落后",
+          "intended": "luo4",
+          "wrong": [
+            "la4",
+            "lao4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "la4",
+              "verdict": "correct",
+              "score": 0.204,
+              "confidence": "low",
+              "near": null
+            },
+            {
+              "wrong": "lao4",
+              "verdict": "uncertain",
+              "score": 0.158,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "洛骆摞"
+        },
+        {
+          "index": 30,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "uncertain",
+              "score": 0.001,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 57,
-        "speech_s": 12.879,
-        "cps": 4.43,
+        "chars": 33,
+        "speech_s": 6.306,
+        "cps": 5.23,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "五次 ｜ 决赛 ｜ 五次 ｜ 亚军 ｜ 蒙特卡洛 ｜ 德拉海滩 ｜ 阿卡普尔科 ｜ 华盛顿 ｜ 巴塞尔 ｜ 其中 ｜ 两次 ｜ 冠军 ｜ 点 ｜ 就 ｜ 在 ｜ 他 ｜ 拍子 ｜ 底下 ｜ 溜走 ｜ 了 ｜ 巡回 ｜ 赛 ｜ 叫 ｜ 他 ｜ 现役 ｜ 最 ｜ 强 ｜ 的 ｜ 无 ｜ 冠 ｜ 者"
+        "tokens": "武汉 ｜ 半决赛 ｜ 三比五 ｜ 落后 ｜ 救 ｜ 下 ｜ 两个 ｜ 盘点 ｜ 连 ｜ 赢 ｜ 十一局 ｜ 里 ｜ 的 ｜ 十局 ｜ 赢 ｜ 了 ｜ 发 ｜ 小 ｜ 斯瓦泰克"
       }
     },
     {
@@ -2382,8 +2249,8 @@
       }
     },
     {
-      "id": "bundle:b48c1cda54492851c9a41e05307efce9cdc8e80c1fac0f13ec8fca74265a92a3",
-      "text": "法网，她从资格赛九连胜打进决赛，是史上第一个做到的人；武汉半决赛，她三比五落后、救下两个盘点，连赢十一局中的十局，赢了发小斯瓦泰克。",
+      "id": "bundle:b3907549579cebd7e0335afd30e8c0898dfd1b07d92455ae32ba69fc3fcd499f",
+      "text": "法网，她从资格赛九连胜打进决赛，史上第一个做到的人。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -2393,75 +2260,78 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 58,
+        "ref_syllables": 23,
         "deleted": 0,
         "inserted": 0,
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "发网,他从资格赛九连胜打进决赛,是史上第一个做到的人。武汉半决赛,他三比五落后就下两个盘点,连赢十一局中的十局,赢了发小斯瓦泰克。"
+        "transcript": "发往,他从资格赛酒联胜打进决赛,史上第一个做到的人。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 23,
+        "speech_s": 4.252,
+        "cps": 5.41,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "法网 ｜ 她 ｜ 从 ｜ 资格 ｜ 赛九 ｜ 连胜 ｜ 打进 ｜ 决赛 ｜ 史上 ｜ 第一个 ｜ 做到 ｜ 的 ｜ 人"
+      }
+    },
+    {
+      "id": "bundle:b5d6fe4689a496d6577254be1154197dd44014eaf3b2c7423e829d0109c2a0a7",
+      "text": "第一座奖杯最难拿，因为在它之前，你什么都证明不了。明年，还有谁能够第一次举起巡回赛的奖杯？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 40,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第一座奖杯最难拿,因为在它之前,你什么都证明不了。明年,还有谁能够第一次举起循回赛的奖杯。"
       },
       "polyphones": [
         {
-          "index": 37,
-          "char": "落",
-          "word": "落后",
-          "intended": "luo4",
+          "index": 28,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
           "wrong": [
-            "la4",
-            "lao4"
+            "huan2"
           ],
           "tier": "B",
-          "verdict": "uncertain",
+          "verdict": "correct",
           "runs": [
             {
-              "wrong": "la4",
+              "wrong": "huan2",
               "verdict": "correct",
-              "score": 0.34,
-              "confidence": "low",
-              "near": null
-            },
-            {
-              "wrong": "lao4",
-              "verdict": "unreliable",
-              "score": 0.22,
-              "confidence": null,
+              "score": 0.52,
+              "confidence": "medium",
               "near": null
             }
           ],
-          "ok_refs": "洛骆摞"
-        },
-        {
-          "index": 59,
-          "char": "发",
-          "word": "发",
-          "intended": "fa1",
-          "wrong": [
-            "fa4"
-          ],
-          "tier": "B",
-          "verdict": "uncertain",
-          "runs": [
-            {
-              "wrong": "fa4",
-              "verdict": "uncertain",
-              "score": -0.151,
-              "confidence": null,
-              "near": null
-            }
-          ],
-          "ok_refs": "彂沷発"
+          "ok_refs": "孩骸"
         }
       ],
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 58,
-        "speech_s": 11.15,
-        "cps": 5.2,
+        "chars": 40,
+        "speech_s": 7.679,
+        "cps": 5.21,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "法网 ｜ 她 ｜ 从 ｜ 资格 ｜ 赛 ｜ 九 ｜ 连胜 ｜ 打 ｜ 进 ｜ 决赛 ｜ 是 ｜ 史 ｜ 上 ｜ 第一个 ｜ 做到 ｜ 的 ｜ 人 ｜ 武汉 ｜ 半决赛 ｜ 她 ｜ 三比五 ｜ 落后 ｜ 救 ｜ 下 ｜ 两个 ｜ 盘点 ｜ 连 ｜ 赢 ｜ 十一局 ｜ 中 ｜ 的 ｜ 十局 ｜ 赢 ｜ 了 ｜ 发 ｜ 小 ｜ 斯瓦泰克"
+        "tokens": "第一座 ｜ 奖杯 ｜ 最 ｜ 难 ｜ 拿 ｜ 因为 ｜ 在 ｜ 它 ｜ 之前 ｜ 你 ｜ 什么 ｜ 都 ｜ 证明 ｜ 不了 ｜ 明年 ｜ 还 ｜ 有谁能够 ｜ 第一次 ｜ 举起 ｜ 巡回 ｜ 赛 ｜ 的 ｜ 奖杯"
       }
     },
     {
@@ -2482,7 +2352,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "今年6月,玛略卡第六次决赛,7比6,6比3。它终于不用再听那个称号。"
+        "transcript": "今年6月,马略卡第六次决赛,7比6,6比3。他终于不用再听那个称号。"
       },
       "polyphones": [],
       "pauses": {
@@ -2514,7 +2384,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "决赛先丢一盘,第二盘0比2,他追了回来,2比6,6比4,6比2,第三个冠军点。"
+        "transcript": "决赛先丢一盘,第二盘零比二,他追了回来。2比6,6比4,6比2,第三个冠军点。"
       },
       "polyphones": [],
       "pauses": {
@@ -2529,8 +2399,8 @@
       }
     },
     {
-      "id": "bundle:c99f091645f0c469ec287781886216ef43159947f386584480698298405c9c1c",
-      "text": "主裁听得懂西班牙语，一次警告当场降下，他的第一反应是争辩。",
+      "id": "bundle:c989be310fb1bedbd48d9c169ef4234d1bdbbdb10fb0c869c55196444c30e4b4",
+      "text": "霍达尔——快得让人来不及喜欢的闪电。去年年底，他还是弗吉尼亚大学的学生，排名一百六十八；今年一月，一百六十五。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -2540,47 +2410,59 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 26,
+        "ref_syllables": 47,
         "deleted": 0,
         "inserted": 0,
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "主才听得懂西班牙语,一次警告当场降下,他的第一反应是争辩。"
+        "transcript": "霍达尔,快得让人来不及喜欢的闪电。去年年底,他还是福吉尼亚大学的学生,排名168,今年1月165。"
       },
       "polyphones": [
         {
-          "index": 3,
+          "index": 6,
           "char": "得",
-          "word": "听得懂",
-          "intended": "de5",
+          "word": "得",
+          "intended": "de2",
           "wrong": [
-            "de2",
             "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        },
+        {
+          "index": 24,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
           ],
           "tier": "B",
           "verdict": "uncertain",
           "runs": [
             {
-              "wrong": "de2",
+              "wrong": "huan2",
               "verdict": "uncertain",
-              "score": 0.142,
+              "score": -0.004,
               "confidence": null,
               "near": null
             }
           ],
-          "ok_refs": "的"
+          "ok_refs": "孩骸"
         }
       ],
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 26,
-        "speech_s": 4.665,
-        "cps": 5.57,
+        "chars": 47,
+        "speech_s": 8.996,
+        "cps": 5.22,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "主 ｜ 裁 ｜ 听 ｜ 得 ｜ 懂 ｜ 西班牙 ｜ 语 ｜ 一次 ｜ 警告 ｜ 当场 ｜ 降下 ｜ 他 ｜ 的 ｜ 第一 ｜ 反应 ｜ 是 ｜ 争辩"
+        "tokens": "霍达尔 ｜ 快 ｜ 得 ｜ 让 ｜ 人 ｜ 来不及 ｜ 喜欢 ｜ 的 ｜ 闪电 ｜ 去年 ｜ 年底 ｜ 他 ｜ 还是 ｜ 弗吉尼亚大学 ｜ 的 ｜ 学生 ｜ 排名 ｜ 一百六十八 ｜ 今年一月 ｜ 一百六十五"
       }
     },
     {
@@ -2601,7 +2483,7 @@
         "substituted": 1,
         "sub_ratio": 0.1,
         "longest_deletion": 0,
-        "transcript": "贝莱克、马尔清科、克维多。"
+        "transcript": "贝莱克、马尔清克、克维多。"
       },
       "polyphones": [],
       "pauses": {
@@ -2645,38 +2527,6 @@
         "pause_ok": true,
         "speed_ok": true,
         "tokens": "帽子 ｜ 摘 ｜ 了 ｜ 明年 ｜ 他 ｜ 要 ｜ 守 ｜ 的 ｜ 是 ｜ 大师 ｜ 赛 ｜ 冠军 ｜ 这个 ｜ 新 ｜ 名字"
-      }
-    },
-    {
-      "id": "bundle:e8bba3081a7320fa4c9a17bd67cd57039e2cd9052aff5ef48d43b940197a61dd",
-      "text": "伊埃拉——为一个国家推开第一扇门的人。华盛顿的决赛，打了两天。雨停了又下，第二盘二比一，比赛被按回球员休息室——她在等一场打了一半的决赛，对面是世界第三佩古拉。",
-      "pass": true,
-      "checks": {
-        "completeness": true,
-        "polyphones": true,
-        "pauses": true,
-        "speed": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 69,
-        "deleted": 1,
-        "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
-        "longest_deletion": 1,
-        "transcript": "伊艾拉为一个国家推开第一扇门的人。华盛顿的决赛打了两天。雨停了右下,第二盘二鼻,比赛被暗回球员休息室,他在等一场打了一半的决赛,对面是世界第三配古拉。"
-      },
-      "polyphones": [],
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 69,
-        "speech_s": 13.248,
-        "cps": 5.21,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "伊埃拉 ｜ 为 ｜ 一个 ｜ 国家 ｜ 推开 ｜ 第一扇 ｜ 门 ｜ 的 ｜ 人 ｜ 华盛顿 ｜ 的 ｜ 决赛 ｜ 打 ｜ 了 ｜ 两天 ｜ 雨 ｜ 停 ｜ 了 ｜ 又 ｜ 下 ｜ 第二盘 ｜ 二比一 ｜ 比赛 ｜ 被 ｜ 按 ｜ 回 ｜ 球员 ｜ 休息室 ｜ 她 ｜ 在 ｜ 等 ｜ 一 ｜ 场 ｜ 打 ｜ 了 ｜ 一半 ｜ 的 ｜ 决赛 ｜ 对面 ｜ 是 ｜ 世界 ｜ 第三 ｜ 佩古拉"
       }
     },
     {
@@ -2744,6 +2594,125 @@
       }
     },
     {
+      "id": "bundle:ee59fc157999efe62ab62b2b80ed6ea6a950fb3cbad8ea870349f5b47a29e548",
+      "text": "主裁听得懂西班牙语，警告当场就来了，他的第一反应是争辩。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 25,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "主才听得懂西班牙语,警告当场就来了,他的第一反应是征遍。"
+      },
+      "polyphones": [
+        {
+          "index": 3,
+          "char": "得",
+          "word": "听得懂",
+          "intended": "de5",
+          "wrong": [
+            "de2",
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "de2",
+              "verdict": "correct",
+              "score": 0.207,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "的"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 25,
+        "speech_s": 4.453,
+        "cps": 5.61,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "主 ｜ 裁 ｜ 听 ｜ 得 ｜ 懂 ｜ 西班牙 ｜ 语 ｜ 警告 ｜ 当场 ｜ 就 ｜ 来 ｜ 了 ｜ 他 ｜ 的 ｜ 第一 ｜ 反应 ｜ 是 ｜ 争辩"
+      }
+    },
+    {
+      "id": "bundle:ef6fc4aea4c5b3fba775f47bab5cd276a3749aa854587bbb7632c64477806731",
+      "text": "这一冠的另一面，是网对面那个二十岁年轻人这一周丢掉的球迷缘——上海的掌声里，有一半是替霍达尔出气。赢家的故事，从来都连着输家的账。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 58,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这一贯的另一面,是往对面那个二十岁年轻人,这一周丢掉的球迷员,上海的掌声里,有一半是替霍达尔出气。赢家的故事,从来都连着书家的仗。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 58,
+        "speech_s": 10.815,
+        "cps": 5.36,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 一 ｜ 冠 ｜ 的 ｜ 另 ｜ 一面 ｜ 是 ｜ 网 ｜ 对面 ｜ 那个 ｜ 二十 ｜ 岁 ｜ 年轻人 ｜ 这 ｜ 一 ｜ 周 ｜ 丢掉 ｜ 的 ｜ 球 ｜ 迷缘 ｜ 上海 ｜ 的 ｜ 掌声 ｜ 里 ｜ 有 ｜ 一半 ｜ 是 ｜ 替 ｜ 霍达尔 ｜ 出气 ｜ 赢家 ｜ 的 ｜ 故事 ｜ 从来 ｜ 都 ｜ 连着 ｜ 输家 ｜ 的 ｜ 账"
+      }
+    },
+    {
+      "id": "bundle:f4201bdf23a676c53000d0b7b0f774d3301dcb4a4834fef3e4344cfc50eed93b",
+      "text": "十一月二日，世界第十。从一百六十五到第十，一百五十五位——升进年终前十的最大跨幅，阿加西保持了二十八年的纪录，他用了二百八十七天就破掉了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 61,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "11月2日,世界第十。从165到第十,155位,升进年中前十的最大跨幅,阿加西保持了28年的记录,他用了287天就破掉了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 61,
+        "speech_s": 11.462,
+        "cps": 5.32,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "十一月 ｜ 二日 ｜ 世界 ｜ 第十 ｜ 从 ｜ 一百六十五 ｜ 到 ｜ 第十 ｜ 一百五十五 ｜ 位 ｜ 升进 ｜ 年终前 ｜ 十 ｜ 的 ｜ 最大 ｜ 跨幅 ｜ 阿加西 ｜ 保持 ｜ 了 ｜ 二十八 ｜ 年 ｜ 的 ｜ 纪录 ｜ 他 ｜ 用 ｜ 了 ｜ 二百八十七 ｜ 天 ｜ 就 ｜ 破掉 ｜ 了"
+      }
+    },
+    {
       "id": "bundle:f469866e3cc566b0c68c740f0f30c18139100b07aeb86a7d43a9524d0a99a09d",
       "text": "刘婧文在香港，赢的正是伊埃拉。",
       "pass": true,
@@ -2805,6 +2774,103 @@
         "pause_ok": true,
         "speed_ok": true,
         "tokens": "关注 ｜ 网球 ｜ 时 ｜ 插 ｜ 时 ｜ 插 ｜ 归 ｜ 我 ｜ 好 ｜ 球 ｜ 归 ｜ 你"
+      }
+    },
+    {
+      "id": "bundle:f6beff9d39b467827a396402db5c9030f9a7d79e7cb4f501efc730e5e30b03ba",
+      "text": "二零二一年，十九岁的她因为抑郁停赛，不知道自己还会不会回来。回来之后，是漫长的低级别巡回：去年年底，她排在第一百五十位。今年四月她对理疗师说，我觉得我没有兑现潜力，而我正在变老。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 79,
+        "deleted": 0,
+        "inserted": 1,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2021年,19岁的他因为一语停赛,不知道自己还会不会回来。回来之后,是漫长的第一级别巡回,去年年底他排在第一百五十位。今年四月,他对李辽诗说,我觉得我没有兑现潜力,而我正在变老。"
+      },
+      "polyphones": [
+        {
+          "index": 23,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.383,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        },
+        {
+          "index": 37,
+          "char": "长",
+          "word": "漫长",
+          "intended": "chang2",
+          "wrong": [
+            "zhang3"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "zhang3",
+              "verdict": "correct",
+              "score": 0.546,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "偿尝常"
+        },
+        {
+          "index": 73,
+          "char": "得",
+          "word": "觉得",
+          "intended": "de5",
+          "wrong": [
+            "de2",
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "de2",
+              "verdict": "unreliable",
+              "score": -0.161,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "的"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 79,
+        "speech_s": 15.324,
+        "cps": 5.16,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零二一年 ｜ 十九岁 ｜ 的 ｜ 她 ｜ 因为 ｜ 抑郁 ｜ 停赛 ｜ 不 ｜ 知道 ｜ 自己 ｜ 还 ｜ 会不会 ｜ 回来 ｜ 回来 ｜ 之后 ｜ 是 ｜ 漫长 ｜ 的 ｜ 低 ｜ 级别 ｜ 巡回 ｜ 去年 ｜ 年底 ｜ 她 ｜ 排 ｜ 在 ｜ 第一百五十位 ｜ 今年四月 ｜ 她 ｜ 对 ｜ 理疗师 ｜ 说 ｜ 我 ｜ 觉得 ｜ 我 ｜ 没有 ｜ 兑现 ｜ 潜力 ｜ 而 ｜ 我 ｜ 正在 ｜ 变 ｜ 老"
       }
     },
     {
