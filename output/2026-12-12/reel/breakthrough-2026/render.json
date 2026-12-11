@@ -1,0 +1,123 @@
+{
+  "scoreboard_qc_sha256": null,
+  "source_audio_policy": "unity_no_loudness_v1",
+  "tts_bundle": {
+    "schema": "tennislive.frozen-tts-bundle.v1",
+    "bundle_sha256": "bfa5d7dec0c4c61c31e5a253e6db77118cb0a96bd7f9949e5ec408b6ddcaac4c",
+    "request_count": 40,
+    "mode": "capture_export",
+    "strict_reused": false,
+    "artifact_kind": "native_tts_inputs",
+    "quality_approval": false,
+    "audio_decoding_verified": true,
+    "release_tag": "reel-tts-breakthrough-2026-bfa5d7dec0c4c61c",
+    "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-breakthrough-2026-bfa5d7dec0c4c61c/tts_bundle.zip",
+    "file_name": "tts_bundle.zip",
+    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48864007023"
+  },
+  "cover_seconds": 3.298,
+  "cover_narrated": true,
+  "outro_seconds": 4.314,
+  "layout": "full",
+  "segments_seconds": 447.44,
+  "topbar": null,
+  "film_seconds": 455.1,
+  "narration_voice": "zh-CN-YunjianNeural",
+  "narration_rate": "+12%",
+  "narration_backend": "edge-tts",
+  "narration_seconds": {
+    "3": 9.168,
+    "4": 3.48,
+    "5": 12.744,
+    "6": 10.848,
+    "7": 7.992,
+    "8": 9.456,
+    "9": 7.416,
+    "10": 10.296,
+    "12": 3.864,
+    "13": 9.744,
+    "14": 7.776,
+    "15": 16.032,
+    "16": 11.928,
+    "17": 4.272,
+    "18": 7.44,
+    "19": 9.768,
+    "20": 10.392,
+    "21": 11.064,
+    "22": 11.4,
+    "23": 11.376,
+    "25": 3.72,
+    "26": 4.8,
+    "27": 11.424,
+    "29": 11.112,
+    "30": 9.96,
+    "31": 4.128,
+    "32": 15.48,
+    "33": 15.672,
+    "34": 8.232,
+    "35": 9.072,
+    "36": 13.248,
+    "37": 16.344,
+    "39": 3.984,
+    "40": 15.36,
+    "41": 9.672,
+    "42": 11.88,
+    "46": 17.472,
+    "47": 3.96
+  },
+  "face_checks": {
+    "cover": {
+      "status": "not_applicable",
+      "why": "封面不是抽帧"
+    },
+    "segments": {
+      "status": "ok",
+      "model": "buffalo_s-v0.7",
+      "report_only": true,
+      "segments": [],
+      "findings": [],
+      "frames": 0,
+      "faces": 0
+    }
+  },
+  "render_inputs_sha256": "483c0df100eaa541f9f8a44f17630029f6a7da6293b6b7ed80b9cc486b6e423f",
+  "production_sla": {
+    "version": 2,
+    "pipeline": "match-reel",
+    "slug": "breakthrough-2026",
+    "received_at": "2026-12-11T19:59:32Z",
+    "artifact_ready_at": "2026-12-11T20:08:58Z",
+    "elapsed_seconds": 566.673,
+    "budget_seconds": 600,
+    "met": true,
+    "film_sha256": "e004b56f1be339ef07502a4bd6975e424413b626cdf52ca3ed24ed1496137d8f",
+    "spec_sha256": "49f742f93385ad6a593197eb41fca76fcd71c0b963efe5b1baa828b6d7d148b1",
+    "run_id": "48864007023",
+    "stage_events": [
+      {
+        "stage": "render",
+        "at": "2026-12-11T20:02:50Z",
+        "run_id": "48864007023"
+      }
+    ],
+    "render_seconds": 368.673,
+    "pre_render_seconds": 198.0
+  },
+  "film_sha256": "e004b56f1be339ef07502a4bd6975e424413b626cdf52ca3ed24ed1496137d8f",
+  "film_bytes": 231776768,
+  "qc_attestation_sha256": "2790dc6f39651e373e856986d40d84068c54c170145e135d850572dc089da58d",
+  "production_stage_events": [
+    {
+      "stage": "render",
+      "at": "2026-12-11T20:02:50Z",
+      "run_id": "48864007023"
+    },
+    {
+      "stage": "qc_passed",
+      "at": "2026-12-11T20:09:02Z",
+      "run_id": "48864007023"
+    }
+  ],
+  "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-breakthrough-2026/breakthrough-2026.mp4",
+  "video_bytes": 231776768
+}
