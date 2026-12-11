@@ -3,11 +3,11 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "60f1f3e4e60a24e9a83a2c85e20fe284bb341b2d1fc33a5a6ce8f5023a4e609b",
-    "render_inputs_sha256": "257d96948c25ee13f6bf3bb6341b4efca6e80d794dce2c93083500fac7f8086c",
-    "spec_sha256": "fc97b98075c0a7f465e5fdfdd3185a1d0985547b88a0ba98e33cf428423e454b",
-    "film_sha256": "522bdd855d038533d7038f29345120c8479de9949da6363b53441c44987ed129",
-    "inventory_sha256": "9a8960e24d6fd7c1014922434e108e5b861968c0a67a976d1de6e7ea69e757d6"
+    "render_sha256": "65c4c2a4bbbd6a5670634d01783633de9db899346b7d212c01b42043158e88d0",
+    "render_inputs_sha256": "42679e7867ca8af09729dde314a906923c61cc1ef7d0a95c022d0c8bd8a3bebd",
+    "spec_sha256": "01dbe79997a5eac7e2226e32d25407b659470b8b62cd9748403241040eff658f",
+    "film_sha256": "d3edef15f7e1617661bfa536b6286914c34827a226d6077852a50dd07b6f8980",
+    "inventory_sha256": "6e8d9253cf84f27df879d7cec537151e9f8200992dc61b8d354712b6576b9c98"
   },
   "asr_model": "faster-whisper small",
   "thresholds": {
@@ -18,7 +18,7 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-12-11T10:01:56+00:00",
+  "reviewed_at": "2026-12-11T10:24:12+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
@@ -611,37 +611,37 @@
       "result_of": "bundle:f469866e3cc566b0c68c740f0f30c18139100b07aeb86a7d43a9524d0a99a09d"
     },
     {
-      "id": "voice_52.mp3",
+      "id": "voice_53.mp3",
       "audio_sha256": "e3ef1773c2da1add63d9494f406d3300210afa0132c11f2e9b7cf1b9de65a165",
       "pass": true,
       "result_of": "bundle:1d3d6dae17f90fe61b8cd4d39175b90d8d11903773be0950950d1bc0ec074d09"
     },
     {
-      "id": "voice_59.mp3",
+      "id": "voice_60.mp3",
       "audio_sha256": "ae1b7cca3fcc90d45a93be7b7162873bd894c60a2cfbf34f100c3a6ec94f1f03",
       "pass": true,
       "result_of": "bundle:d48a10a05db2a0fffb81f9f3406fb33337d8b1cfc5ce3fe3406ea5404124981b"
     },
     {
-      "id": "voice_62.mp3",
+      "id": "voice_63.mp3",
       "audio_sha256": "3218294718325c51641c75075598c62ebe6bfecd13c673caee2d114f367bbf9c",
       "pass": true,
       "result_of": "bundle:0e8a38c9706fd70e305a2e316fc9ed88c95b1b3660c0708867f0d6db688d4eab"
     },
     {
-      "id": "voice_63.mp3",
+      "id": "voice_64.mp3",
       "audio_sha256": "9a495dd34f7bcf3e3f93c89db984a9fd0a1f8d7287245357b360c0cf2baf9de5",
       "pass": true,
       "result_of": "bundle:4a7afe8675347d5607c592d2e6e49b78d73c5c63f22a166fb7dbe499417cf78d"
     },
     {
-      "id": "voice_64.mp3",
+      "id": "voice_65.mp3",
       "audio_sha256": "504884dd5ba1219a4d46c0a4fb7769bfe053640cbf93af7c7f56dc960569cee8",
       "pass": true,
       "result_of": "bundle:11a79eabac0c99d7b6c4028d034c136123e1e9a3d4d05c9f1903f603d0ec8fa3"
     },
     {
-      "id": "voice_65.mp3",
+      "id": "voice_66.mp3",
       "audio_sha256": "6b360b60460495b45a0461e93bfeee5f79d86de27346d0f8c0c3ec5aa5329ab8",
       "pass": true,
       "result_of": "bundle:385bca30fb1914e4d7f49be6c9b16bccb68f0358ca3398dba9f805faf5855653"
@@ -710,7 +710,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "18岁的塔哥尔"
+        "transcript": "18岁的塔格尔。"
       },
       "polyphones": [],
       "pauses": {
@@ -738,11 +738,11 @@
         "ok": true,
         "ref_syllables": 41,
         "deleted": 0,
-        "inserted": 1,
+        "inserted": 0,
         "substituted": 2,
         "sub_ratio": 0.049,
         "longest_deletion": 0,
-        "transcript": "赫瓦林的年终总决赛,他三场全败,上海决赛,他先赢一盘,又被弗吉纳逆转。跑得太快的人,账单也来得快。"
+        "transcript": "独临的年中总决赛：他三场全败：上海决赛：他先赢一盘：又被弗吉娜逆转：跑得太快的人：帐单也来得快。"
       },
       "polyphones": [
         {
@@ -934,10 +934,10 @@
         "ref_syllables": 19,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
+        "substituted": 2,
+        "sub_ratio": 0.105,
         "longest_deletion": 0,
-        "transcript": "纳沃内,帕里、布塞、泛阿社、蒙哥马利、梅里达、热雅。"
+        "transcript": "纳娃内、帕里、布塞、芳阿社、蒙哥马利、梅里达、热雅。"
       },
       "polyphones": [
         {
@@ -991,7 +991,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "一年前在伊斯特本,他的第一次巡回赛决赛,四个冠军典,一个都没兑现。决赛前他说过,自己不是力量最大的那个,菲律宾连一块草地球场都没有,他小时候在尖座篮球场的地上练球。"
+        "transcript": "一年前在伊斯特本,他的第一次巡迴赛决赛,四个冠军点,一个都没兑现。决赛前他说过,自己不是力量最大的那个,菲律宾连一块草地球场都没有,他小时候在尖座篮球场的地上练球。"
       },
       "polyphones": [],
       "pauses": {
@@ -1055,7 +1055,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "第一座奖杯最难拿,因为在它之前,你什么都证明不了。明年1月,莫尔本,这二十四个人里,谁会先拿到第二座。"
+        "transcript": "第一座奖杯最难拿,因为在它之前,你什么都证明不了。明年1月,莫尔本,这24个人里,谁会先拿到第二座?"
       },
       "polyphones": [],
       "pauses": {
@@ -1087,7 +1087,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "11月2日,世界地时。从165到地时,155位,升进年中前10的最大跨幅,阿加西保持了28年的记录,被他用287天破掉。"
+        "transcript": "11月2日,世界地时。从165到地时,155位,升进年中前十的最大跨幅,阿加西保持了28年的记录,被他用287天破掉。"
       },
       "polyphones": [],
       "pauses": {
@@ -1234,10 +1234,10 @@
         "ref_syllables": 50,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
+        "substituted": 1,
+        "sub_ratio": 0.02,
         "longest_deletion": 0,
-        "transcript": "这一贯之后,他要守的东西变了。从前书球没人看,现在,每一站都有人等着看他是不是谈话。明年,他的棋,对手们要开始拆了。"
+        "transcript": "这一贯之后,他要守的东西变了。从前书球没人看,现在,每一战都有人等着看他是不是唐花。明年,他的棋,对手们要开始拆了。"
       },
       "polyphones": [],
       "pauses": {
@@ -1269,7 +1269,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "4月,马拉卡时,仅仅第七战巡回赛正赛,19岁的他6比3：6比2拿下生涯第一罐。"
+        "transcript": "4月,马拉卡时,仅仅第七战巡回赛正赛,19岁的他6比3,6比2拿下生涯第一罐。"
       },
       "polyphones": [],
       "pauses": {
@@ -1333,7 +1333,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "2021年,19岁的他因为一与停赛,不知道自己还会不会回来。回来之后,是漫长的第一级别巡回,去年年底他排在第一百五十位。今年四月,他对自己的理聊师说,我觉得我没有兑现潜力,而我正在变老。"
+        "transcript": "2021年,19岁的他因为一语停赛,不知道自己还会不会回来。回来之后,是漫长的第一级别巡回,去年年底他排在第一百五十位。今年四月,他对自己的理疗师说,我觉得我没有兑现潜力,而我正在变老。"
       },
       "polyphones": [
         {
@@ -1510,10 +1510,10 @@
         "ref_syllables": 56,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 2,
-        "sub_ratio": 0.036,
+        "substituted": 1,
+        "sub_ratio": 0.018,
         "longest_deletion": 0,
-        "transcript": "这一贯的另一面,是往对面耐个二十岁年轻人,这一周丢掉的球迷员,上海的长生里,有一半在替他出气。赢家的故事,从来都连着书家的仗。"
+        "transcript": "这一贯的另一面,是往对面耐个二十岁年轻人,这一周丢掉的球迷员,上海的掌声里,有一半在替他出气。赢家的故事,从来都连着书家的仗。"
       },
       "polyphones": [],
       "pauses": {
@@ -1609,7 +1609,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "弗吉娜在门外站的最久的人,上海决赛第一盘,他只拿到一局,一比六。向他前五次决赛的剧本又要再演一遍。"
+        "transcript": "弗吉娜在门外站的最久的人,上海决赛第一盘他只拿到一局一比六,向他前五次决赛的剧本又要再演一遍。"
       },
       "polyphones": [
         {
@@ -1741,7 +1741,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "上海第四轮,他措施破发点之后,对地毛巾的球铜抱了粗口。"
+        "transcript": "上海第四轮,他措施破发点之后,对地毛巾的球铜爆了粗口。"
       },
       "polyphones": [
         {
@@ -1859,7 +1859,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "他一米六五,左手,没有力量。他的高弧线,小球和小球,被笑了多少年。可纳弗拉蒂洛娃们说,那不是被动防守,那是其。"
+        "transcript": "他一米六五,左手,没有力量。他的高弧线,消球和小球,被笑了多少年。可纳弗拉蒂洛娃们说,那不是被动防守,那时期。"
       },
       "polyphones": [
         {
@@ -1913,7 +1913,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "霍达尔,快得让人来不及喜欢的闪电。去年最后一天,他还是伏基尼亚大学的学生排名168,今年1月,官方排名165。"
+        "transcript": "霍达尔,快得让人来不及喜欢的闪电。去年最后一天,他还是福吉尼亚大学的学生,排名168。今年1月,官方排名165。"
       },
       "polyphones": [
         {
@@ -2076,7 +2076,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "决赛恢复之后,他送给沛古拉一盘6比0。"
+        "transcript": "决赛恢复之后,他送给佩古拉一盘6比0。"
       },
       "polyphones": [],
       "pauses": {
@@ -2108,7 +2108,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "吉尔伯特问,他是不是巡回赛的新反派?十九岁,天赋先到了,修养还在追,闪电的学会,让人先记住他的球,再记住他的脾气。"
+        "transcript": "吉尔伯特问,他是不是循回赛的新反派?十九岁,天赋先到了,修养还在追,闪电的学会,让人先记住他的球,再记住他的脾气。"
       },
       "polyphones": [
         {
@@ -2172,10 +2172,10 @@
         "ref_syllables": 62,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
+        "substituted": 1,
+        "sub_ratio": 0.016,
         "longest_deletion": 0,
-        "transcript": "两天后迎夏鲁德,他在发布会上说,那是我的错,我不应该那样对球铜警告完全正确。他说,他还在学正手、反手、发球,也在学怎么在场上做人,我是人,会犯错。"
+        "transcript": "两天后迎夏鲁德,他在发布会上说,那是我的错,我不应该那样对球铜警告完全证据。他说,他还在学正手、反手、发球,也在学怎么在场上做人,我是人会犯错。"
       },
       "polyphones": [
         {
@@ -2367,7 +2367,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "这样的断代,华盛顿有过,蒙特利尔有过,拉我耳背又来一次。他说,鞋带断了,他控制不了。"
+        "transcript": "这样的断代,华盛顿有过、蒙特利尔有过,拉我耳背又来一次。他说,鞋带断了,他控制不了。"
       },
       "polyphones": [],
       "pauses": {
@@ -2399,7 +2399,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "发往,他从资格赛九连胜打进决赛,是史上第一个做到的人。武汉半决赛,他三比五落后,就下两个盘点,连赢十一局中的十局,赢了发小斯瓦泰克。"
+        "transcript": "发网,他从资格赛九连胜打进决赛,是史上第一个做到的人。武汉半决赛,他三比五落后就下两个盘点,连赢十一局中的十局,赢了发小斯瓦泰克。"
       },
       "polyphones": [
         {
@@ -2482,7 +2482,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "今年6月,马略卡第六次决赛,7比6,6比3。他终于不用再听那个称号。"
+        "transcript": "今年6月,玛略卡第六次决赛,7比6,6比3。它终于不用再听那个称号。"
       },
       "polyphones": [],
       "pauses": {
@@ -2514,7 +2514,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "决赛先丢一盘,第二盘零比二,他追了回来。2比6,6比4,6比2,第三个冠军点。"
+        "transcript": "决赛先丢一盘,第二盘0比2,他追了回来,2比6,6比4,6比2,第三个冠军点。"
       },
       "polyphones": [],
       "pauses": {
@@ -2543,10 +2543,10 @@
         "ref_syllables": 26,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.038,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "主才听得懂西班牙语疑似警告当场降下,他的第一反应是争辩。"
+        "transcript": "主才听得懂西班牙语,一次警告当场降下,他的第一反应是争辩。"
       },
       "polyphones": [
         {
@@ -2665,7 +2665,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 1,
-        "transcript": "伊艾拉为一个国家推开第一扇门的人。华盛顿的决赛打了两天。雨停了右下,第二盘二鼻,比赛被按回球员休息室,他再等一场打了一半的决赛,对面是世界第三配古拉。"
+        "transcript": "伊艾拉为一个国家推开第一扇门的人。华盛顿的决赛打了两天。雨停了右下,第二盘二鼻,比赛被暗回球员休息室,他在等一场打了一半的决赛,对面是世界第三配古拉。"
       },
       "polyphones": [],
       "pauses": {
@@ -2697,7 +2697,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "武汉办决赛,往对面站着十岁就认识他的人,他们一起拿过青年双打冠军。"
+        "transcript": "武汉半决赛,往对面站着十岁就认识他的人。他们一起拿过青年双打冠军。"
       },
       "polyphones": [],
       "pauses": {
@@ -2729,7 +2729,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "赫瓦林斯卡,把旗下到最后一格的人。"
+        "transcript": "赫瓦林斯卡 把旗下到最后一格的人。"
       },
       "polyphones": [],
       "pauses": {

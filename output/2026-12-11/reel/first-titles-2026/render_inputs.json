@@ -2,12 +2,12 @@
   "version": 2,
   "rules": "523e4424d232045ef36a1795b9a0b3efa9ee9610db32ff56e3e95a74911c9c5a",
   "slug": "first-titles-2026",
-  "written_at": "2026-12-11T09:55:24Z",
-  "code_sha": "141f0e62f25ecca98ffe8b050dd23adf471e611e",
-  "spec_sha256": "fc97b98075c0a7f465e5fdfdd3185a1d0985547b88a0ba98e33cf428423e454b",
-  "film_sha256": "522bdd855d038533d7038f29345120c8479de9949da6363b53441c44987ed129",
-  "film_bytes": 230589730,
-  "projection_sha256": "70c1cc145c0da6ad81d3f34c110f53635dd922cceb40a2d435a795ec09c1033f",
+  "written_at": "2026-12-11T10:19:20Z",
+  "code_sha": "ec9218e13916c1e5236f4a61fe4f1b7aa3aeda75",
+  "spec_sha256": "01dbe79997a5eac7e2226e32d25407b659470b8b62cd9748403241040eff658f",
+  "film_sha256": "d3edef15f7e1617661bfa536b6286914c34827a226d6077852a50dd07b6f8980",
+  "film_bytes": 232407308,
+  "projection_sha256": "8464b0de9545d54b4a26dc22289ca1e3b00dd9fdcfff9f84d1fe6c8794ed03b4",
   "claims": [
     [
       "_claims"
@@ -349,6 +349,11 @@
     ],
     [
       "segments",
+      66,
+      "_frame_why"
+    ],
+    [
+      "segments",
       13,
       "_quote_skip_why"
     ],
@@ -374,7 +379,7 @@
     ],
     [
       "segments",
-      53,
+      52,
       "_quote_skip_why"
     ],
     [
@@ -415,6 +420,11 @@
     [
       "segments",
       61,
+      "_quote_skip_why"
+    ],
+    [
+      "segments",
+      62,
       "_quote_skip_why"
     ],
     [
@@ -818,6 +828,12 @@
       65,
       "voice",
       "_why"
+    ],
+    [
+      "segments",
+      66,
+      "voice",
+      "_why"
     ]
   ],
   "assets": {
@@ -848,10 +864,10 @@
     "assets/reel/first-titles-2026/label-jodar.png": "448253007f8f9358c7b0764916252782c63b8b4033fd955a4f00ce9619452714"
   },
   "artifacts": {
-    "audio_review_binding.json": "045d99f6b105eb109e3a2d896b26d8d03c54cc9f4f74aef5d7db25f98adef27a",
-    "subtitles.ass": "c0e9e638e045769c19982006d8d0550223d41e1d242fec4969ce31f16502115c",
+    "audio_review_binding.json": "afa00fe27935bd2f467549b30ee5b15c60ace3cc990ca360b2c53ed694ebca1e",
+    "subtitles.ass": "d18e51b52c1cdc8de2b558a8684ae88a3d2ac8cb1b5a5709a56a737f4955e68c",
     "poster.jpg": "cb68af6d2171798069ed61a8a450e9b1ce01a4e964d72bfcb725ba412c3cd5ae",
-    "voice_quality_inventory.json": "9a8960e24d6fd7c1014922434e108e5b861968c0a67a976d1de6e7ea69e757d6"
+    "voice_quality_inventory.json": "6e8d9253cf84f27df879d7cec537151e9f8200992dc61b8d354712b6576b9c98"
   },
   "projection": {
     "slug": "first-titles-2026",
@@ -1969,14 +1985,47 @@
         }
       },
       {
-        "source": "hk",
-        "start": 658.9,
-        "end": 662.5,
+        "source": "ao",
+        "start": 100.0,
+        "end": 103.6,
         "frame": "court",
         "cx": 0.5,
         "track": false,
         "fit": "crop",
         "narration": "刘婧文在香港，赢的正是伊埃拉。",
+        "voice": {
+          "pitch": "+0Hz",
+          "rate": "+12%"
+        },
+        "point_end_ok": true,
+        "inset": {
+          "image": "assets/reel/first-titles-2026/card-liu.png",
+          "kind": "story_text",
+          "corner": "tr",
+          "width": 0.54,
+          "pad": 0.085,
+          "show_after": 0.3,
+          "show_for": 3.27,
+          "motion": "editorial",
+          "animate": false,
+          "label": {
+            "topic": "决赛胜伊埃拉",
+            "date": "2026.11",
+            "place": "香港",
+            "people": "刘婧文",
+            "event": "WTA250"
+          }
+        }
+      },
+      {
+        "source": "hk",
+        "start": 636.8,
+        "end": 637.9,
+        "frame": "court",
+        "cx": 0.5,
+        "track": false,
+        "fit": "crop",
+        "narration": "",
         "voice": {
           "pitch": "+0Hz",
           "rate": "+12%"
