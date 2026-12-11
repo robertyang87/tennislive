@@ -2,12 +2,12 @@
   "version": 2,
   "rules": "523e4424d232045ef36a1795b9a0b3efa9ee9610db32ff56e3e95a74911c9c5a",
   "slug": "first-titles-2026",
-  "written_at": "2026-12-11T13:45:54Z",
-  "code_sha": "3c27917d12819c8bb33c1c48bc02fe1b70a10c80",
-  "spec_sha256": "0eda6a2b4a24f1702b57600c493fb7f1c6f09d2968325bc350be86ddb48bbd41",
-  "film_sha256": "5fcd1f106ac58d9fc3b03509fd409ed5a9004cca232bd36704f5572b01e7700d",
-  "film_bytes": 232821351,
-  "projection_sha256": "e58eae05544647636f312955c469e38958eb5b3296f906f699e9107fcc33e166",
+  "written_at": "2026-12-11T14:21:58Z",
+  "code_sha": "8d1ac782d4df3710b356f18d97fe7ac24ee08e93",
+  "spec_sha256": "ffe90a1fb8d3f14094a48fc5f711947e777c2afbc3fe6c292e8a729cba1969a4",
+  "film_sha256": "f1161f9f67bb0c9f923c8dfc09f3b970b5a7f6be2db0d762d49f8a05d1dd34a3",
+  "film_bytes": 232211213,
+  "projection_sha256": "076d4e6f88aeb4d954b339d3d6279184915c2ddcb8f3d1394cfc17eb0e97360f",
   "claims": [
     [
       "_claims"
@@ -859,7 +859,7 @@
     "assets/reel/first-titles-2026/label-jodar.png": "448253007f8f9358c7b0764916252782c63b8b4033fd955a4f00ce9619452714"
   },
   "artifacts": {
-    "audio_review_binding.json": "13479bc20b232448fc10358a3622002d62b039b57c401902be2d8d07d634df8f",
+    "audio_review_binding.json": "8a8aecfbf0066c588a39466677c0ec5ab1e891e57d5571549c1e470df4419e6e",
     "subtitles.ass": "afb1feee995ce03bba2ed3a72355617ff51f0a56276278716a0bb57544cbcadc",
     "poster.jpg": "cb68af6d2171798069ed61a8a450e9b1ce01a4e964d72bfcb725ba412c3cd5ae",
     "voice_quality_inventory.json": "d7dec940f5eae3b222fbf92c672e434a5e422dbee84680683b4efdd7d34c9511"
@@ -1705,10 +1705,10 @@
       },
       {
         "source": "shsp",
-        "start": 121.69,
-        "end": 130.9,
-        "frame": "court",
-        "cx": 0.5,
+        "start": 34.6,
+        "end": 43.81,
+        "frame": "person",
+        "cx": 0.211,
         "track": false,
         "fit": "crop",
         "narration": "五次站在奖杯旁边，看别人把它举起来；第三次轮到自己举的时候，他举起的是最大的一座——生涯第一个大师赛冠军。",
@@ -1716,7 +1716,30 @@
           "pitch": "+0Hz",
           "rate": "+12%"
         },
-        "point_end_ok": true
+        "point_end_ok": true,
+        "cx_face": {
+          "samples": [
+            0.2145,
+            0.2256,
+            0.2035,
+            0.1575,
+            0.1776,
+            0.1802,
+            0.198,
+            0.204,
+            0.2012
+          ],
+          "frames": 9,
+          "detected": 9,
+          "source_size": [
+            1920,
+            1080
+          ],
+          "measured_with": "muse.visual_grounding bbox（35-43s 每秒一帧 3x3 拼图，福基纳脸框中心换算）",
+          "measured_at": "2026-12-11T14:07:00+00:00",
+          "median": 0.2012,
+          "spread": 0.0681
+        }
       },
       {
         "source": "shf",
@@ -1735,8 +1758,8 @@
       },
       {
         "source": "shsp",
-        "start": 122.0,
-        "end": 127.03,
+        "start": 191.35,
+        "end": 196.38,
         "frame": "court",
         "cx": 0.5,
         "track": false,

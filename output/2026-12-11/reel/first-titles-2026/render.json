@@ -13,7 +13,7 @@
     "release_tag": "reel-tts-first-titles-2026-7e038f45c6527fb0",
     "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-first-titles-2026-7e038f45c6527fb0/tts_bundle.zip",
     "file_name": "tts_bundle.zip",
-    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48793184985"
+    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48799874337"
   },
   "cover_seconds": 4.114,
   "cover_narrated": true,
@@ -94,44 +94,44 @@
       "faces": 0
     }
   },
-  "render_inputs_sha256": "1d47c2ee9590bb4f24cd47913f85588f0fae86e280bd70353e0716f2881b6558",
+  "render_inputs_sha256": "ca5f5cff95941dce699e468486ec5582de29382082443f065a2f2627600fadb7",
   "production_sla": {
     "version": 2,
     "pipeline": "match-reel",
     "slug": "first-titles-2026",
-    "received_at": "2026-12-11T13:33:31Z",
-    "artifact_ready_at": "2026-12-11T13:45:55Z",
-    "elapsed_seconds": 744.548,
+    "received_at": "2026-12-11T14:12:38Z",
+    "artifact_ready_at": "2026-12-11T14:21:59Z",
+    "elapsed_seconds": 561.999,
     "budget_seconds": 600,
-    "met": false,
-    "film_sha256": "5fcd1f106ac58d9fc3b03509fd409ed5a9004cca232bd36704f5572b01e7700d",
-    "spec_sha256": "0eda6a2b4a24f1702b57600c493fb7f1c6f09d2968325bc350be86ddb48bbd41",
-    "run_id": "48793184985",
+    "met": true,
+    "film_sha256": "f1161f9f67bb0c9f923c8dfc09f3b970b5a7f6be2db0d762d49f8a05d1dd34a3",
+    "spec_sha256": "ffe90a1fb8d3f14094a48fc5f711947e777c2afbc3fe6c292e8a729cba1969a4",
+    "run_id": "48799874337",
     "stage_events": [
       {
         "stage": "render",
-        "at": "2026-12-11T13:36:38Z",
-        "run_id": "48793184985"
+        "at": "2026-12-11T14:15:31Z",
+        "run_id": "48799874337"
       }
     ],
-    "render_seconds": 557.548,
-    "pre_render_seconds": 187.0
+    "render_seconds": 388.999,
+    "pre_render_seconds": 173.0
   },
-  "film_sha256": "5fcd1f106ac58d9fc3b03509fd409ed5a9004cca232bd36704f5572b01e7700d",
-  "film_bytes": 232821351,
-  "qc_attestation_sha256": "9e9822946a24951a56fc166b66123595f82006969dab5bc6b434d8308cabf201",
+  "film_sha256": "f1161f9f67bb0c9f923c8dfc09f3b970b5a7f6be2db0d762d49f8a05d1dd34a3",
+  "film_bytes": 232211213,
+  "qc_attestation_sha256": "340a97af3ccd0278a8fced046da7e88ffa726b30bf712aecc5ed8d4f7c9330e3",
   "production_stage_events": [
     {
       "stage": "render",
-      "at": "2026-12-11T13:36:38Z",
-      "run_id": "48793184985"
+      "at": "2026-12-11T14:15:31Z",
+      "run_id": "48799874337"
     },
     {
       "stage": "qc_passed",
-      "at": "2026-12-11T13:45:59Z",
-      "run_id": "48793184985"
+      "at": "2026-12-11T14:22:03Z",
+      "run_id": "48799874337"
     }
   ],
   "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-first-titles-2026/first-titles-2026.mp4",
-  "video_bytes": 232821351
+  "video_bytes": 232211213
 }
