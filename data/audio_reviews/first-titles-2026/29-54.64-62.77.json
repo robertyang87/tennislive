@@ -1,0 +1,26 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=O-p3XjglIHQ",
+  "source_sha256": "f9da9064f05f82764a80a161ff759a1db6c729d6494258a61a169bc6bc7ef790",
+  "method": "asr_cross_checked",
+  "reviewer": "tools/asr_plan.py（两档 ASR 交叉核对；未声称人工听审）",
+  "reviewed_at": "2026-12-11T05:45:40+00:00",
+  "reviewed_from": 54.64,
+  "reviewed_to": 62.77,
+  "status": "complete",
+  "uncertain_spans": [],
+  "foreground_english": [
+    {
+      "start": 54.84,
+      "end": 57.54,
+      "en": "that I can become a better player in the future,",
+      "zh": "这意味着将来我能成为更好的球员"
+    },
+    {
+      "start": 57.54,
+      "end": 62.77,
+      "en": "so I just want more, and this first year on tour, and there's still a few tournaments",
+      "zh": "我想要更多，还有几站比赛"
+    }
+  ],
+  "evidence": "两档 faster-whisper 转写（small.en / medium.en，逐词时间码，源片 sha256 f9da9064f05f82764a80a161ff759a1db6c729d6494258a61a169bc6bc7ef790，存于 data/source_asr/O-p3XjglIHQ/small.en.json 与 data/source_asr/O-p3XjglIHQ/medium.en.json），由 tools/asr_plan.py 逐句对照：窗口内转写听到的每一句都被一条中英字幕盖住、没有句子被切断、配音窗口里没有英文"
+}
