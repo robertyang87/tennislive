@@ -147,7 +147,13 @@
   "tagger": "https://github.com/robertyang87/tennislive/releases/download/source-ZqrHYxIiFW0/ZqrHYxIiFW0.mp4",
   "liutova": "https://github.com/robertyang87/tennislive/releases/download/source-sCRF1ANr-F8/sCRF1ANr-F8.mp4"
  },
- "mixed_fps": {},
+ "mixed_fps": {
+  "wimb": "温网官方集锦原生 30fps，无 25fps 同内容源；本篇只用一分代表分＋赛点短窗，30→25 重采样顿挫可接受（纪录片短窗口径）。",
+  "wsp": "武汉致辞源原生 29.97fps，致辞说话头为主，30→25 重采样无感。",
+  "shsp": "上海致辞源原生 29.97fps，致辞说话头为主，30→25 重采样无感。",
+  "bergs": "伊斯特本集锦原生约 29.95fps，点名段单窗短镜，30→25 重采样可接受。",
+  "gea": "洛斯卡沃斯集锦原生 59.94fps，点名段单窗，59.94→25 重采样可接受。"
+ },
  "archival": {},
  "_spec_stage_note": "EP7 渲染阶段 v1：旁白＝锁稿逐字（script-locked-v1.md）；窗口以本地帧墙侦察定窗为主，标『侦察窗』者须经管线 probe 墙复核后修窗再 render。已知缺口：比雷尔/马尔钦科无已取视频 ID（WTA 官方集锦存在）；阿利斯仅合辑段待定；伊埃拉雨窗、霍达尔道歉原声、赫瓦林斯卡镜头签名未证实——均按旁白承载并在交付报告登记。push.auto=false 锁死。",
  "segments": [
