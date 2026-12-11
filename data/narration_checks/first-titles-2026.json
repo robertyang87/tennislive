@@ -1,24 +1,24 @@
 {
  "slug": "first-titles-2026",
- "checked_at": "2026-12-11T07:47:00Z",
+ "checked_at": "2026-12-11T08:20:00Z",
  "voice": "zh-CN-YunjianNeural",
- "rate": "+14%",
+ "rate": "+12%",
  "backend": "edge-tts",
  "base_style": null,
- "_why": "EP7 v2精简：旁白文字逐字不变、语速+6%→+14%（693s→约457s目标带内），mode=narration run 48738509552 真TTS全段装得下并发布新冻结包；main上跑narration不自动落账，本文件按日志快照手工落账（同EP2口径）。",
+ "_why": "EP7 v2精简：旁白文字逐字不变、语速+6%→+12%，mode=narration run 48744085250 真TTS全段装得下并发布新冻结包；main上跑narration不自动落账，本文件按日志快照手工落账。",
  "segments": {},
  "tts_bundle": {
   "schema": "tennislive.frozen-tts-bundle.v1",
-  "bundle_sha256": "70ae92bd65fe786eea7051f82949acdee2546ca6d023d015b681450bb80cd2c3",
+  "bundle_sha256": "a53f6199ead88a70cd4ae3e863efa06ab7cbfc078704749651977aeff8a65a63",
   "request_count": 64,
   "mode": "capture_export",
   "strict_reused": false,
   "artifact_kind": "native_tts_inputs",
   "quality_approval": false,
   "audio_decoding_verified": true,
-  "release_tag": "reel-tts-first-titles-2026-70ae92bd65fe786e",
-  "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-first-titles-2026-70ae92bd65fe786e/tts_bundle.zip",
+  "release_tag": "reel-tts-first-titles-2026-a53f6199ead88a70",
+  "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-first-titles-2026-a53f6199ead88a70/tts_bundle.zip",
   "file_name": "tts_bundle.zip",
-  "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48738509552"
+  "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48744085250"
  }
 }
