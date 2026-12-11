@@ -4150,12 +4150,21 @@ def parse_segments(spec: dict, sources: dict, primary: str) -> list[Segment]:
         # never reads a scorebox; requiring one contradicts the dead-key guard.
         # Ordinary full-bleed crops still require a box, and undeclared or
         # unjustified disabled insets remain blocked below.
+        # ⭐ 单片登记（2026-12-11 所有者「用 1:1 视频裁切」）：伊埃拉表演赛
+        # 改居中方形裁切，原板左半（名字/总局数列）被裁、只剩右列残条；
+        # 该转播板不在标定名单内、回贴会贴错，故按单片登记不回贴、不要求
+        # 顶层框，比分由顶栏/旁白/终场图形交代。登记与身份逐字核验在
+        # square_scoreboard_omission_gate；认领对不上当场红，不扩散他片。
+        import square_scoreboard_omission_gate  # noqa: PLC0415
+        if (square_problem := square_scoreboard_omission_gate.problem(spec)):
+            raise ReelError(square_problem)
         needs_box = any(raw.get("score_inset") is True
                         or raw.get("fit") not in ("contain", "full_source")
                         for raw in spec["segments"]
                         if not (raw.get("image") or raw.get("title_card")
                                 or raw.get("stat_card")))
-        missing_box = needs_box and scorebox is None and source_scorebox is None
+        missing_box = (needs_box and scorebox is None and source_scorebox is None
+                       and not square_scoreboard_omission_gate.omitted(spec))
         undeclared, unclaimed = [], []
         for i, raw in enumerate(spec["segments"]):
             if raw.get("image") or raw.get("title_card") or raw.get("stat_card"):
@@ -10656,6 +10665,16 @@ def _materialize_stat_card(spec: dict, segments: list[Segment], outdir: Path,
 
     if not any(s.image == STAT_CARD_PLACEHOLDER for s in segments):
         return segments
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import stat_card_omission_gate  # noqa: PLC0415
+
+    if stat_card_omission_gate.omitted(spec):
+        # 已登记整卡省略的片子又在段落里声明要把统计卡剪进片子，是 spec
+        # 自相矛盾：省略的含义是「这张图不存在」，没有图可剪。当场红，
+        # 别渲到一半才死在字段缺失上。
+        raise ReelError("本片已登记整张统计卡省略（见 "
+                        "tools/stat_card_omission_gate.py），段落里不能再声明 "
+                        "stat_card 段——省略与剪入二选一，先改 spec")
     full_canvas = bool(spec.get("stat_card_full_canvas"))
     variant = "film_band" if LAYOUT == "band" and not full_canvas else "film"
     # 默认（出片）走动态版：账号所有者 2026-10-27「好的接全局」，和章节卡
@@ -10964,8 +10983,13 @@ def render(spec: dict, outdir: Path, *, voice: str, rate: str,
     # 竖版源片的窗口就是整幅宽度，横向一个像素都挪不动——`track` 和 `cx` 在
     # 这里没有意义。**不吭声地忽略掉是最坏的做法**（spec 里写着 track，成片
     # 却纹丝不动，看起来像跟踪失效），所以直接报错，让人去删掉那两个字段。
+    # 例外只有 `frame: person` 段：它的 cx 不是横摇，是 cx_face 证据算出的
+    # 人物中心（validate_spec 的 person_center_problem 已逐项验过，裁切时走
+    # person_frame 那条路、不吃这个 cx）——发言段在竖版源上必然带它，照样
+    # 拦的话这类片子永远渲不出来（eala-tjen 表演赛演讲段实测撞上）。
     if portrait:
-        bad = [i for i, seg in enumerate(segments) if seg.track or seg.cx is not None]
+        bad = [i for i, seg in enumerate(segments)
+               if seg.track or (seg.cx is not None and not seg.person_frame)]
         if bad:
             raise ReelError(
                 f"源片是竖版（{source_w}×{source_h}），裁切窗口就是整幅宽度，"
@@ -11551,7 +11575,15 @@ def render(spec: dict, outdir: Path, *, voice: str, rate: str,
         with stage("数据统计对照图"):
             sys.path.insert(0, str(Path(__file__).resolve().parent))
             import render_stat_card  # noqa: PLC0415
-            render_stat_card.render(spec, outdir / STAT_CARD_NAME)
+            import stat_card_omission_gate  # noqa: PLC0415
+
+            if stat_card_omission_gate.omitted(spec):
+                # 整张统计卡的单片省略（所有者逐片批准，登记在
+                # stat_card_omission_gate）：本片没有可核实的全场统计
+                # 来源，整卡不生成，成片照常交付；不许拿零值补假图。
+                print("[数据统计图] 本片已登记整张统计卡省略，跳过生成")
+            else:
+                render_stat_card.render(spec, outdir / STAT_CARD_NAME)
     report_timings()
     return final
 

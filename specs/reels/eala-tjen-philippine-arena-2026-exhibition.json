@@ -1,0 +1,622 @@
+{
+ "slug": "eala-tjen-philippine-arena-2026-exhibition",
+ "_column": "赛场之上",
+ "date": "2026-12-08",
+ "sources": {
+  "tc": "https://github.com/robertyang87/tennislive/releases/download/source-OZkdspvR2pE/OZkdspvR2pE.mp4"
+ },
+ "primary": "tc",
+ "_no_hit_data_why": "查过，没有：狠数据五类（总分差/一发摆动/破发点兑现/连续保发/H2H）全要全场技术统计，本场表演赛无任何全场统计来源——转播只有分盘 Winners/UE 板（第 1 盘双源互证、第 2 盘单源且摘要误名、第 3 盘无），Flashscore/Sofascore/TNNS 均无此表演赛条目，match_stat_hooks 无从取数；总局数 17-15 是赛制比分本身、已是全片主线，不冒充统计狠数据。详见 stats._stat_card_omission_why 与 tools/stat_card_omission_gate.py 的披露。",
+ "_no_probe_why": {
+  "tc": {
+   "why": "Tennis Channel 官方集锦（YouTube OZkdspvR2pE），所有者 2026-12-10 定规全片单源（清晰度高）；import-source youtube 模式入仓，窗口经拆解表逐段抽帧读比分牌＋两档 ASR 逐句核定。",
+   "width": 1920,
+   "height": 1080,
+   "fps": "30000/1001"
+  }
+ },
+ "_source_archive_binding": {
+  "tc": {
+   "archive_url": "https://github.com/robertyang87/tennislive/releases/download/source-OZkdspvR2pE/OZkdspvR2pE.mp4",
+   "archive_release": "source-OZkdspvR2pE",
+   "asset_name": "OZkdspvR2pE.mp4",
+   "bytes": 101344476,
+   "sha256": "81cf81e2c42ddf690a7cc2c78d3b9088406901aac5b12e99f55a43321f371d15",
+   "original_publisher_url": "https://www.youtube.com/watch?v=OZkdspvR2pE",
+   "import_run": "https://github.com/robertyang87/tennislive/actions/runs/48533210206",
+   "_note": "TC 官方集锦 491.01s 1920×1080 h264/aac。首次入仓 asset_id=eala26-tc（run 48528243335，use_cookies 过 YouTube bot 检查）字节相同；为使 source_asr 转写键认领（source-<11位视频id>）以 asset_id=OZkdspvR2pE 重入仓，sha256 逐字相同。两档转写 data/source_asr/OZkdspvR2pE/（source-health asr run 48533506038）绑定同一 sha256。"
+  }
+ },
+ "cover": {
+  "eyebrow": "赛场之上",
+  "layout": "solo",
+  "subject": "伊埃拉",
+  "winner": "伊埃拉",
+  "result": "6-3 7-6(8) 3-6",
+  "topic": "表演赛 · 菲律宾体育馆 · 伊埃拉 VS 曾丽美",
+  "hook": "31,128人面前\n她差点被总局数翻盘？",
+  "_hook_why": "钩子只讲本场自己的事：31,128 是本场实际上座（菲律宾网球史纪录），悬念是总局数赛制下两盘在手仍被追到 16-15、被逼出决胜局——差点翻盘是实况，不是修辞。",
+  "matchup": [
+   {
+    "name": "伊埃拉",
+    "name_en": "Alex Eala",
+    "country": "PHI",
+    "rank": 15
+   },
+   {
+    "name": "曾丽美",
+    "name_en": "Janice Tjen",
+    "country": "INA",
+    "rank": 60
+   }
+  ],
+  "portrait": {
+   "image": "assets/reel/eala-tjen-philippine-arena-2026-exhibition/eala-trophy-onesports.jpg",
+   "focus": 0.36,
+   "focus_y": 0.3,
+   "zoom": 1.0,
+   "source_url": "https://www.instagram.com/p/Dgr4eLVksu_/",
+   "_portrait_why": "One Sports 官方社媒（@onesportsphl）本场照片组首图：伊埃拉亲吻本场水晶奖杯（杯身刻 ALEX EALA LIVE），紫色 Nike 比赛服、蓝粉场，1600×2000 原图铺 1080×1440 不放大。原计划用 One Sports 拥抱抽帧，但流水线封面闸对新 slug 不认抽帧（须官方高清实拍，抽帧认领表只许存量与所有者逐条批准），故按闸口径换官方实拍；拥抱帧仍在正片决胜局段内完整出现。"
+  },
+  "scoreboard": {
+   "court": "Philippine Arena",
+   "_court_why": "赛事官方名 Alex Eala Live: Game. Set. Celebrate，场地 Philippine Arena（Bocaue, Bulacan），GMA/Tatler Philippines 官方发布一致。表演赛无 WTA/ATP 官方 match id，比分板只印场馆，不走 duration_source 现拉。",
+   "_duration_omission": {
+    "slug": "eala-tjen-philippine-arena-2026-exhibition",
+    "match_date": "2026-12-08",
+    "winner": "伊埃拉",
+    "result": "6-3 7-6(8) 3-6",
+    "court": "Philippine Arena",
+    "decision": "omit_duration_for_this_film_only",
+    "authorization": "owner-approved-single-film-omission-2026-12-08"
+   },
+   "_duration_omission_why": "公开报道只有近似表述（Inquirer nearly three hours、Tribune three hours of play、Tennishead over two and a half hours），无可引用的确切比赛时长；用户 2026-12-08 披露后批准本片封面比分板去掉时长（「两道都放行」）。本地探闸用过的假 duration_source 占位已删除，绝不入提交。"
+  }
+ },
+ "topbar": {
+  "line1": "表演赛 · 菲律宾体育馆",
+  "line2": "伊埃拉 6-3 7-6(8) 3-6 曾丽美"
+ },
+ "_match": {
+  "status": "result_verified",
+  "source": "organizer_and_broadcast",
+  "source_id": "alex-eala-live-game-set-celebrate-2026",
+  "participants": [
+   "伊埃拉",
+   "曾丽美"
+  ],
+  "winner": "伊埃拉",
+  "loser": "曾丽美",
+  "set_scores_home_away": [
+   [
+    6,
+    3
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    3,
+    6
+   ]
+  ],
+  "tiebreaks_home_away": [
+   null,
+   [
+    10,
+    8
+   ],
+   null
+  ],
+  "total_games": "17-15",
+  "date": "2026-12-08",
+  "_note": "表演赛赛制：三盘全打、按总局数定胜负、总局数平局加打决胜局。比分经 GMA/One Sports 源内字卡（FINAL 17-15 / 6-3 7-6(8) 3-6）与多家菲媒报道交叉核定；上座 31,128 为主办方公布数。",
+  "winner_result": "6-3 7-6(8) 3-6",
+  "loser_result": "3-6 6-7(8) 6-3"
+ },
+ "stats": {
+  "a": {
+   "headshot": "assets/players/headshots/wta-330332.jpg"
+  },
+  "b": {
+   "headshot": "assets/players/headshots/wta-328818.png"
+  },
+  "tour": "wta",
+  "_source": "本场表演赛无任何全场技术统计来源（见 _winners_ue_why）；stats 块只登记双方头像与省略批准，不带任何统计数值。",
+  "_winners_ue_why": "双方全场 Winners/UE 未核实：仅第 1 盘转播统计板双源互证（伊埃拉 9 制胜分/14 UE、曾丽美 7/22），第 2 盘统计板单一来源且其摘要把曾丽美误写成他人，第 3 盘统计板多轮搜索未找到，Flashscore/Sofascore/TNNS 均无此表演赛条目；且分盘相加不含总局数赛制的单独决胜局，凑不出全场口径。用户 2026-12-08 披露后批准本片省略两行（「两道都放行：统计登记省略，封面去掉时长」），缺失不充零。",
+  "_winners_ue_omission": {
+   "slug": "eala-tjen-philippine-arena-2026-exhibition",
+   "source_id": "alex-eala-live-game-set-celebrate-2026",
+   "match_date": "2026-12-08",
+   "winner_result": "6-3 7-6(8) 3-6",
+   "fields": [
+    "winners",
+    "ue"
+   ],
+   "decision": "omit_both_rows_for_this_film_only",
+   "authorization": "owner-approved-single-film-omission-2026-12-08"
+  },
+  "_stat_card_omission": {
+   "slug": "eala-tjen-philippine-arena-2026-exhibition",
+   "source_id": "alex-eala-live-game-set-celebrate-2026",
+   "match_date": "2026-12-08",
+   "winner_result": "6-3 7-6(8) 3-6",
+   "decision": "omit_entire_stat_card_for_this_film_only",
+   "authorization": "owner-approved-single-film-stat-card-omission-2026-12-08"
+  },
+  "_stat_card_omission_why": "整张全场技术统计卡同样无来源：除 Winners/UE 外，render_stat_card 还必填 ACE、双误、一发总数/成功/得分、二发总数/得分、破发机会/转化、总得分七类，本场表演赛均无任何可核实出处（数据站无条目，转播只有分盘 W/UE 板且不全，分盘相加不含单独决胜局）。用户 2026-12-08 在 Winners/UE 与封面时长两道批准之后，另行批准本片整张统计卡省略、按单片豁免实现（「批准本片整张统计卡省略，按单片豁免实现」），登记见 tools/stat_card_omission_gate.py；本片不生成 stat_card.jpg，缺失不充零、不拿推测值填充。"
+ },
+ "editorial": {
+  "mode": "match_review",
+  "hook": [
+   "31,128人面前",
+   "她差点被总局数翻盘？"
+  ],
+  "question": "两盘在手、总局数领先的伊埃拉，为什么会被逼到决胜局一局定胜负？",
+  "thesis": "菲律宾体育馆 31,128 人创本国网球上座纪录（距世界纪录 51,954 还差 20,826）。总局数赛制下，伊埃拉 6-3、7-6(8) 两盘在手、总局数 13-9 领先，第三盘被曾丽美 5-2 反扑追到 16-15，只剩一局余量，被逼出决胜局；她拿下决胜局，总局数 17-15 完成对圣保罗失利的复仇。",
+  "beats": [
+   "决胜局赛点分冷开（原声）",
+   "入场：PA介绍原声＋31128人",
+   "对手与圣保罗复仇线",
+   "纪录对照：51954对31128（2-2拉锯）",
+   "赛制解释：三盘全打看总局数",
+   "2-2制胜分原声",
+   "首盘6-3＋盘点原声",
+   "第二盘曾丽美3-2领先咬住总局数",
+   "抢七开局先丢一分咬回",
+   "抢七精彩分原声",
+   "抢七7-7到8-8",
+   "抢七9-8压线分原声＋拿下第二盘原声",
+   "普通赛制已结束、第三盘还要打",
+   "第三盘0-3坑",
+   "5-2反扑追到16-15",
+   "决胜局一局定胜负＋强度原声",
+   "赛点分完整重播闭环",
+   "17-15落点抛下一问",
+   "观众庆祝＋网前拥抱原声收尾"
+  ],
+  "narration": [
+   "十二月八日，菲律宾体育馆，31128人。",
+   "对面是印尼的曾丽美，世界第60。去年圣保罗，两人交过手，伊埃拉输了个4比6、1比6。这一晚，是主场，也是复仇局。",
+   "这是菲律宾史上最大的一场球。世界纪录51954，今晚还差20826，没破。",
+   "但赛制更拧巴：三盘全打，不看盘分，看总局数。两盘在手，照样能被翻。",
+   "首盘从2比2拉开，伊埃拉6比3拿下。总局数6比3，领先。",
+   "第二盘曾丽美不退了。她一度3比2领先，咬住总局数，硬把比赛拖进抢七。",
+   "抢七，两个人谁都不让。伊埃拉开局先丢一分，又一分分咬回来，抢七的每一分，都在改总局数。",
+   "抢七打到7比7，又打到8比8。谁先眨眼，谁就把余量交出去。",
+   "7比6，总局数13比9。普通赛制已经结束了，可总局数不认盘分，第三盘还要打。",
+   "第三盘曾丽美突然加速，开局3比0领先。伊埃拉被压着打，总局数一点点被追近。",
+   "她一度5比2领先，6比3扳回一盘。总局数从13比9追到15比14，再到16比15——只剩一局余量。",
+   "于是表演赛被逼出了决胜局。16比15，一局定胜负。平分来回拉锯，谁都不肯先松手。",
+   "17比15，纪录没破。下一回，能冲过51954吗？"
+  ],
+  "human_context": {
+   "angle": "本场切口是赛制本身：三盘全打、只看总局数——两盘在手的人被逼到决胜局一局定胜负；纪录只差20,826人没破，反而是这场球的第二落点。",
+   "facts": [
+    "31,128 人上座（主办方公布，菲律宾网球史纪录）",
+    "世界纪录 51,954（费德勒-纳达尔 2020 开普敦），差 20,826",
+    "赛制：三盘全打按总局数定胜负，16-15 后加打决胜局，终局 17-15",
+    "第二盘抢七 8-8 后伊埃拉连下两分 10-8",
+    "第三盘曾丽美 5-2 领先、6-3 扳回，总局数 15-14 → 16-15",
+    "2025 圣保罗 1/4 决赛曾丽美 6-4 6-1 胜伊埃拉（复仇线）",
+    "2026 年 1 月伊埃拉在马尼拉里扎尔纪念体育场打 WTA125，中心场约 2,000 座"
+   ],
+   "sources": [
+    "https://www.gmanetwork.com/news/sports/othersports/1012028/alex-eala-defeats-janice-tjen-in-front-of-packed-home-crowd-in-exhibition-match/story/",
+    "https://pna.gov.ph/article/eala-wins-exhibition-match-vs-tjen-at-philippine-arena"
+   ]
+  }
+ },
+ "push": {
+  "auto": true,
+  "summary": "伊埃拉总局数胜曾丽美",
+  "lead": "菲律宾体育馆，31,128人——菲律宾网球史上最大的一场球。伊埃拉6-3、7-6(8)两盘在手，却被总局数赛制逼到16比15，只剩一局余量，最后靠决胜局17比15拿下曾丽美，完成圣保罗失利的复仇。纪录没破，但这一晚属于菲律宾网球。",
+  "matchup": "伊埃拉 vs 曾丽美",
+  "score": "6-3 7-6(8) 3-6 · 总局数 17-15",
+  "event": "Alex Eala Live 表演赛 · 菲律宾体育馆"
+ },
+ "_ending_payoff_required": true,
+ "segments": [
+  {
+   "_id": "cold-open-decider-point",
+   "source": "tc",
+   "start": 449.0,
+   "end": 459.4,
+   "_frame_why": "TC 集锦决胜局赛点分对拉（比分牌总局数16-15、Ad）＋制胜后庆祝特写，解说整句配双语字幕。冷开预告，结尾 decider-payoff 完整重播同一窗口闭环。",
+   "quote": [
+    {
+     "at": 0.0,
+     "end": 10.02,
+     "text": "There it is! Alex Eala, it's game set match.\n有了！伊埃拉，比赛结束了！"
+    }
+   ],
+   "_quote_kind": "broadcast",
+   "_ending_payoff_required": true,
+   "_ending_payoff_why": "冷开为决胜局赛点分＋结果确认（449.0–459.4）；正文 decider-payoff 段完整重播同一窗口，其后 closing 与 hug 段继续走到源片 490.6s，完整覆盖冷开。",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "quote-entrance-pa",
+   "source": "tc",
+   "start": 36.8,
+   "end": 47.4,
+   "_frame_why": "入场实段：伊埃拉在栏杆平台亮相、向全场挥手，现场 PA 介绍原声整句配双语字幕（两档 ASR 一致）。",
+   "quote": [
+    {
+     "at": 0.32,
+     "end": 7.1,
+     "text": "Philippine Arena,\n菲律宾体育馆！"
+    },
+    {
+     "at": 7.1,
+     "end": 10.08,
+     "text": "give it up for our very own Alex Eala!\n把掌声给伊埃拉！"
+    }
+   ],
+   "_quote_kind": "broadcast",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。本段源片本无比分板（入场/赛后段），无板可回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "n1-entrance-crowd",
+   "source": "tc",
+   "start": 47.5,
+   "end": 53.4,
+   "_frame_why": "伊埃拉穿过人群通道与球迷击掌、全场手机灯海；窗口止于 53.4，避开约54.5起的集锦自带 SUBSCRIBE 动画与53.65起的解说句。v4 方形裁切逐段核：本段试过人物中心——measure_person_center 量得脸横向散开 0.623（人群中最大脸并非主体），超过一个固定框装得下的 0.2619，按政策退回画面中心 cx=0.5；方形窗口后半段伊埃拉贴右缘、部分出画，如实记录，不跟随、不偏移。",
+   "narration": "十二月八日，菲律宾体育馆，31128人。",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。本段源片本无比分板（入场/赛后段），无板可回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。",
+   "frame": "court",
+   "cx": 0.5
+  },
+  {
+   "_id": "n2-opponent-revenge",
+   "source": "tc",
+   "start": 63.0,
+   "end": 76.3,
+   "_frame_why": "首盘1-0对拉全景，两人同框；旁白介绍曾丽美与圣保罗复仇线。窗口在解说句（止于62.46）之后、下一句（79.86）之前，两档 ASR 无英文。",
+   "narration": "对面是印尼的曾丽美，世界第60。去年圣保罗，两人交过手，伊埃拉输了个4比6、1比6。这一晚，是主场，也是复仇局。",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "n3-record",
+   "source": "tc",
+   "start": 109.6,
+   "end": 119.2,
+   "_frame_why": "首盘2-2局对拉（TC 选点拉锯簇）；旁白讲纪录对照。窗口避开107.34–109.32解说句与119.32起的下一句。",
+   "narration": "这是菲律宾史上最大的一场球。世界纪录51954，今晚还差20826，没破。",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "n4-format",
+   "source": "tc",
+   "start": 121.4,
+   "end": 129.3,
+   "_frame_why": "首盘2-2局对拉延续；旁白讲总局数赛制。窗口在 It's out（止于121.10）之后、下一句（129.50）之前。",
+   "narration": "但赛制更拧巴：三盘全打，不看盘分，看总局数。两盘在手，照样能被翻。",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "quote-2all-point",
+   "source": "tc",
+   "start": 129.4,
+   "end": 137.0,
+   "_frame_why": "2-2局制胜分＋观众反应，解说整句原声（TC 选了而 v2 未用的2-2拉锯簇收尾分）。",
+   "quote": [
+    {
+     "at": 0.1,
+     "end": 2.9,
+     "text": "Oh, you weren't sure she'd done enough,\n还以为她没打够"
+    },
+    {
+     "at": 2.9,
+     "end": 7.24,
+     "text": "but she's able to get the point into the delight of the crowd.\n这一分全场沸腾了"
+    }
+   ],
+   "_quote_kind": "broadcast",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "n5-first-set",
+   "source": "tc",
+   "start": 137.2,
+   "end": 144.3,
+   "_frame_why": "首盘5-3对拉全景；旁白述首盘盘分与总局数。窗口内两档 ASR 无英文（下一句144.54）。",
+   "narration": "首盘从2比2拉开，伊埃拉6比3拿下。总局数6比3，领先。",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "quote-set1-point",
+   "source": "tc",
+   "start": 157.5,
+   "end": 167.5,
+   "_frame_why": "首盘盘点截击制胜＋6-3终盘图形，解说两整句原声。",
+   "quote": [
+    {
+     "at": 0.16,
+     "end": 4.36,
+     "text": "And this time she gets it done with the volley, the backhand.\n这一次，截击解决战斗。"
+    },
+    {
+     "at": 4.36,
+     "end": 9.68,
+     "text": "So Eala takes the opening set off to a great start, 6-3.\n伊埃拉拿下首盘，开局漂亮，6比3。"
+    }
+   ],
+   "_quote_kind": "broadcast",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "n6-second-set",
+   "source": "tc",
+   "start": 229.5,
+   "end": 239.0,
+   "_frame_why": "第二盘中段对拉（蒙太奇2-2一带）；旁白讲曾丽美3-2领先咬住总局数（TC 选点243.3的2-3领先段因解说覆盖改用紧邻无解说窗，事实由比分牌与拆解表核定）。",
+   "narration": "第二盘曾丽美不退了。她一度3比2领先，咬住总局数，硬把比赛拖进抢七。",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "n7-tiebreak-intro",
+   "source": "tc",
+   "start": 262.0,
+   "end": 272.5,
+   "_frame_why": "第二盘后段至抢七开局对拉（比分牌总局数12-9）；旁白讲抢七开局先丢一分又咬回（TC 选点抢七0-1开局）。窗口内无解说。",
+   "narration": "抢七，两个人谁都不让。伊埃拉开局先丢一分，又一分分咬回来，抢七的每一分，都在改总局数。",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "quote-tb-fantastic",
+   "source": "tc",
+   "start": 289.5,
+   "end": 296.5,
+   "_frame_why": "抢七精彩分收尾＋伊埃拉特写，解说整句原声。",
+   "quote": [
+    {
+     "at": 2.8,
+     "end": 3.88,
+     "text": "Perfectly done.\n太完美了。"
+    },
+    {
+     "at": 4.1,
+     "end": 6.78,
+     "text": "Yeah, that's a fantastic point from Eala.\n是的，伊埃拉这一分打得太精彩。"
+    }
+   ],
+   "_quote_kind": "broadcast",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "n8-tiebreak-88",
+   "source": "tc",
+   "start": 312.5,
+   "end": 320.0,
+   "_frame_why": "抢七中段对拉（向7-7推进）；旁白讲7-7到8-8的余量之争。窗口在 Too good（止于311.02）之后、下一句（329.54）之前。",
+   "narration": "抢七打到7比7，又打到8比8。谁先眨眼，谁就把余量交出去。",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "quote-tb-98",
+   "source": "tc",
+   "start": 333.0,
+   "end": 342.0,
+   "_frame_why": "抢七9-8对拉，压线分；解说整句原声。窗口起于上一句（止于332.96）之后。",
+   "quote": [
+    {
+     "at": 6.42,
+     "end": 8.86,
+     "text": "And no call, and it's on the line.\n没有喊出界——球压线了。"
+    }
+   ],
+   "_quote_kind": "broadcast",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "quote-tb-win",
+   "source": "tc",
+   "start": 342.2,
+   "end": 348.2,
+   "_frame_why": "伊埃拉抢七制胜后情绪特写，解说整句原声收第二盘。",
+   "quote": [
+    {
+     "at": 1.86,
+     "end": 5.86,
+     "text": "So Eala takes the tiebreak, takes the second set.\n伊埃拉拿下抢七，拿下第二盘。"
+    }
+   ],
+   "_quote_kind": "broadcast",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "n9-format-bite",
+   "source": "tc",
+   "start": 348.4,
+   "end": 357.4,
+   "_frame_why": "第三盘开局对拉（0-3坑的起点，比分牌总局数13-11向13-12推进）；旁白点破普通赛制已结束、总局数不认盘分。窗口止于357.4，避开357.60起解说句。",
+   "narration": "7比6，总局数13比9。普通赛制已经结束了，可总局数不认盘分，第三盘还要打。",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "n10-third-set-pit",
+   "source": "tc",
+   "start": 363.0,
+   "end": 373.0,
+   "_frame_why": "第三盘0-3后第4局对拉；旁白讲曾丽美开局3-0加速反扑（TC 从0-3的坑开始讲）。窗口内无解说。",
+   "narration": "第三盘曾丽美突然加速，开局3比0领先。伊埃拉被压着打，总局数一点点被追近。",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "n11-comeback",
+   "source": "tc",
+   "start": 398.5,
+   "end": 410.5,
+   "_frame_why": "第三盘2-5对拉（比分牌总局数15-14）；旁白讲5-2领先、6-3扳回、总局数追到16-15只剩一局余量。窗口内无解说（397.40–423.36空当）。",
+   "narration": "她一度5比2领先，6比3扳回一盘。总局数从13比9追到15比14，再到16比15——只剩一局余量。",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "n12-decider-intro",
+   "source": "tc",
+   "start": 431.0,
+   "end": 441.5,
+   "_frame_why": "决胜局15-15对拉全景（比分牌总局数16-15）；旁白讲一局定胜负与平分拉锯（集锦内决胜局仅3个分，拉锯过程靠旁白讲透，所有者已知悉单源上限）。窗口内无解说。",
+   "narration": "于是表演赛被逼出了决胜局。16比15，一局定胜负。平分来回拉锯，谁都不肯先松手。",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "quote-decider-intensity",
+   "source": "tc",
+   "start": 442.0,
+   "end": 449.0,
+   "_frame_why": "决胜局30-15特写（伊埃拉专注面部）；解说原声两句，字幕按两档 ASR 并集覆盖。",
+   "quote": [
+    {
+     "at": 0.02,
+     "end": 2.82,
+     "text": "Oh, yes.\n好球！"
+    },
+    {
+     "at": 2.82,
+     "end": 6.86,
+     "text": "But as we come down the stretch, suddenly it's all intensity.\n到了最后关头，突然全是强度。"
+    }
+   ],
+   "_quote_kind": "broadcast",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "decider-payoff",
+   "source": "tc",
+   "start": 449.0,
+   "end": 459.4,
+   "_frame_why": "决胜局赛点分完整重播＋制胜庆祝，与冷开同一窗口闭环；解说整句原声。",
+   "quote": [
+    {
+     "at": 0.0,
+     "end": 10.02,
+     "text": "There it is! Alex Eala, it's game set match.\n有了！伊埃拉，比赛结束了！"
+    }
+   ],
+   "_quote_kind": "broadcast",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。原 GMA 比分板[104,863,570,964] 的名字/总局数列被裁掉，只剩盘分/当前分右列残条贴在画面左缘——如实交代：原板不在画面里，不假装还在。该转播板不在标定转播名单（ATP/WTA/比利·简·金杯/拉沃尔杯）内，回贴会贴错板，故不回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "n13-closing",
+   "source": "tc",
+   "start": 459.6,
+   "end": 467.4,
+   "_frame_why": "赛后伊埃拉庆祝特写＋终场图形17-15（6-3、7-6、3-6）；旁白收束并抛下一问。窗口在解说句（止于459.18）之后、下一句（467.50）之前。",
+   "narration": "17比15，纪录没破。下一回，能冲过51954吗？",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。本段源片本无比分板（入场/赛后段），无板可回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  },
+  {
+   "_id": "quote-hug-crowd",
+   "source": "tc",
+   "start": 467.4,
+   "end": 490.6,
+   "_frame_why": "赛后观众庆祝＋网前拥抱特写＋观众举 ALEX EALA LIVE 牌收尾（所有者选定(a)收束；集锦内无颁奖/致辞，不补）。解说四整句原声配双语字幕。",
+   "quote": [
+    {
+     "at": 0.1,
+     "end": 4.24,
+     "text": "What a beautiful moment between two friends.\n两个朋友之间，多美的一刻。"
+    },
+    {
+     "at": 5.36,
+     "end": 7.0,
+     "text": "What a great crowd,\n多棒的观众"
+    },
+    {
+     "at": 7.0,
+     "end": 9.42,
+     "text": "over 31,000 here to enjoy these festivities.\n三万一千多人享受这一晚"
+    },
+    {
+     "at": 11.48,
+     "end": 15.0,
+     "text": "That was a wonderful moment as Alex Eala gets the win,\n伊埃拉赢下这一刻太美了"
+    },
+    {
+     "at": 15.0,
+     "end": 17.46,
+     "text": "but boy was it tight coming down the stretch\n可最后关头真是险"
+    },
+    {
+     "at": 17.46,
+     "end": 22.56,
+     "text": "just able to close out Janice Tjen at the end.\n堪堪在最后拿下曾丽美"
+    }
+   ],
+   "_quote_kind": "broadcast",
+   "score_inset": false,
+   "fit": "square",
+   "_score_inset_why": "v4 所有者 2026-12-11 定规「用 1:1 视频裁切」：fit=square 居中方形窗口（源 1920×1080 取 x=420–1500 的 1080×1080）呈现于 1080×1440 画布。本段源片本无比分板（入场/赛后段），无板可回贴；比分由顶栏、旁白与终场图形交代。单片登记见顶层 _square_scoreboard_omission（tools/square_scoreboard_omission_gate.py）。"
+  }
+ ],
+ "_production": {
+  "kind": "manual_reel",
+  "status": "sources_verified_sha256_bound",
+  "publication_eligible": false,
+  "_note": "v4 呈现改版（2026-12-11 所有者定规「用 1:1 视频裁切」）：23 段窗口、旁白文案与配音、字幕、封面、入场/赛后段、致辞已撤状态全部与 v3 一致，仅呈现由 fit=full_source（完整 16:9 入画布、原比分板可见）改为 fit=square（居中 1080×1080 方形裁切入 1080×1440 画布）；原比分板名字/总局数列被裁、只剩右列残条，不回贴（单片登记 _square_scoreboard_omission）。响度维持 v3 现状（所有者未裁决）。push 只备字段，本趟不执行 push、不合 main。"
+ },
+ "_topbar_format_why": "本场是个人表演赛（Alex Eala Live: Game. Set. Celebrate），无巡回赛级别、无城市站、无轮次——顶栏赛事行按事实写「表演赛 · 菲律宾体育馆」，不套巡回赛格式。",
+ "_tactics_why": "v3 单源 TC 集锦，画面为转播全景机位；叙事主线仍是规模与总局数赛制，旁白不含球路级技战术表述（原声引语的截击/压线为转播解说原话译文），故不另编技战术段。",
+ "_square_scoreboard_omission": {
+  "slug": "eala-tjen-philippine-arena-2026-exhibition",
+  "source_id": "alex-eala-live-game-set-celebrate-2026",
+  "match_date": "2026-12-08",
+  "winner_result": "6-3 7-6(8) 3-6",
+  "decision": "square_crop_without_scoreboard_inset_for_this_film_only",
+  "authorization": "owner-ordered-1x1-crop-2026-12-11",
+  "source_scorebox": [
+   104,
+   863,
+   570,
+   964
+  ]
+ },
+ "_square_scoreboard_omission_why": "v3 以 fit=full_source 完整源画面保留 GMA 原比分板 [104,863,570,964]（顶层 source_scorebox 登记）。2026-12-11 所有者定规改 1:1 裁切：居中方形窗口 x=420–1500 裁掉原板名字/总局数列，只剩盘分/当前分右列残条；该表演赛转播板不在标定名单内、回贴会贴错，故 v4 撤下 source_scorebox 登记、不回贴，比分由顶栏、旁白与终场图形交代。逐段 _score_inset_why 已同步改口径，不假装原板还在。本登记仅限本片，闸见 tools/square_scoreboard_omission_gate.py。"
+}

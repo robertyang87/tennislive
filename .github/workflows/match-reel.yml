@@ -338,8 +338,13 @@ jobs:
 
       # 只读标准库 + 原生音频证据闸；缺包、旧 plan、改过字节在装依赖前失败。
       # transcript_path 可以在 data/evidence/ 或其他目录，不能猜 sibling 文件夹。
+      # cover 也必须过这一趟：它顺手把声明的 JSON 逐个从 git 对象库恢复进
+      # 工作区，而后面的「发布文案前置检查」是裸读文件的——少了这一趟，
+      # cover 永远死在 requests/ 声明文件不存在（2026-11-09 起 china-season-
+      # review、italy 与 eala-tjen 的 cover 趟全红在同一处，render 不受影响
+      # 是因为它本来就在这一步的名单里）。
       - name: 审听证据前置检查（按索引声明逐项验证）
-        if: github.event.inputs.mode == 'render' || github.event.inputs.mode == 'reattest' || github.event.inputs.mode == 'push'
+        if: github.event.inputs.mode == 'render' || github.event.inputs.mode == 'reattest' || github.event.inputs.mode == 'push' || github.event.inputs.mode == 'cover'
         env:
           MODE: ${{ github.event.inputs.mode }}
           SLUG: ${{ github.event.inputs.slug }}

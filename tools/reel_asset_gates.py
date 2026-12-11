@@ -166,6 +166,15 @@ def stats_card_problem(spec: dict, *, legacy_set: frozenset[str] | None = None) 
     from team_exhibition_scope import video_without_tour_stats
     if video_without_tour_stats(spec):
         return None
+    # 整张统计卡的单片省略（所有者逐片批准，登记在 stat_card_omission_gate）：
+    # 认领在而登记/身份对不上是这道闸自己的硬问题；对得上就整卡跳过——
+    # 本片 stats 只剩双方头像，没有任何统计数值可画。其余 spec 不带认领，
+    # 一个字都不受影响，照旧走下面全套检查。
+    import stat_card_omission_gate  # noqa: PLC0415
+    if isinstance(spec.get("stats"), dict) and "_stat_card_omission" in spec["stats"]:
+        return stat_card_omission_gate.problem(spec)
+    if stat_card_omission_gate.omitted(spec):
+        return None
     stats = spec.get("stats")
     if not isinstance(stats, dict) or not stats:
         return ("「赛场之上」推微信必须带全场技术统计图（push_reel：缺 stat_card.jpg 就拒发），"

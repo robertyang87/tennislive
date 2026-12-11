@@ -1,0 +1,20 @@
+{
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-OZkdspvR2pE/OZkdspvR2pE.mp4",
+  "source_sha256": "81cf81e2c42ddf690a7cc2c78d3b9088406901aac5b12e99f55a43321f371d15",
+  "method": "asr_cross_checked",
+  "reviewer": "tools/asr_plan.py（两档 ASR 交叉核对；未声称人工听审）",
+  "reviewed_at": "2026-12-10T12:10:59+00:00",
+  "reviewed_from": 342.2,
+  "reviewed_to": 348.2,
+  "status": "complete",
+  "uncertain_spans": [],
+  "foreground_english": [
+    {
+      "start": 344.06,
+      "end": 348.06,
+      "en": "So Eala takes the tiebreak, takes the second set.",
+      "zh": "伊埃拉拿下抢七，拿下第二盘。"
+    }
+  ],
+  "evidence": "两档 faster-whisper 转写（small.en / medium.en，逐词时间码，源片 sha256 81cf81e2c42ddf690a7cc2c78d3b9088406901aac5b12e99f55a43321f371d15，存于 data/source_asr/OZkdspvR2pE/small.en.json 与 data/source_asr/OZkdspvR2pE/medium.en.json），由 tools/asr_plan.py 逐句对照：窗口内转写听到的每一句都被一条中英字幕盖住、没有句子被切断、配音窗口里没有英文"
+}

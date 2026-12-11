@@ -1,0 +1,17 @@
+{
+ "method": "asr_cross_checked",
+ "reviewer": "current assistant: independent faster-whisper small.en and small (multilingual) word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
+ "status": "complete",
+ "reviewed_at": "2026-12-10T01:59:18.781521+08:00",
+ "uncertain_spans": [],
+ "evidence_paths": [
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-v2-small.en.json",
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-v2-small-multi.json"
+ ],
+ "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p8/eala26-replay-p8.mp4",
+ "source_sha256": "1712c36ad3aa3b52e3d10c0a68f569b029c25f289ba431060a0b9f8146175ee3",
+ "reviewed_from": 855.0,
+ "reviewed_to": 880.0,
+ "foreground_english": [],
+ "no_foreground_english_reason": "small 多语种在本窗无语句（语句止于 857.0、续于 872.69，均在窗外）；small.en 把窗内欢呼检为单字『Yeah.』的 16 秒 VAD 块，与多语种的分句结果互不一致，判为欢呼噪声。本窗为决胜局对拉与现场欢呼，无前景英文。"
+}

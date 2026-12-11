@@ -1,0 +1,17 @@
+{
+ "method": "asr_cross_checked",
+ "reviewer": "current assistant: independent faster-whisper small.en and small (multilingual) word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
+ "status": "complete",
+ "reviewed_at": "2026-12-10T01:59:18.781521+08:00",
+ "uncertain_spans": [],
+ "evidence_paths": [
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-v2-small.en.json",
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-v2-small-multi.json"
+ ],
+ "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p1/eala26-replay-p1.mp4",
+ "source_sha256": "503e7835ec668aaeb7c53d37fb18fbc3e115d2f8d4afcd12d84596ae443a74c8",
+ "reviewed_from": 438.0,
+ "reviewed_to": 470.0,
+ "foreground_english": [],
+ "no_foreground_english_reason": "small.en 与 small 多语种对源时 438–470 全段转写均为零语句：暗场看台只有手机灯光、欢呼与音乐，无前景英文。"
+}

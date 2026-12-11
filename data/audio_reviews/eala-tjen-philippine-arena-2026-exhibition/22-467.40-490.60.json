@@ -1,0 +1,50 @@
+{
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-OZkdspvR2pE/OZkdspvR2pE.mp4",
+  "source_sha256": "81cf81e2c42ddf690a7cc2c78d3b9088406901aac5b12e99f55a43321f371d15",
+  "method": "asr_cross_checked",
+  "reviewer": "tools/asr_plan.py（两档 ASR 交叉核对；未声称人工听审）",
+  "reviewed_at": "2026-12-10T12:10:59+00:00",
+  "reviewed_from": 467.4,
+  "reviewed_to": 490.6,
+  "status": "complete",
+  "uncertain_spans": [],
+  "foreground_english": [
+    {
+      "start": 467.5,
+      "end": 471.64,
+      "en": "What a beautiful moment between two friends.",
+      "zh": "两个朋友之间，多美的一刻。"
+    },
+    {
+      "start": 472.76,
+      "end": 474.4,
+      "en": "What a great crowd,",
+      "zh": "多棒的观众"
+    },
+    {
+      "start": 474.4,
+      "end": 476.82,
+      "en": "over 31,000 here to enjoy these festivities.",
+      "zh": "三万一千多人享受这一晚"
+    },
+    {
+      "start": 478.88,
+      "end": 482.4,
+      "en": "That was a wonderful moment as Alex Eala gets the win,",
+      "zh": "伊埃拉赢下这一刻太美了"
+    },
+    {
+      "start": 482.4,
+      "end": 484.86,
+      "en": "but boy was it tight coming down the stretch",
+      "zh": "可最后关头真是险"
+    },
+    {
+      "start": 484.86,
+      "end": 489.96,
+      "en": "just able to close out Janice Tjen at the end.",
+      "zh": "堪堪在最后拿下曾丽美"
+    }
+  ],
+  "evidence": "两档 faster-whisper 转写（small.en / medium.en，逐词时间码，源片 sha256 81cf81e2c42ddf690a7cc2c78d3b9088406901aac5b12e99f55a43321f371d15，存于 data/source_asr/OZkdspvR2pE/small.en.json 与 data/source_asr/OZkdspvR2pE/medium.en.json），由 tools/asr_plan.py 逐句对照：窗口内转写听到的每一句都被一条中英字幕盖住、没有句子被切断、配音窗口里没有英文"
+}

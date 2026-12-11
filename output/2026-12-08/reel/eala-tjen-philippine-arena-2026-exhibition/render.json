@@ -1,0 +1,110 @@
+{
+  "scoreboard_qc_sha256": null,
+  "source_audio_policy": "unity_no_loudness_v1",
+  "tts_bundle": {
+    "schema": "tennislive.frozen-tts-bundle.v1",
+    "bundle_sha256": "d357c90a8ec2b2c7f46a2a466e362d014aa3af8d2ed23e435910b2232b637e49",
+    "request_count": 12,
+    "mode": "capture_export",
+    "strict_reused": false,
+    "artifact_kind": "native_tts_inputs",
+    "quality_approval": false,
+    "audio_decoding_verified": true,
+    "release_tag": "reel-tts-eala-tjen-philippine-arena-2026-exhibition-d357c90a8ec2b2c7",
+    "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-eala-tjen-philippine-arena-2026-exhibition-d357c90a8ec2b2c7/tts_bundle.zip",
+    "file_name": "tts_bundle.zip",
+    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48093169111"
+  },
+  "cover_seconds": 1.2,
+  "cover_narrated": false,
+  "outro_seconds": 4.554,
+  "layout": "full",
+  "segments_seconds": 180.63,
+  "topbar": {
+    "line1": "表演赛 · 菲律宾体育馆",
+    "line2": "伊埃拉 6-3 7-6(8) 3-6 曾丽美",
+    "start": 1.2,
+    "end": 181.83
+  },
+  "film_seconds": 186.4,
+  "narration_voice": "zh-CN-YunjianNeural",
+  "narration_rate": "+6%",
+  "narration_backend": "edge-tts",
+  "narration_seconds": {
+    "1": 10.968,
+    "2": 11.592,
+    "3": 9.576,
+    "4": 6.528,
+    "5": 11.616,
+    "6": 5.472,
+    "7": 13.392,
+    "9": 14.76,
+    "10": 5.592,
+    "12": 4.128,
+    "14": 14.592
+  },
+  "face_checks": {
+    "cover": {
+      "status": "not_applicable",
+      "why": "封面不是抽帧"
+    },
+    "segments": {
+      "status": "ok",
+      "model": "buffalo_s-v0.7",
+      "report_only": true,
+      "segments": [
+        {
+          "segment": 2,
+          "named": "伊埃拉",
+          "frames": 2,
+          "faces": 0,
+          "named_seen": 0,
+          "other_seen": 0
+        }
+      ],
+      "findings": [],
+      "frames": 2,
+      "faces": 0
+    }
+  },
+  "render_inputs_sha256": "6499571a98cc9ef554e4fdc696e7aee51aec5af17f5d1458684b8b82423ea78c",
+  "production_sla": {
+    "version": 2,
+    "pipeline": "match-reel",
+    "slug": "eala-tjen-philippine-arena-2026-exhibition",
+    "received_at": "2026-12-08T15:24:36Z",
+    "artifact_ready_at": "2026-12-08T15:34:03Z",
+    "elapsed_seconds": 567.086,
+    "budget_seconds": 600,
+    "met": true,
+    "film_sha256": "560b9960424121c6a81bedd08b4a6483de3bbe0d60ac15f3d511e899994ca8b0",
+    "spec_sha256": "51a87223a49755dc0aaee06bee51fee581e2dbaf666cf26504e0252b8901c87d",
+    "run_id": "48093169111",
+    "stage_events": [
+      {
+        "stage": "render",
+        "at": "2026-12-08T15:29:22Z",
+        "run_id": "48093169111"
+      }
+    ],
+    "render_seconds": 281.086,
+    "pre_render_seconds": 286.0
+  },
+  "film_sha256": "560b9960424121c6a81bedd08b4a6483de3bbe0d60ac15f3d511e899994ca8b0",
+  "film_bytes": 150044191,
+  "qc_attestation_sha256": "a1eb733f5d1ede0a7dd039b80cbd2bdd966136a7e3fbdbbd000b21c8bdc07afa",
+  "production_stage_events": [
+    {
+      "stage": "render",
+      "at": "2026-12-08T15:29:22Z",
+      "run_id": "48093169111"
+    },
+    {
+      "stage": "qc_passed",
+      "at": "2026-12-08T15:34:06Z",
+      "run_id": "48093169111"
+    }
+  ],
+  "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-eala-tjen-philippine-arena-2026-exhibition/eala-tjen-philippine-arena-2026-exhibition.mp4",
+  "video_bytes": 150044191
+}
