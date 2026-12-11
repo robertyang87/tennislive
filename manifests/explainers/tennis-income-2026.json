@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "episode": "explainers/tennis-income-2026",
+  "items": [
+    {
+      "id": "source/hd-production",
+      "kind": "source",
+      "layer": "warm",
+      "uri": "release://explainer-tennis-income-2026-hd/tennis-income-2026-hd-production.zip",
+      "bytes": 495457385,
+      "sha256": "73f1b92541f2e4d9b1304dfe2e0205102a3a7720181c28cac57796f57265e53e",
+      "role": "source",
+      "retention": "until-published"
+    },
+    {
+      "id": "misc/film",
+      "kind": "misc",
+      "layer": "warm",
+      "uri": "release://explainer-tennis-income-2026-hd/tennis-income-HD.mp4",
+      "bytes": 204664006,
+      "sha256": "c9dad82f3af6b8f741bbb479154f3a5e6aca8e0709bc9433733cbba82cad2920",
+      "role": "final",
+      "retention": "permanent"
+    },
+    {
+      "id": "cover/final",
+      "kind": "cover",
+      "layer": "warm",
+      "uri": "release://explainer-tennis-income-2026-hd/cover.jpg",
+      "bytes": 433772,
+      "sha256": "08555b52afeee78ebc597492e14a1698016ff0b8d881481aea50513b3b955d23",
+      "role": "final",
+      "retention": "permanent"
+    },
+    {
+      "id": "evidence/sourcebook",
+      "kind": "evidence",
+      "layer": "warm",
+      "uri": "release://explainer-tennis-income-2026-hd/sources.pdf",
+      "bytes": 2068262,
+      "sha256": "9d7007511ee10070ac3c018d99d52402d39c761035fef231ee8195ba05d1197e",
+      "role": "evidence",
+      "retention": "permanent"
+    }
+  ]
+}
