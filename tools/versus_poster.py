@@ -945,6 +945,45 @@ def _team_exhibition_duration_error(cover: dict) -> str | None:
     return None
 
 
+#: 账号所有者**逐片批准**省略封面比分板用时的登记。与 `winners_ue_gate` 的
+#: APPROVED_WUE_OMISSIONS 同一个形状：绑定 slug／日期／赢家／比分／场地，
+#: spec 的 `cover.scoreboard._duration_omission` 必须与登记逐字一致、且
+#: cover 的赢家／比分／场地与登记相符才放行；其余任何 spec 缺
+#: `duration_source` 照旧报错。这张表只许凭所有者亲口批准加条目。
+#:
+#: - `eala-tjen-philippine-arena-2026-exhibition`：2026-12-08 菲律宾体育馆
+#:   表演赛。公开报道只有近似表述（Inquirer「nearly three hours」、Tribune
+#:   「three hours of play」、Tennishead「over two and a half hours」），没有
+#:   可引用的确切时长，官方日程只有入场与颁奖预定时刻。所有者在披露后
+#:   明确批准本片封面比分板去掉时长（与 Winners/UE 省略同一次裁决）。
+APPROVED_DURATION_OMISSIONS = {
+    "eala-tjen-philippine-arena-2026-exhibition": {
+        "slug": "eala-tjen-philippine-arena-2026-exhibition",
+        "match_date": "2026-12-08",
+        "winner": "伊埃拉",
+        "result": "6-3 7-6(8) 3-6",
+        "court": "Philippine Arena",
+        "decision": "omit_duration_for_this_film_only",
+        "authorization": "owner-approved-single-film-omission-2026-12-08",
+    },
+}
+
+
+def _approved_duration_omission(cover: dict, scoreboard: dict) -> dict | None:
+    """spec 里的省略认领与登记逐字一致、且身份相符时返回登记，否则 None。"""
+    record = scoreboard.get("_duration_omission")
+    if not isinstance(record, dict):
+        return None
+    approved = APPROVED_DURATION_OMISSIONS.get(str(record.get("slug") or ""))
+    if approved is None or record != approved:
+        return None
+    if (str(cover.get("winner") or "").strip() != approved["winner"]
+            or str(cover.get("result") or "").strip() != approved["result"]
+            or str(scoreboard.get("court") or "").strip() != approved["court"]):
+        return None
+    return approved
+
+
 def solo_scoreboard_shape_error(cover: dict) -> str | None:
     """「赛场之上」solo 封面的比分板**形状**够不够——只读 spec，不联网。
 
@@ -980,6 +1019,9 @@ def solo_scoreboard_shape_error(cover: dict) -> str | None:
             return team_problem
         if "duration_source" not in scoreboard:
             return None
+    if ("duration_source" not in scoreboard
+            and _approved_duration_omission(cover, scoreboard) is not None):
+        return None
     source = scoreboard.get("duration_source")
     if not isinstance(source, dict) or not str(source.get("url") or "").strip():
         return "cover.scoreboard 缺 `duration_source.url`：比赛时长不能手填。"

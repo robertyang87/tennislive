@@ -1,0 +1,29 @@
+{
+ "method": "asr_cross_checked",
+ "reviewer": "current assistant: independent faster-whisper small.en and small (multilingual) word-timed transcripts of every used window, cross-checked against each other and against dense source frames; no human listening claimed",
+ "status": "complete",
+ "reviewed_at": "2026-12-10T01:59:18.781521+08:00",
+ "uncertain_spans": [],
+ "evidence_paths": [
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-v2-small.en.json",
+  "requests/reels/eala-tjen-philippine-arena-2026-exhibition/asr-v2-small-multi.json"
+ ],
+ "source_url": "https://github.com/robertyang87/tennislive/releases/download/source-eala26-replay-p8/eala26-replay-p8.mp4",
+ "source_sha256": "1712c36ad3aa3b52e3d10c0a68f569b029c25f289ba431060a0b9f8146175ee3",
+ "reviewed_from": 996.0,
+ "reviewed_to": 1049.0,
+ "foreground_english": [
+  {
+   "start": 1023.14,
+   "end": 1025.56,
+   "en": "And Eala wins it.",
+   "zh": "伊埃拉拿下了！"
+  },
+  {
+   "start": 1026.8,
+   "end": 1029.44,
+   "en": "Eala emerges victorious.",
+   "zh": "伊埃拉笑到了最后。"
+  }
+ ]
+}

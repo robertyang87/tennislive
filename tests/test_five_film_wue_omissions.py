@@ -45,7 +45,12 @@ class Boundaries(unittest.TestCase):
             'yuan-andreeva-beijing-2026-r2', 'zverev-djokovic',
             # Explicit owner reply on 2026-11-30; exact identities and
             # rejection of other films/sources are checked separately.
-            'italy-davis-cup-title-run-2026'})
+            'italy-davis-cup-title-run-2026',
+            # Explicit owner approval on 2026-12-08 after disclosure that
+            # this exhibition has no full-match W/UE source (set-1 board
+            # dual-verified only; set-2 single source with a misnamed
+            # summary; no set-3 board; no stats-provider entry).
+            'eala-tjen-philippine-arena-2026-exhibition'})
         for slug in FIXTURES:self.check(True,gate.problem(fixture(slug)))
     def test_all_match_identity_changes_rejected(self):
         mutations={'status':'scheduled','source':'wrong','source_id':'wrong','date':'2026-10-02','winner_result':'0-0','winner':'wrong','loser':'wrong','participants':['wrong','wrong'],'set_scores_home_away':[[0,0]]}

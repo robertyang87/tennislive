@@ -219,6 +219,31 @@ def test_有stats的spec都要有headshot文件和全部字段():
             continue
         checked += 1
         assert "a" in stats and "b" in stats, f"{p.name} 的 stats 要同时给 a 和 b"
+        if isinstance(stats.get("_stat_card_omission"), dict):
+            # 整张统计卡的单片省略（所有者逐片批准，登记只有一份出处：
+            # tools/stat_card_omission_gate.py）：只许登记里那一部片、身份
+            # 逐字相符；认领对不上在这儿照旧红，不许拿认领当通用跳过口。
+            # 省略片的 stats.a/b 只许有 headshot——夹带任何统计数值都是
+            # 拿省略当遮羞布，一样当场红。`_source` 照旧必填：省略也要
+            # 留得下查证出处。其余 spec 不带认领，行为逐字不变。
+            import stat_card_omission_gate as _ocg  # noqa: PLC0415
+
+            assert _ocg.omitted(spec), (
+                f"{p.name} 的 _stat_card_omission 认领与登记/比赛身份不一致")
+            for side in ("a", "b"):
+                raw = stats[side]
+                assert "headshot" in raw, f"{p.name} stats.{side} 缺 headshot"
+                shots = (raw["headshot"] if isinstance(raw["headshot"], list)
+                         else [raw["headshot"]])
+                for shot in shots:
+                    assert (repo / shot).is_file(), (
+                        f"{p.name} stats.{side}.headshot 指向的文件不存在：{shot}")
+                assert set(raw) <= {"headshot"}, (
+                    f"{p.name} stats.{side} 已登记整卡省略，却夹带统计字段 "
+                    f"{sorted(set(raw) - {'headshot'})}——省略不许夹带数值")
+            assert stats.get("_source"), (
+                f"{p.name} 的 stats 缺 `_source`——省略也要留查证出处")
+            continue
         for side in ("a", "b"):
             raw = stats[side]
             assert "headshot" in raw, f"{p.name} stats.{side} 缺 headshot"
