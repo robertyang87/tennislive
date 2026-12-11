@@ -1443,9 +1443,9 @@
    "_trim_v2": "v2点名对齐：埃切韦里旁白压其里约画面+卡（v1错位修复）"
   },
   {
-   "source": "hk",
-   "start": 658.9,
-   "end": 662.5,
+   "source": "ao",
+   "start": 100.0,
+   "end": 103.6,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1479,7 +1479,47 @@
    },
    "_punct_gate": "段尾标点改句号（整句拆段闸）：锁稿用词逐字不变，仅段界停顿由破折号/分号改句号，2026-12-11 续跑登记。",
    "_trim": "2026-12-11 续跑收窗：8.0s→7.2s（锚定窗尾峰值；旁白实测估＋1.4s 呼吸／纯镜上限），锁稿旁白逐字不变。",
-   "_trim_v2": "v2点名对齐：刘婧文旁白压其香港举杯画面+卡（v1错位修复）"
+   "_trim_v2": "v2刘婧文旁白改澳网广角+卡承载（香港源英文演讲无空当、尾部频道片尾）"
+  },
+  {
+   "source": "hk",
+   "start": 636.8,
+   "end": 637.9,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+6%、+0Hz（网球有故事既定口径）。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "hk 596–614：刘婧文香港举杯（侦察窗：颁奖段约 590–640，proof 复核）。挂刘婧文卡。点名加速句起。",
+   "point_end_ok": true,
+   "inset": {
+    "image": "assets/reel/first-titles-2026/card-liu.png",
+    "kind": "story_text",
+    "corner": "tr",
+    "width": 0.54,
+    "pad": 0.085,
+    "show_after": 0.3,
+    "show_for": 3.27,
+    "motion": "editorial",
+    "animate": false,
+    "label": {
+     "topic": "决赛胜伊埃拉",
+     "date": "2026.11",
+     "place": "香港",
+     "people": "刘婧文",
+     "event": "WTA250"
+    }
+   },
+   "_punct_gate": "段尾标点改句号（整句拆段闸）：锁稿用词逐字不变，仅段界停顿由破折号/分号改句号，2026-12-11 续跑登记。",
+   "_trim": "2026-12-11 续跑收窗：8.0s→7.2s（锚定窗尾峰值；旁白实测估＋1.4s 呼吸／纯镜上限），锁稿旁白逐字不变。",
+   "_trim_v2": "v2刘婧文揭示镜1.1s（避频道片尾）",
+   "_quote_skip_why": "v2刘婧文捧杯揭示镜：原窗口658.9后是频道SUBSCRIBE片尾，改636.8捧杯镜，现场声"
   },
   {
    "source": "comp",
