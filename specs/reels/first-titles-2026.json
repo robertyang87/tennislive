@@ -426,7 +426,8 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "冠军分整分＋跪地掩面（帧墙密验：236–243 相持、245 跪地、253 起身）。解说/现场声保留，旁白留白。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_quote_skip_why": "冠军分整分＋跪地掩面，ASR 双档核窗内（wash 233–246）无解说句，只有现场声与欢呼。"
   },
   {
    "source": "wash",
@@ -1315,7 +1316,8 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "上海冠军分＋张臂庆祝（帧墙实证 429–438 末分/张臂、450 握手）。现场声，全片最长一镜上半。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_quote_skip_why": "上海冠军分＋张臂庆祝，窗内（shf 426–438）只有现场声与试音计数，无解说句（ASR 双档核）。"
   },
   {
    "source": "shsp",
@@ -1662,7 +1664,19 @@
      "people": "帕里",
      "event": "WTA500"
     }
-   }
+   },
+   "quote": [
+    {
+     "at": 0.0,
+     "end": 6.0,
+     "text": "A lot of twists and turns. Mertens, who mounted an amazing comeback in the semi-final,\n跌宕起伏，梅尔滕斯半决赛逆转"
+    },
+    {
+     "at": 6.0,
+     "end": 8.2,
+     "text": "couldn't do it again.\n这次没能再做到"
+    }
+   ]
   },
   {
    "source": "buse",
@@ -1741,7 +1755,14 @@
      "people": "范阿舍",
      "event": "ATP250"
     }
-   }
+   },
+   "quote": [
+    {
+     "at": 0.4,
+     "end": 7.4,
+     "text": "It's quite brilliant from Luca Van Assche. Hard to imagine playing a better point from the baseline than that.\n范阿舍这一分太精彩，底线难有更好"
+    }
+   ]
   },
   {
    "source": "montg",
@@ -1782,7 +1803,7 @@
     {
      "at": 6.32,
      "end": 9.14,
-     "text": "Very nicely done. good drop shot.\nTODO"
+     "text": "Very nicely done. Good drop shot.\n打得漂亮，好一记放小球"
     }
    ]
   },
@@ -1873,7 +1894,7 @@
     {
      "at": 1.42,
      "end": 5.86,
-     "text": "but he takes the third one with a brilliant pass Putty takes the third one with a brilliant pass.\nTODO"
+     "text": "but he takes the third one with a brilliant pass.\n第三个，他一记穿越精彩拿下"
     }
    ]
   },
@@ -1914,9 +1935,19 @@
    },
    "quote": [
     {
-     "at": 0.25,
+     "at": 0.0,
+     "end": 11.6,
+     "text": "Absolutely, this is now. Welcome to the big time,\n没错，就是现在。欢迎来到大舞台"
+    },
+    {
+     "at": 11.6,
+     "end": 15.6,
+     "text": "Sara Bejlek. What a win.\n贝莱克。多么了不起的胜利"
+    },
+    {
+     "at": 15.6,
      "end": 19.25,
-     "text": "This is now Welcome to the big time, Salah Baylik, what a win, what a performance, what Absolutely, this is now. Welcome to the big time, Sarah Baelich. What a win, what a performance, what a week, what a player. What a player!\nTODO"
+     "text": "What a performance, what a week, what a player!\n多么了不起的表现、这一周和球员"
     }
    ]
   },
@@ -1954,7 +1985,19 @@
      "people": "克韦多",
      "event": "WTA250"
     }
-   }
+   },
+   "quote": [
+    {
+     "at": 0.9,
+     "end": 5.9,
+     "text": "It's another first in this season for Kaitlin Quevedo.\n克韦多本赛季又一个第一次"
+    },
+    {
+     "at": 5.9,
+     "end": 8.9,
+     "text": "She can't believe it.\n她不敢相信"
+    }
+   ]
   },
   {
    "source": "tagger",
@@ -2065,7 +2108,8 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "收束回闪（SEGMENT-PLAN：四人捧杯回闪）：伊埃拉致辞收尾后掌声中举杯（ASR 双档核：508.5 致辞句完、514.6 解说才起，窗内纯现场声）。同时满足 ending-payoff 基础闸（正文同源最终走到冷开场末尾之后）。2026-12-11 续跑新增段，旁白零改动。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_quote_skip_why": "致辞收尾后掌声中举杯回闪，窗内（wash 508.5–514.6）纯现场声，解说 514.6 才开口（ASR 双档核）。"
   },
   {
    "source": "ao",
