@@ -1,0 +1,20 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=XLsJGThfFPk",
+  "source_sha256": "0aa74db66e52b814e571d7725bf169eb143dbf76d477a89980dfa6cde4b0070f",
+  "method": "asr_cross_checked",
+  "reviewer": "tools/asr_plan.py（两档 ASR 交叉核对；未声称人工听审）",
+  "reviewed_at": "2026-12-11T03:37:03+00:00",
+  "reviewed_from": 154.51,
+  "reviewed_to": 160.51,
+  "status": "complete",
+  "uncertain_spans": [],
+  "foreground_english": [
+    {
+      "start": 155.26,
+      "end": 160.26,
+      "en": "Oh, he's missed it, what defence from Paul in the forehand corner. oh he's missed it what defense from paul in the forehand corner",
+      "zh": "他打丢了！保罗的防守太出色了"
+    }
+  ],
+  "evidence": "两档 faster-whisper 转写（small.en / medium.en，逐词时间码，源片 sha256 0aa74db66e52b814e571d7725bf169eb143dbf76d477a89980dfa6cde4b0070f，存于 data/source_asr/XLsJGThfFPk/small.en.json 与 data/source_asr/XLsJGThfFPk/medium.en.json），由 tools/asr_plan.py 逐句对照：窗口内转写听到的每一句都被一条中英字幕盖住、没有句子被切断、配音窗口里没有英文"
+}
