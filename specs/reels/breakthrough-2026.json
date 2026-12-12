@@ -322,8 +322,8 @@
   },
   {
    "source": "athens25",
-   "start": 443.04,
-   "end": 453.34,
+   "start": 400.0,
+   "end": 410.3,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -337,7 +337,7 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "雅典2025德约捧杯尾段承载计数收束（香港无官方源，偏差登记）。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 448.0 移至 443.0（避英文解说，asr_plan 双档核对）"
+   "_v2_fix": "窗口换雅典穆塞蒂特写（原德约庆祝镜，人物错位）"
   },
   {
    "source": "lyonsf",
@@ -375,6 +375,27 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "里昂半决赛赛点段。",
    "point_end_ok": true,
+   "_asr_fix": "窗口由 252.0 移至 239.2（避英文解说，asr_plan 双档核对）",
+   "_v2_fix": "card-lyon移至seg11决赛冠军点段（原压半决赛画面）"
+  },
+  {
+   "source": "lyon",
+   "start": 438,
+   "end": 446,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz（字数预算反推，首冠篇 v4 定版语速）。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "里昂决赛冠军点整分+扑倒在地，纯镜现场声。",
+   "point_end_ok": true,
+   "_quote_skip_why": "纯镜段：现场声与画面本身承载，无英文原声金句需双语字幕。",
    "inset": {
     "image": "assets/reel/breakthrough-2026/card-lyon.png",
     "kind": "story_text",
@@ -397,27 +418,7 @@
       "source": "https://www.atptour.com/en/news/musetti-lyon-2026-final"
      }
     }
-   },
-   "_asr_fix": "窗口由 252.0 移至 239.2（避英文解说，asr_plan 双档核对）"
-  },
-  {
-   "source": "lyon",
-   "start": 438,
-   "end": 446,
-   "frame": "court",
-   "cx": 0.5,
-   "track": false,
-   "fit": "crop",
-   "narration": "",
-   "voice": {
-    "pitch": "+0Hz",
-    "rate": "+12%",
-    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz（字数预算反推，首冠篇 v4 定版语速）。零音乐，所有者自配 BGM。"
-   },
-   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "里昂决赛冠军点整分+扑倒在地，纯镜现场声。",
-   "point_end_ok": true,
-   "_quote_skip_why": "纯镜段：现场声与画面本身承载，无英文原声金句需双语字幕。"
+   }
   },
   {
    "source": "lyon",
@@ -455,25 +456,8 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "戴杯决赛单打尾段。",
    "point_end_ok": true,
-   "inset": {
-    "image": "assets/reel/breakthrough-2026/card-davis.png",
-    "kind": "story_text",
-    "corner": "tr",
-    "width": 0.54,
-    "pad": 0.085,
-    "show_after": 0.3,
-    "show_for": 5.5,
-    "motion": "editorial",
-    "animate": false,
-    "label": {
-     "topic": "戴维斯杯决赛",
-     "date": "2026.11.29",
-     "place": "博洛尼亚",
-     "people": "意大利 vs 西班牙",
-     "event": "决胜双打定冠军"
-    }
-   },
-   "_asr_fix": "窗口由 596.0 移至 590.2（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 596.0 移至 590.2（避英文解说，asr_plan 双档核对）",
+   "_v2_fix": "card-davis移至seg14决胜双打段（原压单打画面）"
   },
   {
    "source": "davisD",
@@ -492,17 +476,35 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "戴杯决胜双打冠军点+簇拥。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 388.0 移至 406.3（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 388.0 移至 406.3（避英文解说，asr_plan 双档核对）",
+   "inset": {
+    "image": "assets/reel/breakthrough-2026/card-davis.png",
+    "kind": "story_text",
+    "corner": "tr",
+    "width": 0.54,
+    "pad": 0.085,
+    "show_after": 0.3,
+    "show_for": 5.5,
+    "motion": "editorial",
+    "animate": false,
+    "label": {
+     "topic": "戴维斯杯决赛",
+     "date": "2026.11.29",
+     "place": "博洛尼亚",
+     "people": "意大利 vs 西班牙",
+     "event": "决胜双打定冠军"
+    }
+   }
   },
   {
    "source": "lyon",
    "start": 214.36,
-   "end": 231.39,
+   "end": 229.99,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "可这一年他的身体一直在报警：澳网伤退，罗马大腿受伤，法网、温网连退，秋天手指骨折。里昂夺冠那周，他说自己浑身都在疼——决赛前一晚，他靠半决赛救下的四个赛点，硬撑了过来。",
+   "narration": "可这一年他的身体一直在报警：澳网伤退，罗马大腿受伤，法网、温网连退，秋天手指骨折。里昂夺冠那周，他说自己浑身都在疼——半决赛救下四个赛点，决赛硬撑了过来。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -511,7 +513,8 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "里昂决赛相持承载代价账。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 210.0 移至 214.4（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 210.0 移至 214.4（避英文解说，asr_plan 双档核对）",
+   "_v2_fix": "旁白事实修正：决赛前一晚，他靠半决赛救下的四个赛点，硬撑了过来。→半决赛救下四个赛点，决赛硬撑了过来。"
   },
   {
    "source": "davisD",
@@ -603,30 +606,8 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "四决赛全输旁白，画面为温网决赛穆霍娃特写+法网2023卡（法网2023官方源无存档/ASR，偏差登记）。",
    "point_end_ok": true,
-   "inset": {
-    "image": "assets/reel/breakthrough-2026/card-rg23.png",
-    "kind": "story_text",
-    "corner": "tr",
-    "width": 0.54,
-    "pad": 0.085,
-    "show_after": 0.3,
-    "show_for": 5.5,
-    "motion": "editorial",
-    "animate": false,
-    "label": {
-     "topic": "法网决赛",
-     "date": "2023.06.10",
-     "place": "巴黎",
-     "people": "穆霍娃 vs 斯瓦泰克",
-     "score": "2-6 7-5 4-6",
-     "result": {
-      "winner": "斯瓦泰克",
-      "score": "6-2 5-7 6-4",
-      "source": "https://www.rolandgarros.com/en-us/article/rg2023-swiatek-muchova-womens-final-report"
-     }
-    }
-   },
-   "_asr_fix": "窗口由 136.0 移至 99.8（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 136.0 移至 99.8（避英文解说，asr_plan 双档核对）",
+   "_v2_fix": "删card-rg23：法网卡压温网草地画面错位（所有者指出）"
   },
   {
    "source": "doha",
@@ -693,7 +674,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "今年二月，多哈。决赛对姆博科，第二盘二比四落后，她连追四局。六比四、七比五——六年五个月，第二个冠军，第一个一千分大冠。",
+   "narration": "今年二月，多哈。决赛对姆博科，第二盘二比四落后，她最后六局赢下五局。六比四、七比五——六年五个月，第二个冠军，第一个一千分大冠。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -725,7 +706,8 @@
      }
     }
    },
-   "_asr_fix": "窗口由 225.0 移至 216.1（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 225.0 移至 216.1（避英文解说，asr_plan 双档核对）",
+   "_v2_fix": "旁白事实修正：她连追四局→她最后六局赢下五局"
   },
   {
    "source": "doha",
@@ -878,7 +860,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "十月，她锁定了年终总决赛的席位——三年前她第一次入围，却因手腕手术退赛；这一次，她终于打上了。年终第八，生涯最高第六。",
+   "narration": "十月，她锁定了年终总决赛的席位——三年前她第一次入围，却因手腕伤退赛；这一次，她终于打上了。年终第八，生涯最高第六。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -887,7 +869,8 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "温网半决赛庆祝窗承载收账。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 596.0 移至 612.5（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 596.0 移至 612.5（避英文解说，asr_plan 双档核对）",
+   "_v2_fix": "旁白事实修正：却因手腕手术退赛→却因手腕伤退赛"
   },
   {
    "source": "wimf",
@@ -972,7 +955,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "二〇二二年，巴黎半决赛，对纳达尔。三个多小时，第二盘还没打完，他倒在红土上。右脚踝三条韧带全撕，坐着轮椅离开。四年后他说，那是他离大满贯最近、也最远的一天。",
+   "narration": "二〇二二年，巴黎半决赛，对纳达尔。三个多小时，第二盘还没打完，他倒在红土上。右脚踝三条韧带全撕，坐着轮椅离开。那一天，是他离大满贯最近、也最远的一天。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -980,7 +963,8 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "法网2022半决赛倒地+轮椅（换窗避已推集）。",
-   "point_end_ok": true
+   "point_end_ok": true,
+   "_v2_fix": "旁白事实修正：四年后他说，那是他离大满贯最近、也最远的一天→那一天，是他离大满贯最近、也最远的一天"
   },
   {
    "source": "rg24",
@@ -1217,7 +1201,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "穆塞蒂破了七连亚的茧，穆霍娃破了六年半的茧，兹维列夫破了十年的茧。还有弗里茨——今年六次站上决赛，四次看着别人举杯；巴黎他握着两个赛点，被阿尔卡拉斯逆转，一分之差没进年终总决赛。他的茧，还没破。",
+   "narration": "穆塞蒂破了七连亚的茧，穆霍娃破了六年半的茧，兹维列夫破了十年的茧。还有弗里茨——今年六次站上决赛，四次看着别人举杯；巴黎大师赛他握着两个赛点，被阿尔卡拉斯逆转，一分之差没进年终总决赛。他的茧，还没破。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1226,7 +1210,8 @@
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "里昂决赛弗里茨特写承载收束（巴黎句为旁白叙述，画面为弗里茨本人，偏差登记）。",
    "point_end_ok": true,
-   "_asr_fix": "窗口由 366.0 移至 351.8（避英文解说，asr_plan 双档核对）"
+   "_asr_fix": "窗口由 366.0 移至 351.8（避英文解说，asr_plan 双档核对）",
+   "_v2_fix": "旁白事实修正：巴黎他握着两个赛点→巴黎大师赛他握着两个赛点"
   },
   {
    "source": "rg26",
