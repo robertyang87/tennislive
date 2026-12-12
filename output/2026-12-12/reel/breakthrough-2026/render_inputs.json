@@ -2,12 +2,12 @@
   "version": 2,
   "rules": "523e4424d232045ef36a1795b9a0b3efa9ee9610db32ff56e3e95a74911c9c5a",
   "slug": "breakthrough-2026",
-  "written_at": "2026-12-11T20:08:54Z",
-  "code_sha": "bc4c21506bc8703e224ca5b454811d563507b77f",
-  "spec_sha256": "49f742f93385ad6a593197eb41fca76fcd71c0b963efe5b1baa828b6d7d148b1",
-  "film_sha256": "e004b56f1be339ef07502a4bd6975e424413b626cdf52ca3ed24ed1496137d8f",
-  "film_bytes": 231776768,
-  "projection_sha256": "11a257233849ec57f837177ae02ef465cd1565375049384364641b2bba45e93e",
+  "written_at": "2026-12-12T05:21:54Z",
+  "code_sha": "d2b61ca776b95651ec8367dbc53e5247ec6ea5eb",
+  "spec_sha256": "cf23de5d3775b243bb043386b1877387b8b695f1ad3650d81b401170ec21ffee",
+  "film_sha256": "186fddb6522bf0be2431fb5b8b5bdd9715fbf691e306f90030510303e7dce644",
+  "film_bytes": 230854833,
+  "projection_sha256": "ba4dafe5a03be3b71f7dc26c1900c4c2d566ff18c16275b84945ed9f5a85a444",
   "claims": [
     [
       "_claims"
@@ -608,7 +608,6 @@
     "assets/reel/breakthrough-2026/card-davis.png": "e16652ef14d1e22e6e57fd6b8c1a31e8c7b7c1bf736a823aea14f4bd8a8e60ce",
     "assets/reel/breakthrough-2026/card-doha.png": "8de24939cd36b17138d8c9bdcd33ccf83c47027b46d51e4ef0063c29236c63af",
     "assets/reel/breakthrough-2026/card-lyon.png": "2b69c504ce37fa7c1f5df9f6248d2cfb3447e53ff330d351c787e0919c23b137",
-    "assets/reel/breakthrough-2026/card-rg23.png": "5b34249a6a8372f53f20c59eae3daf6affb52d064d3fa51c7919dca0a3d97087",
     "assets/reel/breakthrough-2026/card-wimf.png": "bbfed5ad7afba902e9351205005353c5fc9fd90db2505cd5dafb08ba5565ee31",
     "assets/reel/breakthrough-2026/card-wimsf.png": "642dd60159c21fa2451d3e540c9068d3ee280a09bfb8d257cdf3e265654f8f25",
     "assets/reel/breakthrough-2026/label-muchova.png": "09c539861270b485b0a6b73e28f25eb05ccdab567a9ce13e0f53779770a1f6f9",
@@ -616,10 +615,10 @@
     "assets/reel/breakthrough-2026/label-zverev.png": "0f20280cefefee0bc1f350208bb1be82a2691b8abdd8ca4bac512d8987f891e2"
   },
   "artifacts": {
-    "audio_review_binding.json": "c50f7a9d930c15024e02b896dc80e87058c3cbaecdef910df4dd873eb92e6146",
-    "subtitles.ass": "f319c945b6607b9b283f2fcb32569e9c6f899defa7d2e841b833cb3a3deec18d",
+    "audio_review_binding.json": "b2d6bd4969ea456c051baba0ced0d31e7f1c4a13a4ffa737dce35b6f1ae0d4bd",
+    "subtitles.ass": "4f8df6a8b24cd5c69790a109d5db959b8cab750a93c3a47513fd8222ca116217",
     "poster.jpg": "8bae13884c7c57b222977c9bed6deea6506fd4a89204efe430c5666e90f7d770",
-    "voice_quality_inventory.json": "4f202d1ac66f85f44eaa5b214c62b67f973b13924bc3defb94bec0dd07773a06"
+    "voice_quality_inventory.json": "d4f4078f1d7d0fbf6bef2342f3ed95ce3a473a86ead0594d700d8eeef359c809"
   },
   "projection": {
     "slug": "breakthrough-2026",
@@ -883,8 +882,8 @@
       },
       {
         "source": "athens25",
-        "start": 443.04,
-        "end": 453.34,
+        "start": 400.0,
+        "end": 410.3,
         "frame": "court",
         "cx": 0.5,
         "track": false,
@@ -924,6 +923,21 @@
           "pitch": "+0Hz",
           "rate": "+12%"
         },
+        "point_end_ok": true
+      },
+      {
+        "source": "lyon",
+        "start": 438,
+        "end": 446,
+        "frame": "court",
+        "cx": 0.5,
+        "track": false,
+        "fit": "crop",
+        "narration": "",
+        "voice": {
+          "pitch": "+0Hz",
+          "rate": "+12%"
+        },
         "point_end_ok": true,
         "inset": {
           "image": "assets/reel/breakthrough-2026/card-lyon.png",
@@ -948,21 +962,6 @@
             }
           }
         }
-      },
-      {
-        "source": "lyon",
-        "start": 438,
-        "end": 446,
-        "frame": "court",
-        "cx": 0.5,
-        "track": false,
-        "fit": "crop",
-        "narration": "",
-        "voice": {
-          "pitch": "+0Hz",
-          "rate": "+12%"
-        },
-        "point_end_ok": true
       },
       {
         "source": "lyon",
@@ -992,6 +991,21 @@
           "pitch": "+0Hz",
           "rate": "+12%"
         },
+        "point_end_ok": true
+      },
+      {
+        "source": "davisD",
+        "start": 406.32,
+        "end": 414.44,
+        "frame": "court",
+        "cx": 0.5,
+        "track": false,
+        "fit": "crop",
+        "narration": "再和瓦瓦索里赢下决胜双打，对面是阿尔卡拉斯。冠军点落地，队友把他埋在了人堆里。",
+        "voice": {
+          "pitch": "+0Hz",
+          "rate": "+12%"
+        },
         "point_end_ok": true,
         "inset": {
           "image": "assets/reel/breakthrough-2026/card-davis.png",
@@ -1013,29 +1027,14 @@
         }
       },
       {
-        "source": "davisD",
-        "start": 406.32,
-        "end": 414.44,
-        "frame": "court",
-        "cx": 0.5,
-        "track": false,
-        "fit": "crop",
-        "narration": "再和瓦瓦索里赢下决胜双打，对面是阿尔卡拉斯。冠军点落地，队友把他埋在了人堆里。",
-        "voice": {
-          "pitch": "+0Hz",
-          "rate": "+12%"
-        },
-        "point_end_ok": true
-      },
-      {
         "source": "lyon",
         "start": 214.36,
-        "end": 231.39,
+        "end": 229.99,
         "frame": "court",
         "cx": 0.5,
         "track": false,
         "fit": "crop",
-        "narration": "可这一年他的身体一直在报警：澳网伤退，罗马大腿受伤，法网、温网连退，秋天手指骨折。里昂夺冠那周，他说自己浑身都在疼——决赛前一晚，他靠半决赛救下的四个赛点，硬撑了过来。",
+        "narration": "可这一年他的身体一直在报警：澳网伤退，罗马大腿受伤，法网、温网连退，秋天手指骨折。里昂夺冠那周，他说自己浑身都在疼——半决赛救下四个赛点，决赛硬撑了过来。",
         "voice": {
           "pitch": "+0Hz",
           "rate": "+12%"
@@ -1118,30 +1117,7 @@
           "pitch": "+0Hz",
           "rate": "+12%"
         },
-        "point_end_ok": true,
-        "inset": {
-          "image": "assets/reel/breakthrough-2026/card-rg23.png",
-          "kind": "story_text",
-          "corner": "tr",
-          "width": 0.54,
-          "pad": 0.085,
-          "show_after": 0.3,
-          "show_for": 5.5,
-          "motion": "editorial",
-          "animate": false,
-          "label": {
-            "topic": "法网决赛",
-            "date": "2023.06.10",
-            "place": "巴黎",
-            "people": "穆霍娃 vs 斯瓦泰克",
-            "score": "2-6 7-5 4-6",
-            "result": {
-              "winner": "斯瓦泰克",
-              "score": "6-2 5-7 6-4",
-              "source": "https://www.rolandgarros.com/en-us/article/rg2023-swiatek-muchova-womens-final-report"
-            }
-          }
-        }
+        "point_end_ok": true
       },
       {
         "source": "doha",
@@ -1196,7 +1172,7 @@
         "cx": 0.5,
         "track": false,
         "fit": "crop",
-        "narration": "今年二月，多哈。决赛对姆博科，第二盘二比四落后，她连追四局。六比四、七比五——六年五个月，第二个冠军，第一个一千分大冠。",
+        "narration": "今年二月，多哈。决赛对姆博科，第二盘二比四落后，她最后六局赢下五局。六比四、七比五——六年五个月，第二个冠军，第一个一千分大冠。",
         "voice": {
           "pitch": "+0Hz",
           "rate": "+12%"
@@ -1355,7 +1331,7 @@
         "cx": 0.5,
         "track": false,
         "fit": "crop",
-        "narration": "十月，她锁定了年终总决赛的席位——三年前她第一次入围，却因手腕手术退赛；这一次，她终于打上了。年终第八，生涯最高第六。",
+        "narration": "十月，她锁定了年终总决赛的席位——三年前她第一次入围，却因手腕伤退赛；这一次，她终于打上了。年终第八，生涯最高第六。",
         "voice": {
           "pitch": "+0Hz",
           "rate": "+12%"
@@ -1433,7 +1409,7 @@
         "cx": 0.5,
         "track": false,
         "fit": "crop",
-        "narration": "二〇二二年，巴黎半决赛，对纳达尔。三个多小时，第二盘还没打完，他倒在红土上。右脚踝三条韧带全撕，坐着轮椅离开。四年后他说，那是他离大满贯最近、也最远的一天。",
+        "narration": "二〇二二年，巴黎半决赛，对纳达尔。三个多小时，第二盘还没打完，他倒在红土上。右脚踝三条韧带全撕，坐着轮椅离开。那一天，是他离大满贯最近、也最远的一天。",
         "voice": {
           "pitch": "+0Hz",
           "rate": "+12%"
@@ -1628,7 +1604,7 @@
         "cx": 0.5,
         "track": false,
         "fit": "crop",
-        "narration": "穆塞蒂破了七连亚的茧，穆霍娃破了六年半的茧，兹维列夫破了十年的茧。还有弗里茨——今年六次站上决赛，四次看着别人举杯；巴黎他握着两个赛点，被阿尔卡拉斯逆转，一分之差没进年终总决赛。他的茧，还没破。",
+        "narration": "穆塞蒂破了七连亚的茧，穆霍娃破了六年半的茧，兹维列夫破了十年的茧。还有弗里茨——今年六次站上决赛，四次看着别人举杯；巴黎大师赛他握着两个赛点，被阿尔卡拉斯逆转，一分之差没进年终总决赛。他的茧，还没破。",
         "voice": {
           "pitch": "+0Hz",
           "rate": "+12%"

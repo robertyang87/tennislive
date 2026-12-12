@@ -3,11 +3,11 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "e71daac093f055fa64e5b2a22ea77f46830b71623b7fc85451ac336ddc0ff990",
-    "render_inputs_sha256": "483c0df100eaa541f9f8a44f17630029f6a7da6293b6b7ed80b9cc486b6e423f",
-    "spec_sha256": "49f742f93385ad6a593197eb41fca76fcd71c0b963efe5b1baa828b6d7d148b1",
-    "film_sha256": "e004b56f1be339ef07502a4bd6975e424413b626cdf52ca3ed24ed1496137d8f",
-    "inventory_sha256": "4f202d1ac66f85f44eaa5b214c62b67f973b13924bc3defb94bec0dd07773a06"
+    "render_sha256": "111b6f58f394ee000faed6ff46b5fa700bb83b94a2bf4264090b0e460a93414d",
+    "render_inputs_sha256": "72a157def6373529f662f943011803b3945945d94ad5b0cf2e6771f85d145b9a",
+    "spec_sha256": "cf23de5d3775b243bb043386b1877387b8b695f1ad3650d81b401170ec21ffee",
+    "film_sha256": "186fddb6522bf0be2431fb5b8b5bdd9715fbf691e306f90030510303e7dce644",
+    "inventory_sha256": "d4f4078f1d7d0fbf6bef2342f3ed95ce3a473a86ead0594d700d8eeef359c809"
   },
   "asr_model": "faster-whisper small",
   "thresholds": {
@@ -18,7 +18,7 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-12-11T20:12:41+00:00",
+  "reviewed_at": "2026-12-12T05:27:30+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
@@ -47,10 +47,10 @@
       "result_of": "bundle:1aea931a3bab2b4cbae483155b914696bc1a028f54514b8786bc027dc064adca"
     },
     {
-      "id": "bundle:228767c900e9bf556958548bab2786ad2ffca51f48de3a2fadefc9ef3678176a",
-      "audio_sha256": "d161a732e4b2561ef34761e1901e38d4d07cbff04dcd2b1ce771f9397f1a5a4e",
+      "id": "bundle:1aff46943dcbaf52377f18a0a9cd24eee116baf6e27e6c4b3833bae433faf83e",
+      "audio_sha256": "0f0dc2747c08c3c78e38c5421f0b970511ed4803f8150230902e43db02eda6ef",
       "pass": true,
-      "result_of": "bundle:228767c900e9bf556958548bab2786ad2ffca51f48de3a2fadefc9ef3678176a"
+      "result_of": "bundle:1aff46943dcbaf52377f18a0a9cd24eee116baf6e27e6c4b3833bae433faf83e"
     },
     {
       "id": "bundle:27951fa2ced383f22adda9173a1c30c2a581d3a53f0361b23eab68dc6354c241",
@@ -137,22 +137,10 @@
       "result_of": "bundle:82d146026074743c39a540cd9d190f516d939659d0ee72cd1411bda3b85e78ef"
     },
     {
-      "id": "bundle:89b150c2454e5ef15b1ab15ea18b4d9d73500a2a7862c072d6ad06648b578b4c",
-      "audio_sha256": "d52d047821403e8beafb3eebbc761cb7189d9df7d9a2fb1158fe07fb0ecd7cea",
+      "id": "bundle:8cae337613bb85d8b8a36837d3fd74076fb7d39304597c78f11bd6f542007ef0",
+      "audio_sha256": "d2ee9936e293b0084faca4fac4f452255270ad54e3322e94968e785720fddcd0",
       "pass": true,
-      "result_of": "bundle:89b150c2454e5ef15b1ab15ea18b4d9d73500a2a7862c072d6ad06648b578b4c"
-    },
-    {
-      "id": "bundle:917060f78c638723772f770c5736923fc270d9327488408529403d538c512a3e",
-      "audio_sha256": "2bf97e5df1c215b92c7abea8250e7297b5bcf8c8e6756f7d894bc0295cb90a7e",
-      "pass": true,
-      "result_of": "bundle:917060f78c638723772f770c5736923fc270d9327488408529403d538c512a3e"
-    },
-    {
-      "id": "bundle:933eeae9c8ca006cb70b6f08c0e894159d317e42d3e12a905fb15f60ee41421a",
-      "audio_sha256": "4d4dc02c0142a6d0be9d60e0217e4eaad8bb34de254c74409baa1bc6a25d446d",
-      "pass": true,
-      "result_of": "bundle:933eeae9c8ca006cb70b6f08c0e894159d317e42d3e12a905fb15f60ee41421a"
+      "result_of": "bundle:8cae337613bb85d8b8a36837d3fd74076fb7d39304597c78f11bd6f542007ef0"
     },
     {
       "id": "bundle:93db003bf44851deefba43da46fd4399fc1bbb88251cfb84bb0787d5deb27236",
@@ -173,6 +161,12 @@
       "result_of": "bundle:9d683109200853e7f294d42dee1312ce7947ffded798906ad0c43bf5e30aac27"
     },
     {
+      "id": "bundle:a1ac50692f7118121b56f084e81c23e173fbd054bcecff20427987eb6da9c52f",
+      "audio_sha256": "221f5dd5cb6928b6ea8d0c9385d44d1c48329ac3867efd8f0b2e1919b34ec8f2",
+      "pass": true,
+      "result_of": "bundle:a1ac50692f7118121b56f084e81c23e173fbd054bcecff20427987eb6da9c52f"
+    },
+    {
       "id": "bundle:a300eb8f827286581fd2bcd14926669f74fb2a28d533cee15f4f6f36010f710a",
       "audio_sha256": "29f935d0c798954d5eddcddc5022e55507dc144a4621da34b4b55cb94fe0bcae",
       "pass": true,
@@ -183,6 +177,12 @@
       "audio_sha256": "9fd93440589c002231d8f5224bfa15e23081267aacb135698f607e119782c03e",
       "pass": true,
       "result_of": "bundle:a6927ac98df3aa62351081187a379b829186ee991fc1be4d089de9e077313a97"
+    },
+    {
+      "id": "bundle:a81934fb5fd6e62ef5f2ae87bf218ce8ae17a250cd725465682aa66ec73e8722",
+      "audio_sha256": "efcca4683450e7ed8030edcbf534d68265e8520f3c6e049b05081885a69784c4",
+      "pass": true,
+      "result_of": "bundle:a81934fb5fd6e62ef5f2ae87bf218ce8ae17a250cd725465682aa66ec73e8722"
     },
     {
       "id": "bundle:b00a0fde2940cd350b15c5e17e1a469fc55b4a31c7655db41b9a6ad6e5b205d3",
@@ -201,12 +201,6 @@
       "audio_sha256": "d9e65978141d3c7c83d31b360a34156edf690af3c5c19b62fad8ce247bb12ac0",
       "pass": true,
       "result_of": "bundle:bb596cfe43b25d7411391f9255c7b83ba096fe277d5b04b8be2187df11d587d2"
-    },
-    {
-      "id": "bundle:c2cb98cfb9586fdfeab1f4fbf7d68d5e598694542908340b2298b4691a29755e",
-      "audio_sha256": "af1a461efac91a17804e05bfac40a95f73f77e347c3f2d95ba149a2cd056101b",
-      "pass": true,
-      "result_of": "bundle:c2cb98cfb9586fdfeab1f4fbf7d68d5e598694542908340b2298b4691a29755e"
     },
     {
       "id": "bundle:c7b4437d97396cfae8f90855bc900f6c4660998fd8cec32c12c2878ec13a94d2",
@@ -231,6 +225,12 @@
       "audio_sha256": "4e1cef5b2307658a2b98e1a211a6436b96d510d6d6d905c04326acae5d3ff19e",
       "pass": true,
       "result_of": "bundle:debc42c6ee800193b69ba5ea18b8ee46dcd53577a5aa2a665ac0f53cd13cd32b"
+    },
+    {
+      "id": "bundle:e3f17811686da1df9dc1838ea77f4d7b8789b1f601937b57d71e30396f35a424",
+      "audio_sha256": "6cfec4ea846371ff6131a654f67b09c31b2e51e80a9ce15fd2d41f268d14ba52",
+      "pass": true,
+      "result_of": "bundle:e3f17811686da1df9dc1838ea77f4d7b8789b1f601937b57d71e30396f35a424"
     },
     {
       "id": "bundle:e4ccfddd0f84af934d13e126a40b0e8370368f83ea7ec24a5fa54cd8fa86b796",
@@ -330,9 +330,9 @@
     },
     {
       "id": "voice_15.mp3",
-      "audio_sha256": "d161a732e4b2561ef34761e1901e38d4d07cbff04dcd2b1ce771f9397f1a5a4e",
+      "audio_sha256": "efcca4683450e7ed8030edcbf534d68265e8520f3c6e049b05081885a69784c4",
       "pass": true,
-      "result_of": "bundle:228767c900e9bf556958548bab2786ad2ffca51f48de3a2fadefc9ef3678176a"
+      "result_of": "bundle:a81934fb5fd6e62ef5f2ae87bf218ce8ae17a250cd725465682aa66ec73e8722"
     },
     {
       "id": "voice_16.mp3",
@@ -378,9 +378,9 @@
     },
     {
       "id": "voice_23.mp3",
-      "audio_sha256": "4d4dc02c0142a6d0be9d60e0217e4eaad8bb34de254c74409baa1bc6a25d446d",
+      "audio_sha256": "221f5dd5cb6928b6ea8d0c9385d44d1c48329ac3867efd8f0b2e1919b34ec8f2",
       "pass": true,
-      "result_of": "bundle:933eeae9c8ca006cb70b6f08c0e894159d317e42d3e12a905fb15f60ee41421a"
+      "result_of": "bundle:a1ac50692f7118121b56f084e81c23e173fbd054bcecff20427987eb6da9c52f"
     },
     {
       "id": "voice_25.mp3",
@@ -402,9 +402,9 @@
     },
     {
       "id": "voice_29.mp3",
-      "audio_sha256": "2bf97e5df1c215b92c7abea8250e7297b5bcf8c8e6756f7d894bc0295cb90a7e",
+      "audio_sha256": "0f0dc2747c08c3c78e38c5421f0b970511ed4803f8150230902e43db02eda6ef",
       "pass": true,
-      "result_of": "bundle:917060f78c638723772f770c5736923fc270d9327488408529403d538c512a3e"
+      "result_of": "bundle:1aff46943dcbaf52377f18a0a9cd24eee116baf6e27e6c4b3833bae433faf83e"
     },
     {
       "id": "voice_30.mp3",
@@ -426,9 +426,9 @@
     },
     {
       "id": "voice_33.mp3",
-      "audio_sha256": "af1a461efac91a17804e05bfac40a95f73f77e347c3f2d95ba149a2cd056101b",
+      "audio_sha256": "6cfec4ea846371ff6131a654f67b09c31b2e51e80a9ce15fd2d41f268d14ba52",
       "pass": true,
-      "result_of": "bundle:c2cb98cfb9586fdfeab1f4fbf7d68d5e598694542908340b2298b4691a29755e"
+      "result_of": "bundle:e3f17811686da1df9dc1838ea77f4d7b8789b1f601937b57d71e30396f35a424"
     },
     {
       "id": "voice_34.mp3",
@@ -480,9 +480,9 @@
     },
     {
       "id": "voice_46.mp3",
-      "audio_sha256": "d52d047821403e8beafb3eebbc761cb7189d9df7d9a2fb1158fe07fb0ecd7cea",
+      "audio_sha256": "d2ee9936e293b0084faca4fac4f452255270ad54e3322e94968e785720fddcd0",
       "pass": true,
-      "result_of": "bundle:89b150c2454e5ef15b1ab15ea18b4d9d73500a2a7862c072d6ad06648b578b4c"
+      "result_of": "bundle:8cae337613bb85d8b8a36837d3fd74076fb7d39304597c78f11bd6f542007ef0"
     },
     {
       "id": "voice_47.mp3",
@@ -605,7 +605,7 @@
         "substituted": 1,
         "sub_ratio": 0.024,
         "longest_deletion": 0,
-        "transcript": "10月 李扬 半决赛 他连九四个赛点 决赛对弗里茨6比3、6比4 全场没给对方一个破发点 七连亚 终结"
+        "transcript": "10月,李扬。半决赛,他连九四个赛点。决赛对弗里茨,6比3,6比4,全场没给对方一个破发点。七连亚,终结。"
       },
       "polyphones": [
         {
@@ -742,7 +742,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "今年1月,莫尔本半决赛,他和阿尔卡拉斯打了五个多小时。决胜盘5比4发球胜赛,又一次被迫,又一次倒在门前。那时候所有人都觉得,这个剧本不会再变了。"
+        "transcript": "今年1月,莫尔本半决赛,他和阿尔卡拉斯打了五个多小时。决胜盘五比四发球胜赛,又一次被迫,又一次倒在门前。那时候所有人都觉得,这个剧本不会再变了。"
       },
       "polyphones": [
         {
@@ -801,8 +801,8 @@
       }
     },
     {
-      "id": "bundle:228767c900e9bf556958548bab2786ad2ffca51f48de3a2fadefc9ef3678176a",
-      "text": "可这一年他的身体一直在报警：澳网伤退，罗马大腿受伤，法网、温网连退，秋天手指骨折。里昂夺冠那周，他说自己浑身都在疼——决赛前一晚，他靠半决赛救下的四个赛点，硬撑了过来。",
+      "id": "bundle:1aff46943dcbaf52377f18a0a9cd24eee116baf6e27e6c4b3833bae433faf83e",
+      "text": "十月，她锁定了年终总决赛的席位——三年前她第一次入围，却因手腕伤退赛；这一次，她终于打上了。年终第八，生涯最高第六。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -812,24 +812,24 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 72,
+        "ref_syllables": 49,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.014,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "可这一年,他的身体一直在报警。澳网商退、罗马大腿受伤、罚网、文网连退、秋天手指骨折。李洋夺冠那周,他说自己浑身都在疼,绝赛前一晚,他靠半绝赛救下的四个赛典硬撑了过来。"
+        "transcript": "10月,他锁定了年中总决赛的席位,三年前他第一次入围,却因首万商退赛。这一次,他终于打伤了。年中第八,生涯最高第六。"
       },
       "polyphones": [],
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 72,
-        "speech_s": 15.201,
-        "cps": 4.74,
+        "chars": 49,
+        "speech_s": 10.078,
+        "cps": 4.86,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "可 ｜ 这 ｜ 一 ｜ 年 ｜ 他 ｜ 的 ｜ 身体 ｜ 一直 ｜ 在 ｜ 报警 ｜ 澳 ｜ 网 ｜ 伤 ｜ 退 ｜ 罗马 ｜ 大腿 ｜ 受伤 ｜ 法网 ｜ 温 ｜ 网 ｜ 连 ｜ 退 ｜ 秋天 ｜ 手指 ｜ 骨折 ｜ 里昂 ｜ 夺冠 ｜ 那 ｜ 周 ｜ 他 ｜ 说 ｜ 自己 ｜ 浑身 ｜ 都 ｜ 在 ｜ 疼 ｜ 决赛 ｜ 前 ｜ 一晚 ｜ 他 ｜ 靠 ｜ 半决赛 ｜ 救 ｜ 下 ｜ 的 ｜ 四个 ｜ 赛点 ｜ 硬撑 ｜ 了 ｜ 过来"
+        "tokens": "十月 ｜ 她 ｜ 锁定 ｜ 了 ｜ 年终 ｜ 总决赛 ｜ 的 ｜ 席位 ｜ 三年 ｜ 前 ｜ 她 ｜ 第一次 ｜ 入围 ｜ 却 ｜ 因 ｜ 手腕 ｜ 伤 ｜ 退赛 ｜ 这 ｜ 一次 ｜ 她 ｜ 终于 ｜ 打 ｜ 上 ｜ 了 ｜ 年终 ｜ 第八 ｜ 生涯 ｜ 最高 ｜ 第六"
       }
     },
     {
@@ -850,7 +850,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "剪破了一层,最后一层还留着。他说,这是一次挫折,也是一种动力。明年,温网的那一层,它能破吗?"
+        "transcript": "简破了一层,最后一层还留着。他说,这是一次挫折,也是一种动力。明年,温网的那一层,它能破吗?"
       },
       "polyphones": [
         {
@@ -957,7 +957,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "2019年9月,首尔他拿下生涯第一罐,然后六年五个月,再没有第二座。"
+        "transcript": "2019年9月,首尔,他拿下生涯第一罐,然后六年五个月,再没有第二座。"
       },
       "polyphones": [],
       "pauses": {
@@ -989,7 +989,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "多管后他说,这像一个梦,我不想醒来。"
+        "transcript": "多管候他说,这像一个梦,我不想醒来。"
       },
       "polyphones": [],
       "pauses": {
@@ -1076,7 +1076,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "破剪片,等了十年,直吗?"
+        "transcript": "破剪片等了十年,值吗?"
       },
       "polyphones": [],
       "pauses": {
@@ -1194,7 +1194,7 @@
         "substituted": 2,
         "sub_ratio": 0.041,
         "longest_deletion": 0,
-        "transcript": "不是没经过决赛﹑四次决赛﹑四次输给站在最后一关对面的人。罚网书斯瓦泰克、新基纳提和北京书高福、巴勒默书郑钦文。"
+        "transcript": "不是没经过决赛﹑四次决赛﹑四次输给站在最后一关对面的人。罚网书斯瓦泰克、新京纳提和北京书高福、巴勒默书郑钦文。"
       },
       "polyphones": [],
       "pauses": {
@@ -1226,7 +1226,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "他左臂上闻着一句话,最好的尚未到来。七次亚军之后,他终于等到了这一句的下文。明年,决赛对面的那个人,还会不会是他自己?"
+        "transcript": "他左臂上闻着一句话,最好的尚未到来。七次亚军之后,他终于等到了这一句的夏文。明年,决赛对面的那个人还会不会是他自己?"
       },
       "polyphones": [
         {
@@ -1341,10 +1341,10 @@
         "ref_syllables": 34,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.029,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "成都,他握着两个冠军点,被资格在选手翻盘。雅典,他先赢德约科维奇一盘,还是输了。"
+        "transcript": "成都,他握着两个冠军点,被资格赛选手翻盘。雅典,他先赢德约科维奇一盘,还是输了。"
       },
       "polyphones": [
         {
@@ -1395,10 +1395,10 @@
         "ref_syllables": 46,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 2,
-        "sub_ratio": 0.043,
+        "substituted": 1,
+        "sub_ratio": 0.022,
         "longest_deletion": 0,
-        "transcript": "然后是七次决赛、七次压军。女王碑、乌马格、承都、蒙克卡洛,他先赢阿尔卡拉斯一盘,第三盘拖着商腿打了个零比六。"
+        "transcript": "然后是七次决赛、七次压军。女王碑、乌马格、成都、蒙克卡洛,他先赢阿尔卡拉斯一盘,第三盘拖着商腿,打了个零比六。"
       },
       "polyphones": [],
       "pauses": {
@@ -1413,8 +1413,8 @@
       }
     },
     {
-      "id": "bundle:89b150c2454e5ef15b1ab15ea18b4d9d73500a2a7862c072d6ad06648b578b4c",
-      "text": "穆塞蒂破了七连亚的茧，穆霍娃破了六年半的茧，兹维列夫破了十年的茧。还有弗里茨——今年六次站上决赛，四次看着别人举杯；巴黎他握着两个赛点，被阿尔卡拉斯逆转，一分之差没进年终总决赛。他的茧，还没破。",
+      "id": "bundle:8cae337613bb85d8b8a36837d3fd74076fb7d39304597c78f11bd6f542007ef0",
+      "text": "穆塞蒂破了七连亚的茧，穆霍娃破了六年半的茧，兹维列夫破了十年的茧。还有弗里茨——今年六次站上决赛，四次看着别人举杯；巴黎大师赛他握着两个赛点，被阿尔卡拉斯逆转，一分之差没进年终总决赛。他的茧，还没破。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -1424,13 +1424,13 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 85,
+        "ref_syllables": 88,
         "deleted": 0,
         "inserted": 0,
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "穆塞蒂破了七连亚的剪、穆霍娃破了六年半的剪,自为列夫破了十年的剪。还有弗里茨,今年六次站上决赛,四次看着别人举杯,巴黎他握着两个赛典,被阿尔卡拉斯逆转,一分之差没进年终总决赛。他的剪还没破。"
+        "transcript": "穆塞蒂破了七连亚的剪,穆霍娃破了六年半的剪,自为列夫破了十年的剪。还有弗里茨,今年六次站上决赛,四次看着别人举杯,巴黎大师赛他握着两个赛典,被阿尔卡拉斯逆转,一分之差没进年终总决赛。他的剪还没破。"
       },
       "polyphones": [
         {
@@ -1447,7 +1447,7 @@
             {
               "wrong": "huan2",
               "verdict": "uncertain",
-              "score": 0.098,
+              "score": 0.105,
               "confidence": null,
               "near": null
             }
@@ -1455,7 +1455,7 @@
           "ok_refs": "孩骸"
         },
         {
-          "index": 93,
+          "index": 96,
           "char": "还",
           "word": "还",
           "intended": "hai2",
@@ -1468,8 +1468,8 @@
             {
               "wrong": "huan2",
               "verdict": "correct",
-              "score": 0.313,
-              "confidence": "medium",
+              "score": 0.298,
+              "confidence": "low",
               "near": null
             }
           ],
@@ -1479,106 +1479,12 @@
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 85,
-        "speech_s": 16.641,
-        "cps": 5.11,
+        "chars": 88,
+        "speech_s": 17.031,
+        "cps": 5.17,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "穆塞蒂 ｜ 破 ｜ 了 ｜ 七连亚 ｜ 的 ｜ 茧 ｜ 穆霍娃 ｜ 破 ｜ 了 ｜ 六年半 ｜ 的 ｜ 茧 ｜ 兹维列夫 ｜ 破 ｜ 了 ｜ 十年 ｜ 的 ｜ 茧 ｜ 还有 ｜ 弗里茨 ｜ 今年 ｜ 六次 ｜ 站 ｜ 上 ｜ 决赛 ｜ 四次 ｜ 看 ｜ 着 ｜ 别人 ｜ 举杯 ｜ 巴黎 ｜ 他 ｜ 握 ｜ 着 ｜ 两个 ｜ 赛点 ｜ 被 ｜ 阿尔卡拉 ｜ 斯 ｜ 逆转 ｜ 一分 ｜ 之 ｜ 差 ｜ 没 ｜ 进 ｜ 年终 ｜ 总决赛 ｜ 他 ｜ 的 ｜ 茧 ｜ 还 ｜ 没 ｜ 破"
-      }
-    },
-    {
-      "id": "bundle:917060f78c638723772f770c5736923fc270d9327488408529403d538c512a3e",
-      "text": "十月，她锁定了年终总决赛的席位——三年前她第一次入围，却因手腕手术退赛；这一次，她终于打上了。年终第八，生涯最高第六。",
-      "pass": true,
-      "checks": {
-        "completeness": true,
-        "polyphones": true,
-        "pauses": true,
-        "speed": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 50,
-        "deleted": 0,
-        "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
-        "longest_deletion": 0,
-        "transcript": "10月,他锁定了年中总决赛的席位,三年前他第一次入围,却因首万手术退赛。这一次,他终于打伤了。年中第八,生涯最高第六。"
-      },
-      "polyphones": [],
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 50,
-        "speech_s": 10.268,
-        "cps": 4.87,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "十月 ｜ 她 ｜ 锁定 ｜ 了 ｜ 年终 ｜ 总决赛 ｜ 的 ｜ 席位 ｜ 三年 ｜ 前 ｜ 她 ｜ 第一次 ｜ 入围 ｜ 却 ｜ 因 ｜ 手腕 ｜ 手术 ｜ 退赛 ｜ 这 ｜ 一次 ｜ 她 ｜ 终于 ｜ 打 ｜ 上 ｜ 了 ｜ 年终 ｜ 第八 ｜ 生涯 ｜ 最高 ｜ 第六"
-      }
-    },
-    {
-      "id": "bundle:933eeae9c8ca006cb70b6f08c0e894159d317e42d3e12a905fb15f60ee41421a",
-      "text": "今年二月，多哈。决赛对姆博科，第二盘二比四落后，她连追四局。六比四、七比五——六年五个月，第二个冠军，第一个一千分大冠。",
-      "pass": true,
-      "checks": {
-        "completeness": true,
-        "polyphones": true,
-        "pauses": true,
-        "speed": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 49,
-        "deleted": 0,
-        "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
-        "longest_deletion": 0,
-        "transcript": "今年2月,多哈。决赛对姆伯科第二盘2比4落后,他连追四局。6比4,7比5,6年5个月,第二个冠军,第一个1000分大冠。"
-      },
-      "polyphones": [
-        {
-          "index": 21,
-          "char": "落",
-          "word": "落后",
-          "intended": "luo4",
-          "wrong": [
-            "la4",
-            "lao4"
-          ],
-          "tier": "B",
-          "verdict": "uncertain",
-          "runs": [
-            {
-              "wrong": "la4",
-              "verdict": "uncertain",
-              "score": 0.177,
-              "confidence": null,
-              "near": null
-            },
-            {
-              "wrong": "lao4",
-              "verdict": "uncertain",
-              "score": 0.056,
-              "confidence": null,
-              "near": null
-            }
-          ],
-          "ok_refs": "洛骆摞"
-        }
-      ],
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 49,
-        "speech_s": 10.536,
-        "cps": 4.65,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "今年二月 ｜ 多哈 ｜ 决赛 ｜ 对 ｜ 姆博科 ｜ 第二盘 ｜ 二比四 ｜ 落后 ｜ 她 ｜ 连 ｜ 追 ｜ 四局 ｜ 六比 ｜ 四 ｜ 七比 ｜ 五 ｜ 六年 ｜ 五个月 ｜ 第二个 ｜ 冠军 ｜ 第一个 ｜ 一千分 ｜ 大 ｜ 冠"
+        "tokens": "穆塞蒂 ｜ 破 ｜ 了 ｜ 七连亚 ｜ 的 ｜ 茧 ｜ 穆霍娃 ｜ 破 ｜ 了 ｜ 六年半 ｜ 的 ｜ 茧 ｜ 兹维列夫 ｜ 破 ｜ 了 ｜ 十年 ｜ 的 ｜ 茧 ｜ 还有 ｜ 弗里茨 ｜ 今年 ｜ 六次 ｜ 站 ｜ 上 ｜ 决赛 ｜ 四次 ｜ 看 ｜ 着 ｜ 别人 ｜ 举杯 ｜ 巴黎 ｜ 大师 ｜ 赛 ｜ 他 ｜ 握 ｜ 着 ｜ 两个 ｜ 赛点 ｜ 被 ｜ 阿尔卡拉 ｜ 斯 ｜ 逆转 ｜ 一分 ｜ 之 ｜ 差 ｜ 没 ｜ 进 ｜ 年终 ｜ 总决赛 ｜ 他 ｜ 的 ｜ 茧 ｜ 还 ｜ 没 ｜ 破"
       }
     },
     {
@@ -1599,7 +1505,7 @@
         "substituted": 2,
         "sub_ratio": 0.03,
         "longest_deletion": 0,
-        "transcript": "他成名太早,23岁,第一次进大满冠决赛。纽约、空荡荡的阿瑟、阿诗球场。两盘在手,决胜盘5比3发球胜赛,离奖杯只剩2分。地姆连班三盘,把冠军从他手里拿走。"
+        "transcript": "他成名太早,23岁第一次进大满冠决赛。纽约、空荡荡的阿瑟、阿诗球场。两盘在手,决胜盘5比3发球胜赛,离奖杯只剩2分。地姆连班三盘,把冠军从他手里拿走。"
       },
       "polyphones": [
         {
@@ -1700,6 +1606,68 @@
       }
     },
     {
+      "id": "bundle:a1ac50692f7118121b56f084e81c23e173fbd054bcecff20427987eb6da9c52f",
+      "text": "今年二月，多哈。决赛对姆博科，第二盘二比四落后，她最后六局赢下五局。六比四、七比五——六年五个月，第二个冠军，第一个一千分大冠。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 53,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "今年2月,多哈,决赛对姆伯科第二盘2比4落后,他最后6局赢下5局。6比4,7比5,6年5个月,第二个冠军,第一个1000分大冠。"
+      },
+      "polyphones": [
+        {
+          "index": 21,
+          "char": "落",
+          "word": "落后",
+          "intended": "luo4",
+          "wrong": [
+            "la4",
+            "lao4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "la4",
+              "verdict": "uncertain",
+              "score": 0.186,
+              "confidence": null,
+              "near": null
+            },
+            {
+              "wrong": "lao4",
+              "verdict": "uncertain",
+              "score": 0.172,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "洛骆摞"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 53,
+        "speech_s": 11.317,
+        "cps": 4.68,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "今年二月 ｜ 多哈 ｜ 决赛 ｜ 对 ｜ 姆博科 ｜ 第二盘 ｜ 二比四 ｜ 落后 ｜ 她 ｜ 最后 ｜ 六局 ｜ 赢 ｜ 下 ｜ 五局 ｜ 六比 ｜ 四 ｜ 七比 ｜ 五 ｜ 六年 ｜ 五个月 ｜ 第二个 ｜ 冠军 ｜ 第一个 ｜ 一千分 ｜ 大 ｜ 冠"
+      }
+    },
+    {
       "id": "bundle:a300eb8f827286581fd2bcd14926669f74fb2a28d533cee15f4f6f36010f710a",
       "text": "这一胜，是他大满贯的第一百二十五场胜利——公开赛年代，没有人为了一座奖杯，赢下过这么多场。九月，纽约，他又拿下美网；十月，年终世界第一锁定。二十九岁，他第一次坐上王座。",
       "pass": true,
@@ -1717,7 +1685,7 @@
         "substituted": 1,
         "sub_ratio": 0.014,
         "longest_deletion": 0,
-        "transcript": "这一声,是他大蛮惯的第一百二十五场胜利,公开在年代,没有人为了一座奖杯赢下过这么多场。九月、纽约,他又拿下美网,十月,年中世界第一所定。二十九岁,他第一次坐上网坐。"
+        "transcript": "这一声,是他大蛮冠的第125场胜利,公开在年代,没有人为了一座奖杯赢下过这么多场。9月、纽约,他又拿下美网,10月,年中世界第一所定。29岁,他第一次坐上网座。"
       },
       "polyphones": [],
       "pauses": {
@@ -1749,7 +1717,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "一个月后,戴维斯贝,新纳缺席,意大利的四连冠压在他一个人身上,武战全胜,决赛,他先赢霍达尔。"
+        "transcript": "一个月后,戴维斯贝,新纳缺席意大利的四连冠压在他一个人身上,武战全胜。决赛,他先赢霍达尔。"
       },
       "polyphones": [],
       "pauses": {
@@ -1761,6 +1729,38 @@
         "pause_ok": true,
         "speed_ok": true,
         "tokens": "一个月 ｜ 后 ｜ 戴维斯 ｜ 杯 ｜ 辛纳 ｜ 缺席 ｜ 意大利 ｜ 的 ｜ 四 ｜ 连冠 ｜ 压 ｜ 在 ｜ 他一个人 ｜ 身上 ｜ 五 ｜ 战 ｜ 全胜 ｜ 决赛 ｜ 他 ｜ 先 ｜ 赢 ｜ 霍达尔"
+      }
+    },
+    {
+      "id": "bundle:a81934fb5fd6e62ef5f2ae87bf218ce8ae17a250cd725465682aa66ec73e8722",
+      "text": "可这一年他的身体一直在报警：澳网伤退，罗马大腿受伤，法网、温网连退，秋天手指骨折。里昂夺冠那周，他说自己浑身都在疼——半决赛救下四个赛点，决赛硬撑了过来。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 66,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "科这一年,他的身体一直在报警,傲网伤退、罗马大腿受伤、罚网、温网连退、秋天手指骨折。李昂夺冠那周,他说自己浑身都在疼,半决赛就下四个赛点,决赛硬撑了过来。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 66,
+        "speech_s": 14.051,
+        "cps": 4.7,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "可 ｜ 这 ｜ 一 ｜ 年 ｜ 他 ｜ 的 ｜ 身体 ｜ 一直 ｜ 在 ｜ 报警 ｜ 澳 ｜ 网 ｜ 伤 ｜ 退 ｜ 罗马 ｜ 大腿 ｜ 受伤 ｜ 法网 ｜ 温 ｜ 网 ｜ 连 ｜ 退 ｜ 秋天 ｜ 手指 ｜ 骨折 ｜ 里昂 ｜ 夺冠 ｜ 那 ｜ 周 ｜ 他 ｜ 说 ｜ 自己 ｜ 浑身 ｜ 都 ｜ 在 ｜ 疼 ｜ 半决赛 ｜ 救 ｜ 下 ｜ 四个 ｜ 赛点 ｜ 决赛 ｜ 硬撑 ｜ 了 ｜ 过来"
       }
     },
     {
@@ -1778,10 +1778,10 @@
         "ref_syllables": 50,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
+        "substituted": 1,
+        "sub_ratio": 0.02,
         "longest_deletion": 0,
-        "transcript": "决赛对诺斯科娃第二盘2比5落后,连就五个冠军点硬是搬了回来。决胜盘又是2比5,这一次第六个冠军点他没能再救。"
+        "transcript": "决赛对诺斯科娃第二盘2比5落后,研究五个冠军点硬是搬了回来。决胜盘又是2比5,这一次第六个冠军点他没能再救。"
       },
       "polyphones": [
         {
@@ -1843,7 +1843,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "他说,我差点忘了,赢球是什么感觉。"
+        "transcript": "他说,我差点忘了,营求是什么感觉。"
       },
       "polyphones": [],
       "pauses": {
@@ -1875,7 +1875,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "2022年,20岁的他两次进决赛,两次夺冠。汉堡手冠,他浪费了五个冠军典,第六个才兑现。那时候没人想到,下一次举杯要等四年。"
+        "transcript": "2022年,20岁的他两次进决赛,两次奪冠。汉保守冠,他浪费了五个冠军点,第六个才兑现。那时候没人想到,下一次举杯,要等四年。"
       },
       "polyphones": [],
       "pauses": {
@@ -1887,60 +1887,6 @@
         "pause_ok": true,
         "speed_ok": true,
         "tokens": "二零二二年 ｜ 二十岁 ｜ 的 ｜ 他 ｜ 两次 ｜ 进 ｜ 决赛 ｜ 两次 ｜ 夺冠 ｜ 汉堡 ｜ 首 ｜ 冠 ｜ 他 ｜ 浪费 ｜ 了 ｜ 五个 ｜ 冠军 ｜ 点 ｜ 第六个 ｜ 才 ｜ 兑现 ｜ 那时候 ｜ 没 ｜ 人 ｜ 想到 ｜ 下 ｜ 一次 ｜ 举杯 ｜ 要 ｜ 等 ｜ 四年"
-      }
-    },
-    {
-      "id": "bundle:c2cb98cfb9586fdfeab1f4fbf7d68d5e598694542908340b2298b4691a29755e",
-      "text": "二零二二年，巴黎半决赛，对纳达尔。三个多小时，第二盘还没打完，他倒在红土上。右脚踝三条韧带全撕，坐着轮椅离开。四年后他说，那是他离大满贯最近、也最远的一天。",
-      "pass": true,
-      "checks": {
-        "completeness": true,
-        "polyphones": true,
-        "pauses": true,
-        "speed": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 67,
-        "deleted": 0,
-        "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
-        "longest_deletion": 0,
-        "transcript": "2022年,巴黎半决赛,对纳达尔。三个多小时,第二盘还没打完,他倒在红土上。右脚怀三条任代全私,坐着轮椅离开。四年后他说,那是他黎大满冠最近,也最远的一天。"
-      },
-      "polyphones": [
-        {
-          "index": 26,
-          "char": "还",
-          "word": "还",
-          "intended": "hai2",
-          "wrong": [
-            "huan2"
-          ],
-          "tier": "B",
-          "verdict": "correct",
-          "runs": [
-            {
-              "wrong": "huan2",
-              "verdict": "correct",
-              "score": 0.535,
-              "confidence": "medium",
-              "near": null
-            }
-          ],
-          "ok_refs": "孩骸"
-        }
-      ],
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 67,
-        "speech_s": 14.844,
-        "cps": 4.51,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "二零二二年 ｜ 巴黎 ｜ 半决赛 ｜ 对 ｜ 纳达尔 ｜ 三个多小时 ｜ 第二盘 ｜ 还 ｜ 没 ｜ 打 ｜ 完 ｜ 他 ｜ 倒在 ｜ 红土上 ｜ 右 ｜ 脚踝 ｜ 三条 ｜ 韧带 ｜ 全 ｜ 撕 ｜ 坐 ｜ 着 ｜ 轮椅 ｜ 离开 ｜ 四年 ｜ 后 ｜ 他 ｜ 说 ｜ 那 ｜ 是 ｜ 他 ｜ 离 ｜ 大满贯 ｜ 最近 ｜ 也 ｜ 最 ｜ 远 ｜ 的 ｜ 一天"
       }
     },
     {
@@ -2109,7 +2055,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "当然,这一年他也不是全胜,温网他第一次打进决赛,先赢一盘,还是输给了辛娜。减破了,辛德杖立刻就来了。"
+        "transcript": "当然,这一年他也不是全胜,闻往他第一次打进决赛,先赢一盘,还是输给了辛娜。减破了,辛德杖立刻就来了。"
       },
       "polyphones": [
         {
@@ -2146,6 +2092,60 @@
       }
     },
     {
+      "id": "bundle:e3f17811686da1df9dc1838ea77f4d7b8789b1f601937b57d71e30396f35a424",
+      "text": "二零二二年，巴黎半决赛，对纳达尔。三个多小时，第二盘还没打完，他倒在红土上。右脚踝三条韧带全撕，坐着轮椅离开。那一天，是他离大满贯最近、也最远的一天。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 64,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2022年,巴黎半决赛,对纳达尔。三个多小时,第二盘还没打完,他倒在红土上,右脚怀三条任代全司,坐着轮椅离开。那一天,是他离大满贯最近,也最远的一天。"
+      },
+      "polyphones": [
+        {
+          "index": 26,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.508,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 64,
+        "speech_s": 14.453,
+        "cps": 4.43,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零二二年 ｜ 巴黎 ｜ 半决赛 ｜ 对 ｜ 纳达尔 ｜ 三个多小时 ｜ 第二盘 ｜ 还 ｜ 没 ｜ 打 ｜ 完 ｜ 他 ｜ 倒在 ｜ 红土上 ｜ 右 ｜ 脚踝 ｜ 三条 ｜ 韧带 ｜ 全 ｜ 撕 ｜ 坐 ｜ 着 ｜ 轮椅 ｜ 离开 ｜ 那 ｜ 一天 ｜ 是 ｜ 他 ｜ 离 ｜ 大满贯 ｜ 最近 ｜ 也 ｜ 最 ｜ 远 ｜ 的 ｜ 一天"
+      }
+    },
+    {
       "id": "bundle:e4ccfddd0f84af934d13e126a40b0e8370368f83ea7ec24a5fa54cd8fa86b796",
       "text": "七次决赛，七次亚军。六年半，没有冠军。三次大满贯决赛，全部输掉——等了十年，值吗？",
       "pass": true,
@@ -2163,7 +2163,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "七次决赛,七次亚军。六年半,没有冠军。三次大满冠决赛,全部输掉,等了十年,值吗?"
+        "transcript": "七次决赛、七次压军。六年半,没有冠军。三次大满冠决赛,全部输掉,等了十年,值吗?"
       },
       "polyphones": [],
       "pauses": {
@@ -2281,7 +2281,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "他的球是循回赛里,最不像这个时代的,切削,放小球,冲到往前。去年左手万兽伤,他一度只能打单手切削,就靠这一招,继续打。"
+        "transcript": "他的球是循回赛里最不像这个时代的切削、放小球、冲刀往前。去年左手万兽伤,他一度只能打单手切削,就靠这一招,继续打。"
       },
       "polyphones": [
         {
@@ -2356,7 +2356,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "澳网四分之一决赛,他两盘领先德约科维奇,第三盘商退。德约说,我本来已经在回家的路上了。"
+        "transcript": "澳王四分之一决赛,他两盘领先德约科维奇,第三盘商退,德约说,我本来已经在回家的路上了。"
       },
       "polyphones": [],
       "pauses": {
