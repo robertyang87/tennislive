@@ -274,8 +274,8 @@
   },
   {
    "source": "doha",
-   "start": 39.96,
-   "end": 49.67,
+   "start": 28.2,
+   "end": 37.91,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -418,8 +418,8 @@
   },
   {
    "source": "doha",
-   "start": 47.96,
-   "end": 60.26,
+   "start": 45.4,
+   "end": 57.7,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -454,8 +454,8 @@
   },
   {
    "source": "kenning",
-   "start": 12,
-   "end": 17.15,
+   "start": 5.7,
+   "end": 10.85,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -536,20 +536,20 @@
   },
   {
    "source": "doha",
-   "start": 57.96,
-   "end": 71.43,
+   "start": 60.6,
+   "end": 71.1,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "第三场对世界第三莱巴金娜，先赢一盘。决胜盘三比五救赛点，五比六、四十比零，却连丢五分被破，五比七落败。身体回来了，关门那一下还没有。",
+   "narration": "第三场对世界第三莱巴金娜，先赢一盘。决胜盘三比五救赛点，五比六、四十比零，却连丢五分被破，五比七落败。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "[S12] 多哈决胜盘尾局+赛点，记分牌5-6 Ad；40-0由旁白/卡承载（披露）。",
+   "_why": "[S12a] 多哈决胜盘尾局+赛点，记分牌5-6 Ad；40-0由旁白/卡承载（披露）。ASR修窗后移避英文。",
    "point_end_ok": true,
    "inset": {
     "image": "assets/reel/rebirth-2026/card-doha.png",
@@ -574,6 +574,24 @@
      }
     }
    }
+  },
+  {
+   "source": "doha",
+   "start": 41.3,
+   "end": 44.67,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "身体回来了，关门那一下还没有。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S12b] 格言落点，多哈决胜盘相持窗（ASR空当）。",
+   "point_end_ok": true
   },
   {
    "source": "iw",
@@ -631,8 +649,8 @@
   },
   {
    "source": "iw",
-   "start": 26,
-   "end": 32.93,
+   "start": 8,
+   "end": 14.93,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -713,8 +731,8 @@
   },
   {
    "source": "miaSab",
-   "start": 12,
-   "end": 15.17,
+   "start": 15.2,
+   "end": 18.37,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -790,8 +808,8 @@
   },
   {
    "source": "madKen",
-   "start": 32,
-   "end": 33.98,
+   "start": 36.4,
+   "end": 38.38,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -872,8 +890,8 @@
   },
   {
    "source": "romeBon",
-   "start": 12,
-   "end": 14.78,
+   "start": 18,
+   "end": 20.78,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -954,20 +972,56 @@
   },
   {
    "source": "romeOst",
-   "start": 17,
-   "end": 27.1,
+   "start": 11.3,
+   "end": 17.24,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "法网首轮对赫瓦林斯卡，四比四后连丢八局，四比六、零比六。这一场没有官方集锦。低谷，连画面都留不下。",
+   "narration": "法网首轮对赫瓦林斯卡，四比四后连丢八局，四比六、零比六。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "[S18] 法网无官方集锦，旁白明说+卡承载，背景罗马（披露）。",
+   "_why": "[S18a] 法网无官方集锦，旁白明说+卡承载，背景罗马（披露）。",
+   "point_end_ok": true,
+   "inset": {
+    "image": "assets/reel/rebirth-2026/card-french.png",
+    "kind": "story_text",
+    "corner": "tr",
+    "width": 0.54,
+    "pad": 0.085,
+    "show_after": 0.3,
+    "show_for": 5.5,
+    "motion": "editorial",
+    "animate": false,
+    "label": {
+     "topic": "法网首轮",
+     "date": "2026.05",
+     "place": "巴黎",
+     "people": "郑钦文 vs 赫瓦林斯卡",
+     "event": "4-6 0-6 · 无集锦"
+    }
+   }
+  },
+  {
+   "source": "romeBon",
+   "start": 1,
+   "end": 5.56,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "这一场没有官方集锦。低谷，连画面都留不下。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S18b] 同上，背景罗马相持窗（ASR空当拆段）。",
    "point_end_ok": true,
    "inset": {
     "image": "assets/reel/rebirth-2026/card-french.png",
@@ -991,19 +1045,19 @@
   {
    "source": "queens",
    "start": 12,
-   "end": 21.31,
+   "end": 16.76,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "排名一周跌六十六位。六月十五日第一百六十位，二〇二一年七月以来最低。一年前，她是世界第四。",
+   "narration": "排名一周跌六十六位。六月十五日第一百六十位，",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "[S19] 排名曲线卡承载，背景女王杯。",
+   "_why": "[S19a] 排名曲线卡承载，背景女王杯。",
    "point_end_ok": true,
    "inset": {
     "image": "assets/reel/rebirth-2026/card-ranking.png",
@@ -1026,8 +1080,44 @@
   },
   {
    "source": "queens",
-   "start": 17,
-   "end": 21.16,
+   "start": 0.4,
+   "end": 5.35,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "二〇二一年七月以来最低。一年前，她是世界第四。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S19b] 同上（ASR空当拆段）。",
+   "point_end_ok": true,
+   "inset": {
+    "image": "assets/reel/rebirth-2026/card-ranking.png",
+    "kind": "story_text",
+    "corner": "tr",
+    "width": 0.54,
+    "pad": 0.085,
+    "show_after": 0.3,
+    "show_for": 5.5,
+    "motion": "editorial",
+    "animate": false,
+    "label": {
+     "topic": "郑钦文世界排名",
+     "date": "2026.06.15",
+     "place": "谷底 No.160",
+     "people": "郑钦文",
+     "event": "排名弧 4→160→121→52→54→23→22"
+    }
+   }
+  },
+  {
+   "source": "queens",
+   "start": 14.8,
+   "end": 18.96,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1067,8 +1157,8 @@
   },
   {
    "source": "nott",
-   "start": 12,
-   "end": 14.97,
+   "start": 13.2,
+   "end": 16.17,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1108,8 +1198,8 @@
   },
   {
    "source": "badhom",
-   "start": 12,
-   "end": 16.16,
+   "start": 2.6,
+   "end": 6.76,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1148,21 +1238,57 @@
    }
   },
   {
-   "source": "badhom",
-   "start": 17,
-   "end": 24.92,
+   "source": "nott",
+   "start": 41.7,
+   "end": 46.06,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "温网首轮又负西尼亚科娃，同对手、同轮次。一年过去，门还开在原处，风直往里灌。",
+   "narration": "温网首轮又负西尼亚科娃，同对手、同轮次。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "[S21] 温网无官方源，卡承载，背景巴特洪堡（披露）。",
+   "_why": "[S21a] 温网无官方源，卡承载，背景诺丁汉草地（披露，ASR空当拆段）。",
+   "point_end_ok": true,
+   "inset": {
+    "image": "assets/reel/rebirth-2026/card-wimbledon.png",
+    "kind": "story_text",
+    "corner": "tr",
+    "width": 0.54,
+    "pad": 0.085,
+    "show_after": 0.3,
+    "show_for": 5.5,
+    "motion": "editorial",
+    "animate": false,
+    "label": {
+     "topic": "温网首轮",
+     "date": "2026.07",
+     "place": "温布尔登",
+     "people": "郑钦文 vs 西尼亚科娃",
+     "event": "4-6 4-6 · 同对手"
+    }
+   }
+  },
+  {
+   "source": "nott",
+   "start": 0.4,
+   "end": 4.36,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "一年过去，门还开在原处，风直往里灌。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S21b] 同上。",
    "point_end_ok": true,
    "inset": {
     "image": "assets/reel/rebirth-2026/card-wimbledon.png",
@@ -1221,8 +1347,8 @@
   },
   {
    "source": "wash",
-   "start": 22,
-   "end": 26.76,
+   "start": 17.5,
+   "end": 22.26,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1298,20 +1424,20 @@
   },
   {
    "source": "usoR1",
-   "start": 12,
-   "end": 25.29,
+   "start": 3.5,
+   "end": 9.05,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "里巴劝停：不能再这样打了，先把球练回来。她五秒答应，跳过辛辛那提去佛罗里达特训。停下，是认输，还是先把门关上？",
+   "narration": "里巴劝停：不能再这样打了，先把球练回来。她五秒答应，",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "[S24] 引语卡承载，无训练画面。",
+   "_why": "[S24a] 引语卡承载，无训练画面。",
    "point_end_ok": true,
    "inset": {
     "image": "assets/reel/rebirth-2026/card-riba.png",
@@ -1334,20 +1460,56 @@
   },
   {
    "source": "usoR1",
-   "start": 17,
-   "end": 25.32,
+   "start": 24.7,
+   "end": 32.04,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "美网从资格赛打起。奥运冠军、进过大满贯决赛的人，要先赢三场才配进正赛。没有捷径。",
+   "narration": "跳过辛辛那提去佛罗里达特训。停下，是认输，还是先把门关上？",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "[S25] 资格赛签表卡承载，讲资格赛不配正赛整分冒充（背景为正赛首轮尾段，披露）。",
+   "_why": "[S24b] 同上（ASR空当拆段）。",
+   "point_end_ok": true,
+   "inset": {
+    "image": "assets/reel/rebirth-2026/card-riba.png",
+    "kind": "story_text",
+    "corner": "tr",
+    "width": 0.54,
+    "pad": 0.085,
+    "show_after": 0.3,
+    "show_for": 5.5,
+    "motion": "editorial",
+    "animate": false,
+    "label": {
+     "topic": "里巴劝停",
+     "date": "2026.08",
+     "place": "跳过辛辛那提",
+     "people": "郑钦文",
+     "event": "佛罗里达特训"
+    }
+   }
+  },
+  {
+   "source": "usoR1",
+   "start": 15.4,
+   "end": 17.58,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "美网从资格赛打起。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S25a] 资格赛签表卡承载，讲资格赛不配正赛整分冒充（背景为正赛首轮尾段，披露）。",
    "point_end_ok": true,
    "inset": {
     "image": "assets/reel/rebirth-2026/card-usoqual.png",
@@ -1370,8 +1532,44 @@
   },
   {
    "source": "usoR1",
-   "start": 22,
-   "end": 25.96,
+   "start": 5.2,
+   "end": 11.74,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "奥运冠军、进过大满贯决赛的人，要先赢三场才配进正赛。没有捷径。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S25b] 同上（ASR空当拆段）。",
+   "point_end_ok": true,
+   "inset": {
+    "image": "assets/reel/rebirth-2026/card-usoqual.png",
+    "kind": "story_text",
+    "corner": "tr",
+    "width": 0.54,
+    "pad": 0.085,
+    "show_after": 0.3,
+    "show_for": 5.5,
+    "motion": "editorial",
+    "animate": false,
+    "label": {
+     "topic": "美网资格赛",
+     "date": "2026.08",
+     "place": "纽约",
+     "people": "郑钦文",
+     "event": "先赢三场进正赛"
+    }
+   }
+  },
+  {
+   "source": "usoR1",
+   "start": 15.4,
+   "end": 19.36,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1470,20 +1668,20 @@
   },
   {
    "source": "usoKeys",
-   "start": 25,
-   "end": 34.51,
+   "start": 37.7,
+   "end": 44.44,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "第六场对凯斯，决胜盘零比五。一比五、四十比三十，赛点压在头顶——她救下它，连赢七局，七比五！",
+   "narration": "第六场对凯斯，决胜盘零比五。一比五、四十比三十，赛点压在头顶——",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "[S27] 对凯斯1-5赛点窗（520s MATCH POINT 40-30实证）；0-5由旁白/卡承载。",
+   "_why": "[S27a] 对凯斯决胜盘救赛点后破发点窗（530s记分牌KEYS 6 6 5/ZHENG 1 7 1 AD BREAK POINT实证）；0-5与1-5赛点由旁白/卡承载，S02已给0-4同框。ASR修窗避英文解说。",
    "point_end_ok": true,
    "inset": {
     "image": "assets/reel/rebirth-2026/card-usopen-keys.png",
@@ -1508,6 +1706,24 @@
      }
     }
    }
+  },
+  {
+   "source": "usoKeys",
+   "start": 46.71,
+   "end": 49.88,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "她救下它，连赢七局，七比五！",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S27b] 决胜盘6-5发球胜赛局窗（680s记分牌ZHENG 1 7 6实证，ASR空当）。",
+   "point_end_ok": true
   },
   {
    "source": "usoKeys",
@@ -1571,8 +1787,8 @@
   },
   {
    "source": "usoInt",
-   "start": 12,
-   "end": 15.77,
+   "start": 20.1,
+   "end": 23.87,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1985,8 +2201,8 @@
   },
   {
    "source": "chinaF",
-   "start": 337,
-   "end": 348.29,
+   "start": 165,
+   "end": 176.29,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -2294,20 +2510,56 @@
   },
   {
    "source": "kartal",
-   "start": 254,
-   "end": 264.9,
+   "start": 254.2,
+   "end": 259.75,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "同一年还有英国选手卡塔尔。脊柱应力性骨折休战六个月，头一个月卧床，刷牙都疼。排名从第五十四掉到第一百七十。",
+   "narration": "同一年还有英国选手卡塔尔。脊柱应力性骨折休战六个月，",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "[S46] 伤病卡承载，背景武汉半决赛后采访（不暗示伤病期画面）。",
+   "_why": "[S46a] 伤病卡承载，背景武汉半决赛（不暗示伤病期画面）。",
+   "point_end_ok": true,
+   "inset": {
+    "image": "assets/reel/rebirth-2026/card-kartal-rank.png",
+    "kind": "story_text",
+    "corner": "tr",
+    "width": 0.54,
+    "pad": 0.085,
+    "show_after": 0.3,
+    "show_for": 5.5,
+    "motion": "editorial",
+    "animate": false,
+    "label": {
+     "topic": "脊柱应力性骨折",
+     "date": "2026.10",
+     "place": "休战六个月",
+     "people": "卡塔尔",
+     "event": "54到170"
+    }
+   }
+  },
+  {
+   "source": "kartal",
+   "start": 244.4,
+   "end": 250.15,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "头一个月卧床，刷牙都疼。排名从第五十四掉到第一百七十。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S46b] 同上（ASR空当拆段）。",
    "point_end_ok": true,
    "inset": {
     "image": "assets/reel/rebirth-2026/card-kartal-rank.png",
