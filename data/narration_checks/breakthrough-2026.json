@@ -1,0 +1,24 @@
+{
+ "slug": "breakthrough-2026",
+ "checked_at": "2026-12-12T04:46:59Z",
+ "voice": "zh-CN-YunjianNeural",
+ "rate": "+12%",
+ "backend": "edge-tts",
+ "base_style": null,
+ "_why": "EP3 v2 review修复：mode=narration run 48932449880（rate +12%）真TTS全段装得下并发布新冻结包；main上跑narration不自动落账，本文件按Release包sha256手工落账。",
+ "segments": {},
+ "tts_bundle": {
+  "schema": "tennislive.frozen-tts-bundle.v1",
+  "bundle_sha256": "00b63c0967640aed14369e1cc0503ba3f989a1bc629cab19650e69097d7132c8",
+  "request_count": 38,
+  "mode": "capture_export",
+  "strict_reused": false,
+  "artifact_kind": "native_tts_inputs",
+  "quality_approval": false,
+  "audio_decoding_verified": true,
+  "release_tag": "reel-tts-breakthrough-2026-00b63c0967640aed",
+  "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-breakthrough-2026-00b63c0967640aed/tts_bundle.zip",
+  "file_name": "tts_bundle.zip",
+  "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48932449880"
+ }
+}
