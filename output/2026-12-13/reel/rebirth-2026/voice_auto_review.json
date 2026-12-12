@@ -3,10 +3,10 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "fcef57467d03566a005ed2918149839ecc57c7052219605167392db1d36df806",
-    "render_inputs_sha256": "82ff558f5c29c2227b84c519daa5284ed7ab21e2b51b13a9f79c742ac5ea654d",
-    "spec_sha256": "f5d945fa89931e8519a2cff2b9a5960b37ee848f5f41b49f9f95adc38080bbad",
-    "film_sha256": "e3c7e05f894f2218947660a345f181b909b01cfc99e1410b46fb74ebba32dc8e",
+    "render_sha256": "6159b320cfcb72209e41ddb0955bafb6e98c5f79dd15f24ea3408de40571fad0",
+    "render_inputs_sha256": "64aac4a7a78f487b70f2d4a86091afae9efefae66ed24c414cba7ec01421e4c0",
+    "spec_sha256": "32b11aae57556e51b62c901c448ca041ad49dd5e86fa78ba8b79515ec1b54b3b",
+    "film_sha256": "a57ed4d4ab010d7543a3867b11f5f5d5751463b342d8bab24a207c0869c786dd",
     "inventory_sha256": "61c6a3d7734b93022a893a996e55a650c5795d589d211777c466817a149bb738"
   },
   "asr_model": "faster-whisper small",
@@ -18,7 +18,7 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-12-12T19:20:22+00:00",
+  "reviewed_at": "2026-12-12T19:41:18+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
@@ -894,7 +894,7 @@
         "substituted": 1,
         "sub_ratio": 0.067,
         "longest_deletion": 0,
-        "transcript": "资格在圣游小迪、比雷尔、普里丹金哪。"
+        "transcript": "资格在圣有小敌、比雷尔、普里丹金娜。"
       },
       "polyphones": [],
       "pauses": {
@@ -926,7 +926,7 @@
         "substituted": 1,
         "sub_ratio": 0.045,
         "longest_deletion": 0,
-        "transcript": "李巴卷廷﹑不能再这样打了,先把球练回来﹑他无秒点头。"
+        "transcript": "里巴卷亭：不能再这样打了,先把球练回来：他无秒点头。"
       },
       "polyphones": [],
       "pauses": {
@@ -958,7 +958,7 @@
         "substituted": 1,
         "sub_ratio": 0.036,
         "longest_deletion": 0,
-        "transcript": "印第安威尔斯手战：四比六：五比七富儒日期。门推开一条缝,又和尚了。"
+        "transcript": "印第安威尔斯手战 4 比 6 5 比 7 富儒日期,门推开一条缝又和尚了。"
       },
       "polyphones": [],
       "pauses": {
@@ -990,7 +990,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "斑绝赛胜梅尔滕斯"
+        "transcript": "半决赛胜梅尔滕斯"
       },
       "polyphones": [],
       "pauses": {
@@ -1022,7 +1022,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "2月付出卡塔尔多哈,圣凯宁,二世纪发球,直接得分。"
+        "transcript": "2月复出卡塔尔多哈、圣凯宁、二世纪发球、直接得分。"
       },
       "polyphones": [
         {
@@ -1121,7 +1121,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "对奥斯塔彭科又先赢一盘北藩,一次是意外,一次次是伤口。"
+        "transcript": "对奥斯塔彭科又先赢一盘被翻,一次是意外,一次次是伤口。"
       },
       "polyphones": [],
       "pauses": {
@@ -1153,7 +1153,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "9月杭州7比5,6比4赢鲁布料夫,23季发球,直接得分奪冠。排名从第18爬回年中第5。"
+        "transcript": "9月杭州7比5,6比4赢鲁布料夫,23季发球,直接得分奪冠。排名从第18,爬回年中第5。"
       },
       "polyphones": [
         {
@@ -1220,7 +1220,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "亚典战﹑他联营布萨斯马内罗和米希奇,打进四分之一决赛,赴克雷吉茨科娃。"
+        "transcript": "亚典战：他联营布萨斯马内罗和米希奇打进四分之一决赛,赴克雷吉茨科娃。"
       },
       "polyphones": [],
       "pauses": {
@@ -1281,10 +1281,10 @@
         "ref_syllables": 14,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.071,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "他说,昨天临比武翻回来,不是运气。"
+        "transcript": "他说,昨天零比五翻回来,不是运气。"
       },
       "polyphones": [],
       "pauses": {
@@ -1348,7 +1348,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "同一年,还有英国选手卡塔尔,挤助应力性骨折,修展六个月。"
+        "transcript": "同一年,还有英国选手卡塔尔,挤助应力性骨折,修展6个月。"
       },
       "polyphones": [
         {
@@ -1520,7 +1520,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "那一年882天梅娜冠军,直到阿拉木图才终结。这一冠是去年的。"
+        "transcript": "那一年882天梅娜冠军,直到阿拉牧图才终结。这一贯是去年的。"
       },
       "polyphones": [],
       "pauses": {
@@ -1828,10 +1828,10 @@
         "ref_syllables": 12,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.083,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "复杀巴伦卡,火苗又被压回去。"
+        "transcript": "复萨巴伦卡,火苗又被压回去。"
       },
       "polyphones": [],
       "pauses": {
@@ -1863,7 +1863,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "第三场对世界第三来巴金娜,先赢一盘。决胜盘3比5就赛点,5比6,40比0,却连丢5分被迫,5比7落败。"
+        "transcript": "第三场对世界第三来巴金娜先赢一盘,决胜盘3比5就赛点,5比6,40比0,却连丢5分被迫,5比7落败。"
       },
       "polyphones": [
         {
@@ -1979,7 +1979,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "那一年只打32场。6月世界第四,10月跌出前十,前十就此结束,年中第24位。"
+        "transcript": "那一年,只打32场。6月世界第四,10月跌出前十,前十就此结束,年中第24位。"
       },
       "polyphones": [],
       "pauses": {
@@ -2043,7 +2043,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "赴出第三战武汉,半决赛对奥斯塔彭科两盘都一比四落后,共就六个盘点,两盘抢7,硬生生赢下。"
+        "transcript": "赴出第三战武汉,半决赛对奥斯塔彭科两盘都一比四落后,共就六个盘点。两盘抢期,硬生生赢下。"
       },
       "polyphones": [
         {
@@ -2134,10 +2134,10 @@
         "ref_syllables": 35,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
+        "substituted": 1,
+        "sub_ratio": 0.029,
         "longest_deletion": 0,
-        "transcript": "今年3月,印第安威尔斯半决赛、6比3、7比6赢阿尔卡拉斯,终结对方开计16连胜。"
+        "transcript": "7年3月,印第安威尔斯半决赛,6比3,7比6赢阿尔卡拉斯,终结对方开计16连胜。"
       },
       "polyphones": [],
       "pauses": {
@@ -2169,7 +2169,7 @@
         "substituted": 1,
         "sub_ratio": 0.062,
         "longest_deletion": 0,
-        "transcript": "郑清文这一年从谷底一局一局往上爬。"
+        "transcript": "郑清文这一年,从谷底一局一局往上爬。"
       },
       "polyphones": [],
       "pauses": {
@@ -2201,7 +2201,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "草地三战咬牙连打,女王卑妇克里斯蒂安。"
+        "transcript": "草地三战咬牙莲打,女王卑妇克里斯蒂安。"
       },
       "polyphones": [],
       "pauses": {
@@ -2233,7 +2233,7 @@
         "substituted": 1,
         "sub_ratio": 0.056,
         "longest_deletion": 0,
-        "transcript": "这一场没有官方集结,低谷连画面都留不下。"
+        "transcript": "这一场没有官方集结。低谷,连画面都留不下。"
       },
       "polyphones": [],
       "pauses": {
@@ -2265,7 +2265,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "巴特红宝圣谢拉、傅陶森 战战差一口气。"
+        "transcript": "巴特红宝盛歇拉、富陶森 战战差异口气。"
       },
       "polyphones": [],
       "pauses": {
@@ -2297,7 +2297,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "她说,最低的时候,所有人都说她回不来了。输了那么多次,她把那团伙找回来了。"
+        "transcript": "他说,最低的时候,所有人都说他回不来了。输了那么多次,他把那团活找回来了。"
       },
       "polyphones": [],
       "pauses": {
@@ -2326,10 +2326,10 @@
         "ref_syllables": 36,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.028,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "可总决赛半决赛对斯维列夫抢七一分梅娜、零比七、第二盘四比六。回来了,天花板也还在。"
+        "transcript": "可总决赛半决赛对资维列夫抢七一分梅娜、零比七、第二盘四比六。回来了,天花板也还在。"
       },
       "polyphones": [
         {
@@ -2383,7 +2383,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "多伦多打资格赛,2023年1月以来头一回首轮赴塔拉鲁迪。他说,那是这个赛季的最低点。"
+        "transcript": "多伦多打资格赛,2023年1月以来头一回,首轮赴塔拉鲁迪。他说,那是这个赛季的最低点。"
       },
       "polyphones": [],
       "pauses": {
@@ -2447,7 +2447,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "决赛7比5,6比4胜安德列耶瓦。冠军是一场一场抠出来的。"
+        "transcript": "决赛7比5、6比4胜安德烈耶瓦,冠军是一场一场抠出来的。"
       },
       "polyphones": [],
       "pauses": {
@@ -2479,7 +2479,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "四十八小时内对斯瓦泰克、手盘幼灵比武,他就三个盘点幼连赢七局、七比五、六比三。拉杜卡努之后,他是头一个从资格赛打进美网四分之一决赛的人。"
+        "transcript": "48小时内对斯瓦泰克手盘幼灵比5,他就三个盘点,幼莲赢7局,7比5,6比3。拉杜卡努之后,他是头一个从资格赛打进美网四分之一决赛的人。"
       },
       "polyphones": [],
       "pauses": {
@@ -2511,7 +2511,7 @@
         "substituted": 1,
         "sub_ratio": 0.038,
         "longest_deletion": 0,
-        "transcript": "第六场对凯斯、决胜盘0比5,1比5,40比30,赛连压在头顶。"
+        "transcript": "第六场对凯斯,决胜盘0比5,1比5,40比30,赛连压在头顶。"
       },
       "polyphones": [],
       "pauses": {
@@ -2703,7 +2703,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "决赛他负贺瓦林斯卡,那一场不在这段画面里。他和郑亲文同列年度最佳付出提名。"
+        "transcript": "决赛他负贺瓦林斯卡,那一场不在这段画面里,他和郑亲文同列年度最佳付出提名。"
       },
       "polyphones": [],
       "pauses": {
@@ -2762,12 +2762,12 @@
       "completeness": {
         "ok": true,
         "ref_syllables": 10,
-        "deleted": 0,
+        "deleted": 1,
         "inserted": 0,
         "substituted": 1,
         "sub_ratio": 0.1,
-        "longest_deletion": 0,
-        "transcript": "罗马连国邦巴尔,不可杀。"
+        "longest_deletion": 1,
+        "transcript": "罗马连国帮帮,不可杀。"
       },
       "polyphones": [],
       "pauses": {
@@ -2799,7 +2799,7 @@
         "substituted": 1,
         "sub_ratio": 0.025,
         "longest_deletion": 0,
-        "transcript": "先说清：不是腿：是幼肘：,走离一块游离骨片：2024年温网前三天开始疼：他带伤夺金：拿年中压菌。"
+        "transcript": "先说清﹑不是腿﹑是右肘﹑走离一块游离骨片﹑2024年温网前三天开始疼﹑他带伤奪金﹑拿年中压菌。"
       },
       "polyphones": [],
       "pauses": {
@@ -2917,7 +2917,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "六周里眉往八厂,金碑一厂,中往七厂。夺冠后,又监和疲劳一起到了。他连退武汉、大阪、东京、香港四战,提前结束赛季。"
+        "transcript": "六周里,梅网八场,金碑一场,中网七场。夺冠后,右肩和疲劳一起到了。他连退武汉、大阪、东京、香港四战,提前结束赛季。"
       },
       "polyphones": [],
       "pauses": {
@@ -2978,10 +2978,10 @@
         "ref_syllables": 25,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.04,
+        "substituted": 2,
+        "sub_ratio": 0.08,
         "longest_deletion": 0,
-        "transcript": "跳过《新西纳题》去佛罗里达特训,停下,是认输,还是先把门关上。"
+        "transcript": "跳过新西纳提去佛罗里达特穴,停下是认输还是先把门关上。"
       },
       "polyphones": [
         {
@@ -3035,7 +3035,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "金卑傅、保利尼。北京之前门又晃了一下,但他没有倒。"
+        "transcript": "金卑傅、保利尼,北京之前门又晃了一下,但他没有倒。"
       },
       "polyphones": [],
       "pauses": {
@@ -3067,7 +3067,7 @@
         "substituted": 2,
         "sub_ratio": 0.105,
         "longest_deletion": 0,
-        "transcript": "三盘圣帕克斯,再后他说走不疼。火,好像回来了。"
+        "transcript": "三盘圣帕克斯,再后他说走不疼,火好像回来了。"
       },
       "polyphones": [],
       "pauses": {
@@ -3099,7 +3099,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "2025年7月,温王手轮出局后,他做关节镜手术,说这只是短暂离开,是必经的一步。"
+        "transcript": "2025年7月,温王首轮出局后,他做关节镜手术,说这只是短暂离开,是必经的一步。"
       },
       "polyphones": [],
       "pauses": {
@@ -3195,7 +3195,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "梅网从资格赛打起。"
+        "transcript": "美网从资格赛打起。"
       },
       "polyphones": [],
       "pauses": {
@@ -3227,7 +3227,7 @@
         "substituted": 1,
         "sub_ratio": 0.059,
         "longest_deletion": 0,
-        "transcript": "布茲科娃、卡拉叶娃,前四场全打到第三盘。"
+        "transcript": "布兹科娃、卡拉叶娃,前四场全打到第三盘。"
       },
       "polyphones": [],
       "pauses": {
@@ -3259,7 +3259,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "七个月后纽约,两次零比五,他两次从悬崖边杀回来。领先四十比零的人,为什么关不上门?"
+        "transcript": "七个月后纽约,两次零比五,他两次从悬崖边杀回来。领先四十比零的人为什么关不上门?"
       },
       "polyphones": [],
       "pauses": {
@@ -3320,10 +3320,10 @@
         "ref_syllables": 17,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.059,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "敵敗梅塔,原因没有官宣,这一战只能留白。"
+        "transcript": "敵敗沒打,原因沒有官宣,這一戰只能留白。"
       },
       "polyphones": [],
       "pauses": {
@@ -3473,7 +3473,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "中网《夺冠》那晚讲过,这里主场看圣诗函·卡林斯卡亚。"
+        "transcript": "中网《夺冠》那晚讲过,这里主场看圣诗函·卡林斯卡娅。"
       },
       "polyphones": [],
       "pauses": {
