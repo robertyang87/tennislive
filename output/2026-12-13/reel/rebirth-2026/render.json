@@ -5,15 +5,15 @@
     "schema": "tennislive.frozen-tts-bundle.v1",
     "bundle_sha256": "c944332217e7d7bd70419c629ab128aaf169f12241dd82b770296747ecb3bfb7",
     "request_count": 71,
-    "mode": "capture_export",
-    "strict_reused": false,
+    "mode": "strict_import",
+    "strict_reused": true,
     "artifact_kind": "native_tts_inputs",
     "quality_approval": false,
     "audio_decoding_verified": true,
     "release_tag": "reel-tts-rebirth-2026-c944332217e7d7bd",
     "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-rebirth-2026-c944332217e7d7bd/tts_bundle.zip",
     "file_name": "tts_bundle.zip",
-    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/49014243173"
+    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/49015859069"
   },
   "cover_seconds": 3.826,
   "cover_narrated": true,
@@ -111,44 +111,44 @@
       "faces": 0
     }
   },
-  "render_inputs_sha256": "82ff558f5c29c2227b84c519daa5284ed7ab21e2b51b13a9f79c742ac5ea654d",
+  "render_inputs_sha256": "64aac4a7a78f487b70f2d4a86091afae9efefae66ed24c414cba7ec01421e4c0",
   "production_sla": {
     "version": 2,
     "pipeline": "match-reel",
     "slug": "rebirth-2026",
-    "received_at": "2026-12-12T19:08:26Z",
-    "artifact_ready_at": "2026-12-12T19:16:39Z",
-    "elapsed_seconds": 493.469,
+    "received_at": "2026-12-12T19:24:03Z",
+    "artifact_ready_at": "2026-12-12T19:35:23Z",
+    "elapsed_seconds": 680.688,
     "budget_seconds": 600,
-    "met": true,
-    "film_sha256": "e3c7e05f894f2218947660a345f181b909b01cfc99e1410b46fb74ebba32dc8e",
-    "spec_sha256": "f5d945fa89931e8519a2cff2b9a5960b37ee848f5f41b49f9f95adc38080bbad",
-    "run_id": "49014243173",
+    "met": false,
+    "film_sha256": "a57ed4d4ab010d7543a3867b11f5f5d5751463b342d8bab24a207c0869c786dd",
+    "spec_sha256": "32b11aae57556e51b62c901c448ca041ad49dd5e86fa78ba8b79515ec1b54b3b",
+    "run_id": "49015859069",
     "stage_events": [
       {
         "stage": "render",
-        "at": "2026-12-12T19:11:06Z",
-        "run_id": "49014243173"
+        "at": "2026-12-12T19:27:14Z",
+        "run_id": "49015859069"
       }
     ],
-    "render_seconds": 333.469,
-    "pre_render_seconds": 160.0
+    "render_seconds": 489.688,
+    "pre_render_seconds": 191.0
   },
-  "film_sha256": "e3c7e05f894f2218947660a345f181b909b01cfc99e1410b46fb74ebba32dc8e",
-  "film_bytes": 197560539,
-  "qc_attestation_sha256": "79eacab3eed8cd147dccc6379dc8d24cfcb6b4e99a0ba342e5ece7dc56f5d0ff",
+  "film_sha256": "a57ed4d4ab010d7543a3867b11f5f5d5751463b342d8bab24a207c0869c786dd",
+  "film_bytes": 197477756,
+  "qc_attestation_sha256": "e261d1b4f012c5190951b4ec1fd331a7e900b230cd8f66eaba2825d3adec42a8",
   "production_stage_events": [
     {
       "stage": "render",
-      "at": "2026-12-12T19:11:06Z",
-      "run_id": "49014243173"
+      "at": "2026-12-12T19:27:14Z",
+      "run_id": "49015859069"
     },
     {
       "stage": "qc_passed",
-      "at": "2026-12-12T19:16:43Z",
-      "run_id": "49014243173"
+      "at": "2026-12-12T19:35:28Z",
+      "run_id": "49015859069"
     }
   ],
   "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-rebirth-2026/rebirth-2026.mp4",
-  "video_bytes": 197560539
+  "video_bytes": 197477756
 }
