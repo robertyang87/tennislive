@@ -3,25 +3,25 @@
   "source_audio_policy": "unity_no_loudness_v1",
   "tts_bundle": {
     "schema": "tennislive.frozen-tts-bundle.v1",
-    "bundle_sha256": "bfa5d7dec0c4c61c31e5a253e6db77118cb0a96bd7f9949e5ec408b6ddcaac4c",
+    "bundle_sha256": "00b63c0967640aed14369e1cc0503ba3f989a1bc629cab19650e69097d7132c8",
     "request_count": 40,
-    "mode": "capture_export",
-    "strict_reused": false,
+    "mode": "strict_import",
+    "strict_reused": true,
     "artifact_kind": "native_tts_inputs",
     "quality_approval": false,
     "audio_decoding_verified": true,
-    "release_tag": "reel-tts-breakthrough-2026-bfa5d7dec0c4c61c",
-    "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-breakthrough-2026-bfa5d7dec0c4c61c/tts_bundle.zip",
+    "release_tag": "reel-tts-breakthrough-2026-00b63c0967640aed",
+    "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-breakthrough-2026-00b63c0967640aed/tts_bundle.zip",
     "file_name": "tts_bundle.zip",
-    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48864007023"
+    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/48934627393"
   },
   "cover_seconds": 3.298,
   "cover_narrated": true,
   "outro_seconds": 4.314,
   "layout": "full",
-  "segments_seconds": 447.44,
+  "segments_seconds": 446.04,
   "topbar": null,
-  "film_seconds": 455.1,
+  "film_seconds": 453.7,
   "narration_voice": "zh-CN-YunjianNeural",
   "narration_rate": "+12%",
   "narration_backend": "edge-tts",
@@ -37,7 +37,7 @@
     "12": 3.864,
     "13": 9.744,
     "14": 7.776,
-    "15": 16.032,
+    "15": 14.88,
     "16": 11.928,
     "17": 4.272,
     "18": 7.44,
@@ -45,15 +45,15 @@
     "20": 10.392,
     "21": 11.064,
     "22": 11.4,
-    "23": 11.376,
+    "23": 12.144,
     "25": 3.72,
     "26": 4.8,
     "27": 11.424,
-    "29": 11.112,
+    "29": 10.92,
     "30": 9.96,
     "31": 4.128,
     "32": 15.48,
-    "33": 15.672,
+    "33": 15.288,
     "34": 8.232,
     "35": 9.072,
     "36": 13.248,
@@ -62,7 +62,7 @@
     "40": 15.36,
     "41": 9.672,
     "42": 11.88,
-    "46": 17.472,
+    "46": 17.856,
     "47": 3.96
   },
   "face_checks": {
@@ -80,44 +80,44 @@
       "faces": 0
     }
   },
-  "render_inputs_sha256": "483c0df100eaa541f9f8a44f17630029f6a7da6293b6b7ed80b9cc486b6e423f",
+  "render_inputs_sha256": "72a157def6373529f662f943011803b3945945d94ad5b0cf2e6771f85d145b9a",
   "production_sla": {
     "version": 2,
     "pipeline": "match-reel",
     "slug": "breakthrough-2026",
-    "received_at": "2026-12-11T19:59:32Z",
-    "artifact_ready_at": "2026-12-11T20:08:58Z",
-    "elapsed_seconds": 566.673,
+    "received_at": "2026-12-12T05:09:11Z",
+    "artifact_ready_at": "2026-12-12T05:21:55Z",
+    "elapsed_seconds": 764.591,
     "budget_seconds": 600,
-    "met": true,
-    "film_sha256": "e004b56f1be339ef07502a4bd6975e424413b626cdf52ca3ed24ed1496137d8f",
-    "spec_sha256": "49f742f93385ad6a593197eb41fca76fcd71c0b963efe5b1baa828b6d7d148b1",
-    "run_id": "48864007023",
+    "met": false,
+    "film_sha256": "186fddb6522bf0be2431fb5b8b5bdd9715fbf691e306f90030510303e7dce644",
+    "spec_sha256": "cf23de5d3775b243bb043386b1877387b8b695f1ad3650d81b401170ec21ffee",
+    "run_id": "48934627393",
     "stage_events": [
       {
         "stage": "render",
-        "at": "2026-12-11T20:02:50Z",
-        "run_id": "48864007023"
+        "at": "2026-12-12T05:12:45Z",
+        "run_id": "48934627393"
       }
     ],
-    "render_seconds": 368.673,
-    "pre_render_seconds": 198.0
+    "render_seconds": 550.591,
+    "pre_render_seconds": 214.0
   },
-  "film_sha256": "e004b56f1be339ef07502a4bd6975e424413b626cdf52ca3ed24ed1496137d8f",
-  "film_bytes": 231776768,
-  "qc_attestation_sha256": "2790dc6f39651e373e856986d40d84068c54c170145e135d850572dc089da58d",
+  "film_sha256": "186fddb6522bf0be2431fb5b8b5bdd9715fbf691e306f90030510303e7dce644",
+  "film_bytes": 230854833,
+  "qc_attestation_sha256": "8fd1710514c13664c7f46e38e7d160ea47e9c0f9a540552cf188a7f73665892d",
   "production_stage_events": [
     {
       "stage": "render",
-      "at": "2026-12-11T20:02:50Z",
-      "run_id": "48864007023"
+      "at": "2026-12-12T05:12:45Z",
+      "run_id": "48934627393"
     },
     {
       "stage": "qc_passed",
-      "at": "2026-12-11T20:09:02Z",
-      "run_id": "48864007023"
+      "at": "2026-12-12T05:22:00Z",
+      "run_id": "48934627393"
     }
   ],
   "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-breakthrough-2026/breakthrough-2026.mp4",
-  "video_bytes": 231776768
+  "video_bytes": 230854833
 }
