@@ -113,7 +113,8 @@
   "usoQ1": "https://www.youtube.com/watch?v=texWQ_AOp3s",
   "usoQ2": "https://www.youtube.com/watch?v=VLtp3C8aAEM",
   "usoQ3": "https://www.youtube.com/watch?v=63uyJ43Q_AY",
-  "chinaR2": "https://www.youtube.com/watch?v=EuPUtfm-pA0"
+  "chinaR2": "https://www.youtube.com/watch?v=EuPUtfm-pA0",
+  "medAL25": "https://www.youtube.com/watch?v=cGsV1Ftkzcs"
  },
  "source_fallbacks": {
   "doha": "https://github.com/robertyang87/tennislive/releases/download/source-9fg8mZBwF2A/9fg8mZBwF2A-rebirth-excerpt.mp4",
@@ -156,7 +157,8 @@
   "usoQ1": "https://github.com/robertyang87/tennislive/releases/download/source-texWQ_AOp3s/texWQ_AOp3s-rebirth-excerpt.mp4",
   "usoQ2": "https://github.com/robertyang87/tennislive/releases/download/source-VLtp3C8aAEM/VLtp3C8aAEM-rebirth-excerpt.mp4",
   "usoQ3": "https://github.com/robertyang87/tennislive/releases/download/source-63uyJ43Q_AY/63uyJ43Q_AY-rebirth-excerpt.mp4",
-  "chinaR2": "https://github.com/robertyang87/tennislive/releases/download/source-EuPUtfm-pA0/EuPUtfm-pA0-rebirth-excerpt.mp4"
+  "chinaR2": "https://github.com/robertyang87/tennislive/releases/download/source-EuPUtfm-pA0/EuPUtfm-pA0-rebirth-excerpt.mp4",
+  "medAL25": "https://github.com/robertyang87/tennislive/releases/download/source-cGsV1Ftkzcs/cGsV1Ftkzcs-rebirth-excerpt.mp4"
  },
  "mixed_fps": {
   "usoR1": "官方源原生帧率（美网59.94/Tennis TV 50），与WTA 25fps源混排，重采样可接受。",
@@ -174,7 +176,8 @@
   "rgOpen": "官方源原生帧率（美网59.94/Tennis TV 50），与WTA 25fps源混排，重采样可接受。",
   "usoQ1": "官方源原生帧率（美网59.94/Tennis TV 50），与WTA 25fps源混排，重采样可接受。",
   "usoQ2": "官方源原生帧率（美网59.94/Tennis TV 50），与WTA 25fps源混排，重采样可接受。",
-  "usoQ3": "官方源原生帧率（美网59.94/Tennis TV 50），与WTA 25fps源混排，重采样可接受。"
+  "usoQ3": "官方源原生帧率（美网59.94/Tennis TV 50），与WTA 25fps源混排，重采样可接受。",
+  "medAL25": "官方源原生帧率（美网59.94/Tennis TV 50），与WTA 25fps源混排，重采样可接受。"
  },
  "archival": {},
  "_spec_stage_note": "重生篇 v1：旁白＝锁稿v2逐字（S03按披露降格：多哈40-0同框帧集锦内缺失）；YT cookie失效，未入仓源走摘录通道（source-<id> tag下<id>-rebirth-excerpt.mp4，窗口±12s余量，spec窗口为摘录内时间）；已入仓源走全片存档。无源场次卡承载不顶替。push.auto=false锁死。",
@@ -346,6 +349,12 @@
    "width": 1920,
    "height": 1080,
    "fps": "25/1"
+  },
+  "medAL25": {
+   "why": "YT cookies已证失效，源走摘录通道入仓（窗口±12s 1080p摘录，ASR对摘录字节绑定，逐段抽帧审计）；probe需cookies下载全片，不派。宽高帧率实测自本地摘录文件。",
+   "width": 1920,
+   "height": 1080,
+   "fps": "50/1"
   }
  },
  "segments": [
@@ -433,8 +442,8 @@
   },
   {
    "source": "doha",
-   "start": 12,
-   "end": 15.96,
+   "start": 6.6,
+   "end": 10.56,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -469,8 +478,8 @@
   },
   {
    "source": "doha",
-   "start": 28.0,
-   "end": 38.41,
+   "start": 14.9,
+   "end": 25.31,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -555,30 +564,12 @@
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
    "_why": "[S08] 排名曲线卡承载，背景印第安维尔斯郑特写。",
-   "point_end_ok": true,
-   "inset": {
-    "image": "assets/reel/rebirth-2026/card-ranking.png",
-    "kind": "story_text",
-    "corner": "tr",
-    "width": 0.54,
-    "pad": 0.085,
-    "show_after": 0.3,
-    "show_for": 5.5,
-    "motion": "editorial",
-    "animate": false,
-    "label": {
-     "topic": "郑钦文世界排名",
-     "date": "2026.06.15",
-     "place": "谷底 No.160",
-     "people": "郑钦文",
-     "event": "排名弧 4→160→22"
-    }
-   }
+   "point_end_ok": true
   },
   {
    "source": "doha",
-   "start": 45.96,
-   "end": 55.92,
+   "start": 47.96,
+   "end": 57.92,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -612,14 +603,14 @@
    }
   },
   {
-   "source": "doha",
-   "start": 45.4,
-   "end": 56.76,
+   "source": "iw",
+   "start": 22.0,
+   "end": 27.68,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "又停四个半月。二〇二六年一月八日宣布退澳网，那是她进过决赛的地方。做决定那天她在浴室哭了很久。没放弃回来。",
+   "narration": "又停四个半月。二〇二六年一月八日宣布退澳网，那是她进过决赛的地方。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -646,6 +637,24 @@
      "event": "浴室哭了很久"
     }
    }
+  },
+  {
+   "source": "iw",
+   "start": 37.0,
+   "end": 42.68,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "做决定那天她在浴室哭了很久。没放弃回来。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S10] 退赛卡承载，背景多哈郑近景。",
+   "point_end_ok": true
   },
   {
    "source": "kenning",
@@ -772,8 +781,8 @@
   },
   {
    "source": "doha",
-   "start": 69.5,
-   "end": 72.87,
+   "start": 35.5,
+   "end": 38.87,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -808,8 +817,8 @@
   },
   {
    "source": "iw",
-   "start": 12,
-   "end": 16.36,
+   "start": 13.0,
+   "end": 17.36,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -967,8 +976,8 @@
   },
   {
    "source": "madKen",
-   "start": 12,
-   "end": 15.57,
+   "start": 9.0,
+   "end": 12.57,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1444,9 +1453,9 @@
    }
   },
   {
-   "source": "nott",
-   "start": 41.7,
-   "end": 46.38,
+   "source": "queens",
+   "start": 14.7,
+   "end": 19.38,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1680,9 +1689,9 @@
    }
   },
   {
-   "source": "wash",
-   "start": 27,
-   "end": 36.32,
+   "source": "iw",
+   "start": 0.4,
+   "end": 9.72,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1717,8 +1726,8 @@
   },
   {
    "source": "usoR1",
-   "start": 3.5,
-   "end": 9.05,
+   "start": 13.1,
+   "end": 18.65,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -1789,10 +1798,10 @@
   },
   {
    "source": "usoR1",
-   "start": 15.4,
-   "end": 18.12,
+   "start": 0.1,
+   "end": 2.82,
    "frame": "court",
-   "cx": 0.5,
+   "cx": 0.62,
    "track": false,
    "fit": "crop",
    "narration": "美网，从资格赛打起。",
@@ -2065,14 +2074,14 @@
    }
   },
   {
-   "source": "usoKeys",
-   "start": 37.7,
-   "end": 45.44,
+   "source": "usoKeysCond",
+   "start": 11.9,
+   "end": 15.18,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "第六场对凯斯，决胜盘零比五。一比五、四十比三十，赛点在头顶。不退。",
+   "narration": "第六场对凯斯，决胜盘零比五。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2088,7 +2097,7 @@
     "width": 0.54,
     "pad": 0.085,
     "show_after": 0.3,
-    "show_for": 5.5,
+    "show_for": 3.0,
     "motion": "editorial",
     "animate": false,
     "label": {
@@ -2104,6 +2113,24 @@
      }
     }
    }
+  },
+  {
+   "source": "usoKeys",
+   "start": 28.0,
+   "end": 32.46,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "一比五、四十比三十，赛点在头顶。不退。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S27a] 对凯斯决胜盘救赛点后破发点窗（530s记分牌KEYS 6 6 5/ZHENG 1 7 1 AD BREAK POINT实证）；0-5与1-5赛点由旁白/卡承载，S02已给0-4同框。ASR修窗避英文解说。",
+   "point_end_ok": true
   },
   {
    "source": "usoKeys",
@@ -2144,13 +2171,13 @@
   },
   {
    "source": "usoSwi",
-   "start": 44.52,
-   "end": 59.43,
+   "start": 12.3,
+   "end": 16.6,
    "frame": "court",
-   "cx": 0.5,
+   "cx": 0.4,
    "track": false,
    "fit": "crop",
-   "narration": "四十八小时内对斯瓦泰克，首盘又零比五。她救三个盘点，连赢七局，七比五、六比三。拉杜卡努之后，她是首个从资格赛打进美网四分之一决赛的人。信念兑现了。",
+   "narration": "四十八小时内对斯瓦泰克，首盘又零比五。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2166,7 +2193,7 @@
     "width": 0.54,
     "pad": 0.085,
     "show_after": 0.3,
-    "show_for": 5.5,
+    "show_for": 4.0,
     "motion": "editorial",
     "animate": false,
     "label": {
@@ -2184,9 +2211,27 @@
    }
   },
   {
-   "source": "usoInt",
-   "start": 20.1,
-   "end": 23.87,
+   "source": "usoSwi",
+   "start": 51.9,
+   "end": 62.51,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "她救三个盘点，连赢七局，七比五、六比三。拉杜卡努之后，她是首个从资格赛打进美网四分之一决赛的人。信念兑现了。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S29] 对斯瓦泰克首盘盘点救援段（240-265 SET POINT实证）。",
+   "point_end_ok": true
+  },
+  {
+   "source": "usoSwi",
+   "start": 40.0,
+   "end": 43.77,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -2344,8 +2389,8 @@
   },
   {
    "source": "chinaR2",
-   "start": 170.0,
-   "end": 173.63,
+   "start": 35.37,
+   "end": 39.0,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -2386,8 +2431,8 @@
   },
   {
    "source": "chinaR3",
-   "start": 390,
-   "end": 394.66,
+   "start": 250.66,
+   "end": 255.32,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -2468,8 +2513,8 @@
   },
   {
    "source": "chinaSF",
-   "start": 469,
-   "end": 471.46,
+   "start": 256.0,
+   "end": 258.46,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -2550,8 +2595,8 @@
   },
   {
    "source": "chinaF",
-   "start": 206,
-   "end": 220.79,
+   "start": 207.85,
+   "end": 222.64,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -2641,8 +2686,8 @@
   },
   {
    "source": "chinaF",
-   "start": 165,
-   "end": 176.29,
+   "start": 162.01,
+   "end": 173.3,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -2677,8 +2722,8 @@
   },
   {
    "source": "chinaF",
-   "start": 368,
-   "end": 377.31,
+   "start": 176.0,
+   "end": 185.31,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -2748,9 +2793,9 @@
    }
   },
   {
-   "source": "med25",
-   "start": 687,
-   "end": 694.84,
+   "source": "medAL25",
+   "start": 12.0,
+   "end": 19.84,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -2986,8 +3031,8 @@
   },
   {
    "source": "kartal",
-   "start": 244.4,
-   "end": 251.37,
+   "start": 244.3,
+   "end": 251.27,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -3082,8 +3127,8 @@
   },
   {
    "source": "kartal",
-   "start": 254,
-   "end": 263.01,
+   "start": 254.08,
+   "end": 263.09,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -3118,8 +3163,8 @@
   },
   {
    "source": "chinaF",
-   "start": 276,
-   "end": 279.89,
+   "start": 266.0,
+   "end": 269.89,
    "frame": "court",
    "cx": 0.5,
    "track": false,
