@@ -1,6 +1,6 @@
 {
  "slug": "rebirth-2026",
- "checked_at": "2026-12-13T07:38:57Z",
+ "checked_at": "2026-12-13T09:31:01Z",
  "voice": "zh-CN-YunjianNeural",
  "rate": "+12%",
  "backend": "edge-tts",
@@ -8,7 +8,7 @@
   "",
   ""
  ],
- "_why": "--check-narration 量到的真 TTS 时长，--dry-run 对「落在估算误差里」的段按旁白指纹认这份账（build_match_reel.narration_check_findings）；narration run 49082691745 在 main 上跑未自动落账，按其日志与冻结 TTS bundle manifest 逐段重建。",
+ "_why": "--check-narration 量到的真 TTS 时长；narration run 49092821418 在 main 上跑未自动落账，tts_bundle claim 按其日志冻结 bundle 更新（b79e9d0a，79 requests，77 段旁白全过）。",
  "segments": {
   "a93f95c4bd57ec38": {
    "segment": 3,
@@ -383,16 +383,16 @@
  },
  "tts_bundle": {
   "schema": "tennislive.frozen-tts-bundle.v1",
-  "bundle_sha256": "15c04a66e1b63b6c476fe6ad643551b6513001b20aa3120ad4a75e7f00258b0b",
-  "request_count": 76,
+  "bundle_sha256": "b79e9d0ae8bd944f0792ff1f17a24d1d0819885bbbe06fa4c6d5a04d88b4ff97",
+  "request_count": 79,
   "mode": "capture_export",
   "strict_reused": false,
   "artifact_kind": "native_tts_inputs",
   "quality_approval": false,
   "audio_decoding_verified": true,
-  "release_tag": "reel-tts-rebirth-2026-15c04a66e1b63b6c",
-  "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-rebirth-2026-15c04a66e1b63b6c/tts_bundle.zip",
+  "release_tag": "reel-tts-rebirth-2026-b79e9d0ae8bd944f",
+  "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-rebirth-2026-b79e9d0ae8bd944f/tts_bundle.zip",
   "file_name": "tts_bundle.zip",
-  "source_run": "https://github.com/robertyang87/tennislive/actions/runs/49082691745"
+  "source_run": 49092821418
  }
 }
