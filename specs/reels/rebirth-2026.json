@@ -104,7 +104,16 @@
   "medHZ": "https://www.youtube.com/watch?v=_9MGjWJe2iw",
   "medAL": "https://www.youtube.com/watch?v=caCEoWln_aU",
   "medATF": "https://www.youtube.com/watch?v=6-k1ZrDLX24",
-  "kartal": "https://www.youtube.com/watch?v=abL2j0xldOc"
+  "kartal": "https://www.youtube.com/watch?v=abL2j0xldOc",
+  "usoKeysCond": "https://www.youtube.com/watch?v=JFTZRjc9x00",
+  "rgOpen": "https://www.youtube.com/watch?v=yvBudxWuSvY",
+  "athBou": "https://www.youtube.com/watch?v=phPIgfJKNfo",
+  "athMic": "https://www.youtube.com/watch?v=ogO403yNLU4",
+  "athKre": "https://www.youtube.com/watch?v=g6ns6OK3aws",
+  "usoQ1": "https://www.youtube.com/watch?v=texWQ_AOp3s",
+  "usoQ2": "https://www.youtube.com/watch?v=VLtp3C8aAEM",
+  "usoQ3": "https://www.youtube.com/watch?v=63uyJ43Q_AY",
+  "chinaR2": "https://www.youtube.com/watch?v=EuPUtfm-pA0"
  },
  "source_fallbacks": {
   "doha": "https://github.com/robertyang87/tennislive/releases/download/source-9fg8mZBwF2A/9fg8mZBwF2A-rebirth-excerpt.mp4",
@@ -138,7 +147,16 @@
   "medHZ": "https://github.com/robertyang87/tennislive/releases/download/source-_9MGjWJe2iw/_9MGjWJe2iw.mp4",
   "medAL": "https://github.com/robertyang87/tennislive/releases/download/source-caCEoWln_aU/caCEoWln_aU.mp4",
   "medATF": "https://github.com/robertyang87/tennislive/releases/download/source-6-k1ZrDLX24/6-k1ZrDLX24-rebirth-excerpt.mp4",
-  "kartal": "https://github.com/robertyang87/tennislive/releases/download/source-abL2j0xldOc/abL2j0xldOc.mp4"
+  "kartal": "https://github.com/robertyang87/tennislive/releases/download/source-abL2j0xldOc/abL2j0xldOc.mp4",
+  "usoKeysCond": "https://github.com/robertyang87/tennislive/releases/download/source-JFTZRjc9x00/JFTZRjc9x00-rebirth-excerpt.mp4",
+  "rgOpen": "https://github.com/robertyang87/tennislive/releases/download/source-yvBudxWuSvY/yvBudxWuSvY-rebirth-excerpt.mp4",
+  "athBou": "https://github.com/robertyang87/tennislive/releases/download/source-phPIgfJKNfo/phPIgfJKNfo-rebirth-excerpt.mp4",
+  "athMic": "https://github.com/robertyang87/tennislive/releases/download/source-ogO403yNLU4/ogO403yNLU4-rebirth-excerpt.mp4",
+  "athKre": "https://github.com/robertyang87/tennislive/releases/download/source-g6ns6OK3aws/g6ns6OK3aws-rebirth-excerpt.mp4",
+  "usoQ1": "https://github.com/robertyang87/tennislive/releases/download/source-texWQ_AOp3s/texWQ_AOp3s-rebirth-excerpt.mp4",
+  "usoQ2": "https://github.com/robertyang87/tennislive/releases/download/source-VLtp3C8aAEM/VLtp3C8aAEM-rebirth-excerpt.mp4",
+  "usoQ3": "https://github.com/robertyang87/tennislive/releases/download/source-63uyJ43Q_AY/63uyJ43Q_AY-rebirth-excerpt.mp4",
+  "chinaR2": "https://github.com/robertyang87/tennislive/releases/download/source-EuPUtfm-pA0/EuPUtfm-pA0-rebirth-excerpt.mp4"
  },
  "mixed_fps": {
   "usoR1": "官方源原生帧率（美网59.94/Tennis TV 50），与WTA 25fps源混排，重采样可接受。",
@@ -294,9 +312,9 @@
    "_ending_payoff_why": "冷开场为关不上门/0-5镜像命题闪切，非结局预告；正文按时间顺序兑现，收束以讨论问句收口。"
   },
   {
-   "source": "usoKeys",
-   "start": 12,
-   "end": 14.8,
+   "source": "usoKeysCond",
+   "start": 14.0,
+   "end": 16.8,
    "frame": "court",
    "cx": 0.5,
    "track": false,
@@ -308,7 +326,7 @@
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "[S02] 冷开场闪切2：美网对凯斯决胜盘0-4记分牌窗（0-5同框帧Extended内跳切缺失，披露）。",
+   "_why": "[S02] 冷开场闪切2：美网对凯斯决胜盘0-5记分牌同框（US Open官方Condensed JFTZRjc9x00 1412-1414.8s，记分牌KEYS 6 6 5/ZHENG 1 7 0实读）。",
    "point_end_ok": true,
    "_quote_skip_why": "纯镜段：现场声与画面本身承载，无英文原声金句需双语字幕。",
    "_ending_payoff_required": false,
@@ -322,7 +340,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "二〇二六年二月卡塔尔多哈。决胜盘最后一局，她领先，却没能保住。偏偏关不上。",
+   "narration": "二〇二六年二月卡塔尔多哈。决胜盘五比六、四十比零，她连丢五分。偏偏关不上。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -342,7 +360,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "七个月后纽约。两次零比五，她两次从悬崖边杀回来。领先四十比零的人，为什么关不上门？",
+   "narration": "七个月后纽约。两次零比五，她两次从悬崖边拉回来。领先四十比零的人，为什么关不上门？",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -362,7 +380,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "郑钦文这一年，从谷底一局一局往上爬。",
+   "narration": "郑钦文这一年，从谷底一局一局爬回来。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -398,7 +416,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "先说清：不是腿，是右肘。肘里一块游离骨片，二〇二四年温网前三天开始疼。她带伤夺金、拿年终亚军。",
+   "narration": "不是腿，是右肘。肘里一块游离骨片，二〇二四年温网前三天开始疼。带伤夺金、拿年终亚军，她没喊停。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -434,7 +452,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "二〇二五年七月温网首轮出局后她做关节镜手术，说这只是短暂离开，是必经的一步。",
+   "narration": "二〇二五年七月温网首轮出局后做关节镜手术。她说只是短暂离开，是必经的一步。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -470,7 +488,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "那一年只打三十二场。六月世界第四，十月跌出前十，前十就此结束，年终第二十四位。",
+   "narration": "那一年只打三十二场。六月世界第四，十月跌出前十，年终第二十四位。她没退场。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -506,7 +524,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "可她太急了。术后约三个月赶回北京，对诺斯科娃第三盘伤退，肘里大量积液。她认了：太急，选错了。",
+   "narration": "可她太急了。术后约三个月赶回北京，对诺斯科娃第三盘伤退，肘里大量积液。她认错，但不认输。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -542,7 +560,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "又停四个半月。二〇二六年一月八日宣布退澳网——那是她进过决赛的地方。她说做决定那天她在浴室哭了很久。",
+   "narration": "又停四个半月。二〇二六年一月八日宣布退澳网，那是她进过决赛的地方。做决定那天她在浴室哭了很久。没放弃回来。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -578,7 +596,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "二月复出卡塔尔多哈。胜凯宁，二十记发球直接得分。",
+   "narration": "二月复出多哈。胜凯宁，二十记发球直接得分。她回来了。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -619,7 +637,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "三盘胜帕克斯。赛后她说肘不疼。火，好像回来了。",
+   "narration": "三盘胜帕克斯。她说肘不疼。火真的回来了。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -660,7 +678,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "第三场对世界第三莱巴金娜，先赢一盘。决胜盘三比五救赛点，五比六、四十比零，却连丢五分被破，五比七落败。",
+   "narration": "第三场对世界第三莱巴金娜，先赢一盘。决胜盘三比五救赛点，五比六、四十比零，连丢五分被破，五比七落败。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -701,7 +719,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "身体回来了，关门那一下还没有。",
+   "narration": "身体回来了，关门那一下还没到。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -719,7 +737,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "然后是大半年关不上的门。一站一站，没有一站能跳过。",
+   "narration": "然后大半年关不上的门。一站一站，她不肯跳过。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -737,7 +755,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "迪拜没打，原因没有官宣，这一站只能留白。",
+   "narration": "迪拜没打，原因没有官宣。这一站留白。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -773,7 +791,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "印第安维尔斯首战，四比六、五比七负鲁日奇。门推开一条缝，又合上了。",
+   "narration": "印第安维尔斯首战，四比六、五比七负鲁日奇。门开一条缝，又合上。她没走。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -814,7 +832,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "迈阿密胜斯蒂芬斯、逆转凯斯——那一晚火苗是真的。",
+   "narration": "迈阿密胜斯蒂芬斯、逆转凯斯。火苗真的亮过。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -855,7 +873,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "负萨巴伦卡，火苗又被压回去。",
+   "narration": "负萨巴伦卡，火苗压回去，没灭。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -932,7 +950,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "马德里逆转凯宁，对莱巴金娜先赢一盘又被翻。赢下的局，守不住。",
+   "narration": "马德里逆转凯宁，对莱巴金娜先赢一盘又被翻。她偏要再守一次。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1015,7 +1033,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "罗马连过邦达尔、布克沙。",
+   "narration": "罗马闯过邦达尔、布克沙。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1056,7 +1074,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "对奥斯塔彭科又先赢一盘被翻。一次是意外，一次次是伤口。",
+   "narration": "对奥斯塔彭科又先赢一盘被翻。一次次，她都咬牙站住。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1090,24 +1108,24 @@
    }
   },
   {
-   "source": "romeOst",
-   "start": 11.3,
-   "end": 17.24,
+   "source": "rgOpen",
+   "start": 5.0,
+   "end": 10.94,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "法网首轮对赫瓦林斯卡，四比四后连丢八局，四比六、零比六。",
+   "narration": "法网首轮对赫瓦林斯卡，四比四连丢八局，四比六、零比六。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "[S18a] 法网无官方集锦，旁白明说+卡承载，背景罗马（披露）。",
+   "_why": "[S18a] 法网首轮对赫瓦林斯卡红土实拍（Open Court场边实拍yvBudxWuSvY 8-13.94s，郑粉衣被压底线，BNP挡板；官方集锦/全场不存在，源性质报告披露）。",
    "point_end_ok": true,
    "inset": {
-    "image": "assets/reel/rebirth-2026/card-french.png",
+    "image": "assets/reel/rebirth-2026/card-french-v2.png",
     "kind": "story_text",
     "corner": "tr",
     "width": 0.54,
@@ -1118,32 +1136,37 @@
     "animate": false,
     "label": {
      "topic": "法网首轮",
-     "date": "2026.05",
+     "date": "2026.05.25",
      "place": "巴黎",
      "people": "郑钦文 vs 赫瓦林斯卡",
-     "event": "4-6 0-6 · 无集锦"
+     "score": "4-6 0-6",
+     "result": {
+      "winner": "赫瓦林斯卡",
+      "score": "6-4 6-0",
+      "source": "https://www.youtube.com/watch?v=yvBudxWuSvY"
+     }
     }
    }
   },
   {
-   "source": "romeBon",
-   "start": 1,
-   "end": 5.88,
+   "source": "rgOpen",
+   "start": 47.0,
+   "end": 51.88,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "这一场没有官方集锦。低谷，连画面都留不下。",
+   "narration": "高上旋把她逼到挡板前。退无可退，她没低头。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "[S18b] 同上，背景罗马相持窗（ASR空当拆段）。",
+   "_why": "[S18b] 法网高上旋逼到挡板前（yvBudxWuSvY 50-54.88s郑表情/挡板前击球）；旁白删「没有官方集锦」改韧性句。",
    "point_end_ok": true,
    "inset": {
-    "image": "assets/reel/rebirth-2026/card-french.png",
+    "image": "assets/reel/rebirth-2026/card-french-v2.png",
     "kind": "story_text",
     "corner": "tr",
     "width": 0.54,
@@ -1154,10 +1177,15 @@
     "animate": false,
     "label": {
      "topic": "法网首轮",
-     "date": "2026.05",
+     "date": "2026.05.25",
      "place": "巴黎",
      "people": "郑钦文 vs 赫瓦林斯卡",
-     "event": "4-6 0-6 · 无集锦"
+     "score": "4-6 0-6",
+     "result": {
+      "winner": "赫瓦林斯卡",
+      "score": "6-4 6-0",
+      "source": "https://www.youtube.com/watch?v=yvBudxWuSvY"
+     }
     }
    }
   },
@@ -1169,7 +1197,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "排名一周跌六十六位。六月十五日第一百六十位。",
+   "narration": "一周跌六十六位。六月十五日第一百六十位。谷底。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1205,7 +1233,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "二〇二一年七月以来最低。一年前，她是世界第四。",
+   "narration": "二〇二一年七月以来最低。一年前世界第四。她不认。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1241,7 +1269,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "草地三站咬牙连打：女王杯负克里斯蒂安。",
+   "narration": "草地三站咬牙连打，女王杯负克里斯蒂安。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1282,7 +1310,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "诺丁汉胜萨卡里、负吉布森。",
+   "narration": "诺丁汉胜萨卡里，负吉布森。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1323,7 +1351,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "巴特洪堡胜谢拉、负陶森。站站差一口气。",
+   "narration": "巴特洪堡胜谢拉、负陶森。站站不退。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1364,7 +1392,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "温网首轮又负西尼亚科娃，同对手、同轮次。",
+   "narration": "温网首轮再负西尼亚科娃，同对手、同轮次。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1400,7 +1428,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "一年过去，门还开在原处，风直往里灌。",
+   "narration": "一年过去，门还开在原处。她站在风里。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1429,38 +1457,125 @@
    }
   },
   {
-   "source": "wash",
-   "start": 12,
-   "end": 19.33,
+   "source": "athBou",
+   "start": 25.0,
+   "end": 27.44,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "雅典站，她连赢布萨斯马内罗和米西奇，打进四分之一决赛，负克雷吉茨科娃。",
+   "narration": "雅典站，她胜布萨斯马内罗。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "[S22a] 雅典三场无官方源，卡承载（披露）。",
+   "_why": "[S22a1] 雅典首轮赛点窗（WTA集锦phPIgfJKNfo 240-242.44s，摘录片起215）。",
    "point_end_ok": true,
    "inset": {
-    "image": "assets/reel/rebirth-2026/card-athens.png",
+    "image": "assets/reel/rebirth-2026/card-athens-bou.png",
     "kind": "story_text",
     "corner": "tr",
     "width": 0.54,
     "pad": 0.085,
     "show_after": 0.3,
-    "show_for": 5.5,
+    "show_for": 2.0400000000000014,
+    "motion": "editorial",
+    "animate": false,
+    "label": {
+     "topic": "雅典首轮",
+     "date": "2026.07.13",
+     "place": "雅典",
+     "people": "郑钦文 vs 布萨斯马内罗",
+     "score": "7-5 6-1",
+     "result": {
+      "winner": "郑钦文",
+      "score": "7-5 6-1",
+      "source": "https://www.youtube.com/watch?v=phPIgfJKNfo"
+     }
+    }
+   }
+  },
+  {
+   "source": "athMic",
+   "start": 143.5,
+   "end": 145.94,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "胜米西奇，进四分之一决赛。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S22a2] 雅典第二轮收尾近景（WTA Day3合辑ogO403yNLU4 143.5-145.94s赛点相持记分牌入镜）。",
+   "point_end_ok": true,
+   "inset": {
+    "image": "assets/reel/rebirth-2026/card-athens-mic.png",
+    "kind": "story_text",
+    "corner": "tr",
+    "width": 0.54,
+    "pad": 0.085,
+    "show_after": 0.3,
+    "show_for": 2.039999999999998,
+    "motion": "editorial",
+    "animate": false,
+    "label": {
+     "topic": "雅典第二轮",
+     "date": "2026.07.15",
+     "place": "雅典",
+     "people": "郑钦文 vs 米西奇",
+     "score": "6-4 6-1",
+     "result": {
+      "winner": "郑钦文",
+      "score": "6-4 6-1",
+      "source": "https://www.youtube.com/watch?v=ogO403yNLU4"
+     }
+    }
+   }
+  },
+  {
+   "source": "athKre",
+   "start": 30.0,
+   "end": 32.45,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "负克雷吉茨科娃。她不退。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S22a3] 雅典1/4决赛尾段（WTA集锦g6ns6OK3aws 235-237.45s赛点相持，摘录片起205）。",
+   "point_end_ok": true,
+   "inset": {
+    "image": "assets/reel/rebirth-2026/card-athens-kre.png",
+    "kind": "story_text",
+    "corner": "tr",
+    "width": 0.54,
+    "pad": 0.085,
+    "show_after": 0.3,
+    "show_for": 2.050000000000003,
     "motion": "editorial",
     "animate": false,
     "label": {
      "topic": "雅典1/4决赛",
-     "date": "2026.07",
+     "date": "2026.07.17",
      "place": "雅典",
      "people": "郑钦文 vs 克雷吉茨科娃",
-     "event": "4-6 4-6 · 无集锦"
+     "score": "4-6 4-6",
+     "result": {
+      "winner": "克雷吉茨科娃",
+      "score": "6-4 6-4",
+      "source": "https://www.youtube.com/watch?v=g6ns6OK3aws"
+     }
     }
    }
   },
@@ -1472,7 +1587,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "华盛顿对伊埃拉先赢一盘又被翻。剧本一模一样。",
+   "narration": "华盛顿对伊埃拉先赢一盘又被翻。她偏不认命。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1513,7 +1628,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "多伦多打资格赛，二〇二三年一月以来头一回，首轮负塔拉鲁迪。她说，那是这个赛季的最低点。",
+   "narration": "多伦多资格赛，二〇二三年一月以来头一回，首轮负塔拉鲁迪。她说那是赛季最低点。也是转折点。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1549,7 +1664,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "里巴劝停：不能再这样打了，先把球练回来。她五秒点头。",
+   "narration": "里巴劝停：不能再这样打，先把球练回来。她五秒点头。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1585,7 +1700,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "跳过辛辛那提去佛罗里达特训。停下，是认输，还是先把门关上？",
+   "narration": "跳过辛辛那提赴佛罗里达特训。停下是认输，还是为推开门蓄力？",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1621,7 +1736,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "美网从资格赛打起。",
+   "narration": "美网，从资格赛打起。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1657,7 +1772,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "奥运冠军、进过大满贯决赛的人，要先赢三场才配进正赛。没有捷径。",
+   "narration": "奥运冠军、进过大满贯决赛的人，赢三场才进正赛。没有捷径，打回去。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1686,22 +1801,127 @@
    }
   },
   {
-   "source": "usoR1",
-   "start": 15.4,
-   "end": 19.36,
+   "source": "usoQ1",
+   "start": 20.0,
+   "end": 21.32,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "资格赛胜尤晓迪、比雷尔、普里丹金娜。",
+   "narration": "资格赛胜尤晓迪。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "[S26a] 资格赛三场无源，旁白点名。",
-   "point_end_ok": true
+   "_why": "[S26a1] 美网资格赛首轮赛点窗（US Open官方texWQ_AOp3s 155-156.32s，摘录片起135）。",
+   "point_end_ok": true,
+   "inset": {
+    "image": "assets/reel/rebirth-2026/card-usoq-you.png",
+    "kind": "story_text",
+    "corner": "tr",
+    "width": 0.54,
+    "pad": 0.085,
+    "show_after": 0.3,
+    "show_for": 1.0,
+    "motion": "editorial",
+    "animate": false,
+    "label": {
+     "topic": "美网资格赛首轮",
+     "date": "2026.08.24",
+     "place": "纽约",
+     "people": "郑钦文 vs 尤晓迪",
+     "score": "6-3 6-2",
+     "result": {
+      "winner": "郑钦文",
+      "score": "6-3 6-2",
+      "source": "https://www.youtube.com/watch?v=texWQ_AOp3s"
+     }
+    }
+   }
+  },
+  {
+   "source": "usoQ2",
+   "start": 45.0,
+   "end": 46.32,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "胜布雷尔。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S26a2] 美网资格赛第二轮尾局（US Open官方Extended VLtp3C8aAEM 700-701.32s，摘录片起655；对手布雷尔非比雷尔）。",
+   "point_end_ok": true,
+   "inset": {
+    "image": "assets/reel/rebirth-2026/card-usoq-burel.png",
+    "kind": "story_text",
+    "corner": "tr",
+    "width": 0.54,
+    "pad": 0.085,
+    "show_after": 0.3,
+    "show_for": 1.0,
+    "motion": "editorial",
+    "animate": false,
+    "label": {
+     "topic": "美网资格赛第二轮",
+     "date": "2026.08.26",
+     "place": "纽约",
+     "people": "郑钦文 vs 布雷尔",
+     "score": "6-1 7-5",
+     "result": {
+      "winner": "郑钦文",
+      "score": "6-1 7-5",
+      "source": "https://www.youtube.com/watch?v=VLtp3C8aAEM"
+     }
+    }
+   }
+  },
+  {
+   "source": "usoQ3",
+   "start": 53.5,
+   "end": 54.82,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "胜普里丹金娜。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S26a3] 美网资格赛决胜轮赛点窗（US Open官方63uyJ43Q_AY 163.5-164.82s郑近景，摘录片起110）。",
+   "point_end_ok": true,
+   "inset": {
+    "image": "assets/reel/rebirth-2026/card-usoq-prid.png",
+    "kind": "story_text",
+    "corner": "tr",
+    "width": 0.54,
+    "pad": 0.085,
+    "show_after": 0.3,
+    "show_for": 1.0,
+    "motion": "editorial",
+    "animate": false,
+    "label": {
+     "topic": "美网资格赛决胜轮",
+     "date": "2026.08.28",
+     "place": "纽约",
+     "people": "郑钦文 vs 普里丹金娜",
+     "score": "6-4 3-6 6-0",
+     "result": {
+      "winner": "郑钦文",
+      "score": "6-4 3-6 6-0",
+      "source": "https://www.youtube.com/watch?v=63uyJ43Q_AY"
+     }
+    }
+   }
   },
   {
    "source": "usoR1",
@@ -1711,7 +1931,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "正赛逆转柳托娃。",
+   "narration": "正赛她逆转柳托娃。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1793,7 +2013,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "第六场对凯斯，决胜盘零比五。一比五、四十比三十，赛点压在头顶。",
+   "narration": "第六场对凯斯，决胜盘零比五。一比五、四十比三十，赛点在头顶。不退。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1834,7 +2054,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "她救下它，连赢七局，七比五！",
+   "narration": "她救下赛点，连赢七局七比五。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1871,7 +2091,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "四十八小时内对斯瓦泰克，首盘又零比五。她救三个盘点，又连赢七局，七比五、六比三。拉杜卡努之后，她是头一个从资格赛打进美网四分之一决赛的人。",
+   "narration": "四十八小时内对斯瓦泰克，首盘又零比五。她救三个盘点，连赢七局，七比五、六比三。拉杜卡努之后，她是首个从资格赛打进美网四分之一决赛的人。信念兑现了。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1912,7 +2132,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "她说，昨天零比五翻回来，不是运气。",
+   "narration": "她说零比五翻回来不是运气，是信念。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1948,7 +2168,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "七连胜后四分之一决赛先赢一盘，还是负莱巴金娜——多哈那个人，又站在对面。排名从第一百二十一跳到第五十二。门，是一局一局推回去的。",
+   "narration": "七连胜后四分之一决赛先赢一盘，负莱巴金娜。多哈对手又在对面。排名从第一百二十一跳到第五十二。门是一局一局推回去的。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -1989,7 +2209,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "金杯负保利尼。北京之前门又晃了一下——但她没有倒。",
+   "narration": "金杯负保利尼。北京前门又晃了一下，她没倒，站稳了。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2025,19 +2245,19 @@
   {
    "source": "chinaR1",
    "start": 250,
-   "end": 255.35,
+   "end": 252.7,
    "frame": "court",
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "中网夺冠那晚讲过，这里逐场看：胜施晗、卡林斯卡娅。",
+   "narration": "中网夺冠那晚讲过，这里逐场看：胜施晗。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
     "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
    },
    "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
-   "_why": "[S33a] 中网首轮尾段；卡林斯卡娅场无集锦旁白点名（披露）。",
+   "_why": "[S33a1] 中网首轮胜施晗（原窗前段，卡沿用）。",
    "point_end_ok": true,
    "inset": {
     "image": "assets/reel/rebirth-2026/card-china-shihan.png",
@@ -2064,6 +2284,48 @@
    }
   },
   {
+   "source": "chinaR2",
+   "start": 170.0,
+   "end": 172.65,
+   "frame": "court",
+   "cx": 0.5,
+   "track": false,
+   "fit": "crop",
+   "narration": "胜卡林斯卡娅。一场场拼。",
+   "voice": {
+    "pitch": "+0Hz",
+    "rate": "+12%",
+    "_why": "全片统一：云健 zh-CN-YunjianNeural、+12%、+0Hz。零音乐，所有者自配 BGM。"
+   },
+   "_frame_why": "比赛画面，按全局规则固定球场中心，不跟随。",
+   "_why": "[S33a2] 中网第二轮退赛收尾郑近景（WTA Day4合辑EuPUtfm-pA0 1440-1442.65s郑近景，摘录片起1270）。",
+   "point_end_ok": true,
+   "inset": {
+    "image": "assets/reel/rebirth-2026/card-china-kal.png",
+    "kind": "story_text",
+    "corner": "tr",
+    "width": 0.54,
+    "pad": 0.085,
+    "show_after": 0.3,
+    "show_for": 2.2500000000000058,
+    "motion": "editorial",
+    "animate": false,
+    "label": {
+     "topic": "中网第二轮",
+     "date": "2026.10.03",
+     "place": "北京",
+     "people": "郑钦文 vs 卡林斯卡娅",
+     "score": "6-7(4) 6-4 3-0",
+     "event": "对手退赛",
+     "result": {
+      "winner": "郑钦文",
+      "score": "6-7(4) 6-4 3-0",
+      "source": "https://www.youtube.com/watch?v=EuPUtfm-pA0"
+     }
+    }
+   }
+  },
+  {
    "source": "chinaR3",
    "start": 390,
    "end": 394.66,
@@ -2071,7 +2333,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "布兹科娃、恰拉耶娃，前四场全打到第三盘。",
+   "narration": "胜布兹科娃、恰拉耶娃，前四场全到第三盘。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2194,7 +2456,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "决赛七比五、六比四胜安德烈耶娃。冠军是一场一场抠出来的。",
+   "narration": "决赛七比五、六比四胜安德烈耶娃。冠军是一场场抠出来的。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2235,7 +2497,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "第五十四位外卡，七场全胜，第一个一千分大冠。二〇〇四年重启后，本土、外卡冠军都是头一位。七场丢七十八局，一九九〇年以来没人丢过这么多。",
+   "narration": "第五十四位外卡，七场全胜，第一个一千分大冠。二〇〇四年重启后，本土、外卡冠军都是头一位。七场丢七十八局，一九九〇年以来没人丢过这么多。难路走通了。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2290,7 +2552,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "她说，最低的时候所有人都说她回不来了；输了那么多次，她把那团火找回来了。",
+   "narration": "她说最低时所有人都说她回不来了。输了那么多次，她把那团火找回来了。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2326,7 +2588,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "六周里美网八场、金杯一场、中网七场。夺冠后右肩和疲劳一起到了，她连退武汉、大阪、东京、香港四站，提前结束赛季。",
+   "narration": "六周美网八场、金杯一场、中网七场。夺冠后右肩和疲劳到了，她连退武汉、大阪、东京、香港四站，提前结束赛季。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2362,7 +2624,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "年初哭着停下，年末平静地说要听身体的话。这一回门是她自己关上的——关上，是为了下一次推开。",
+   "narration": "年初哭着停下，年末平静听身体的话。这一回门是她自己关上的。关上，是为了下一次推开。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2434,7 +2696,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "那一年八百八十二天没拿冠军，直到阿拉木图才终结。这一冠是去年的。",
+   "narration": "八百八十二天没拿冠军，直到阿拉木图才终结。这一冠是去年的。他等到了。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2512,7 +2774,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "九月杭州七比五、六比四赢鲁布廖夫，二十三记发球直接得分夺冠。排名从第十八爬回年终第五。",
+   "narration": "九月杭州七比五、六比四赢鲁布廖夫，二十三记发球直接得分夺冠。第十八爬回年终第五。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2553,7 +2815,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "十月阿拉木图六比七、六比一、六比三赢巴西拉什维利，生涯头一次卫冕。",
+   "narration": "十月阿拉木图六比七、六比一、六比三赢巴西拉什维利，首次卫冕。守住了。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2594,7 +2856,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "可总决赛半决赛对兹维列夫，抢七一分没拿，零比七；第二盘四比六。回来了，天花板也还在。",
+   "narration": "总决赛半决赛对兹维列夫，抢七零比七，第二盘四比六。回来了，天花板也还在。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2635,7 +2897,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "同一年还有英国选手卡塔尔。脊柱应力性骨折休战六个月。",
+   "narration": "同一年英国选手卡塔尔脊柱应力性骨折，休战六个月。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2671,7 +2933,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "头一个月卧床，刷牙都疼。排名从第五十四掉到第一百七十。",
+   "narration": "头一个月卧床，刷牙都疼。排名第五十四掉到第一百七十。没认命。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2707,7 +2969,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "复出第三站武汉，半决赛对奥斯塔彭科两盘都一比四落后，共救六个盘点，两盘抢七硬生生赢下。",
+   "narration": "复出第三站武汉，半决赛对奥斯塔彭科两盘一比四落后，救六个盘点，两盘抢七赢下。不认命。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2767,7 +3029,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "决赛她负赫瓦林斯卡，那一场不在这段画面里。她和郑钦文同列年度最佳复出提名。",
+   "narration": "决赛负赫瓦林斯卡，那一场不在这段画面里。她与郑钦文同列年度最佳复出提名。值得被看见。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2803,7 +3065,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "一个从第一百六十爬回冠军后停下。",
+   "narration": "从第一百六十爬回冠军，停下也是力量。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2821,7 +3083,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "一个从第一百七十爬回决赛。",
+   "narration": "一个从第一百七十拼回决赛。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
@@ -2839,7 +3101,7 @@
    "cx": 0.5,
    "track": false,
    "fit": "crop",
-   "narration": "梅回前五，抢七一分没拿。",
+   "narration": "梅回前五，抢七未得一分。",
    "voice": {
     "pitch": "+0Hz",
     "rate": "+12%",
