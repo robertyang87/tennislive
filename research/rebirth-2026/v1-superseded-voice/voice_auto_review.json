@@ -1,0 +1,3545 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "6159b320cfcb72209e41ddb0955bafb6e98c5f79dd15f24ea3408de40571fad0",
+    "render_inputs_sha256": "64aac4a7a78f487b70f2d4a86091afae9efefae66ed24c414cba7ec01421e4c0",
+    "spec_sha256": "32b11aae57556e51b62c901c448ca041ad49dd5e86fa78ba8b79515ec1b54b3b",
+    "film_sha256": "a57ed4d4ab010d7543a3867b11f5f5d5751463b342d8bab24a207c0869c786dd",
+    "inventory_sha256": "61c6a3d7734b93022a893a996e55a650c5795d589d211777c466817a149bb738"
+  },
+  "asr_model": "faster-whisper small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-12-12T19:41:18+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:08d66af8666f8a8433be2a49eac299a032778b6692aa9a45aef79f637ce8be79",
+      "audio_sha256": "a8dde962e5f1ed4031067cd78853534265e9737a9c6ad5b0347a43caefe0a3e6",
+      "pass": true,
+      "result_of": "bundle:08d66af8666f8a8433be2a49eac299a032778b6692aa9a45aef79f637ce8be79"
+    },
+    {
+      "id": "bundle:0fce5e806e261ed958660016ffa698c3dfced81fe385fe591561c305a2268a98",
+      "audio_sha256": "180f4f5adf967b9e7081e5adefed9adfbbd323075e3c220e02104b0f782fc262",
+      "pass": true,
+      "result_of": "bundle:0fce5e806e261ed958660016ffa698c3dfced81fe385fe591561c305a2268a98"
+    },
+    {
+      "id": "bundle:1d0cc7ee7a2a15c7c89bb66c7e672af6e7f11983bbf90fdd60ee46743674f2a2",
+      "audio_sha256": "7b4fa9d8cdfa6f1699056a81985b878b9a587526f89eca3f0572f301901dddd0",
+      "pass": true,
+      "result_of": "bundle:1d0cc7ee7a2a15c7c89bb66c7e672af6e7f11983bbf90fdd60ee46743674f2a2"
+    },
+    {
+      "id": "bundle:1d6656807fbd0a5bb67a683553b59967138bc0cbaab023776d37cc8ecefd2c1c",
+      "audio_sha256": "95705a722ab81748a0b23c31f5d37d77362a074c1b3cd8b41075779182697bb6",
+      "pass": true,
+      "result_of": "bundle:1d6656807fbd0a5bb67a683553b59967138bc0cbaab023776d37cc8ecefd2c1c"
+    },
+    {
+      "id": "bundle:1f18655a3838789e78487ed1ccb8d348ac46102ac917094ba373c487ee64836b",
+      "audio_sha256": "5fb121cec80464b63ccdd735f08e815a8c6fbc580db86d6d8e4944cf36e4492a",
+      "pass": true,
+      "result_of": "bundle:1f18655a3838789e78487ed1ccb8d348ac46102ac917094ba373c487ee64836b"
+    },
+    {
+      "id": "bundle:232bf47b59b0ed8a4d135826f27b5419fa09caf0226e6f21011a394cf2d46e0c",
+      "audio_sha256": "761c080fd900185f986b095f4c88dea60f8a18777b41be4d818efb0e1279211b",
+      "pass": true,
+      "result_of": "bundle:232bf47b59b0ed8a4d135826f27b5419fa09caf0226e6f21011a394cf2d46e0c"
+    },
+    {
+      "id": "bundle:23327c08d7669760627b6d612e7209f91fc1c92fd51f8fe20599bdc4e58603f1",
+      "audio_sha256": "9b53c118ac09b8bca5bbf2f8cb42f529a779d607ddc8c88f18f98a134f1bbae3",
+      "pass": true,
+      "result_of": "bundle:23327c08d7669760627b6d612e7209f91fc1c92fd51f8fe20599bdc4e58603f1"
+    },
+    {
+      "id": "bundle:2908852475e55c246bace38fe7fe2f5d9972f83787b301deeb5c1a14be79f751",
+      "audio_sha256": "b59f81f9bcb0ce64df5837f546219bb6373691526576a53160cf6e39697576ba",
+      "pass": true,
+      "result_of": "bundle:2908852475e55c246bace38fe7fe2f5d9972f83787b301deeb5c1a14be79f751"
+    },
+    {
+      "id": "bundle:2e0e7bb13138a38d05ec753c139c43ec01db4b0cd189af2485fcbb0a9724fe88",
+      "audio_sha256": "8676610a9f85718baacb17d249b4f5e8f73f963827bf902252a103be32596480",
+      "pass": true,
+      "result_of": "bundle:2e0e7bb13138a38d05ec753c139c43ec01db4b0cd189af2485fcbb0a9724fe88"
+    },
+    {
+      "id": "bundle:33681dbf2f5cd8cd3ead1e16193a118471f1d057b2401fd982663e275a9c3eb9",
+      "audio_sha256": "efe113e0ec5f0e552a6feb9fabd84daed2fba928739c33265382dc93a07063d9",
+      "pass": true,
+      "result_of": "bundle:33681dbf2f5cd8cd3ead1e16193a118471f1d057b2401fd982663e275a9c3eb9"
+    },
+    {
+      "id": "bundle:37eead7c19ea4c159871cad282ca42db8ff3b6ea3a1f151b8497723fe483cabe",
+      "audio_sha256": "d5c6900af4b24721a68fc8859ab6d92459b8f5382e659c11f883946abbf2cb01",
+      "pass": true,
+      "result_of": "bundle:37eead7c19ea4c159871cad282ca42db8ff3b6ea3a1f151b8497723fe483cabe"
+    },
+    {
+      "id": "bundle:3bbaf39675b431b01b05c76da151f065faaaf4bbe03a1b64cd1933a9f40a2671",
+      "audio_sha256": "f235b5f7da4c51df1e8427e3ac57ef8e7ce4856633440c57efd80a2b8c4587a1",
+      "pass": true,
+      "result_of": "bundle:3bbaf39675b431b01b05c76da151f065faaaf4bbe03a1b64cd1933a9f40a2671"
+    },
+    {
+      "id": "bundle:3db5942c96783a8654d3bd2a16c635c825b71c31b4057f9c06e42862bb409849",
+      "audio_sha256": "6e6726ee3275398154fda017acd13a11936fd84b2f9d9e8a9cecd3e32b94a73e",
+      "pass": true,
+      "result_of": "bundle:3db5942c96783a8654d3bd2a16c635c825b71c31b4057f9c06e42862bb409849"
+    },
+    {
+      "id": "bundle:40248d3e998408f15a7e1dea56f0907212e385f9faa40a3df7eab72f79fe1734",
+      "audio_sha256": "d0fd59a48e3c76d0e18db4365a66bccd7d4604af72e047a8e923e54b5a1038ed",
+      "pass": true,
+      "result_of": "bundle:40248d3e998408f15a7e1dea56f0907212e385f9faa40a3df7eab72f79fe1734"
+    },
+    {
+      "id": "bundle:442ca8298563c72ee778cdd294d8e1834b726ed49ff8744af52d21a775cb7c0a",
+      "audio_sha256": "63541d87058f0cc84dec7285aeedff850a081ba5055588da72ae349be02c821c",
+      "pass": true,
+      "result_of": "bundle:442ca8298563c72ee778cdd294d8e1834b726ed49ff8744af52d21a775cb7c0a"
+    },
+    {
+      "id": "bundle:4511feda35cca9a8cff632cc78156908e276d570c96c7579235371ae08a6d92b",
+      "audio_sha256": "c75acba4344e0945360234a86036c96af5736bf46237921733a43c00400a6c6c",
+      "pass": true,
+      "result_of": "bundle:4511feda35cca9a8cff632cc78156908e276d570c96c7579235371ae08a6d92b"
+    },
+    {
+      "id": "bundle:49f3c3bb03ba85b1476f2e2a460ec9b73d79a0c004b4a1c534c15dbdd349270a",
+      "audio_sha256": "cb4f963b57bb7a37e40a01d4224a9ae9e881c2be6e7eff957386c05702249199",
+      "pass": true,
+      "result_of": "bundle:49f3c3bb03ba85b1476f2e2a460ec9b73d79a0c004b4a1c534c15dbdd349270a"
+    },
+    {
+      "id": "bundle:4bcb9c71c8c56e8ae90f0aa7950d2a9c16d3fc20e1a37cd0b61ab75b34d667c7",
+      "audio_sha256": "1740f2a5c1107c56c498b55fe9eced3e234483beb831474de2625634c278782a",
+      "pass": true,
+      "result_of": "bundle:4bcb9c71c8c56e8ae90f0aa7950d2a9c16d3fc20e1a37cd0b61ab75b34d667c7"
+    },
+    {
+      "id": "bundle:50401935cdb90c1c9a21cb4b00c91eb9630f53f8409f6960021c64bed50c8f08",
+      "audio_sha256": "b39f71b168c10a141e0ff73d0aa7552f093e1152e78bf44a9d76d8330fff9f75",
+      "pass": true,
+      "result_of": "bundle:50401935cdb90c1c9a21cb4b00c91eb9630f53f8409f6960021c64bed50c8f08"
+    },
+    {
+      "id": "bundle:50d43fb2e6c87a089861cc6df31dcced530a758ff24fee2c4f0daf94a44829f6",
+      "audio_sha256": "dc2f29867b96153ba1fb83b615f431b4e3f871ccd6772c57f79cb03abea77e77",
+      "pass": true,
+      "result_of": "bundle:50d43fb2e6c87a089861cc6df31dcced530a758ff24fee2c4f0daf94a44829f6"
+    },
+    {
+      "id": "bundle:50fd0e8ef657ee1d15fab4c32d68dda11051d4d31d2134c03e84778f19f4662b",
+      "audio_sha256": "cb01e70cab3bea4e1a7d1e3b0ca15a29564ff156c79c937346d6debcf1e7280b",
+      "pass": true,
+      "result_of": "bundle:50fd0e8ef657ee1d15fab4c32d68dda11051d4d31d2134c03e84778f19f4662b"
+    },
+    {
+      "id": "bundle:5600e0b12219e9df12ff5e30294ede795dff353026a728bb25fb89b884106435",
+      "audio_sha256": "41c148ed6e3427d18cf2bbd9ff67f5f2da6be8b5b3053ee64b3bc01a1d4b8b8b",
+      "pass": true,
+      "result_of": "bundle:5600e0b12219e9df12ff5e30294ede795dff353026a728bb25fb89b884106435"
+    },
+    {
+      "id": "bundle:57a61628fcd1bc8477b1a442a625b974a3f9a68244058e6492dd8dc3db1d5897",
+      "audio_sha256": "f583a3320c836db63987f167a0b7c1913eb00ae1a59c4056180675dbb99a132e",
+      "pass": true,
+      "result_of": "bundle:57a61628fcd1bc8477b1a442a625b974a3f9a68244058e6492dd8dc3db1d5897"
+    },
+    {
+      "id": "bundle:58b609239a323fe2081317394b8b29957dbcc3a45c11a46e52465e4c4e0a2556",
+      "audio_sha256": "5558c882730c3d11995d02c1717fe9cfe7490272e24522cbc8647ab4231f4da3",
+      "pass": true,
+      "result_of": "bundle:58b609239a323fe2081317394b8b29957dbcc3a45c11a46e52465e4c4e0a2556"
+    },
+    {
+      "id": "bundle:61e5df2adc1cd15de27cb6ce93d6ff35afff884b8780505423117ee4705040f9",
+      "audio_sha256": "ff9795e94b0e1612540cc8efe0ea467c5e23a119d6dac269104c347c8d03727e",
+      "pass": true,
+      "result_of": "bundle:61e5df2adc1cd15de27cb6ce93d6ff35afff884b8780505423117ee4705040f9"
+    },
+    {
+      "id": "bundle:650a9201cd6e55be544bf05dc908809feed4dbc7107aba9c7604cf7474b0d62a",
+      "audio_sha256": "f380229690e63481635b2c2783d24002e1659406af79bfc8e0418278bcfaeca2",
+      "pass": true,
+      "result_of": "bundle:650a9201cd6e55be544bf05dc908809feed4dbc7107aba9c7604cf7474b0d62a"
+    },
+    {
+      "id": "bundle:6aa43ec6e09231ae1924371190169c6a182b25ddab0dcfef3f0831b11b6cd6d1",
+      "audio_sha256": "419d2e1c7174953f17a9cdd0bb6389cd504cadd74eb00d71d536a7e744aa730f",
+      "pass": true,
+      "result_of": "bundle:6aa43ec6e09231ae1924371190169c6a182b25ddab0dcfef3f0831b11b6cd6d1"
+    },
+    {
+      "id": "bundle:6f078aeb9622624fd2793707105cfb287d6503c0166eb8dcf3fadd5e7af05436",
+      "audio_sha256": "f16497cf49e6aa2756a4bb954a7db84e3bcf34616949496392ab8f10f2bdaacd",
+      "pass": true,
+      "result_of": "bundle:6f078aeb9622624fd2793707105cfb287d6503c0166eb8dcf3fadd5e7af05436"
+    },
+    {
+      "id": "bundle:75d175ceed0e753d1b6d30ef081a9acc6aae12a1617d745b955097521bcd12d3",
+      "audio_sha256": "18318f12893b4babb89c25852ed344819095def8011cd175d8d2d633a9d2cbb1",
+      "pass": true,
+      "result_of": "bundle:75d175ceed0e753d1b6d30ef081a9acc6aae12a1617d745b955097521bcd12d3"
+    },
+    {
+      "id": "bundle:768bdd5a86d8a4d9d33620951bcd40fe9f44deb749582c97e99ca509d9d759e3",
+      "audio_sha256": "4281cb8aa76765c9c093a1de8c605d6709ca58de715e81add1e5688108b780e3",
+      "pass": true,
+      "result_of": "bundle:768bdd5a86d8a4d9d33620951bcd40fe9f44deb749582c97e99ca509d9d759e3"
+    },
+    {
+      "id": "bundle:7d7c043af799dde83933c6ffdedb02e67e43cd5f70306c68ade77d59e2464443",
+      "audio_sha256": "e81062e33f2756f340abcefb650d04ffd9c9961c2d590e17a89ea823488e75cc",
+      "pass": true,
+      "result_of": "bundle:7d7c043af799dde83933c6ffdedb02e67e43cd5f70306c68ade77d59e2464443"
+    },
+    {
+      "id": "bundle:7ebd362a6073a7f9ddf8952fa31e8dcd557fae6d57972142f29fcda5999a85b0",
+      "audio_sha256": "ef07c5893abdd610fab282398a93df90a2a909642ee5a336ba465f52e3186b3d",
+      "pass": true,
+      "result_of": "bundle:7ebd362a6073a7f9ddf8952fa31e8dcd557fae6d57972142f29fcda5999a85b0"
+    },
+    {
+      "id": "bundle:84091f0833ac0846a9e10e4b633dfcb5d41ae6f370462ec920c6c053d374dc72",
+      "audio_sha256": "aafb28f640abf9c337ff7560f437219e044bbb5c2a6dd1bdcefb4c17e31977a1",
+      "pass": true,
+      "result_of": "bundle:84091f0833ac0846a9e10e4b633dfcb5d41ae6f370462ec920c6c053d374dc72"
+    },
+    {
+      "id": "bundle:8afe4a3c3d9d7e1dc3f4f8f732ccea0c82fc457f22d25bfc21d6399a10d8157c",
+      "audio_sha256": "3d831b2d66fc15346ae4217491305c40ddbe9a621a42d6c7cbb5dec942ed1bb0",
+      "pass": true,
+      "result_of": "bundle:8afe4a3c3d9d7e1dc3f4f8f732ccea0c82fc457f22d25bfc21d6399a10d8157c"
+    },
+    {
+      "id": "bundle:8c9af2ea47a3b822e822798e9e23179a4cf6e848ab4d98ee3cb8f1da298ac3b1",
+      "audio_sha256": "147f59d12a569dcbeb98c7b63088f68e4a2e4b1ae3f2a464c51f28b86062eab7",
+      "pass": true,
+      "result_of": "bundle:8c9af2ea47a3b822e822798e9e23179a4cf6e848ab4d98ee3cb8f1da298ac3b1"
+    },
+    {
+      "id": "bundle:94a13b5546f57f8e90d67fb96c23cd0cb291afe5ad97b20ebf8cdddb472c614f",
+      "audio_sha256": "90e098eccd92fd70b87ff7f84276c23d473219aed5dba95f3b02594d1009765f",
+      "pass": true,
+      "result_of": "bundle:94a13b5546f57f8e90d67fb96c23cd0cb291afe5ad97b20ebf8cdddb472c614f"
+    },
+    {
+      "id": "bundle:959f10f8f88b676e9ec34915c2874f3796a3732fd3117008c8f18ce8ecbc3ec2",
+      "audio_sha256": "234d8083b9a436c1d2b16dba0bc1b006425fbe772c12c1b089781c49e7eec58a",
+      "pass": true,
+      "result_of": "bundle:959f10f8f88b676e9ec34915c2874f3796a3732fd3117008c8f18ce8ecbc3ec2"
+    },
+    {
+      "id": "bundle:9729911d0d93720a40a3f4a49de050be6147f40eeab2cf522765dfd5b5950bed",
+      "audio_sha256": "f30d85bb715b919b800a548bde7bd6a6572e136b01a8e42f2b89715bb26c8a30",
+      "pass": true,
+      "result_of": "bundle:9729911d0d93720a40a3f4a49de050be6147f40eeab2cf522765dfd5b5950bed"
+    },
+    {
+      "id": "bundle:9acafe7a4cdad822ce0a7f025172c49353067f3ff51c16d95573260882e0e5d2",
+      "audio_sha256": "ca510b651a03f746cc14861c14623ed8e9be88d678376632fcc6a124478d2772",
+      "pass": true,
+      "result_of": "bundle:9acafe7a4cdad822ce0a7f025172c49353067f3ff51c16d95573260882e0e5d2"
+    },
+    {
+      "id": "bundle:9d008aaed29dad150093cf7fea431b8222db6a416d2ccb90ab916b00e83a1afe",
+      "audio_sha256": "f73b4986c05a96e82f7b9316567412c59ed9e6ea488dfa6003009d37070176ec",
+      "pass": true,
+      "result_of": "bundle:9d008aaed29dad150093cf7fea431b8222db6a416d2ccb90ab916b00e83a1afe"
+    },
+    {
+      "id": "bundle:9d4b3aa28a02120553febc21aea449ffaeb3334f250216d7856c20841957fdc8",
+      "audio_sha256": "ee167502c476969a73b24258c1f595f5fc5fe98265c1abbb17b88acbe6225892",
+      "pass": true,
+      "result_of": "bundle:9d4b3aa28a02120553febc21aea449ffaeb3334f250216d7856c20841957fdc8"
+    },
+    {
+      "id": "bundle:a415669893998b4da8bbee911ebcfb792fcb6a220a9a662501a208e938f63358",
+      "audio_sha256": "22070a8cfe0fc82545a6f700f35f0f43632dc99f4dc7ad41a0a56786dc3b4155",
+      "pass": true,
+      "result_of": "bundle:a415669893998b4da8bbee911ebcfb792fcb6a220a9a662501a208e938f63358"
+    },
+    {
+      "id": "bundle:a4c81d2f8297b10d4d4d1dff328a01410e258f3e57ac3a5c0b470ff9120627cc",
+      "audio_sha256": "95d2588565a407fad1211f8222e3eeae01a376e30064c849e88ac81a85a37ae7",
+      "pass": true,
+      "result_of": "bundle:a4c81d2f8297b10d4d4d1dff328a01410e258f3e57ac3a5c0b470ff9120627cc"
+    },
+    {
+      "id": "bundle:ac49f820467b79b9da58cedb79c70a94129403eabbe92b62e7ed4bed9e5db79b",
+      "audio_sha256": "87d7c6f8e19486fca826589ca5cada0101aac88b649edb584e59b0950dc3f8ca",
+      "pass": true,
+      "result_of": "bundle:ac49f820467b79b9da58cedb79c70a94129403eabbe92b62e7ed4bed9e5db79b"
+    },
+    {
+      "id": "bundle:b03c21e654ed7fa627cb65b5f08c05c463d9bf2ef8cd4147f595896d95ab38ee",
+      "audio_sha256": "231605c4c856857eb158e6eb4f3699da7977325773a75809a6ea395ca72d96d7",
+      "pass": true,
+      "result_of": "bundle:b03c21e654ed7fa627cb65b5f08c05c463d9bf2ef8cd4147f595896d95ab38ee"
+    },
+    {
+      "id": "bundle:b07294a34146f0fe7ef59c38c747c741964c905884dadde9678806cdc5cfb2d1",
+      "audio_sha256": "6bbb6ff33e603e76f8de389629fb458b241b17eb1968ea67f5ae4c1ba58b762f",
+      "pass": true,
+      "result_of": "bundle:b07294a34146f0fe7ef59c38c747c741964c905884dadde9678806cdc5cfb2d1"
+    },
+    {
+      "id": "bundle:ba1a45bbadae77715a1d55c1a0054417af284d266902301fd03c110e8c375f4e",
+      "audio_sha256": "4c86627fe0ea0f0c9d5d4afb6a74a692ca57cdc0d94f947d8e52b9ffa4a34784",
+      "pass": true,
+      "result_of": "bundle:ba1a45bbadae77715a1d55c1a0054417af284d266902301fd03c110e8c375f4e"
+    },
+    {
+      "id": "bundle:bd7193c1ead277b824193b3f6f5d8eb559d59ac344dfa34224cf27b3798eac83",
+      "audio_sha256": "9fb35eaafd2c05b6a75e372d5dde939d864db5eb9ec5defd6b711a8d5dad87b6",
+      "pass": true,
+      "result_of": "bundle:bd7193c1ead277b824193b3f6f5d8eb559d59ac344dfa34224cf27b3798eac83"
+    },
+    {
+      "id": "bundle:bf79be013af09d9ffdd885e34378e0b663e78b151b797ba531c2a38d8ee8124b",
+      "audio_sha256": "b600073342961784529ef4c7e9a6414fd6597a4aa16db8719eb7a4a60c8166bc",
+      "pass": true,
+      "result_of": "bundle:bf79be013af09d9ffdd885e34378e0b663e78b151b797ba531c2a38d8ee8124b"
+    },
+    {
+      "id": "bundle:c19e70af21f39148497c875ac5d8418b72547056475bed0fe2cb896366152ec6",
+      "audio_sha256": "f62b73f78eda7eb0ff3fb465a87b21c9de2717a8638b6b83da53bf1a1f7b604f",
+      "pass": true,
+      "result_of": "bundle:c19e70af21f39148497c875ac5d8418b72547056475bed0fe2cb896366152ec6"
+    },
+    {
+      "id": "bundle:c369c4e09e47cdd4342eec518014669cc8b9eb14c82591f8826e6ed6daa562c9",
+      "audio_sha256": "66fc75f17f84a66491b68f4e9b87dacad15c8e446a3be2918e3f139f68e865df",
+      "pass": true,
+      "result_of": "bundle:c369c4e09e47cdd4342eec518014669cc8b9eb14c82591f8826e6ed6daa562c9"
+    },
+    {
+      "id": "bundle:c4b0e5587235bbd2fc405bfffced9e5a6afe2c7666e0f66e7e9c29e195d3bc8e",
+      "audio_sha256": "7e677421463b2f79872141202433422d7d9f59233aec6782b8b29cc8caf732f4",
+      "pass": true,
+      "result_of": "bundle:c4b0e5587235bbd2fc405bfffced9e5a6afe2c7666e0f66e7e9c29e195d3bc8e"
+    },
+    {
+      "id": "bundle:c671e4f4d0e83dc82c2bb0373479507d1ce24050b1714b1ebba903fddb976e27",
+      "audio_sha256": "ce6b83e90b524159a45ca08ea4c242b3be56c4f45a42feb7fff18943969b6ebd",
+      "pass": true,
+      "result_of": "bundle:c671e4f4d0e83dc82c2bb0373479507d1ce24050b1714b1ebba903fddb976e27"
+    },
+    {
+      "id": "bundle:c683e0e9de6677aa25ccdee3881ddf05c60b58743a93f9412fa97ece6fd7720e",
+      "audio_sha256": "9a5ec22802c19f4f74737c57ec751acd1cc1914f88e901db2d91e44a04a7a023",
+      "pass": true,
+      "result_of": "bundle:c683e0e9de6677aa25ccdee3881ddf05c60b58743a93f9412fa97ece6fd7720e"
+    },
+    {
+      "id": "bundle:c7de1ec0dc532b850d575ca84f594f466a73efe2b86693f39952d25b63095246",
+      "audio_sha256": "611e90c4779539fb37ad9b95712b7ec1dadb15b7c5fae8f62108491b4f9851eb",
+      "pass": true,
+      "result_of": "bundle:c7de1ec0dc532b850d575ca84f594f466a73efe2b86693f39952d25b63095246"
+    },
+    {
+      "id": "bundle:ce0cd2908dd04b47b2f43034ae604245219174f8dc172a3bed28d7d114efadd3",
+      "audio_sha256": "ac92affd873f304182ab454cba7e034d659f3634068767181ea16fe9b7ac13d8",
+      "pass": true,
+      "result_of": "bundle:ce0cd2908dd04b47b2f43034ae604245219174f8dc172a3bed28d7d114efadd3"
+    },
+    {
+      "id": "bundle:d087bd425e9b420f70e92d754ae617fdc23583a9093252766c8aa15da9d0a502",
+      "audio_sha256": "80f9b8b3f3c2f5d418bfb5aa95d57e0186ac77d52d0f9328a9424ad7c75b0e74",
+      "pass": true,
+      "result_of": "bundle:d087bd425e9b420f70e92d754ae617fdc23583a9093252766c8aa15da9d0a502"
+    },
+    {
+      "id": "bundle:d26342d9c339b0e6f3ef504fed4450c70c7df269a60949d90067ff3a92911c9c",
+      "audio_sha256": "41f16ad19bad4aa8f17dbd3b5dc2c270efe84d685952572900408cb9b734ac0b",
+      "pass": true,
+      "result_of": "bundle:d26342d9c339b0e6f3ef504fed4450c70c7df269a60949d90067ff3a92911c9c"
+    },
+    {
+      "id": "bundle:d4b5c5f72ed995cb5cc6c0fec5a2c4f5f41121b5f967fcbebd984a64320b2a80",
+      "audio_sha256": "82687ca5acc9e478b6331f2fe978e4763f6b1af89be12e46364768b9c5258797",
+      "pass": true,
+      "result_of": "bundle:d4b5c5f72ed995cb5cc6c0fec5a2c4f5f41121b5f967fcbebd984a64320b2a80"
+    },
+    {
+      "id": "bundle:d708b36609ab1a93f3ca281b587fd0ae75b2d5bed8dfa96824f4a98a9a6a69bb",
+      "audio_sha256": "a05d5b86e696a9df9bc4edb3c0b4bc6a46ba6191a0e9db9c95d1660a978f55fa",
+      "pass": true,
+      "result_of": "bundle:d708b36609ab1a93f3ca281b587fd0ae75b2d5bed8dfa96824f4a98a9a6a69bb"
+    },
+    {
+      "id": "bundle:db01785143fa1272df4042d61547245ea2db56ae9583b75a156519e26b4be278",
+      "audio_sha256": "c1c7fdee730ebc3bcf55d29d4307f6dd7d235196c146334b1511946605187d35",
+      "pass": true,
+      "result_of": "bundle:db01785143fa1272df4042d61547245ea2db56ae9583b75a156519e26b4be278"
+    },
+    {
+      "id": "bundle:e0c2de4a81f6e1c092d28e05075a8f9498055f57341b5d3716327ec851ca3c95",
+      "audio_sha256": "c7418358ad76102b6d5c787b1a434dd61f817537edd4d73706cf653bcc2b1d18",
+      "pass": true,
+      "result_of": "bundle:e0c2de4a81f6e1c092d28e05075a8f9498055f57341b5d3716327ec851ca3c95"
+    },
+    {
+      "id": "bundle:e66cd3c4da7eff4ca43a6a05e2a034c4627e8e2b67b9f9cd8cc66d2f7054efd7",
+      "audio_sha256": "80d7fd7c5b34cebd5a50c9cf998e42373e3f7286457c889234a01b47bf02b428",
+      "pass": true,
+      "result_of": "bundle:e66cd3c4da7eff4ca43a6a05e2a034c4627e8e2b67b9f9cd8cc66d2f7054efd7"
+    },
+    {
+      "id": "bundle:eaec813d51c2c6cc63aebd01e3165218787e9e1594e98ecad7640bd8341e44f2",
+      "audio_sha256": "6cb09bb395d58293d3adaf5cad15e09543c83d5f83bfab913cfeec29c7affc9f",
+      "pass": true,
+      "result_of": "bundle:eaec813d51c2c6cc63aebd01e3165218787e9e1594e98ecad7640bd8341e44f2"
+    },
+    {
+      "id": "bundle:ecb37433d65b8ff11db83f9f0faecd3f2c1d60a4a4b67e6f077845bc7b07c626",
+      "audio_sha256": "24e3c8005ac7c05a9485f37be58b72c689aa12add1474e9878c336d05d680c19",
+      "pass": true,
+      "result_of": "bundle:ecb37433d65b8ff11db83f9f0faecd3f2c1d60a4a4b67e6f077845bc7b07c626"
+    },
+    {
+      "id": "bundle:ed5e435f1fe437209c6eceb47164fc2351c27f924db9148bdd39e22550729e89",
+      "audio_sha256": "e63d2909fade2c506c75fbdb47e358f909c17eaac597122adbf06f5c99169707",
+      "pass": true,
+      "result_of": "bundle:ed5e435f1fe437209c6eceb47164fc2351c27f924db9148bdd39e22550729e89"
+    },
+    {
+      "id": "bundle:ef2f256a00ccfc9c089761e133613a7656620e1c9e25c5ccd06c09bac7b0607e",
+      "audio_sha256": "43242770a637238e504ee5104cca823ffe8db67ff11b645582ef5605f8eb1e6d",
+      "pass": true,
+      "result_of": "bundle:ef2f256a00ccfc9c089761e133613a7656620e1c9e25c5ccd06c09bac7b0607e"
+    },
+    {
+      "id": "bundle:f4c671d5190548b7376d000c24c97da872006d5c5f521c014c1341a2db1f1aa6",
+      "audio_sha256": "f65c687eded23c33c8fbe7eefcfd56268450c536b3afb3fe472b4d8f18de7fe5",
+      "pass": true,
+      "result_of": "bundle:f4c671d5190548b7376d000c24c97da872006d5c5f521c014c1341a2db1f1aa6"
+    },
+    {
+      "id": "bundle:f506733eeea9dcd328d257f82edf8483861d4a04e241af24208f1eb8608ecad9",
+      "audio_sha256": "0e61d588ff57585efd2d8f995c70153eff6351bf39780ddf8f73dd4ebd377894",
+      "pass": true,
+      "result_of": "bundle:f506733eeea9dcd328d257f82edf8483861d4a04e241af24208f1eb8608ecad9"
+    },
+    {
+      "id": "bundle:f55dd2b0c9eefb4821c4f8fd1f6128fb51abc52717fe26a197267893fd4fb357",
+      "audio_sha256": "e9d11c23cf14f0636f12a4434630d4ca13febb3b0b875a5634ec7da4cada2572",
+      "pass": true,
+      "result_of": "bundle:f55dd2b0c9eefb4821c4f8fd1f6128fb51abc52717fe26a197267893fd4fb357"
+    },
+    {
+      "id": "bundle:fe4f16f49a870588318784fbe69f2ff7d8ccb039c3ad1625ff1ed58cd5b17415",
+      "audio_sha256": "4cb62695a672bb465a916468924b65eb2e8c44db67a6b6676f33d8d9e9d797ab",
+      "pass": true,
+      "result_of": "bundle:fe4f16f49a870588318784fbe69f2ff7d8ccb039c3ad1625ff1ed58cd5b17415"
+    },
+    {
+      "id": "voice_02.mp3",
+      "audio_sha256": "d0fd59a48e3c76d0e18db4365a66bccd7d4604af72e047a8e923e54b5a1038ed",
+      "pass": true,
+      "result_of": "bundle:40248d3e998408f15a7e1dea56f0907212e385f9faa40a3df7eab72f79fe1734"
+    },
+    {
+      "id": "voice_03.mp3",
+      "audio_sha256": "6cb09bb395d58293d3adaf5cad15e09543c83d5f83bfab913cfeec29c7affc9f",
+      "pass": true,
+      "result_of": "bundle:eaec813d51c2c6cc63aebd01e3165218787e9e1594e98ecad7640bd8341e44f2"
+    },
+    {
+      "id": "voice_04.mp3",
+      "audio_sha256": "ef07c5893abdd610fab282398a93df90a2a909642ee5a336ba465f52e3186b3d",
+      "pass": true,
+      "result_of": "bundle:7ebd362a6073a7f9ddf8952fa31e8dcd557fae6d57972142f29fcda5999a85b0"
+    },
+    {
+      "id": "voice_05.mp3",
+      "audio_sha256": "66fc75f17f84a66491b68f4e9b87dacad15c8e446a3be2918e3f139f68e865df",
+      "pass": true,
+      "result_of": "bundle:c369c4e09e47cdd4342eec518014669cc8b9eb14c82591f8826e6ed6daa562c9"
+    },
+    {
+      "id": "voice_06.mp3",
+      "audio_sha256": "82687ca5acc9e478b6331f2fe978e4763f6b1af89be12e46364768b9c5258797",
+      "pass": true,
+      "result_of": "bundle:d4b5c5f72ed995cb5cc6c0fec5a2c4f5f41121b5f967fcbebd984a64320b2a80"
+    },
+    {
+      "id": "voice_07.mp3",
+      "audio_sha256": "419d2e1c7174953f17a9cdd0bb6389cd504cadd74eb00d71d536a7e744aa730f",
+      "pass": true,
+      "result_of": "bundle:6aa43ec6e09231ae1924371190169c6a182b25ddab0dcfef3f0831b11b6cd6d1"
+    },
+    {
+      "id": "voice_08.mp3",
+      "audio_sha256": "761c080fd900185f986b095f4c88dea60f8a18777b41be4d818efb0e1279211b",
+      "pass": true,
+      "result_of": "bundle:232bf47b59b0ed8a4d135826f27b5419fa09caf0226e6f21011a394cf2d46e0c"
+    },
+    {
+      "id": "voice_09.mp3",
+      "audio_sha256": "ca510b651a03f746cc14861c14623ed8e9be88d678376632fcc6a124478d2772",
+      "pass": true,
+      "result_of": "bundle:9acafe7a4cdad822ce0a7f025172c49353067f3ff51c16d95573260882e0e5d2"
+    },
+    {
+      "id": "voice_10.mp3",
+      "audio_sha256": "5fb121cec80464b63ccdd735f08e815a8c6fbc580db86d6d8e4944cf36e4492a",
+      "pass": true,
+      "result_of": "bundle:1f18655a3838789e78487ed1ccb8d348ac46102ac917094ba373c487ee64836b"
+    },
+    {
+      "id": "voice_11.mp3",
+      "audio_sha256": "41f16ad19bad4aa8f17dbd3b5dc2c270efe84d685952572900408cb9b734ac0b",
+      "pass": true,
+      "result_of": "bundle:d26342d9c339b0e6f3ef504fed4450c70c7df269a60949d90067ff3a92911c9c"
+    },
+    {
+      "id": "voice_12.mp3",
+      "audio_sha256": "ff9795e94b0e1612540cc8efe0ea467c5e23a119d6dac269104c347c8d03727e",
+      "pass": true,
+      "result_of": "bundle:61e5df2adc1cd15de27cb6ce93d6ff35afff884b8780505423117ee4705040f9"
+    },
+    {
+      "id": "voice_13.mp3",
+      "audio_sha256": "7e677421463b2f79872141202433422d7d9f59233aec6782b8b29cc8caf732f4",
+      "pass": true,
+      "result_of": "bundle:c4b0e5587235bbd2fc405bfffced9e5a6afe2c7666e0f66e7e9c29e195d3bc8e"
+    },
+    {
+      "id": "voice_14.mp3",
+      "audio_sha256": "4c86627fe0ea0f0c9d5d4afb6a74a692ca57cdc0d94f947d8e52b9ffa4a34784",
+      "pass": true,
+      "result_of": "bundle:ba1a45bbadae77715a1d55c1a0054417af284d266902301fd03c110e8c375f4e"
+    },
+    {
+      "id": "voice_15.mp3",
+      "audio_sha256": "e63d2909fade2c506c75fbdb47e358f909c17eaac597122adbf06f5c99169707",
+      "pass": true,
+      "result_of": "bundle:ed5e435f1fe437209c6eceb47164fc2351c27f924db9148bdd39e22550729e89"
+    },
+    {
+      "id": "voice_16.mp3",
+      "audio_sha256": "7b4fa9d8cdfa6f1699056a81985b878b9a587526f89eca3f0572f301901dddd0",
+      "pass": true,
+      "result_of": "bundle:1d0cc7ee7a2a15c7c89bb66c7e672af6e7f11983bbf90fdd60ee46743674f2a2"
+    },
+    {
+      "id": "voice_17.mp3",
+      "audio_sha256": "efe113e0ec5f0e552a6feb9fabd84daed2fba928739c33265382dc93a07063d9",
+      "pass": true,
+      "result_of": "bundle:33681dbf2f5cd8cd3ead1e16193a118471f1d057b2401fd982663e275a9c3eb9"
+    },
+    {
+      "id": "voice_18.mp3",
+      "audio_sha256": "5558c882730c3d11995d02c1717fe9cfe7490272e24522cbc8647ab4231f4da3",
+      "pass": true,
+      "result_of": "bundle:58b609239a323fe2081317394b8b29957dbcc3a45c11a46e52465e4c4e0a2556"
+    },
+    {
+      "id": "voice_19.mp3",
+      "audio_sha256": "f583a3320c836db63987f167a0b7c1913eb00ae1a59c4056180675dbb99a132e",
+      "pass": true,
+      "result_of": "bundle:57a61628fcd1bc8477b1a442a625b974a3f9a68244058e6492dd8dc3db1d5897"
+    },
+    {
+      "id": "voice_20.mp3",
+      "audio_sha256": "4281cb8aa76765c9c093a1de8c605d6709ca58de715e81add1e5688108b780e3",
+      "pass": true,
+      "result_of": "bundle:768bdd5a86d8a4d9d33620951bcd40fe9f44deb749582c97e99ca509d9d759e3"
+    },
+    {
+      "id": "voice_22.mp3",
+      "audio_sha256": "f62b73f78eda7eb0ff3fb465a87b21c9de2717a8638b6b83da53bf1a1f7b604f",
+      "pass": true,
+      "result_of": "bundle:c19e70af21f39148497c875ac5d8418b72547056475bed0fe2cb896366152ec6"
+    },
+    {
+      "id": "voice_23.mp3",
+      "audio_sha256": "9b53c118ac09b8bca5bbf2f8cb42f529a779d607ddc8c88f18f98a134f1bbae3",
+      "pass": true,
+      "result_of": "bundle:23327c08d7669760627b6d612e7209f91fc1c92fd51f8fe20599bdc4e58603f1"
+    },
+    {
+      "id": "voice_24.mp3",
+      "audio_sha256": "f235b5f7da4c51df1e8427e3ac57ef8e7ce4856633440c57efd80a2b8c4587a1",
+      "pass": true,
+      "result_of": "bundle:3bbaf39675b431b01b05c76da151f065faaaf4bbe03a1b64cd1933a9f40a2671"
+    },
+    {
+      "id": "voice_25.mp3",
+      "audio_sha256": "3d831b2d66fc15346ae4217491305c40ddbe9a621a42d6c7cbb5dec942ed1bb0",
+      "pass": true,
+      "result_of": "bundle:8afe4a3c3d9d7e1dc3f4f8f732ccea0c82fc457f22d25bfc21d6399a10d8157c"
+    },
+    {
+      "id": "voice_26.mp3",
+      "audio_sha256": "b39f71b168c10a141e0ff73d0aa7552f093e1152e78bf44a9d76d8330fff9f75",
+      "pass": true,
+      "result_of": "bundle:50401935cdb90c1c9a21cb4b00c91eb9630f53f8409f6960021c64bed50c8f08"
+    },
+    {
+      "id": "voice_27.mp3",
+      "audio_sha256": "611e90c4779539fb37ad9b95712b7ec1dadb15b7c5fae8f62108491b4f9851eb",
+      "pass": true,
+      "result_of": "bundle:c7de1ec0dc532b850d575ca84f594f466a73efe2b86693f39952d25b63095246"
+    },
+    {
+      "id": "voice_28.mp3",
+      "audio_sha256": "aafb28f640abf9c337ff7560f437219e044bbb5c2a6dd1bdcefb4c17e31977a1",
+      "pass": true,
+      "result_of": "bundle:84091f0833ac0846a9e10e4b633dfcb5d41ae6f370462ec920c6c053d374dc72"
+    },
+    {
+      "id": "voice_29.mp3",
+      "audio_sha256": "231605c4c856857eb158e6eb4f3699da7977325773a75809a6ea395ca72d96d7",
+      "pass": true,
+      "result_of": "bundle:b03c21e654ed7fa627cb65b5f08c05c463d9bf2ef8cd4147f595896d95ab38ee"
+    },
+    {
+      "id": "voice_30.mp3",
+      "audio_sha256": "147f59d12a569dcbeb98c7b63088f68e4a2e4b1ae3f2a464c51f28b86062eab7",
+      "pass": true,
+      "result_of": "bundle:8c9af2ea47a3b822e822798e9e23179a4cf6e848ab4d98ee3cb8f1da298ac3b1"
+    },
+    {
+      "id": "voice_31.mp3",
+      "audio_sha256": "87d7c6f8e19486fca826589ca5cada0101aac88b649edb584e59b0950dc3f8ca",
+      "pass": true,
+      "result_of": "bundle:ac49f820467b79b9da58cedb79c70a94129403eabbe92b62e7ed4bed9e5db79b"
+    },
+    {
+      "id": "voice_32.mp3",
+      "audio_sha256": "4cb62695a672bb465a916468924b65eb2e8c44db67a6b6676f33d8d9e9d797ab",
+      "pass": true,
+      "result_of": "bundle:fe4f16f49a870588318784fbe69f2ff7d8ccb039c3ad1625ff1ed58cd5b17415"
+    },
+    {
+      "id": "voice_33.mp3",
+      "audio_sha256": "8676610a9f85718baacb17d249b4f5e8f73f963827bf902252a103be32596480",
+      "pass": true,
+      "result_of": "bundle:2e0e7bb13138a38d05ec753c139c43ec01db4b0cd189af2485fcbb0a9724fe88"
+    },
+    {
+      "id": "voice_34.mp3",
+      "audio_sha256": "63541d87058f0cc84dec7285aeedff850a081ba5055588da72ae349be02c821c",
+      "pass": true,
+      "result_of": "bundle:442ca8298563c72ee778cdd294d8e1834b726ed49ff8744af52d21a775cb7c0a"
+    },
+    {
+      "id": "voice_35.mp3",
+      "audio_sha256": "f30d85bb715b919b800a548bde7bd6a6572e136b01a8e42f2b89715bb26c8a30",
+      "pass": true,
+      "result_of": "bundle:9729911d0d93720a40a3f4a49de050be6147f40eeab2cf522765dfd5b5950bed"
+    },
+    {
+      "id": "voice_36.mp3",
+      "audio_sha256": "180f4f5adf967b9e7081e5adefed9adfbbd323075e3c220e02104b0f782fc262",
+      "pass": true,
+      "result_of": "bundle:0fce5e806e261ed958660016ffa698c3dfced81fe385fe591561c305a2268a98"
+    },
+    {
+      "id": "voice_37.mp3",
+      "audio_sha256": "ac92affd873f304182ab454cba7e034d659f3634068767181ea16fe9b7ac13d8",
+      "pass": true,
+      "result_of": "bundle:ce0cd2908dd04b47b2f43034ae604245219174f8dc172a3bed28d7d114efadd3"
+    },
+    {
+      "id": "voice_38.mp3",
+      "audio_sha256": "c7418358ad76102b6d5c787b1a434dd61f817537edd4d73706cf653bcc2b1d18",
+      "pass": true,
+      "result_of": "bundle:e0c2de4a81f6e1c092d28e05075a8f9498055f57341b5d3716327ec851ca3c95"
+    },
+    {
+      "id": "voice_39.mp3",
+      "audio_sha256": "f16497cf49e6aa2756a4bb954a7db84e3bcf34616949496392ab8f10f2bdaacd",
+      "pass": true,
+      "result_of": "bundle:6f078aeb9622624fd2793707105cfb287d6503c0166eb8dcf3fadd5e7af05436"
+    },
+    {
+      "id": "voice_40.mp3",
+      "audio_sha256": "a8dde962e5f1ed4031067cd78853534265e9737a9c6ad5b0347a43caefe0a3e6",
+      "pass": true,
+      "result_of": "bundle:08d66af8666f8a8433be2a49eac299a032778b6692aa9a45aef79f637ce8be79"
+    },
+    {
+      "id": "voice_41.mp3",
+      "audio_sha256": "24e3c8005ac7c05a9485f37be58b72c689aa12add1474e9878c336d05d680c19",
+      "pass": true,
+      "result_of": "bundle:ecb37433d65b8ff11db83f9f0faecd3f2c1d60a4a4b67e6f077845bc7b07c626"
+    },
+    {
+      "id": "voice_42.mp3",
+      "audio_sha256": "c75acba4344e0945360234a86036c96af5736bf46237921733a43c00400a6c6c",
+      "pass": true,
+      "result_of": "bundle:4511feda35cca9a8cff632cc78156908e276d570c96c7579235371ae08a6d92b"
+    },
+    {
+      "id": "voice_43.mp3",
+      "audio_sha256": "22070a8cfe0fc82545a6f700f35f0f43632dc99f4dc7ad41a0a56786dc3b4155",
+      "pass": true,
+      "result_of": "bundle:a415669893998b4da8bbee911ebcfb792fcb6a220a9a662501a208e938f63358"
+    },
+    {
+      "id": "voice_44.mp3",
+      "audio_sha256": "6bbb6ff33e603e76f8de389629fb458b241b17eb1968ea67f5ae4c1ba58b762f",
+      "pass": true,
+      "result_of": "bundle:b07294a34146f0fe7ef59c38c747c741964c905884dadde9678806cdc5cfb2d1"
+    },
+    {
+      "id": "voice_46.mp3",
+      "audio_sha256": "ee167502c476969a73b24258c1f595f5fc5fe98265c1abbb17b88acbe6225892",
+      "pass": true,
+      "result_of": "bundle:9d4b3aa28a02120553febc21aea449ffaeb3334f250216d7856c20841957fdc8"
+    },
+    {
+      "id": "voice_47.mp3",
+      "audio_sha256": "d5c6900af4b24721a68fc8859ab6d92459b8f5382e659c11f883946abbf2cb01",
+      "pass": true,
+      "result_of": "bundle:37eead7c19ea4c159871cad282ca42db8ff3b6ea3a1f151b8497723fe483cabe"
+    },
+    {
+      "id": "voice_48.mp3",
+      "audio_sha256": "f380229690e63481635b2c2783d24002e1659406af79bfc8e0418278bcfaeca2",
+      "pass": true,
+      "result_of": "bundle:650a9201cd6e55be544bf05dc908809feed4dbc7107aba9c7604cf7474b0d62a"
+    },
+    {
+      "id": "voice_49.mp3",
+      "audio_sha256": "80f9b8b3f3c2f5d418bfb5aa95d57e0186ac77d52d0f9328a9424ad7c75b0e74",
+      "pass": true,
+      "result_of": "bundle:d087bd425e9b420f70e92d754ae617fdc23583a9093252766c8aa15da9d0a502"
+    },
+    {
+      "id": "voice_50.mp3",
+      "audio_sha256": "e9d11c23cf14f0636f12a4434630d4ca13febb3b0b875a5634ec7da4cada2572",
+      "pass": true,
+      "result_of": "bundle:f55dd2b0c9eefb4821c4f8fd1f6128fb51abc52717fe26a197267893fd4fb357"
+    },
+    {
+      "id": "voice_51.mp3",
+      "audio_sha256": "80d7fd7c5b34cebd5a50c9cf998e42373e3f7286457c889234a01b47bf02b428",
+      "pass": true,
+      "result_of": "bundle:e66cd3c4da7eff4ca43a6a05e2a034c4627e8e2b67b9f9cd8cc66d2f7054efd7"
+    },
+    {
+      "id": "voice_52.mp3",
+      "audio_sha256": "ce6b83e90b524159a45ca08ea4c242b3be56c4f45a42feb7fff18943969b6ebd",
+      "pass": true,
+      "result_of": "bundle:c671e4f4d0e83dc82c2bb0373479507d1ce24050b1714b1ebba903fddb976e27"
+    },
+    {
+      "id": "voice_53.mp3",
+      "audio_sha256": "95705a722ab81748a0b23c31f5d37d77362a074c1b3cd8b41075779182697bb6",
+      "pass": true,
+      "result_of": "bundle:1d6656807fbd0a5bb67a683553b59967138bc0cbaab023776d37cc8ecefd2c1c"
+    },
+    {
+      "id": "voice_54.mp3",
+      "audio_sha256": "f73b4986c05a96e82f7b9316567412c59ed9e6ea488dfa6003009d37070176ec",
+      "pass": true,
+      "result_of": "bundle:9d008aaed29dad150093cf7fea431b8222db6a416d2ccb90ab916b00e83a1afe"
+    },
+    {
+      "id": "voice_55.mp3",
+      "audio_sha256": "dc2f29867b96153ba1fb83b615f431b4e3f871ccd6772c57f79cb03abea77e77",
+      "pass": true,
+      "result_of": "bundle:50d43fb2e6c87a089861cc6df31dcced530a758ff24fee2c4f0daf94a44829f6"
+    },
+    {
+      "id": "voice_57.mp3",
+      "audio_sha256": "90e098eccd92fd70b87ff7f84276c23d473219aed5dba95f3b02594d1009765f",
+      "pass": true,
+      "result_of": "bundle:94a13b5546f57f8e90d67fb96c23cd0cb291afe5ad97b20ebf8cdddb472c614f"
+    },
+    {
+      "id": "voice_58.mp3",
+      "audio_sha256": "9a5ec22802c19f4f74737c57ec751acd1cc1914f88e901db2d91e44a04a7a023",
+      "pass": true,
+      "result_of": "bundle:c683e0e9de6677aa25ccdee3881ddf05c60b58743a93f9412fa97ece6fd7720e"
+    },
+    {
+      "id": "voice_59.mp3",
+      "audio_sha256": "a05d5b86e696a9df9bc4edb3c0b4bc6a46ba6191a0e9db9c95d1660a978f55fa",
+      "pass": true,
+      "result_of": "bundle:d708b36609ab1a93f3ca281b587fd0ae75b2d5bed8dfa96824f4a98a9a6a69bb"
+    },
+    {
+      "id": "voice_60.mp3",
+      "audio_sha256": "cb01e70cab3bea4e1a7d1e3b0ca15a29564ff156c79c937346d6debcf1e7280b",
+      "pass": true,
+      "result_of": "bundle:50fd0e8ef657ee1d15fab4c32d68dda11051d4d31d2134c03e84778f19f4662b"
+    },
+    {
+      "id": "voice_61.mp3",
+      "audio_sha256": "cb4f963b57bb7a37e40a01d4224a9ae9e881c2be6e7eff957386c05702249199",
+      "pass": true,
+      "result_of": "bundle:49f3c3bb03ba85b1476f2e2a460ec9b73d79a0c004b4a1c534c15dbdd349270a"
+    },
+    {
+      "id": "voice_62.mp3",
+      "audio_sha256": "e81062e33f2756f340abcefb650d04ffd9c9961c2d590e17a89ea823488e75cc",
+      "pass": true,
+      "result_of": "bundle:7d7c043af799dde83933c6ffdedb02e67e43cd5f70306c68ade77d59e2464443"
+    },
+    {
+      "id": "voice_64.mp3",
+      "audio_sha256": "b59f81f9bcb0ce64df5837f546219bb6373691526576a53160cf6e39697576ba",
+      "pass": true,
+      "result_of": "bundle:2908852475e55c246bace38fe7fe2f5d9972f83787b301deeb5c1a14be79f751"
+    },
+    {
+      "id": "voice_65.mp3",
+      "audio_sha256": "1740f2a5c1107c56c498b55fe9eced3e234483beb831474de2625634c278782a",
+      "pass": true,
+      "result_of": "bundle:4bcb9c71c8c56e8ae90f0aa7950d2a9c16d3fc20e1a37cd0b61ab75b34d667c7"
+    },
+    {
+      "id": "voice_66.mp3",
+      "audio_sha256": "234d8083b9a436c1d2b16dba0bc1b006425fbe772c12c1b089781c49e7eec58a",
+      "pass": true,
+      "result_of": "bundle:959f10f8f88b676e9ec34915c2874f3796a3732fd3117008c8f18ce8ecbc3ec2"
+    },
+    {
+      "id": "voice_67.mp3",
+      "audio_sha256": "6e6726ee3275398154fda017acd13a11936fd84b2f9d9e8a9cecd3e32b94a73e",
+      "pass": true,
+      "result_of": "bundle:3db5942c96783a8654d3bd2a16c635c825b71c31b4057f9c06e42862bb409849"
+    },
+    {
+      "id": "voice_68.mp3",
+      "audio_sha256": "b600073342961784529ef4c7e9a6414fd6597a4aa16db8719eb7a4a60c8166bc",
+      "pass": true,
+      "result_of": "bundle:bf79be013af09d9ffdd885e34378e0b663e78b151b797ba531c2a38d8ee8124b"
+    },
+    {
+      "id": "voice_69.mp3",
+      "audio_sha256": "18318f12893b4babb89c25852ed344819095def8011cd175d8d2d633a9d2cbb1",
+      "pass": true,
+      "result_of": "bundle:75d175ceed0e753d1b6d30ef081a9acc6aae12a1617d745b955097521bcd12d3"
+    },
+    {
+      "id": "voice_71.mp3",
+      "audio_sha256": "9fb35eaafd2c05b6a75e372d5dde939d864db5eb9ec5defd6b711a8d5dad87b6",
+      "pass": true,
+      "result_of": "bundle:bd7193c1ead277b824193b3f6f5d8eb559d59ac344dfa34224cf27b3798eac83"
+    },
+    {
+      "id": "voice_72.mp3",
+      "audio_sha256": "95d2588565a407fad1211f8222e3eeae01a376e30064c849e88ac81a85a37ae7",
+      "pass": true,
+      "result_of": "bundle:a4c81d2f8297b10d4d4d1dff328a01410e258f3e57ac3a5c0b470ff9120627cc"
+    },
+    {
+      "id": "voice_73.mp3",
+      "audio_sha256": "43242770a637238e504ee5104cca823ffe8db67ff11b645582ef5605f8eb1e6d",
+      "pass": true,
+      "result_of": "bundle:ef2f256a00ccfc9c089761e133613a7656620e1c9e25c5ccd06c09bac7b0607e"
+    },
+    {
+      "id": "voice_74.mp3",
+      "audio_sha256": "c1c7fdee730ebc3bcf55d29d4307f6dd7d235196c146334b1511946605187d35",
+      "pass": true,
+      "result_of": "bundle:db01785143fa1272df4042d61547245ea2db56ae9583b75a156519e26b4be278"
+    },
+    {
+      "id": "voice_75.mp3",
+      "audio_sha256": "41c148ed6e3427d18cf2bbd9ff67f5f2da6be8b5b3053ee64b3bc01a1d4b8b8b",
+      "pass": true,
+      "result_of": "bundle:5600e0b12219e9df12ff5e30294ede795dff353026a728bb25fb89b884106435"
+    },
+    {
+      "id": "voice_cover.mp3",
+      "audio_sha256": "0e61d588ff57585efd2d8f995c70153eff6351bf39780ddf8f73dd4ebd377894",
+      "pass": true,
+      "result_of": "bundle:f506733eeea9dcd328d257f82edf8483861d4a04e241af24208f1eb8608ecad9"
+    },
+    {
+      "id": "voice_outro.mp3",
+      "audio_sha256": "f65c687eded23c33c8fbe7eefcfd56268450c536b3afb3fe472b4d8f18de7fe5",
+      "pass": true,
+      "result_of": "bundle:f4c671d5190548b7376d000c24c97da872006d5c5f521c014c1341a2db1f1aa6"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:08d66af8666f8a8433be2a49eac299a032778b6692aa9a45aef79f637ce8be79",
+      "text": "资格赛胜尤晓迪、比雷尔、普里丹金娜。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.067,
+        "longest_deletion": 0,
+        "transcript": "资格在圣有小敌、比雷尔、普里丹金娜。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 2.891,
+        "cps": 5.19,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "资格 ｜ 赛 ｜ 胜 ｜ 尤晓迪 ｜ 比雷尔 ｜ 普里丹金娜"
+      }
+    },
+    {
+      "id": "bundle:0fce5e806e261ed958660016ffa698c3dfced81fe385fe591561c305a2268a98",
+      "text": "里巴劝停：不能再这样打了，先把球练回来。她五秒点头。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 22,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.045,
+        "longest_deletion": 0,
+        "transcript": "里巴卷亭：不能再这样打了,先把球练回来：他无秒点头。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 4.788,
+        "cps": 4.59,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "里巴 ｜ 劝 ｜ 停 ｜ 不能 ｜ 再 ｜ 这样 ｜ 打 ｜ 了 ｜ 先 ｜ 把 ｜ 球 ｜ 练 ｜ 回来 ｜ 她 ｜ 五秒 ｜ 点头"
+      }
+    },
+    {
+      "id": "bundle:1d0cc7ee7a2a15c7c89bb66c7e672af6e7f11983bbf90fdd60ee46743674f2a2",
+      "text": "印第安维尔斯首战，四比六、五比七负鲁日奇。门推开一条缝，又合上了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 28,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.036,
+        "longest_deletion": 0,
+        "transcript": "印第安威尔斯手战 4 比 6 5 比 7 富儒日期,门推开一条缝又和尚了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 28,
+        "speech_s": 6.105,
+        "cps": 4.59,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "印第安维尔斯 ｜ 首战 ｜ 四比 ｜ 六 ｜ 五比七 ｜ 负 ｜ 鲁日奇 ｜ 门 ｜ 推开 ｜ 一条 ｜ 缝 ｜ 又 ｜ 合 ｜ 上 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:1d6656807fbd0a5bb67a683553b59967138bc0cbaab023776d37cc8ecefd2c1c",
+      "text": "半决赛胜梅尔滕斯。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 8,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "半决赛胜梅尔滕斯"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 8,
+        "speech_s": 1.429,
+        "cps": 5.6,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "半决赛 ｜ 胜 ｜ 梅尔滕斯"
+      }
+    },
+    {
+      "id": "bundle:1f18655a3838789e78487ed1ccb8d348ac46102ac917094ba373c487ee64836b",
+      "text": "二月复出卡塔尔多哈。胜凯宁，二十记发球直接得分。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 21,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2月复出卡塔尔多哈、圣凯宁、二世纪发球、直接得分。"
+      },
+      "polyphones": [
+        {
+          "index": 17,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.364,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 21,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 21,
+        "speech_s": 4.275,
+        "cps": 4.91,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二月 ｜ 复出 ｜ 卡塔尔 ｜ 多哈 ｜ 胜凯宁 ｜ 二十记 ｜ 发球 ｜ 直接 ｜ 得分"
+      }
+    },
+    {
+      "id": "bundle:232bf47b59b0ed8a4d135826f27b5419fa09caf0226e6f21011a394cf2d46e0c",
+      "text": "可她太急了。术后约三个月赶回北京，对诺斯科娃第三盘伤退，肘里大量积液。她认了：太急，选错了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 39,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.026,
+        "longest_deletion": 0,
+        "transcript": "可他太急了,数后约三个月赶回北京,对诺斯科娃第三盘商退,走离大量极业。他认了,太急,选错了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 39,
+        "speech_s": 9.342,
+        "cps": 4.17,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "可 ｜ 她 ｜ 太 ｜ 急 ｜ 了 ｜ 术 ｜ 后 ｜ 约 ｜ 三个月 ｜ 赶回 ｜ 北京 ｜ 对 ｜ 诺斯科娃 ｜ 第三盘 ｜ 伤 ｜ 退 ｜ 肘 ｜ 里 ｜ 大量 ｜ 积液 ｜ 她 ｜ 认 ｜ 了 ｜ 太 ｜ 急 ｜ 选 ｜ 错 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:23327c08d7669760627b6d612e7209f91fc1c92fd51f8fe20599bdc4e58603f1",
+      "text": "对奥斯塔彭科又先赢一盘被翻。一次是意外，一次次是伤口。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 24,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "对奥斯塔彭科又先赢一盘被翻,一次是意外,一次次是伤口。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 24,
+        "speech_s": 4.911,
+        "cps": 4.89,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "对 ｜ 奥斯塔彭科 ｜ 又 ｜ 先 ｜ 赢 ｜ 一 ｜ 盘 ｜ 被 ｜ 翻 ｜ 一次 ｜ 是 ｜ 意外 ｜ 一次次 ｜ 是 ｜ 伤口"
+      }
+    },
+    {
+      "id": "bundle:2908852475e55c246bace38fe7fe2f5d9972f83787b301deeb5c1a14be79f751",
+      "text": "九月杭州七比五、六比四赢鲁布廖夫，二十三记发球直接得分夺冠。排名从第十八爬回年终第五。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 39,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "9月杭州7比5,6比4赢鲁布料夫,23季发球,直接得分奪冠。排名从第18,爬回年中第5。"
+      },
+      "polyphones": [
+        {
+          "index": 21,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.359,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 25,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 39,
+        "speech_s": 7.891,
+        "cps": 4.94,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "九月 ｜ 杭州 ｜ 七比五 ｜ 六比四 ｜ 赢 ｜ 鲁布廖夫 ｜ 二十三记 ｜ 发球 ｜ 直接 ｜ 得分 ｜ 夺冠 ｜ 排名 ｜ 从 ｜ 第十八 ｜ 爬 ｜ 回 ｜ 年终 ｜ 第五"
+      }
+    },
+    {
+      "id": "bundle:2e0e7bb13138a38d05ec753c139c43ec01db4b0cd189af2485fcbb0a9724fe88",
+      "text": "雅典站，她连赢布萨斯马内罗和米西奇，打进四分之一决赛，负克雷吉茨科娃。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 31,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "亚典战：他联营布萨斯马内罗和米希奇打进四分之一决赛,赴克雷吉茨科娃。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 31,
+        "speech_s": 5.882,
+        "cps": 5.27,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "雅典 ｜ 站 ｜ 她 ｜ 连赢 ｜ 布萨斯马 ｜ 内罗 ｜ 和 ｜ 米西奇 ｜ 打进 ｜ 四分之一 ｜ 决赛 ｜ 负克 ｜ 雷吉茨科娃"
+      }
+    },
+    {
+      "id": "bundle:33681dbf2f5cd8cd3ead1e16193a118471f1d057b2401fd982663e275a9c3eb9",
+      "text": "迈阿密胜斯蒂芬斯、逆转凯斯——那一晚火苗是真的。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.05,
+        "longest_deletion": 0,
+        "transcript": "麦阿密圣斯蒂芬斯、逆传凯斯那一晚火苗是真的。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 4.241,
+        "cps": 4.72,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "迈阿密 ｜ 胜 ｜ 斯蒂芬斯 ｜ 逆转 ｜ 凯斯 ｜ 那 ｜ 一晚 ｜ 火苗 ｜ 是 ｜ 真 ｜ 的"
+      }
+    },
+    {
+      "id": "bundle:37eead7c19ea4c159871cad282ca42db8ff3b6ea3a1f151b8497723fe483cabe",
+      "text": "她说，昨天零比五翻回来，不是运气。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "他说,昨天零比五翻回来,不是运气。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 2.757,
+        "cps": 5.08,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "她 ｜ 说 ｜ 昨天 ｜ 零比五 ｜ 翻 ｜ 回来 ｜ 不是 ｜ 运气"
+      }
+    },
+    {
+      "id": "bundle:3bbaf39675b431b01b05c76da151f065faaaf4bbe03a1b64cd1933a9f40a2671",
+      "text": "法网首轮对赫瓦林斯卡，四比四后连丢八局，四比六、零比六。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 24,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "法王手轮队赫瓦林斯卡,四比四后连丢八局,四比六,零比六。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 24,
+        "speech_s": 4.665,
+        "cps": 5.14,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "法网 ｜ 首轮 ｜ 对 ｜ 赫瓦林斯卡 ｜ 四比四 ｜ 后 ｜ 连 ｜ 丢 ｜ 八局 ｜ 四比六 ｜ 零比 ｜ 六"
+      }
+    },
+    {
+      "id": "bundle:3db5942c96783a8654d3bd2a16c635c825b71c31b4057f9c06e42862bb409849",
+      "text": "同一年还有英国选手卡塔尔。脊柱应力性骨折休战六个月。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 24,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "同一年,还有英国选手卡塔尔,挤助应力性骨折,修展6个月。"
+      },
+      "polyphones": [
+        {
+          "index": 3,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "uncertain",
+              "score": 0.137,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 24,
+        "speech_s": 4.844,
+        "cps": 4.95,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "同一年 ｜ 还有 ｜ 英国 ｜ 选手 ｜ 卡塔尔 ｜ 脊柱 ｜ 应力 ｜ 性 ｜ 骨折 ｜ 休战 ｜ 六个月"
+      }
+    },
+    {
+      "id": "bundle:40248d3e998408f15a7e1dea56f0907212e385f9faa40a3df7eab72f79fe1734",
+      "text": "二零二六年二月卡塔尔多哈。决胜盘最后一局，她领先，却没能保住。偏偏关不上。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 32,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2026年2月,卡塔尔多哈,决胜盘最后一局,他领先却没能保住。偏偏关不上。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 32,
+        "speech_s": 7.031,
+        "cps": 4.55,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零二六年 ｜ 二月 ｜ 卡塔尔 ｜ 多哈 ｜ 决胜 ｜ 盘 ｜ 最后 ｜ 一 ｜ 局 ｜ 她 ｜ 领先 ｜ 却 ｜ 没 ｜ 能 ｜ 保 ｜ 住 ｜ 偏偏 ｜ 关 ｜ 不 ｜ 上"
+      }
+    },
+    {
+      "id": "bundle:442ca8298563c72ee778cdd294d8e1834b726ed49ff8744af52d21a775cb7c0a",
+      "text": "华盛顿对伊埃拉先赢一盘又被翻。剧本一模一样。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "华盛顿队伊埃拉先赢一盘,又北藩。剧本一模一样。"
+      },
+      "polyphones": [
+        {
+          "index": 18,
+          "char": "模",
+          "word": "一模一样",
+          "intended": "mu2",
+          "wrong": [
+            "mo2"
+          ],
+          "tier": "A",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "mo2",
+              "verdict": "correct",
+              "score": 0.294,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "毪"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 4.342,
+        "cps": 4.61,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "华盛顿 ｜ 对 ｜ 伊埃拉 ｜ 先 ｜ 赢 ｜ 一 ｜ 盘 ｜ 又 ｜ 被 ｜ 翻 ｜ 剧本 ｜ 一模一样"
+      }
+    },
+    {
+      "id": "bundle:4511feda35cca9a8cff632cc78156908e276d570c96c7579235371ae08a6d92b",
+      "text": "三盘拿下。门一扇扇推开。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 10,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "三盘拿下,门一闪闪推开。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 10,
+        "speech_s": 2.522,
+        "cps": 3.96,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "三盘 ｜ 拿下 ｜ 门 ｜ 一 ｜ 扇扇 ｜ 推开"
+      }
+    },
+    {
+      "id": "bundle:49f3c3bb03ba85b1476f2e2a460ec9b73d79a0c004b4a1c534c15dbdd349270a",
+      "text": "那一年八百八十二天没拿冠军，直到阿拉木图才终结。这一冠是去年的。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 29,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "那一年882天梅娜冠军,直到阿拉牧图才终结。这一贯是去年的。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 29,
+        "speech_s": 5.77,
+        "cps": 5.03,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "那 ｜ 一年 ｜ 八百八十二天 ｜ 没 ｜ 拿 ｜ 冠军 ｜ 直到 ｜ 阿拉木图 ｜ 才 ｜ 终结 ｜ 这 ｜ 一 ｜ 冠 ｜ 是 ｜ 去年 ｜ 的"
+      }
+    },
+    {
+      "id": "bundle:4bcb9c71c8c56e8ae90f0aa7950d2a9c16d3fc20e1a37cd0b61ab75b34d667c7",
+      "text": "十月阿拉木图六比七、六比一、六比三赢巴西拉什维利，生涯头一次卫冕。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 29,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "10月阿拉木图6比7、6比1、6比3营、巴西拉什维利,生涯头一次未免。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 29,
+        "speech_s": 5.435,
+        "cps": 5.34,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "十月 ｜ 阿拉木图 ｜ 六比七 ｜ 六比一 ｜ 六比三 ｜ 赢 ｜ 巴西 ｜ 拉什维利 ｜ 生涯 ｜ 头一次 ｜ 卫冕"
+      }
+    },
+    {
+      "id": "bundle:50401935cdb90c1c9a21cb4b00c91eb9630f53f8409f6960021c64bed50c8f08",
+      "text": "排名一周跌六十六位。六月十五日第一百六十位。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "排名一周跌 66 位, 6 月 15 日,第 160 位。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 3.873,
+        "cps": 5.16,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "排名 ｜ 一周 ｜ 跌 ｜ 六十六位 ｜ 六月十五日 ｜ 第一百六十位"
+      }
+    },
+    {
+      "id": "bundle:50d43fb2e6c87a089861cc6df31dcced530a758ff24fee2c4f0daf94a44829f6",
+      "text": "第五十四位外卡，七场全胜，第一个一千分大冠。二零零四年重启后，本土、外卡冠军都是头一位。七场丢七十八局，一九九零年以来没人丢过这么多。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 59,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第54位外卡,7场全胜,第一个1000分大冠。2004年重启后,本土外卡冠军都是头一位。7场丢78局,1990年以来没人丢过这么多。"
+      },
+      "polyphones": [
+        {
+          "index": 27,
+          "char": "重",
+          "word": "重启",
+          "intended": "chong2",
+          "wrong": [
+            "zhong4"
+          ],
+          "tier": "A",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "zhong4",
+              "verdict": "correct",
+              "score": 0.295,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "崇虫"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 59,
+        "speech_s": 12.221,
+        "cps": 4.83,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第五十四位 ｜ 外卡 ｜ 七场 ｜ 全胜 ｜ 第一个 ｜ 一千分 ｜ 大 ｜ 冠 ｜ 二零零四年 ｜ 重启 ｜ 后 ｜ 本土 ｜ 外卡 ｜ 冠军 ｜ 都是 ｜ 头一位 ｜ 七场 ｜ 丢 ｜ 七十八局 ｜ 一九九零年 ｜ 以来 ｜ 没 ｜ 人 ｜ 丢 ｜ 过 ｜ 这么 ｜ 多"
+      }
+    },
+    {
+      "id": "bundle:50fd0e8ef657ee1d15fab4c32d68dda11051d4d31d2134c03e84778f19f4662b",
+      "text": "还有一条回程，属于梅德韦杰夫。二零二五年美网首轮他失控负邦齐。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 28,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "还有一条回程,属于梅德维杰夫。2025年,美网首轮他失控复帮起。"
+      },
+      "polyphones": [
+        {
+          "index": 0,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "uncertain",
+              "score": 0.106,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 28,
+        "speech_s": 5.569,
+        "cps": 5.03,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "还有 ｜ 一条 ｜ 回程 ｜ 属于 ｜ 梅德韦杰夫 ｜ 二零二五年 ｜ 美 ｜ 网 ｜ 首轮 ｜ 他 ｜ 失控 ｜ 负 ｜ 邦齐"
+      }
+    },
+    {
+      "id": "bundle:5600e0b12219e9df12ff5e30294ede795dff353026a728bb25fb89b884106435",
+      "text": "重生，是回到原来的位置，还是学会停下来？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 17,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "重生,是回到原来的位置,还是学会停下来。"
+      },
+      "polyphones": [
+        {
+          "index": 0,
+          "char": "重",
+          "word": "重生",
+          "intended": "chong2",
+          "wrong": [
+            "zhong4"
+          ],
+          "tier": "A",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "zhong4",
+              "verdict": "correct",
+              "score": 0.997,
+              "confidence": "high",
+              "near": "intended"
+            }
+          ],
+          "ok_refs": "崇虫"
+        },
+        {
+          "index": 12,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.378,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 17,
+        "speech_s": 3.493,
+        "cps": 4.87,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "重生 ｜ 是 ｜ 回到 ｜ 原来 ｜ 的 ｜ 位置 ｜ 还是 ｜ 学会 ｜ 停 ｜ 下来"
+      }
+    },
+    {
+      "id": "bundle:57a61628fcd1bc8477b1a442a625b974a3f9a68244058e6492dd8dc3db1d5897",
+      "text": "斯图加特因伤退赛，官方没写部位。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.071,
+        "longest_deletion": 0,
+        "transcript": "斯图加特因伤退赛,官方没血部位。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 2.667,
+        "cps": 5.25,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "斯图加特 ｜ 因 ｜ 伤 ｜ 退赛 ｜ 官方 ｜ 没 ｜ 写 ｜ 部位"
+      }
+    },
+    {
+      "id": "bundle:58b609239a323fe2081317394b8b29957dbcc3a45c11a46e52465e4c4e0a2556",
+      "text": "负萨巴伦卡，火苗又被压回去。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 12,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "复萨巴伦卡,火苗又被压回去。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 12,
+        "speech_s": 2.645,
+        "cps": 4.54,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "负 ｜ 萨巴伦卡 ｜ 火苗 ｜ 又 ｜ 被 ｜ 压 ｜ 回去"
+      }
+    },
+    {
+      "id": "bundle:61e5df2adc1cd15de27cb6ce93d6ff35afff884b8780505423117ee4705040f9",
+      "text": "第三场对世界第三莱巴金娜，先赢一盘。决胜盘三比五救赛点，五比六、四十比零，却连丢五分被破，五比七落败。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 44,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第三场对世界第三来巴金娜先赢一盘,决胜盘3比5就赛点,5比6,40比0,却连丢5分被迫,5比7落败。"
+      },
+      "polyphones": [
+        {
+          "index": 48,
+          "char": "落",
+          "word": "落",
+          "intended": "luo4",
+          "wrong": [
+            "la4",
+            "lao4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "la4",
+              "verdict": "correct",
+              "score": 0.398,
+              "confidence": "medium",
+              "near": null
+            },
+            {
+              "wrong": "lao4",
+              "verdict": "uncertain",
+              "score": 0.155,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "洛骆摞"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 44,
+        "speech_s": 9.23,
+        "cps": 4.77,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第三场 ｜ 对 ｜ 世界 ｜ 第三 ｜ 莱巴金娜 ｜ 先 ｜ 赢 ｜ 一 ｜ 盘 ｜ 决胜 ｜ 盘 ｜ 三比 ｜ 五 ｜ 救 ｜ 赛点 ｜ 五比 ｜ 六 ｜ 四十比零 ｜ 却 ｜ 连 ｜ 丢 ｜ 五分 ｜ 被 ｜ 破 ｜ 五比七 ｜ 落败"
+      }
+    },
+    {
+      "id": "bundle:650a9201cd6e55be544bf05dc908809feed4dbc7107aba9c7604cf7474b0d62a",
+      "text": "七连胜后四分之一决赛先赢一盘，还是负莱巴金娜——多哈那个人，又站在对面。排名从第一百二十一跳到第五十二。门，是一局一局推回去的。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 56,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "七连胜后,四分之一决赛先赢一盘,还是复莱巴金娜、多哈那个人又站在对面。排名从第121跳到第52。门,是一局一局推回去的。"
+      },
+      "polyphones": [
+        {
+          "index": 15,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.201,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 56,
+        "speech_s": 11.853,
+        "cps": 4.72,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "七 ｜ 连胜 ｜ 后 ｜ 四分之一 ｜ 决赛 ｜ 先 ｜ 赢 ｜ 一 ｜ 盘 ｜ 还是 ｜ 负 ｜ 莱巴金娜 ｜ 多哈 ｜ 那个 ｜ 人 ｜ 又 ｜ 站 ｜ 在 ｜ 对面 ｜ 排名 ｜ 从 ｜ 第一百二十一 ｜ 跳 ｜ 到 ｜ 第五十二 ｜ 门 ｜ 是 ｜ 一 ｜ 局 ｜ 一 ｜ 局 ｜ 推 ｜ 回去 ｜ 的"
+      }
+    },
+    {
+      "id": "bundle:6aa43ec6e09231ae1924371190169c6a182b25ddab0dcfef3f0831b11b6cd6d1",
+      "text": "那一年只打三十二场。六月世界第四，十月跌出前十，前十就此结束，年终第二十四位。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 34,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "那一年,只打32场。6月世界第四,10月跌出前十,前十就此结束,年中第24位。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 34,
+        "speech_s": 6.864,
+        "cps": 4.95,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "那 ｜ 一年 ｜ 只 ｜ 打 ｜ 三十二场 ｜ 六月 ｜ 世界 ｜ 第四 ｜ 十月 ｜ 跌 ｜ 出 ｜ 前十 ｜ 前十 ｜ 就此 ｜ 结束 ｜ 年终 ｜ 第二十四位"
+      }
+    },
+    {
+      "id": "bundle:6f078aeb9622624fd2793707105cfb287d6503c0166eb8dcf3fadd5e7af05436",
+      "text": "奥运冠军、进过大满贯决赛的人，要先赢三场才配进正赛。没有捷径。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 27,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.037,
+        "longest_deletion": 0,
+        "transcript": "奥运冠军,经过大满冠决赛的人,要先赢三场,才赔进正赛。没有洁净。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 27,
+        "speech_s": 5.67,
+        "cps": 4.76,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "奥运 ｜ 冠军 ｜ 进 ｜ 过 ｜ 大满贯 ｜ 决赛 ｜ 的 ｜ 人 ｜ 要 ｜ 先 ｜ 赢 ｜ 三场 ｜ 才 ｜ 配 ｜ 进 ｜ 正 ｜ 赛 ｜ 没有 ｜ 捷径"
+      }
+    },
+    {
+      "id": "bundle:75d175ceed0e753d1b6d30ef081a9acc6aae12a1617d745b955097521bcd12d3",
+      "text": "复出第三站武汉，半决赛对奥斯塔彭科两盘都一比四落后，共救六个盘点，两盘抢七硬生生赢下。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 39,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "赴出第三战武汉,半决赛对奥斯塔彭科两盘都一比四落后,共就六个盘点。两盘抢期,硬生生赢下。"
+      },
+      "polyphones": [
+        {
+          "index": 23,
+          "char": "落",
+          "word": "落后",
+          "intended": "luo4",
+          "wrong": [
+            "la4",
+            "lao4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "la4",
+              "verdict": "uncertain",
+              "score": 0.102,
+              "confidence": null,
+              "near": null
+            },
+            {
+              "wrong": "lao4",
+              "verdict": "uncertain",
+              "score": 0.005,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "洛骆摞"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 39,
+        "speech_s": 7.98,
+        "cps": 4.89,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "复出 ｜ 第三站 ｜ 武汉 ｜ 半决赛 ｜ 对 ｜ 奥斯塔彭科 ｜ 两盘 ｜ 都 ｜ 一比四 ｜ 落后 ｜ 共 ｜ 救 ｜ 六个 ｜ 盘点 ｜ 两盘 ｜ 抢 ｜ 七 ｜ 硬生生 ｜ 赢 ｜ 下"
+      }
+    },
+    {
+      "id": "bundle:768bdd5a86d8a4d9d33620951bcd40fe9f44deb749582c97e99ca509d9d759e3",
+      "text": "马德里逆转凯宁，对莱巴金娜先赢一盘又被翻。赢下的局，守不住。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 26,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "马德里逆转凯宁,对来巴金娜先赢一盘,又北翻。赢下的局守不住。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 26,
+        "speech_s": 5.792,
+        "cps": 4.49,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "马德里 ｜ 逆转 ｜ 凯宁 ｜ 对 ｜ 莱巴金娜 ｜ 先 ｜ 赢 ｜ 一 ｜ 盘 ｜ 又 ｜ 被 ｜ 翻 ｜ 赢 ｜ 下 ｜ 的 ｜ 局 ｜ 守 ｜ 不 ｜ 住"
+      }
+    },
+    {
+      "id": "bundle:7d7c043af799dde83933c6ffdedb02e67e43cd5f70306c68ade77d59e2464443",
+      "text": "今年三月印第安维尔斯半决赛，六比三、七比六赢阿尔卡拉斯，终结对方开季十六连胜。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 35,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.029,
+        "longest_deletion": 0,
+        "transcript": "7年3月,印第安威尔斯半决赛,6比3,7比6赢阿尔卡拉斯,终结对方开计16连胜。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 35,
+        "speech_s": 5.837,
+        "cps": 6.0,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "今年三月 ｜ 印第安维尔斯 ｜ 半决赛 ｜ 六比三 ｜ 七比六 ｜ 赢 ｜ 阿尔卡拉 ｜ 斯 ｜ 终结 ｜ 对方 ｜ 开季 ｜ 十六 ｜ 连胜"
+      }
+    },
+    {
+      "id": "bundle:7ebd362a6073a7f9ddf8952fa31e8dcd557fae6d57972142f29fcda5999a85b0",
+      "text": "郑钦文这一年，从谷底一局一局往上爬。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 16,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.062,
+        "longest_deletion": 0,
+        "transcript": "郑清文这一年,从谷底一局一局往上爬。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 3.17,
+        "cps": 5.05,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "郑钦文 ｜ 这 ｜ 一 ｜ 年 ｜ 从 ｜ 谷底 ｜ 一 ｜ 局 ｜ 一 ｜ 局 ｜ 往 ｜ 上 ｜ 爬"
+      }
+    },
+    {
+      "id": "bundle:84091f0833ac0846a9e10e4b633dfcb5d41ae6f370462ec920c6c053d374dc72",
+      "text": "草地三站咬牙连打：女王杯负克里斯蒂安。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 17,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "草地三战咬牙莲打,女王卑妇克里斯蒂安。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 17,
+        "speech_s": 3.304,
+        "cps": 5.15,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "草地 ｜ 三站 ｜ 咬牙 ｜ 连 ｜ 打 ｜ 女王 ｜ 杯 ｜ 负 ｜ 克里斯蒂安"
+      }
+    },
+    {
+      "id": "bundle:8afe4a3c3d9d7e1dc3f4f8f732ccea0c82fc457f22d25bfc21d6399a10d8157c",
+      "text": "这一场没有官方集锦。低谷，连画面都留不下。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.056,
+        "longest_deletion": 0,
+        "transcript": "这一场没有官方集结。低谷,连画面都留不下。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 3.873,
+        "cps": 4.65,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 一 ｜ 场 ｜ 没有 ｜ 官方 ｜ 集锦 ｜ 低谷 ｜ 连 ｜ 画面 ｜ 都 ｜ 留 ｜ 不 ｜ 下"
+      }
+    },
+    {
+      "id": "bundle:8c9af2ea47a3b822e822798e9e23179a4cf6e848ab4d98ee3cb8f1da298ac3b1",
+      "text": "巴特洪堡胜谢拉、负陶森。站站差一口气。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 16,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "巴特红宝盛歇拉、富陶森 战战差异口气。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 3.683,
+        "cps": 4.34,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "巴特洪堡 ｜ 胜 ｜ 谢拉 ｜ 负 ｜ 陶森 ｜ 站 ｜ 站 ｜ 差 ｜ 一口气"
+      }
+    },
+    {
+      "id": "bundle:94a13b5546f57f8e90d67fb96c23cd0cb291afe5ad97b20ebf8cdddb472c614f",
+      "text": "她说，最低的时候所有人都说她回不来了；输了那么多次，她把那团火找回来了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 32,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "他说,最低的时候,所有人都说他回不来了。输了那么多次,他把那团活找回来了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 32,
+        "speech_s": 5.848,
+        "cps": 5.47,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "她 ｜ 说 ｜ 最低 ｜ 的 ｜ 时候 ｜ 所有 ｜ 人 ｜ 都 ｜ 说 ｜ 她 ｜ 回 ｜ 不 ｜ 来 ｜ 了 ｜ 输 ｜ 了 ｜ 那么 ｜ 多次 ｜ 她 ｜ 把 ｜ 那 ｜ 团 ｜ 火 ｜ 找 ｜ 回来 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:959f10f8f88b676e9ec34915c2874f3796a3732fd3117008c8f18ce8ecbc3ec2",
+      "text": "可总决赛半决赛对兹维列夫，抢七一分没拿，零比七；第二盘四比六。回来了，天花板也还在。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 36,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "可总决赛半决赛对资维列夫抢七一分梅娜、零比七、第二盘四比六。回来了,天花板也还在。"
+      },
+      "polyphones": [
+        {
+          "index": 39,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.236,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 36,
+        "speech_s": 7.734,
+        "cps": 4.65,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "可 ｜ 总决赛 ｜ 半决赛 ｜ 对 ｜ 兹维列夫 ｜ 抢 ｜ 七一 ｜ 分 ｜ 没 ｜ 拿 ｜ 零比七 ｜ 第二盘 ｜ 四比 ｜ 六 ｜ 回来 ｜ 了 ｜ 天花板 ｜ 也 ｜ 还 ｜ 在"
+      }
+    },
+    {
+      "id": "bundle:9729911d0d93720a40a3f4a49de050be6147f40eeab2cf522765dfd5b5950bed",
+      "text": "多伦多打资格赛，二零二三年一月以来头一回，首轮负塔拉鲁迪。她说，那是这个赛季的最低点。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 38,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "多伦多打资格赛,2023年1月以来头一回,首轮赴塔拉鲁迪。他说,那是这个赛季的最低点。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 38,
+        "speech_s": 7.511,
+        "cps": 5.06,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "多伦多 ｜ 打 ｜ 资格 ｜ 赛 ｜ 二零二三年 ｜ 一月 ｜ 以来 ｜ 头一 ｜ 回 ｜ 首轮 ｜ 负 ｜ 塔拉鲁迪 ｜ 她 ｜ 说 ｜ 那 ｜ 是 ｜ 这个 ｜ 赛季 ｜ 的 ｜ 最低点"
+      }
+    },
+    {
+      "id": "bundle:9acafe7a4cdad822ce0a7f025172c49353067f3ff51c16d95573260882e0e5d2",
+      "text": "又停四个半月。二零二六年一月八日宣布退澳网——那是她进过决赛的地方。她说做决定那天她在浴室哭了很久。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 45,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "又停四个半月,2026年1月8日宣布推澳网,那是他进过决赛的地方。他说做决定那天,他在浴室哭了很久。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 45,
+        "speech_s": 9.118,
+        "cps": 4.94,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "又 ｜ 停 ｜ 四个半月 ｜ 二零二六年一月八日 ｜ 宣布 ｜ 退 ｜ 澳 ｜ 网 ｜ 那 ｜ 是 ｜ 她 ｜ 进 ｜ 过 ｜ 决赛 ｜ 的 ｜ 地方 ｜ 她 ｜ 说 ｜ 做 ｜ 决定 ｜ 那天 ｜ 她 ｜ 在 ｜ 浴室 ｜ 哭 ｜ 了 ｜ 很久"
+      }
+    },
+    {
+      "id": "bundle:9d008aaed29dad150093cf7fea431b8222db6a416d2ccb90ab916b00e83a1afe",
+      "text": "决赛七比五、六比四胜安德烈耶娃。冠军是一场一场抠出来的。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 25,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "决赛7比5、6比4胜安德烈耶瓦,冠军是一场一场抠出来的。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 25,
+        "speech_s": 5.078,
+        "cps": 4.92,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "决赛 ｜ 七比五 ｜ 六比四 ｜ 胜 ｜ 安德烈耶娃 ｜ 冠军 ｜ 是 ｜ 一 ｜ 场 ｜ 一 ｜ 场 ｜ 抠 ｜ 出来 ｜ 的"
+      }
+    },
+    {
+      "id": "bundle:9d4b3aa28a02120553febc21aea449ffaeb3334f250216d7856c20841957fdc8",
+      "text": "四十八小时内对斯瓦泰克，首盘又零比五。她救三个盘点，又连赢七局，七比五、六比三。拉杜卡努之后，她是头一个从资格赛打进美网四分之一决赛的人。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 61,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "48小时内对斯瓦泰克手盘幼灵比5,他就三个盘点,幼莲赢7局,7比5,6比3。拉杜卡努之后,他是头一个从资格赛打进美网四分之一决赛的人。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 61,
+        "speech_s": 12.768,
+        "cps": 4.78,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "四十八小时 ｜ 内 ｜ 对 ｜ 斯瓦泰克 ｜ 首盘 ｜ 又 ｜ 零比五 ｜ 她 ｜ 救 ｜ 三个 ｜ 盘点 ｜ 又 ｜ 连 ｜ 赢 ｜ 七局 ｜ 七比五 ｜ 六比三 ｜ 拉杜卡努 ｜ 之后 ｜ 她 ｜ 是 ｜ 头一个 ｜ 从 ｜ 资格 ｜ 赛 ｜ 打 ｜ 进 ｜ 美 ｜ 网 ｜ 四分之一 ｜ 决赛 ｜ 的 ｜ 人"
+      }
+    },
+    {
+      "id": "bundle:a415669893998b4da8bbee911ebcfb792fcb6a220a9a662501a208e938f63358",
+      "text": "第六场对凯斯，决胜盘零比五。一比五、四十比三十，赛点压在头顶。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 26,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.038,
+        "longest_deletion": 0,
+        "transcript": "第六场对凯斯,决胜盘0比5,1比5,40比30,赛连压在头顶。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 26,
+        "speech_s": 6.016,
+        "cps": 4.32,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第六场 ｜ 对 ｜ 凯斯 ｜ 决胜 ｜ 盘 ｜ 零 ｜ 比 ｜ 五 ｜ 一比五 ｜ 四十比 ｜ 三十 ｜ 赛点 ｜ 压 ｜ 在 ｜ 头顶"
+      }
+    },
+    {
+      "id": "bundle:a4c81d2f8297b10d4d4d1dff328a01410e258f3e57ac3a5c0b470ff9120627cc",
+      "text": "一个从第一百六十爬回冠军后停下。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "一个从第160爬回冠军后停下。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 2.868,
+        "cps": 5.23,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "一个 ｜ 从 ｜ 第一百六十 ｜ 爬 ｜ 回 ｜ 冠军 ｜ 后 ｜ 停下"
+      }
+    },
+    {
+      "id": "bundle:ac49f820467b79b9da58cedb79c70a94129403eabbe92b62e7ed4bed9e5db79b",
+      "text": "温网首轮又负西尼亚科娃，同对手、同轮次。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 17,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "文王手轮、幼妇西尼亚科娃、同对手、同轮次。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 17,
+        "speech_s": 3.683,
+        "cps": 4.62,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "温网 ｜ 首轮 ｜ 又 ｜ 负 ｜ 西尼亚科娃 ｜ 同 ｜ 对手 ｜ 同 ｜ 轮次"
+      }
+    },
+    {
+      "id": "bundle:b03c21e654ed7fa627cb65b5f08c05c463d9bf2ef8cd4147f595896d95ab38ee",
+      "text": "诺丁汉胜萨卡里、负吉布森。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 11,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "诺丁汉圣薩卡里,赋吉布森。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 11,
+        "speech_s": 2.254,
+        "cps": 4.88,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "诺丁汉 ｜ 胜 ｜ 萨卡里 ｜ 负 ｜ 吉布森"
+      }
+    },
+    {
+      "id": "bundle:b07294a34146f0fe7ef59c38c747c741964c905884dadde9678806cdc5cfb2d1",
+      "text": "她救下它，连赢七局，七比五！",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 11,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "他就下他,联营7局,7比5。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 11,
+        "speech_s": 2.489,
+        "cps": 4.42,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "她 ｜ 救 ｜ 下 ｜ 它 ｜ 连 ｜ 赢 ｜ 七局 ｜ 七比五"
+      }
+    },
+    {
+      "id": "bundle:ba1a45bbadae77715a1d55c1a0054417af284d266902301fd03c110e8c375f4e",
+      "text": "然后是大半年关不上的门。一站一站，没有一站能跳过。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 22,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "然后是大半年关不上的门,一战一战,没有一战能跳过。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 4.777,
+        "cps": 4.61,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "然后 ｜ 是 ｜ 大半年 ｜ 关 ｜ 不 ｜ 上 ｜ 的 ｜ 门 ｜ 一 ｜ 站 ｜ 一 ｜ 站 ｜ 没有 ｜ 一 ｜ 站 ｜ 能 ｜ 跳 ｜ 过"
+      }
+    },
+    {
+      "id": "bundle:bd7193c1ead277b824193b3f6f5d8eb559d59ac344dfa34224cf27b3798eac83",
+      "text": "决赛她负赫瓦林斯卡，那一场不在这段画面里。她和郑钦文同列年度最佳复出提名。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 34,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "决赛他负贺瓦林斯卡,那一场不在这段画面里,他和郑亲文同列年度最佳付出提名。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 34,
+        "speech_s": 6.696,
+        "cps": 5.08,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "决赛 ｜ 她 ｜ 负 ｜ 赫瓦林斯卡 ｜ 那 ｜ 一 ｜ 场 ｜ 不在 ｜ 这 ｜ 段 ｜ 画面 ｜ 里 ｜ 她 ｜ 和 ｜ 郑钦文 ｜ 同 ｜ 列 ｜ 年度 ｜ 最佳 ｜ 复出 ｜ 提名"
+      }
+    },
+    {
+      "id": "bundle:bf79be013af09d9ffdd885e34378e0b663e78b151b797ba531c2a38d8ee8124b",
+      "text": "头一个月卧床，刷牙都疼。排名从第五十四掉到第一百七十。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 24,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "头一个月卧床,刷牙斗腾。排名从第54,调到第170。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 24,
+        "speech_s": 5.112,
+        "cps": 4.7,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "头一个月 ｜ 卧床 ｜ 刷牙 ｜ 都 ｜ 疼 ｜ 排名 ｜ 从 ｜ 第五十四 ｜ 掉 ｜ 到 ｜ 第一百七十"
+      }
+    },
+    {
+      "id": "bundle:c19e70af21f39148497c875ac5d8418b72547056475bed0fe2cb896366152ec6",
+      "text": "罗马连过邦达尔、布克沙。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 10,
+        "deleted": 1,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.1,
+        "longest_deletion": 1,
+        "transcript": "罗马连国帮帮,不可杀。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 10,
+        "speech_s": 1.886,
+        "cps": 5.3,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "罗马 ｜ 连 ｜ 过 ｜ 邦达尔 ｜ 布克沙"
+      }
+    },
+    {
+      "id": "bundle:c369c4e09e47cdd4342eec518014669cc8b9eb14c82591f8826e6ed6daa562c9",
+      "text": "先说清：不是腿，是右肘。肘里一块游离骨片，二零二四年温网前三天开始疼。她带伤夺金、拿年终亚军。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 40,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.025,
+        "longest_deletion": 0,
+        "transcript": "先说清﹑不是腿﹑是右肘﹑走离一块游离骨片﹑2024年温网前三天开始疼﹑他带伤奪金﹑拿年中压菌。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 40,
+        "speech_s": 9.587,
+        "cps": 4.17,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "先 ｜ 说 ｜ 清 ｜ 不是 ｜ 腿 ｜ 是 ｜ 右 ｜ 肘 ｜ 肘 ｜ 里 ｜ 一块 ｜ 游离 ｜ 骨片 ｜ 二零二四年 ｜ 温 ｜ 网 ｜ 前三天 ｜ 开始 ｜ 疼 ｜ 她 ｜ 带伤 ｜ 夺 ｜ 金 ｜ 拿 ｜ 年终 ｜ 亚军"
+      }
+    },
+    {
+      "id": "bundle:c4b0e5587235bbd2fc405bfffced9e5a6afe2c7666e0f66e7e9c29e195d3bc8e",
+      "text": "身体回来了，关门那一下还没有。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 13,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "身体回来了,关门那一下还没有。"
+      },
+      "polyphones": [
+        {
+          "index": 11,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "uncertain",
+              "score": -0.035,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 13,
+        "speech_s": 2.288,
+        "cps": 5.68,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "身体 ｜ 回来 ｜ 了 ｜ 关门 ｜ 那 ｜ 一下 ｜ 还 ｜ 没有"
+      }
+    },
+    {
+      "id": "bundle:c671e4f4d0e83dc82c2bb0373479507d1ce24050b1714b1ebba903fddb976e27",
+      "text": "四分之一决赛胜斯维托丽娜。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 12,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "四分之一决赛 胜思维托丽娜"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 12,
+        "speech_s": 2.199,
+        "cps": 5.46,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "四分之一 ｜ 决赛 ｜ 胜斯维托丽娜"
+      }
+    },
+    {
+      "id": "bundle:c683e0e9de6677aa25ccdee3881ddf05c60b58743a93f9412fa97ece6fd7720e",
+      "text": "六周里美网八场、金杯一场、中网七场。夺冠后右肩和疲劳一起到了，她连退武汉、大阪、东京、香港四站，提前结束赛季。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 46,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "六周里,梅网八场,金碑一场,中网七场。夺冠后,右肩和疲劳一起到了。他连退武汉、大阪、东京、香港四战,提前结束赛季。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 46,
+        "speech_s": 10.335,
+        "cps": 4.45,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "六周 ｜ 里 ｜ 美 ｜ 网 ｜ 八场 ｜ 金杯 ｜ 一 ｜ 场 ｜ 中 ｜ 网 ｜ 七场 ｜ 夺冠 ｜ 后 ｜ 右 ｜ 肩 ｜ 和 ｜ 疲劳 ｜ 一起 ｜ 到 ｜ 了 ｜ 她 ｜ 连 ｜ 退 ｜ 武汉 ｜ 大阪 ｜ 东京 ｜ 香港 ｜ 四站 ｜ 提前 ｜ 结束 ｜ 赛季"
+      }
+    },
+    {
+      "id": "bundle:c7de1ec0dc532b850d575ca84f594f466a73efe2b86693f39952d25b63095246",
+      "text": "二零二一年七月以来最低。一年前，她是世界第四。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2021年7月以来最低,一年前,它是世界第四。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 3.929,
+        "cps": 5.09,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零二一年 ｜ 七月 ｜ 以来 ｜ 最低 ｜ 一年 ｜ 前 ｜ 她 ｜ 是 ｜ 世界 ｜ 第四"
+      }
+    },
+    {
+      "id": "bundle:ce0cd2908dd04b47b2f43034ae604245219174f8dc172a3bed28d7d114efadd3",
+      "text": "跳过辛辛那提去佛罗里达特训。停下，是认输，还是先把门关上？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 25,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 2,
+        "sub_ratio": 0.08,
+        "longest_deletion": 0,
+        "transcript": "跳过新西纳提去佛罗里达特穴,停下是认输还是先把门关上。"
+      },
+      "polyphones": [
+        {
+          "index": 21,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.256,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 25,
+        "speech_s": 5.346,
+        "cps": 4.68,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "跳 ｜ 过 ｜ 辛辛那提 ｜ 去 ｜ 佛罗里 ｜ 达 ｜ 特训 ｜ 停下 ｜ 是 ｜ 认输 ｜ 还是 ｜ 先 ｜ 把门 ｜ 关上"
+      }
+    },
+    {
+      "id": "bundle:d087bd425e9b420f70e92d754ae617fdc23583a9093252766c8aa15da9d0a502",
+      "text": "金杯负保利尼。北京之前门又晃了一下——但她没有倒。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 21,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "金卑傅、保利尼,北京之前门又晃了一下,但他没有倒。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 21,
+        "speech_s": 4.565,
+        "cps": 4.6,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "金杯 ｜ 负 ｜ 保利尼 ｜ 北京 ｜ 之前 ｜ 门 ｜ 又 ｜ 晃 ｜ 了 ｜ 一下 ｜ 但 ｜ 她 ｜ 没有 ｜ 倒"
+      }
+    },
+    {
+      "id": "bundle:d26342d9c339b0e6f3ef504fed4450c70c7df269a60949d90067ff3a92911c9c",
+      "text": "三盘胜帕克斯。赛后她说肘不疼。火，好像回来了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 2,
+        "sub_ratio": 0.105,
+        "longest_deletion": 0,
+        "transcript": "三盘圣帕克斯,再后他说走不疼,火好像回来了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 19,
+        "speech_s": 5.056,
+        "cps": 3.76,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "三盘 ｜ 胜 ｜ 帕克斯 ｜ 赛 ｜ 后 ｜ 她 ｜ 说 ｜ 肘 ｜ 不 ｜ 疼 ｜ 火 ｜ 好像 ｜ 回来 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:d4b5c5f72ed995cb5cc6c0fec5a2c4f5f41121b5f967fcbebd984a64320b2a80",
+      "text": "二零二五年七月温网首轮出局后她做关节镜手术，说这只是短暂离开，是必经的一步。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 35,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2025年7月,温王首轮出局后,他做关节镜手术,说这只是短暂离开,是必经的一步。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 35,
+        "speech_s": 6.317,
+        "cps": 5.54,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零二五年 ｜ 七月 ｜ 温 ｜ 网 ｜ 首轮 ｜ 出局 ｜ 后 ｜ 她 ｜ 做 ｜ 关节镜 ｜ 手术 ｜ 说 ｜ 这 ｜ 只是 ｜ 短暂 ｜ 离开 ｜ 是 ｜ 必 ｜ 经 ｜ 的 ｜ 一 ｜ 步"
+      }
+    },
+    {
+      "id": "bundle:d708b36609ab1a93f3ca281b587fd0ae75b2d5bed8dfa96824f4a98a9a6a69bb",
+      "text": "年初哭着停下，年末平静地说要听身体的话。这一回门是她自己关上的——关上，是为了下一次推开。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 39,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "年初哭着停下,年末平静地说要听身体的话。这一回门是他自己关上的,关上是为了下一次推开。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 39,
+        "speech_s": 7.868,
+        "cps": 4.96,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "年初 ｜ 哭着 ｜ 停下 ｜ 年末 ｜ 平静 ｜ 地 ｜ 说 ｜ 要 ｜ 听 ｜ 身体 ｜ 的 ｜ 话 ｜ 这 ｜ 一 ｜ 回门 ｜ 是 ｜ 她 ｜ 自己 ｜ 关上 ｜ 的 ｜ 关上 ｜ 是 ｜ 为了 ｜ 下 ｜ 一次 ｜ 推开"
+      }
+    },
+    {
+      "id": "bundle:db01785143fa1272df4042d61547245ea2db56ae9583b75a156519e26b4be278",
+      "text": "梅回前五，抢七一分没拿。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 10,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "梅回前五,抢七一分梅娜。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 10,
+        "speech_s": 2.121,
+        "cps": 4.72,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "梅 ｜ 回 ｜ 前五 ｜ 抢 ｜ 七一 ｜ 分 ｜ 没 ｜ 拿"
+      }
+    },
+    {
+      "id": "bundle:e0c2de4a81f6e1c092d28e05075a8f9498055f57341b5d3716327ec851ca3c95",
+      "text": "美网从资格赛打起。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 8,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "美网从资格赛打起。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 8,
+        "speech_s": 1.417,
+        "cps": 5.64,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "美 ｜ 网 ｜ 从 ｜ 资格 ｜ 赛 ｜ 打 ｜ 起"
+      }
+    },
+    {
+      "id": "bundle:e66cd3c4da7eff4ca43a6a05e2a034c4627e8e2b67b9f9cd8cc66d2f7054efd7",
+      "text": "布兹科娃、恰拉耶娃，前四场全打到第三盘。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 17,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.059,
+        "longest_deletion": 0,
+        "transcript": "布兹科娃、卡拉叶娃,前四场全打到第三盘。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 17,
+        "speech_s": 3.638,
+        "cps": 4.67,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "布兹科娃 ｜ 恰拉耶娃 ｜ 前 ｜ 四场 ｜ 全 ｜ 打 ｜ 到 ｜ 第三盘"
+      }
+    },
+    {
+      "id": "bundle:eaec813d51c2c6cc63aebd01e3165218787e9e1594e98ecad7640bd8341e44f2",
+      "text": "七个月后纽约。两次零比五，她两次从悬崖边杀回来。领先四十比零的人，为什么关不上门？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 36,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "七个月后纽约,两次零比五,他两次从悬崖边杀回来。领先四十比零的人为什么关不上门?"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 36,
+        "speech_s": 7.589,
+        "cps": 4.74,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "七个月 ｜ 后 ｜ 纽约 ｜ 两次 ｜ 零比五 ｜ 她 ｜ 两次 ｜ 从 ｜ 悬崖 ｜ 边 ｜ 杀 ｜ 回来 ｜ 领先 ｜ 四十比零 ｜ 的 ｜ 人 ｜ 为什么 ｜ 关 ｜ 不 ｜ 上门"
+      }
+    },
+    {
+      "id": "bundle:ecb37433d65b8ff11db83f9f0faecd3f2c1d60a4a4b67e6f077845bc7b07c626",
+      "text": "正赛逆转柳托娃。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 7,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.143,
+        "longest_deletion": 0,
+        "transcript": "正在逆转柳托娃。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 7,
+        "speech_s": 1.417,
+        "cps": 4.94,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "正 ｜ 赛 ｜ 逆转 ｜ 柳托娃"
+      }
+    },
+    {
+      "id": "bundle:ed5e435f1fe437209c6eceb47164fc2351c27f924db9148bdd39e22550729e89",
+      "text": "迪拜没打，原因没有官宣，这一站只能留白。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 17,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "敵敗沒打,原因沒有官宣,這一戰只能留白。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 17,
+        "speech_s": 3.46,
+        "cps": 4.91,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "迪拜 ｜ 没 ｜ 打 ｜ 原因 ｜ 没有 ｜ 官 ｜ 宣 ｜ 这 ｜ 一 ｜ 站 ｜ 只能 ｜ 留白"
+      }
+    },
+    {
+      "id": "bundle:ef2f256a00ccfc9c089761e133613a7656620e1c9e25c5ccd06c09bac7b0607e",
+      "text": "一个从第一百七十爬回决赛。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 12,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "一个从第一百七十爬回决赛。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 12,
+        "speech_s": 1.964,
+        "cps": 6.11,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "一个 ｜ 从 ｜ 第一百七十 ｜ 爬 ｜ 回 ｜ 决赛"
+      }
+    },
+    {
+      "id": "bundle:f4c671d5190548b7376d000c24c97da872006d5c5f521c014c1341a2db1f1aa6",
+      "text": "关注网球时插，时插归我，好球归你。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "关注网球时差,时差归我,好球归你。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 3.047,
+        "cps": 4.59,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "关注 ｜ 网球 ｜ 时 ｜ 插 ｜ 时 ｜ 插 ｜ 归 ｜ 我 ｜ 好 ｜ 球 ｜ 归 ｜ 你"
+      }
+    },
+    {
+      "id": "bundle:f506733eeea9dcd328d257f82edf8483861d4a04e241af24208f1eb8608ecad9",
+      "text": "重生篇，关不上的门，翻回来的局。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 13,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.077,
+        "longest_deletion": 0,
+        "transcript": "重生天,关不上的门,翻回来的剧。"
+      },
+      "polyphones": [
+        {
+          "index": 0,
+          "char": "重",
+          "word": "重生",
+          "intended": "chong2",
+          "wrong": [
+            "zhong4"
+          ],
+          "tier": "A",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "zhong4",
+              "verdict": "correct",
+              "score": 0.983,
+              "confidence": "high",
+              "near": "intended"
+            }
+          ],
+          "ok_refs": "崇虫"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 13,
+        "speech_s": 2.757,
+        "cps": 4.72,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "重生 ｜ 篇 ｜ 关 ｜ 不 ｜ 上 ｜ 的 ｜ 门 ｜ 翻 ｜ 回来 ｜ 的 ｜ 局"
+      }
+    },
+    {
+      "id": "bundle:f55dd2b0c9eefb4821c4f8fd1f6128fb51abc52717fe26a197267893fd4fb357",
+      "text": "中网夺冠那晚讲过，这里逐场看：胜施晗、卡林斯卡娅。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 21,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "中网《夺冠》那晚讲过,这里主场看圣诗函·卡林斯卡娅。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 21,
+        "speech_s": 4.598,
+        "cps": 4.57,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "中网 ｜ 夺冠 ｜ 那 ｜ 晚 ｜ 讲 ｜ 过 ｜ 这里 ｜ 逐场 ｜ 看 ｜ 胜 ｜ 施晗 ｜ 卡林斯卡娅"
+      }
+    },
+    {
+      "id": "bundle:fe4f16f49a870588318784fbe69f2ff7d8ccb039c3ad1625ff1ed58cd5b17415",
+      "text": "一年过去，门还开在原处，风直往里灌。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "一年过去,门还开在原处,峰之王里关。"
+      },
+      "polyphones": [
+        {
+          "index": 6,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.318,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 3.047,
+        "cps": 4.92,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "一年 ｜ 过去 ｜ 门 ｜ 还 ｜ 开 ｜ 在 ｜ 原处 ｜ 风 ｜ 直 ｜ 往 ｜ 里 ｜ 灌"
+      }
+    }
+  ]
+}
