@@ -1,0 +1,130 @@
+{
+  "scoreboard_qc_sha256": null,
+  "source_audio_policy": "unity_no_loudness_v1",
+  "tts_bundle": {
+    "schema": "tennislive.frozen-tts-bundle.v1",
+    "bundle_sha256": "5a47f8c7dbdfcdd80dc7c3eafdfe6a4358a6b9e9d8809f3d04d7b9563487f18c",
+    "request_count": 47,
+    "mode": "capture_export",
+    "strict_reused": false,
+    "artifact_kind": "native_tts_inputs",
+    "quality_approval": false,
+    "audio_decoding_verified": true,
+    "release_tag": "reel-tts-glory-wall-2026-5a47f8c7dbdfcdd8",
+    "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-glory-wall-2026-5a47f8c7dbdfcdd8/tts_bundle.zip",
+    "file_name": "tts_bundle.zip",
+    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/49360891784"
+  },
+  "cover_seconds": 4.762,
+  "cover_narrated": true,
+  "outro_seconds": 4.314,
+  "layout": "full",
+  "segments_seconds": 276.01,
+  "topbar": null,
+  "film_seconds": 285.12,
+  "narration_voice": "zh-CN-YunjianNeural",
+  "narration_rate": "+12%",
+  "narration_backend": "edge-tts",
+  "narration_seconds": {
+    "0": 5.472,
+    "1": 5.016,
+    "2": 4.344,
+    "3": 3.936,
+    "4": 3.888,
+    "5": 3.864,
+    "6": 3.84,
+    "7": 2.592,
+    "8": 3.096,
+    "9": 2.784,
+    "10": 3.384,
+    "11": 2.976,
+    "12": 2.856,
+    "13": 6.816,
+    "14": 3.0,
+    "15": 2.928,
+    "16": 2.736,
+    "17": 7.416,
+    "18": 7.416,
+    "19": 3.696,
+    "20": 3.888,
+    "21": 3.096,
+    "22": 4.8,
+    "23": 5.16,
+    "24": 3.384,
+    "25": 3.264,
+    "26": 3.984,
+    "27": 2.976,
+    "28": 2.52,
+    "29": 3.264,
+    "30": 4.368,
+    "31": 2.952,
+    "32": 3.72,
+    "33": 4.752,
+    "34": 2.904,
+    "35": 3.336,
+    "36": 3.144,
+    "37": 3.456,
+    "38": 3.96,
+    "39": 5.136,
+    "40": 3.768,
+    "41": 3.096,
+    "42": 3.216,
+    "43": 5.376,
+    "44": 3.552
+  },
+  "face_checks": {
+    "cover": {
+      "status": "not_applicable",
+      "why": "封面不是抽帧"
+    },
+    "segments": {
+      "status": "ok",
+      "model": "buffalo_s-v0.7",
+      "report_only": true,
+      "segments": [],
+      "findings": [],
+      "frames": 0,
+      "faces": 0
+    }
+  },
+  "render_inputs_sha256": "8542bbf53e5b608fb9c59b29c7bb465a41bddaaea850d9461858823b19dfa62b",
+  "production_sla": {
+    "version": 2,
+    "pipeline": "match-reel",
+    "slug": "glory-wall-2026",
+    "received_at": "2026-12-14T18:30:04Z",
+    "artifact_ready_at": "2026-12-14T18:37:21Z",
+    "elapsed_seconds": 437.285,
+    "budget_seconds": 600,
+    "met": true,
+    "film_sha256": "b378bd0443f678dc2a55b52c29437860e45f40b25700a283a2dd5acfaea2496d",
+    "spec_sha256": "5a61668a870cd512b16260d5837c8df36334fc692cb8b2054ebc682d9bf01d8c",
+    "run_id": "49360891784",
+    "stage_events": [
+      {
+        "stage": "render",
+        "at": "2026-12-14T18:32:47Z",
+        "run_id": "49360891784"
+      }
+    ],
+    "render_seconds": 274.285,
+    "pre_render_seconds": 163.0
+  },
+  "film_sha256": "b378bd0443f678dc2a55b52c29437860e45f40b25700a283a2dd5acfaea2496d",
+  "film_bytes": 81555427,
+  "qc_attestation_sha256": "89dbeb900b887cdbdda12bc6116866b0f8396eb527332b2978890555b056adbf",
+  "production_stage_events": [
+    {
+      "stage": "render",
+      "at": "2026-12-14T18:32:47Z",
+      "run_id": "49360891784"
+    },
+    {
+      "stage": "qc_passed",
+      "at": "2026-12-14T18:37:25Z",
+      "run_id": "49360891784"
+    }
+  ],
+  "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-glory-wall-2026/glory-wall-2026.mp4",
+  "video_bytes": 81555427
+}
