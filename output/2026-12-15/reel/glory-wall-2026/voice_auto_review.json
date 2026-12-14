@@ -3,10 +3,10 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "50397f7387746d91d644ec2989ad420f47476626b8229a6825e2b5a0a834136c",
-    "render_inputs_sha256": "8542bbf53e5b608fb9c59b29c7bb465a41bddaaea850d9461858823b19dfa62b",
+    "render_sha256": "56517d7dd85dc304afbfbf5cce9452c9fa59584e524a2c26dc19c680216ef73a",
+    "render_inputs_sha256": "0707fb15d47e25545e2fb4b490a08b542a2383666b251537dbacbbdaed4403c5",
     "spec_sha256": "5a61668a870cd512b16260d5837c8df36334fc692cb8b2054ebc682d9bf01d8c",
-    "film_sha256": "b378bd0443f678dc2a55b52c29437860e45f40b25700a283a2dd5acfaea2496d",
+    "film_sha256": "de83e50c8c5815d500711dc782df75058eee4c695a262fac2a9fb55877b5e511",
     "inventory_sha256": "aaa19bbb7805e69730f91a7422ed34e1a103d8c34e35abc8579ad5fd55285530"
   },
   "asr_model": "faster-whisper small",
@@ -18,7 +18,7 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-12-14T18:40:29+00:00",
+  "reviewed_at": "2026-12-14T18:59:08+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
@@ -702,7 +702,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "巴勒默未免、东京夺冠、武汉和总决赛都进决赛。年中排名,冲进世界前五。"
+        "transcript": "巴勒默未免、东京夺冠、武汉和总决赛都进决赛。年中排名：冲进世界前五。"
       },
       "polyphones": [],
       "pauses": {
@@ -798,7 +798,7 @@
         "substituted": 1,
         "sub_ratio": 0.062,
         "longest_deletion": 0,
-        "transcript": "雅典,他打建一年多首个四分之一决赛。"
+        "transcript": "雅典,他打击一年多首个四分之一决赛。"
       },
       "polyphones": [],
       "pauses": {
@@ -1012,7 +1012,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "年中第十五名,蒋教进步最快球员,连续两年,他的名字都在墙上。"
+        "transcript": "年中第十五名,讲教进步最快球员。连续两年,他的名字都在墙上。"
       },
       "polyphones": [],
       "pauses": {
@@ -1162,7 +1162,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "连续五年年年有奖,郑钦文的荣耀强还差几个。"
+        "transcript": "连续五年年年有奖,郑钦文的荣耀强还差几格。"
       },
       "polyphones": [
         {
@@ -1248,7 +1248,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "2024年 故事直接拉满。"
+        "transcript": "2024年故事直接拉满。"
       },
       "polyphones": [],
       "pauses": {
@@ -1312,7 +1312,7 @@
         "substituted": 1,
         "sub_ratio": 0.083,
         "longest_deletion": 0,
-        "transcript": "7月轴布手术,再即按下暂停。"
+        "transcript": "7月轴步手术,再即按下暂停。"
       },
       "polyphones": [],
       "pauses": {
@@ -1600,7 +1600,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "球迷把票投给了他,最受球迷欢迎担打是郑钦文。侧边两小格,也都是他的。"
+        "transcript": "球迷把票投给了他,最受球迷欢迎担打是郑钦文。侧边两小格也都是他的。"
       },
       "polyphones": [],
       "pauses": {
@@ -1760,7 +1760,7 @@
         "substituted": 1,
         "sub_ratio": 0.042,
         "longest_deletion": 0,
-        "transcript": "美网只有121名, 资格赛连营7场, 仅1分之1决赛。"
+        "transcript": "美网只有121名,资格赛连营7场,仅1分之1决赛。"
       },
       "polyphones": [],
       "pauses": {
@@ -1792,7 +1792,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "巴勒默﹑他捧起生涯手冠。"
+        "transcript": "巴勒默,他捧起生涯手冠。"
       },
       "polyphones": [],
       "pauses": {
@@ -2144,7 +2144,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "他还在冲罪受球迷欢迎三连。"
+        "transcript": "他还在冲醉受球迷欢迎三连。"
       },
       "polyphones": [
         {
