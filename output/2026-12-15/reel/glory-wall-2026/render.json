@@ -5,15 +5,15 @@
     "schema": "tennislive.frozen-tts-bundle.v1",
     "bundle_sha256": "5a47f8c7dbdfcdd80dc7c3eafdfe6a4358a6b9e9d8809f3d04d7b9563487f18c",
     "request_count": 47,
-    "mode": "capture_export",
-    "strict_reused": false,
+    "mode": "strict_import",
+    "strict_reused": true,
     "artifact_kind": "native_tts_inputs",
     "quality_approval": false,
     "audio_decoding_verified": true,
     "release_tag": "reel-tts-glory-wall-2026-5a47f8c7dbdfcdd8",
     "url": "https://github.com/robertyang87/tennislive/releases/download/reel-tts-glory-wall-2026-5a47f8c7dbdfcdd8/tts_bundle.zip",
     "file_name": "tts_bundle.zip",
-    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/49360891784"
+    "source_run": "https://github.com/robertyang87/tennislive/actions/runs/49365108583"
   },
   "cover_seconds": 4.762,
   "cover_narrated": true,
@@ -87,44 +87,44 @@
       "faces": 0
     }
   },
-  "render_inputs_sha256": "8542bbf53e5b608fb9c59b29c7bb465a41bddaaea850d9461858823b19dfa62b",
+  "render_inputs_sha256": "0707fb15d47e25545e2fb4b490a08b542a2383666b251537dbacbbdaed4403c5",
   "production_sla": {
     "version": 2,
     "pipeline": "match-reel",
     "slug": "glory-wall-2026",
-    "received_at": "2026-12-14T18:30:04Z",
-    "artifact_ready_at": "2026-12-14T18:37:21Z",
-    "elapsed_seconds": 437.285,
+    "received_at": "2026-12-14T18:50:35Z",
+    "artifact_ready_at": "2026-12-14T18:56:47Z",
+    "elapsed_seconds": 372.255,
     "budget_seconds": 600,
     "met": true,
-    "film_sha256": "b378bd0443f678dc2a55b52c29437860e45f40b25700a283a2dd5acfaea2496d",
+    "film_sha256": "de83e50c8c5815d500711dc782df75058eee4c695a262fac2a9fb55877b5e511",
     "spec_sha256": "5a61668a870cd512b16260d5837c8df36334fc692cb8b2054ebc682d9bf01d8c",
-    "run_id": "49360891784",
+    "run_id": "49365108583",
     "stage_events": [
       {
         "stage": "render",
-        "at": "2026-12-14T18:32:47Z",
-        "run_id": "49360891784"
+        "at": "2026-12-14T18:53:19Z",
+        "run_id": "49365108583"
       }
     ],
-    "render_seconds": 274.285,
-    "pre_render_seconds": 163.0
+    "render_seconds": 208.255,
+    "pre_render_seconds": 164.0
   },
-  "film_sha256": "b378bd0443f678dc2a55b52c29437860e45f40b25700a283a2dd5acfaea2496d",
-  "film_bytes": 81555427,
-  "qc_attestation_sha256": "89dbeb900b887cdbdda12bc6116866b0f8396eb527332b2978890555b056adbf",
+  "film_sha256": "de83e50c8c5815d500711dc782df75058eee4c695a262fac2a9fb55877b5e511",
+  "film_bytes": 79770464,
+  "qc_attestation_sha256": "b91766a8de9a90ada841a968220a3d0ed5a26b7ef662edd77da835be1c976bff",
   "production_stage_events": [
     {
       "stage": "render",
-      "at": "2026-12-14T18:32:47Z",
-      "run_id": "49360891784"
+      "at": "2026-12-14T18:53:19Z",
+      "run_id": "49365108583"
     },
     {
       "stage": "qc_passed",
-      "at": "2026-12-14T18:37:25Z",
-      "run_id": "49360891784"
+      "at": "2026-12-14T18:56:49Z",
+      "run_id": "49365108583"
     }
   ],
   "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-glory-wall-2026/glory-wall-2026.mp4",
-  "video_bytes": 81555427
+  "video_bytes": 79770464
 }
