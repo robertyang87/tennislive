@@ -1,0 +1,20 @@
+{
+  "schema": "tennislive.audio-review-packet.v1",
+  "reviewer": "local-asr-cross-check (faster-whisper small, zh+en dual transcription of the landed master)",
+  "method": "asr_cross_checked",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-barty-hall-of-fame-story-2026/barty-hall-of-fame-story-2026.mp4",
+  "source_sha256": "db9d0bc29492081c32e8dd12c608a79dd48bd201023909efc5fa42fde78778f3",
+  "reviewed_at": "2026-12-17T17:09:21Z",
+  "status": "complete",
+  "reviewed_from": 184.08,
+  "reviewed_to": 192.28,
+  "foreground_english": [
+    {
+      "start": 184.28,
+      "end": 188.08,
+      "en": "Yeah absolutely, the girls welcomed me in from day dot",
+      "zh": "当然啦 姑娘们从第一天就欢迎我"
+    }
+  ],
+  "disclosure": "英文路 ASR 全段转写：登记句之后原话继续 “and it's a credit to them, they've done a fantastic job and sort of showing me the ropes a little bit and I'm just enjoying every moment.”，定版成片只对首句配双语字幕，其余为采访环境声未配字幕，如实登记。"
+}

@@ -1240,6 +1240,69 @@
    "dir": "alcaraz-big-five-story-2026",
    "request": "data/approved_reel_imports/alcaraz-big-five-story-2026/request.json",
    "date": "2026-12-05"
+  },
+  {
+   "slug": "barty-hall-of-fame-story-2026",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "native-rerun",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 137925765,
+    "sha256": "db9d0bc29492081c32e8dd12c608a79dd48bd201023909efc5fa42fde78778f3"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 30,
+    "duration": 351.07
+   },
+   "required_files": [
+    "spec.json",
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "copy.txt"
+   ],
+   "copy_files": [
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "tts_bundle.zip"
+   ],
+   "optional_files": [
+    "provenance.md",
+    "import-provenance.json",
+    "research.md",
+    "storyboard.md",
+    "manual-qc.json",
+    "subtitle_provenance.json",
+    "silence_repair.json",
+    "repair_review.json",
+    "qc_landed.txt",
+    "qc_before_repair.txt",
+    "silence_detection.txt",
+    "qc_contact.jpg"
+   ],
+   "release": {
+    "title": "网球有故事 · 25岁世界第一退役、30岁进名人堂",
+    "notes": "已审定竖版成片；按原生质检与微信发布门禁导入。",
+    "create": true,
+    "verify": "streaming-get",
+    "write_verification": false
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "changed"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "barty-hall-of-fame-story-2026",
+   "request": "data/approved_reel_imports/barty-hall-of-fame-story-2026/request.json"
   }
  ]
 }

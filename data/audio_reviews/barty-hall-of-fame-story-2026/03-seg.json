@@ -1,0 +1,13 @@
+{
+  "schema": "tennislive.audio-review-packet.v1",
+  "reviewer": "local-asr-cross-check (faster-whisper small, zh+en dual transcription of the landed master)",
+  "method": "asr_cross_checked",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-barty-hall-of-fame-story-2026/barty-hall-of-fame-story-2026.mp4",
+  "source_sha256": "db9d0bc29492081c32e8dd12c608a79dd48bd201023909efc5fa42fde78778f3",
+  "reviewed_at": "2026-12-17T17:09:21Z",
+  "status": "complete",
+  "reviewed_from": 73.98,
+  "reviewed_to": 93.31,
+  "foreground_english": [],
+  "no_foreground_english_reason": "本段为云健中文旁白（逐字字幕在位）＋比赛现场声；英文路 ASR 输出为对中文旁白的翻译回声，未检出独立英文语句，本段无英文前景语音。"
+}
