@@ -1,7 +1,7 @@
 # 落地来源说明 · barty-hall-of-fame-story-2026（网球有故事）
 
-- 成片：`barty-hall-of-fame-2026-v2.mp4`，1080×1440，351.070s，137925765 字节，
-  sha256 `db9d0bc29492081c32e8dd12c608a79dd48bd201023909efc5fa42fde78778f3`。自有制作线定版，非原生渲染器产物，按 approved_master 导入先例落地。
+- 成片：`barty-hall-of-fame-2026-v3.mp4`，1080×1440，351.070s，137924370 字节，
+  sha256 `5d971f133b31607e7ce7b98ffc6b27e4c729b410024c9efbd76224740e233ed0`。自有制作线定版，非原生渲染器产物，按 approved_master 导入先例落地。
 - 版本链：v1 成片后所有者指出台头 logo/格式不对（误用仓内旧亮黄网球标
   `assets/logo/tennis-clock-icon.png`、台头几何 (44,40)/x110 偏离定版、topic 纯白），
   随即又指出温网段裁切未球场居中。v2 修复：台头换仓内定版

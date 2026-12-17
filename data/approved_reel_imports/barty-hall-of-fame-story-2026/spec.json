@@ -10,10 +10,10 @@
   "_import": {
     "kind": "finished_master_inspection",
     "renderer": "barty-hall-of-fame-2026 自有制作线（PIL 数据页＋实拍窗组装，已批准格式体系），非原生渲染器",
-    "master_file": "barty-hall-of-fame-2026-v2.mp4",
-    "master_sha256": "db9d0bc29492081c32e8dd12c608a79dd48bd201023909efc5fa42fde78778f3",
-    "master_bytes": 137925765,
-    "_why": "segments 的 source 一律记 approved_master，start/end 是母带自身时间轴的窗口（同 alcaraz-indoor / davis-cup-order 导入先例）。母带由 1.2 秒封面帧段＋48 个内容段＋仓库固定片尾 outro_story 4.13 秒拼接，正文 346.88＋片尾 4.13＝351.01，与成片容器时长对账 Δ≈0.06（制作文档在案）。版本链：v1 成片后所有者指出台头logo/格式不对（误用了仓内旧亮黄网球标 tennis-clock-icon.png、台头几何偏离定版），且温网段裁切未球场居中；v2 只换台头叠层（仓内 assets/logo/brand/icon.png 黄绿时钟标＋定版几何/字号/topic 色）＋封面同版重做＋温网 5 段裁切纠正为球场居中（cx 235/555→370，S8_3 特写 430），旁白/字幕/原声/音频与 v1 逐字一致，时长不变。v1 从未推送、未落地；错 logo 资产已按所有者令从仓内删除（提交 2c72c2ba）。"
+    "master_file": "barty-hall-of-fame-2026-v3.mp4",
+    "master_sha256": "5d971f133b31607e7ce7b98ffc6b27e4c729b410024c9efbd76224740e233ed0",
+    "master_bytes": 137924370,
+    "_why": "segments 的 source 一律记 approved_master，start/end 是母带自身时间轴的窗口（同 alcaraz-indoor / davis-cup-order 导入先例）。母带由 1.2 秒封面帧段＋48 个内容段＋仓库固定片尾 outro_story 4.13 秒拼接，正文 346.88＋片尾 4.13＝351.01，与成片容器时长对账 Δ≈0.06（制作文档在案）。版本链：v1 成片后所有者指出台头logo/格式不对（误用了仓内旧亮黄网球标 tennis-clock-icon.png、台头几何偏离定版），且温网段裁切未球场居中；v2 只换台头叠层（仓内 assets/logo/brand/icon.png 黄绿时钟标＋定版几何/字号/topic 色）＋封面同版重做＋温网 5 段裁切纠正为球场居中（cx 235/555→370，S8_3 特写 430），旁白/字幕/原声/音频与 v1 逐字一致，时长不变。v1 从未推送、未落地；错 logo 资产已按所有者令从仓内删除（提交 2c72c2ba）。v2 落地后首趟 push 在发送前被语音闸拦（S6_2「青少年」的「少」A 档多音字原理性不可测，voice-review run 50114278672），消息未发出、台账 attempt1 改判 not_sent；v3 只改该句「青少年冠军」→「青年组冠军」重合成（时长 7.992s 与原句相同，时码不变），其余与 v2 一致。"
   },
   "_production_status": "finished_master_v2_pending_pipeline_landing",
   "cover": {
@@ -60,7 +60,7 @@
     }
   },
   "sources": {
-    "approved_master": "https://github.com/robertyang87/tennislive/releases/download/reel-barty-hall-of-fame-story-2026/barty-hall-of-fame-story-2026.mp4"
+    "approved_master": "https://github.com/robertyang87/tennislive/releases/download/reel-barty-hall-of-fame-story-2026-v3/barty-hall-of-fame-story-2026.mp4"
   },
   "segments": [
     {
@@ -113,7 +113,7 @@
       "source": "approved_master",
       "start": 166.64,
       "end": 184.08,
-      "narration": "可这条路，她中途走丢过一次。15岁拿温网青少年冠军，18岁，她离开了巡回赛。不是受伤，是不想打了。她去打了板球，签了布里斯班热火队。21个月之后，她才重新拿起球拍。"
+      "narration": "可这条路，她中途走丢过一次。15岁拿温网青年组冠军，18岁，她离开了巡回赛。不是受伤，是不想打了。她去打了板球，签了布里斯班热火队。21个月之后，她才重新拿起球拍。"
     },
     {
       "source": "approved_master",
