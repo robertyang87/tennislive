@@ -5,9 +5,9 @@
     {
       "key": "pushplus:reel:barty-hall-of-fame-story-2026:db9d0bc29492081c32e8dd12c608a79dd48bd201023909efc5fa42fde78778f3",
       "fingerprint": "db9d0bc29492081c32e8dd12c608a79dd48bd201023909efc5fa42fde78778f3",
-      "status": "not_sent",
-      "at": "2026-12-17T17:23:29Z",
-      "run": "https://github.com/robertyang87/tennislive/actions/runs/50112665033",
+      "status": "sending",
+      "at": "2026-12-17T17:28:06Z",
+      "run": "https://github.com/robertyang87/tennislive/actions/runs/50113664773",
       "evidence": "改判（原 status uncertain）：import run 50111472759 落地后自动派发的 match-reel push run 50112665033 日志显示 push_reel.py 在发送前语音闸抛 waiting_voice_quality_review: Missing/invalid output/2026-12-17/reel/barty-hall-of-fame-story-2026/voice_quality_inventory.json（importer 未把 copy_files 三件听审支持文件拷入 outdir，同 alcaraz/davis 先例），早于 PushPlus 请求，无流水号、无 receipt、无 message_url，消息未发出。处置：补提交三件支持文件入 outdir 后重派 push，本台账此条按实改判 not_sent，实际只发一次。"
     }
   ]
