@@ -3,7 +3,7 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "ab65bc57e9e4a474bf10c1d4ab8a233377454509824e2d07fcf1430247186843",
+    "render_sha256": "161fd12601d2a7ee27cfabb66b00eb4b5e821f0e9d37cf75bd8c08d61d7a1416",
     "render_inputs_sha256": "aa6b38a875b59df2f1cd3a24c0e3c905ff89d574998c29cba0dfed16639edbbe",
     "spec_sha256": "b2f2bf35107af7b2c72042f591661e6f497a30d9c0dcf5fa426a957f69c7cd24",
     "film_sha256": "5d971f133b31607e7ce7b98ffc6b27e4c729b410024c9efbd76224740e233ed0",
@@ -18,7 +18,7 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-12-17T17:57:06+00:00",
+  "reviewed_at": "2026-12-17T18:08:48+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
@@ -467,7 +467,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "先说名人唐这张票有多难拿。"
+        "transcript": "先说名人唐这张票,有多难拿。"
       },
       "polyphones": [],
       "pauses": {
@@ -499,7 +499,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "官方投票组大约140人,记者,历史学家还有已经入堂的传奇。球迷票只能加分,合计必须过75%这条线。"
+        "transcript": "官方投票组大约140人,记者,历史学家还有已经入堂的传奇,球迷票只能加分,合计必须过75%这条线。"
       },
       "polyphones": [
         {
@@ -617,7 +617,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "一个拿过没网,一个拿过两座大满罐。秋迷把票投给了他们,投票组没有。"
+        "transcript": "一个拿过美网,一个拿过两座大满罐。球迷把票投给了他们,投票组没有。"
       },
       "polyphones": [],
       "pauses": {
@@ -681,7 +681,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "打来电话的,是克里斯特尔斯和帕特里克、麦肯罗。屏幕那头,还有费德勒和纳芙拉蒂洛娃在祝贺他。"
+        "transcript": "打来电话的,是克里斯特尔斯和帕特里克麦肯罗。屏幕那头,还有费德勒和纳芙拉蒂洛娃在祝贺他。"
       },
       "polyphones": [
         {
@@ -735,7 +735,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "他后来说,他被震住了,他从来没想过自己能进这个讨论。"
+        "transcript": "他后来说,他被镇住了,他从来没想过自己能进这个讨论。"
       },
       "polyphones": [],
       "pauses": {
@@ -842,10 +842,10 @@
         "ref_syllables": 30,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
+        "substituted": 1,
+        "sub_ratio": 0.033,
         "longest_deletion": 0,
-        "transcript": "年中第一：他拿了三年：2019：2020：2021：一年没让。"
+        "transcript": "年中第一,他拿了三年﹑2019﹑2020﹑2021﹑一年为让。"
       },
       "polyphones": [],
       "pauses": {
@@ -877,7 +877,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "但三座大满罐它是在三种场地上拿的,红图、草地、硬地一样一座。"
+        "transcript": "但三座大满罐它是在三种场地上拿的, 红图、草地、硬地一样一座。"
       },
       "polyphones": [
         {
@@ -1012,8 +1012,10 @@
           "runs": [
             {
               "wrong": "la4",
-              "verdict": "error",
-              "why": "RuntimeError: edge-tts failed for '然后是2022年墨尔本。第二盘1比5腊后，她硬是把决赛拖进抢七，结束了澳大利亚44年的等待。': aiohttp.client_exceptions.WSServerHandshakeError：传输层（aiohttp）失败，没送到"
+              "verdict": "uncertain",
+              "score": 0.147,
+              "confidence": null,
+              "near": null
             },
             {
               "wrong": "lao4",
@@ -1055,7 +1057,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "上一个在本土夺冠的澳大利亚女球员,还是1978年的克里斯·奥尼尔。"
+        "transcript": "上一个在本土夺冠的澳大利亚女球员还是1978年的克里斯·奥尼尔。"
       },
       "polyphones": [
         {
@@ -1224,10 +1226,10 @@
         "ref_syllables": 36,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.028,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "所以,2022年纳斯离开,她不是第一次,她只是第二次,而且这一次,她什么都有了。"
+        "transcript": "所以,2022年那次离开,他不是第一次,他只是第二次,而且这一次,他什么都有了。"
       },
       "polyphones": [],
       "pauses": {
@@ -1320,10 +1322,10 @@
         "ref_syllables": 33,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
+        "substituted": 1,
+        "sub_ratio": 0.03,
         "longest_deletion": 0,
-        "transcript": "他说,他的身体和心理都没有在往前冲的那骨劲了。他已经把能给的全给了网球。"
+        "transcript": "他说,他的身体和心理都没有在往前冲的那股径了。他已经把能给的全给了网球。"
       },
       "polyphones": [],
       "pauses": {
@@ -1470,10 +1472,10 @@
         "ref_syllables": 25,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 2,
-        "sub_ratio": 0.08,
+        "substituted": 1,
+        "sub_ratio": 0.04,
         "longest_deletion": 0,
-        "transcript": "德尔波特罗和库茲涅索瓦打了十几年,伤病缠身还在门外的。"
+        "transcript": "德尔波特罗和库茲涅索瓦打了十几年,伤病缠身还在门外等。"
       },
       "polyphones": [
         {
@@ -1709,7 +1711,7 @@
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "正式入堂是2027年8月,在纽波特,那时候他31岁,退役已经五年半。"
+        "transcript": "正式入唐式,2027年8月,在纽波特,那时候他31岁,退役已经五年半。"
       },
       "polyphones": [],
       "pauses": {
@@ -1817,7 +1819,7 @@
         "substituted": 1,
         "sub_ratio": 0.033,
         "longest_deletion": 0,
-        "transcript": "1月5号在博斯,他和菲利普西斯搭档,打一场澳大利亚对世界的传奇赛。"
+        "transcript": "1月5号在波斯,他和菲利普希斯搭档,打一场澳大利亚对世界的传奇赛。"
       },
       "polyphones": [],
       "pauses": {
