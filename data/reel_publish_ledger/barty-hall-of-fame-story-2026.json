@@ -13,9 +13,9 @@
     {
       "key": "pushplus:reel:barty-hall-of-fame-story-2026:5d971f133b31607e7ce7b98ffc6b27e4c729b410024c9efbd76224740e233ed0",
       "fingerprint": "5d971f133b31607e7ce7b98ffc6b27e4c729b410024c9efbd76224740e233ed0",
-      "status": "not_sent",
-      "at": "2026-12-17T18:03:27Z",
-      "run": "https://github.com/robertyang87/tennislive/actions/runs/50120742537",
+      "status": "sending",
+      "at": "2026-12-17T18:15:14Z",
+      "run": "https://github.com/robertyang87/tennislive/actions/runs/50123398662",
       "evidence": "改判（原 status uncertain，match-reel 失败处理自动标记）：v3 两趟 push 均在发送前被拦、PushPlus 从未发出——run 50120099065 落地闸（outdir render.json 缺 video_url）；run 50120742537 语音闸 stale（render.json 钉 video_url 后听审证据过期，已由 voice-review run 50121361533 重听过闸）。台账此条按实改判 not_sent 后重派，实际只发一次。"
     }
   ]
