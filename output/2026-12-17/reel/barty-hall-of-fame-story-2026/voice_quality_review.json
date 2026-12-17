@@ -1,0 +1,988 @@
+{
+  "schema": "tennislive.voice-quality.v1",
+  "identity": {
+    "render_sha256": "ab65bc57e9e4a474bf10c1d4ab8a233377454509824e2d07fcf1430247186843",
+    "render_inputs_sha256": "aa6b38a875b59df2f1cd3a24c0e3c905ff89d574998c29cba0dfed16639edbbe",
+    "spec_sha256": "b2f2bf35107af7b2c72042f591661e6f497a30d9c0dcf5fa426a957f69c7cd24",
+    "film_sha256": "5d971f133b31607e7ce7b98ffc6b27e4c729b410024c9efbd76224740e233ed0",
+    "inventory_sha256": "9381784af3d30283b254d9f349d958f51a09741752196fe3c24433d9f9c2c56a"
+  },
+  "film_review": {
+    "status": "pass",
+    "method": "automated_voice_suite",
+    "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+    "reviewed_at": "2026-12-17T17:57:06+00:00",
+    "film_sha256": "5d971f133b31607e7ce7b98ffc6b27e4c729b410024c9efbd76224740e233ed0",
+    "whole_narration_and_seams": true,
+    "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+    "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea；接缝：由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝"
+  },
+  "entries": [
+    {
+      "id": "bundle:4e1303f2900c5610fd4af3f07006f6d08a9ab8b770478beb80948d11d02cf12a",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "6db1034ee9c39bea968dcdd2b6ef4872c44e3a0b10a90f1794e3627df5f0aee2",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "6db1034ee9c39bea968dcdd2b6ef4872c44e3a0b10a90f1794e3627df5f0aee2",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:5b63e72cf750c28337819551a8f0026d037a6681c5c5c07fcec5f757a8bde1e7",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "bd5ed076b72da1a031b49484512c2c8607f3966ed77dc3866e26862b8842da06",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "bd5ed076b72da1a031b49484512c2c8607f3966ed77dc3866e26862b8842da06",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:c3ee9fe9ce719ca12fa104787767f90be096fa8814b1e7ccfed08bb7e9efac19",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "7e4ba9a1932240e88d2d03e61a5a959d80d8361592cd6ffb90f1b8319f7c7285",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "7e4ba9a1932240e88d2d03e61a5a959d80d8361592cd6ffb90f1b8319f7c7285",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:499daa52a53fb067d14b285023459a10565ebc2ee1bf804968f7346243d2cc78",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "c526f7340a2bd0e6a283a26d47b3d8c8ca593c48bee050ae93381cab5b4d6d87",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "c526f7340a2bd0e6a283a26d47b3d8c8ca593c48bee050ae93381cab5b4d6d87",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:e92c30923fb3b023062424e786a448470556fa22c889dcff64076a7d2dc2c1ba",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "005da4b63f88f9be45d9aca30675499ba0cd1ed21301351dc4eb8c27daa47f94",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "005da4b63f88f9be45d9aca30675499ba0cd1ed21301351dc4eb8c27daa47f94",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:209281325db46363022c3a660ed0a4f94686663431a58e9bdb2bd26bd542c738",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "9864e7ee1b1f87e0c9650e7e941a72690e9890772ac118df72711083c4e71205",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "9864e7ee1b1f87e0c9650e7e941a72690e9890772ac118df72711083c4e71205",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:2384903a3fa00559ee59a6670b4e0fbd38e7e34dbbf3b5aa8ec048e88ebaeeb5",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "bcb5e982299fc470a995fdde34ab69a0255b4458b6fa5728bcf275fbf28546ab",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "bcb5e982299fc470a995fdde34ab69a0255b4458b6fa5728bcf275fbf28546ab",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:208f6532b874d1eea5ff19bd077414a778f891b68491d1f8dfb0291284cf3c4a",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "597aecaad836a5f0be2fa23245d28f1e9943225cfef28f03fa15954594572418",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "597aecaad836a5f0be2fa23245d28f1e9943225cfef28f03fa15954594572418",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:ddc81da8e3386085adb0315bea1e3d2bfd06e01e4d7a0d3d3f318d7ed76b8853",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "4391d6805265a07e776a3fe5615e7f63bc480cd384c0936c0718dea1c62aef8f",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "4391d6805265a07e776a3fe5615e7f63bc480cd384c0936c0718dea1c62aef8f",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:545d8ab4c2cc318a3431f1f826cb38e5ad266edebd972c9a1de3888efa6f4086",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "1215193ff7fb9205fea1ded2158f16d4974504545b39aef9ceaceb7e5465340b",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "1215193ff7fb9205fea1ded2158f16d4974504545b39aef9ceaceb7e5465340b",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:f5142a92e51d7dc5211d2685bbb3673467c2c421b64f37433f4f7feb1c184786",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "b5aae146d5127a4458025b49ab5a32e011e6f7106f479c9e76704de0620e30b6",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "b5aae146d5127a4458025b49ab5a32e011e6f7106f479c9e76704de0620e30b6",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:949a37211beb3b96a13714563245022fd845027b47c8b62c27915e4d1277d956",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "8cbb72d279a25ef09b57940d252ab8558432fbd9495cd7b36a1cd7ab4f6bf351",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "8cbb72d279a25ef09b57940d252ab8558432fbd9495cd7b36a1cd7ab4f6bf351",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:1ebb251ad56f76c3b611ca4ae934af1c0f176b731eb9cde00842366fd88c0ac1",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "c4367bf7f690948e5e219fe9f334b6bf857dbb8bde61c37b241f1f14d9e42fcc",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "c4367bf7f690948e5e219fe9f334b6bf857dbb8bde61c37b241f1f14d9e42fcc",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:2da6706fd3ea34bb85ccae2e183476f9c3828829673ca34ef674eb57997a2a9d",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "29957105747bb86ed67262a0f9b1b92d9b96b19a8e7f9462d0e6f287847201af",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "29957105747bb86ed67262a0f9b1b92d9b96b19a8e7f9462d0e6f287847201af",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:8f3c08b3e322a0cdbc291c7db6b1f7be1bc63528ba4fa42f4a68ceaf894c696f",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "65b4ddf7c69650df72bf0e9a6e1f36b2eebd104a98c17a59663802e5e4ae3bcb",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "65b4ddf7c69650df72bf0e9a6e1f36b2eebd104a98c17a59663802e5e4ae3bcb",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:346dbc4866492f70035c6c1ee4a2e0e0ee0b4c6615b80fa4f16e7a463d5338b3",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "445f9285fd0f1ae300e2796a4502afc4cebe516274302c2667b2409e11209953",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "445f9285fd0f1ae300e2796a4502afc4cebe516274302c2667b2409e11209953",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:1e798d2f1eb41baaf6e002a2cbffc5569b2dea32c6f930404e743e37d4e8efbe",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "ebb058776cbffae1b5ba55a380bc5503e86efd34edbb86baa66d7b9ddfe6d248",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "ebb058776cbffae1b5ba55a380bc5503e86efd34edbb86baa66d7b9ddfe6d248",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:19642831bd4eb174cde75d13e201259f27ad4d52dc511fd18e257bc8ad4b95d6",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "7d163a3bc64780a4cb14a7341b3ebb17325d69450b379a039cbb03a44114ca10",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "7d163a3bc64780a4cb14a7341b3ebb17325d69450b379a039cbb03a44114ca10",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:e469d75634a5bdcb1129acbf6e0a816dda9da83691da31d8deee608ec7a332da",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "82816cb81b3859b6c79c4a609b774bc44cf2a235a7ca24d68cca7b6129f48c3b",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "82816cb81b3859b6c79c4a609b774bc44cf2a235a7ca24d68cca7b6129f48c3b",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:a4cbaaf1040d5ade292c172676c11f6ad1c9db88995f2ab60e931d510b06dc15",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "ca1591837a14b1bb13c5e069844d8b2e71f040fe5b2e523693051473002e01a1",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "ca1591837a14b1bb13c5e069844d8b2e71f040fe5b2e523693051473002e01a1",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:3838fe83ec821c148af2004e74e8f1a147d39fa1aa151c7b10a8542078fd2c70",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "f28eac3f34add508b9601d9e125b1c5888f302aa3cad35dd3825c9af222c41e1",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "f28eac3f34add508b9601d9e125b1c5888f302aa3cad35dd3825c9af222c41e1",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:6ad341bdeebb2e3f5f5db948248ff79277c7bc5d997d63fbb143564bbaf04aa2",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "1783c891f2eb80ef230f0fddf2e555cb032e9f648a4863043f417be3852e99b9",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "1783c891f2eb80ef230f0fddf2e555cb032e9f648a4863043f417be3852e99b9",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:6b748cb26c07d4c72c9728f79c6be00b9569d05ca461d08d837b265d3d9d1916",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "eda41d54370e7cbfe69a39de51a551c4124f6b06e7708785741ced3b58a84a3a",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "eda41d54370e7cbfe69a39de51a551c4124f6b06e7708785741ced3b58a84a3a",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:57cced85d4a030921c4ee7524bae68b2939a6cccd4687933cff7d975c10be361",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "48ba4f07febc9cb06d2c96fed4061fcbd582242d8a8a313264935a7442f3754f",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "48ba4f07febc9cb06d2c96fed4061fcbd582242d8a8a313264935a7442f3754f",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:180bc6fdcf6592d92d37712c01454c71297325ec955520a93c68503863a04fa4",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "743c844fe368d57b2c446b4deb56512dcf31710d6e0a3f73581b2cb7d5e112c6",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "743c844fe368d57b2c446b4deb56512dcf31710d6e0a3f73581b2cb7d5e112c6",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:a2eb66371be111fcb3f9aa8611e82ec9dcd2d5f5b16e6ad03c401082952d5535",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "a6fc887e095bce9faa5ffac335f920597bd668b519212a8133bc614e1caf6593",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "a6fc887e095bce9faa5ffac335f920597bd668b519212a8133bc614e1caf6593",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:a795234caba9c80d27885e6192a6474e42df89f9e169e167e6252a2450a0e93e",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "80b765781043d9470bfba39dc193927b981e419d63c95b2eda32aed754a72249",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "80b765781043d9470bfba39dc193927b981e419d63c95b2eda32aed754a72249",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:5f5b64ec33d77e29d89fbc8e112831a923ab97eae09ff405e60d90c0e0fa5352",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "f94b1a150c71d08bd7430e3dfe8a83464a470693c8f32a12a74c76a67b8204cb",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "f94b1a150c71d08bd7430e3dfe8a83464a470693c8f32a12a74c76a67b8204cb",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:11693d2c36fb1719add093e167d52561e24399d58e1d6949ba96860a3284aa54",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "f491e3521205c6cfb71b3d133590c3a6dfdffe36d7c20780e0bb3e0606841ab2",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "f491e3521205c6cfb71b3d133590c3a6dfdffe36d7c20780e0bb3e0606841ab2",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:4e912cfb72994ce7016a8b39f1e3c97eabebd64524ce10b5df9562bd174b0e34",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "405987303b28518879f1bd6cd4224b1a0db6adcfdd370e14640ba86c449f7735",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "405987303b28518879f1bd6cd4224b1a0db6adcfdd370e14640ba86c449f7735",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:b89187ffd910503acfdfb4babb47a75303c9beddde0966334c22500ee9e2257a",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "ddbd94fb0581025c293538e07d442a0314fbf6541c1ef202b18ee6a4eacb4f3a",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "ddbd94fb0581025c293538e07d442a0314fbf6541c1ef202b18ee6a4eacb4f3a",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:41de2dab4e294d3110f3e115d7e4bf5fa10313883d997eb6cf052f94f03c234f",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "4d4c59c7f3791f54dfc17182db3484d6f915504bb74b72768ac3fdc755ffaff9",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "4d4c59c7f3791f54dfc17182db3484d6f915504bb74b72768ac3fdc755ffaff9",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:8d2bef056b1a95af0f8bef04d8528d032a9124cf052739ea9df7f2cee84c6bcf",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "fe79061ba8c2c1c16c04b87a8292613006c44ae53f647175b430838436579fb9",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "fe79061ba8c2c1c16c04b87a8292613006c44ae53f647175b430838436579fb9",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:7eb69086be140c62c7c02f27e17217d1bc8345e2d035324099db060e8156d938",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "00e0fc2b597f10e0fb11dc423bd0ab138a99e79814d2eca76318ff4d58b6af1f",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "00e0fc2b597f10e0fb11dc423bd0ab138a99e79814d2eca76318ff4d58b6af1f",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:f47c369dc9129703b3cb4f4fab8f4e84b551a525d31f03c767367873904db139",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "fc683ff4481a4b73cf3d88491b4ebf6ed7eae54f9068bb8bcd8c92017c3c10e8",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "fc683ff4481a4b73cf3d88491b4ebf6ed7eae54f9068bb8bcd8c92017c3c10e8",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:49f46181d223b0160273fa1028e2979b755c4b79dadc84b321ebcd427d9446a3",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "b8b614969ddaf8099b2b742c50d52c759c16021e3cfaf58a98ac725059ad3b52",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "b8b614969ddaf8099b2b742c50d52c759c16021e3cfaf58a98ac725059ad3b52",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:f7e7404ce1529746767209c3f2179e131cb5d6698de030899af33470f87a4db2",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "91a8374b38eea4ae15e13d4f3cd30fb8cca387dd77ef378b80b0b1e167c53deb",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "91a8374b38eea4ae15e13d4f3cd30fb8cca387dd77ef378b80b0b1e167c53deb",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:9fcc05540ec6ff070fc90c5a8901001a5529476dfe99f8e6193092b207249c20",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "63b8b5344d524573ee56f94c4c5502da2014b794387b4430ceab9101b615509f",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "63b8b5344d524573ee56f94c4c5502da2014b794387b4430ceab9101b615509f",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:191e1fb7b37025be4113c07d765a8293c3e9f06977bc242180677e86eef51da7",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "11ff9a8dd08e40842109ff521be3a099cb610da666db9b2fc96093e81cae2188",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "11ff9a8dd08e40842109ff521be3a099cb610da666db9b2fc96093e81cae2188",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:1d1361331a7ec0e7daf09523c30b86f5ead81d2dc9636a6c4f1817de88eb99c8",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "ec68a0983b9be8d2fcb9c2d1ef46beab033b6160c40a7906820e40bc0f60b0f9",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "ec68a0983b9be8d2fcb9c2d1ef46beab033b6160c40a7906820e40bc0f60b0f9",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:bb8e035027c62def39f55f1f84f937e4696437ba7f574766aec750a7b9e08445",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "f5de8ff86e78702694fbc28004ef358b8c52b181ec6ef0c0c4e0b8a01c167339",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "f5de8ff86e78702694fbc28004ef358b8c52b181ec6ef0c0c4e0b8a01c167339",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    },
+    {
+      "id": "bundle:c7b94d4a2868a2a96fd70c2ed500c7878617c7d441036d18ec3d9554ddabf123",
+      "phonetics": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "08a30a602d551ebe8edb3c8cc079a5b6e63632e0a06623d1623f123d6f1d74e2",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "automated_voice_suite",
+        "reviewer": "voice_auto_review v2（自动检查，非真人听审）",
+        "reviewed_at": "2026-12-17T17:57:06+00:00",
+        "whole_audio": true,
+        "audio_sha256": "08a30a602d551ebe8edb3c8cc079a5b6e63632e0a06623d1623f123d6f1d74e2",
+        "observations": "五项自动检查全过，证据 voice_auto_review.json sha256 435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea",
+        "evidence_sha256": "435f18f1a367130c5b2d794e632acf05afa9cac909aec16bf76520d2629706ea"
+      }
+    }
+  ]
+}
