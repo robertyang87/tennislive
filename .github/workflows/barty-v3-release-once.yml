@@ -1,0 +1,38 @@
+name: barty-v3-release-once
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            data/approved_reel_imports/barty-hall-of-fame-story-2026
+      - name: Assemble v3 master from chunk blobs and create release
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, subprocess
+          req = json.load(open('data/approved_reel_imports/barty-hall-of-fame-story-2026/request.json'))
+          out = open('barty-hall-of-fame-story-2026.mp4','wb')
+          for c in req['chunks']:
+              raw = subprocess.check_output(['gh','api',f"repos/robertyang87/tennislive/git/blobs/{c['sha']}"])
+              data = base64.b64decode(json.loads(raw)['content'])
+              assert len(data) == c['bytes']
+              out.write(data)
+          out.close()
+          data = open('barty-hall-of-fame-story-2026.mp4','rb').read()
+          assert len(data) == req['bytes'], len(data)
+          assert hashlib.sha256(data).hexdigest() == req['sha256']
+          print('assembled', len(data), req['sha256'])
+          PY
+          gh release create reel-barty-hall-of-fame-story-2026-v3 \
+            --title "网球有故事 · 25岁世界第一退役、30岁进名人堂" \
+            --notes "已审定竖版成片 v3（台头定版修复＋温网球场居中＋S6_2 语音闸改稿）；按原生质检与微信发布门禁导入。" \
+            barty-hall-of-fame-story-2026.mp4
