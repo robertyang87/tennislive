@@ -1,0 +1,412 @@
+{
+  "release_sha256": "c9dad82f3af6b8f741bbb479154f3a5e6aca8e0709bc9433733cbba82cad2920",
+  "locked_remux_sha256": "c9dad82f3af6b8f741bbb479154f3a5e6aca8e0709bc9433733cbba82cad2920",
+  "independent_fresh_encode_sha256": "3fe6915fa3f211b0666e40fbcd0abb6ef9d677166348b849ac3879b74aa5da5d",
+  "compressed_aac_payload_sha256": "ddc9299fd49c64f649604a8625565f8d6feab87c8d059230f7bba9ef20db42f6",
+  "raw_input_scope": "Every occupied cut was freshly encoded from the archived HD acquisition or the frame-verified GOP excerpt, graphics, and native subtitle files.",
+  "independent_encode_probes": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1440,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "25/1",
+        "duration": "247.200000",
+        "bit_rate": "6419218",
+        "nb_frames": "6180",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "avg_frame_rate": "0/0",
+        "duration": "247.218000",
+        "bit_rate": "198118",
+        "nb_frames": "11590"
+      }
+    ],
+    "format": {
+      "duration": "247.218000",
+      "size": "204665230"
+    }
+  },
+  "decoded_picture_comparison": {
+    "shots": [
+      {
+        "scene": 0,
+        "cut": 0,
+        "frames": 26,
+        "approved_sha256": "c896613b9e673dbc1ee2d8616d6873d76c5a7635e4e5435e269922acbe839a86",
+        "rendered_sha256": "c896613b9e673dbc1ee2d8616d6873d76c5a7635e4e5435e269922acbe839a86",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 1,
+        "cut": 0,
+        "frames": 131,
+        "approved_sha256": "cf26c171f24acc3c9f80b8176226a24f127503ca859c15e89dff124c6b85d82f",
+        "rendered_sha256": "cf26c171f24acc3c9f80b8176226a24f127503ca859c15e89dff124c6b85d82f",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 1,
+        "cut": 1,
+        "frames": 140,
+        "approved_sha256": "a0a0621561c7511c273f72ffacb343a3550033ed1f0e945e482df143a1a1feb8",
+        "rendered_sha256": "16c52cec38433f359b7a2a199723fbee6c26a5273fad4f7d62f29bbad687d4eb",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 2,
+        "cut": 0,
+        "frames": 153,
+        "approved_sha256": "fa5a1ddfcd55a99eb8446aa7ea62bee2556b98c6b24aec293c31ec5272203a69",
+        "rendered_sha256": "ae0ef59bcc4e571d853cefe833a23c8da2a0b4b64fc7dc21ac220146688857d9",
+        "ssim_mean": 0.9999999281045752,
+        "ssim_min": 0.999995
+      },
+      {
+        "scene": 3,
+        "cut": 0,
+        "frames": 166,
+        "approved_sha256": "4a2f11e2e991775a1ce25a5301228e40a3b7302d7f15dbe9567ff2d6e43dd84a",
+        "rendered_sha256": "4a2f11e2e991775a1ce25a5301228e40a3b7302d7f15dbe9567ff2d6e43dd84a",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 4,
+        "cut": 0,
+        "frames": 129,
+        "approved_sha256": "ec507c5ff6240a05e1fd49bb0a92eba23ac7bfc77bd19819594b2bf84a453b76",
+        "rendered_sha256": "5e02bc71f9f6db69585001fdadb18e46ba11e5aa40415c27d975fe496fc47676",
+        "ssim_mean": 0.999999992248062,
+        "ssim_min": 0.999999
+      },
+      {
+        "scene": 5,
+        "cut": 0,
+        "frames": 111,
+        "approved_sha256": "48d2dd989f2b3776fb371e518d69b24e0d1c311333e1c5a525dd3a860452a90d",
+        "rendered_sha256": "48d2dd989f2b3776fb371e518d69b24e0d1c311333e1c5a525dd3a860452a90d",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 6,
+        "cut": 0,
+        "frames": 160,
+        "approved_sha256": "09fe95eb4247238393d58ea135087bcb0fac77efca28ecadee60e9949e02b6b4",
+        "rendered_sha256": "09fe95eb4247238393d58ea135087bcb0fac77efca28ecadee60e9949e02b6b4",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 7,
+        "cut": 0,
+        "frames": 149,
+        "approved_sha256": "c1c4199ac7fbeee33accce72f0208610dc18853b206aad069777d537e036179e",
+        "rendered_sha256": "c1c4199ac7fbeee33accce72f0208610dc18853b206aad069777d537e036179e",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 8,
+        "cut": 0,
+        "frames": 198,
+        "approved_sha256": "ffa05d67cd095eb73fe07dbde863b2ca66c6d6f547a4d91323a097bbbcc895dd",
+        "rendered_sha256": "ffa05d67cd095eb73fe07dbde863b2ca66c6d6f547a4d91323a097bbbcc895dd",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 9,
+        "cut": 0,
+        "frames": 133,
+        "approved_sha256": "5a695cacc23c7b7af524f2d5b1a337f6ac9f23884c6f727c8108ca017fab6750",
+        "rendered_sha256": "5a695cacc23c7b7af524f2d5b1a337f6ac9f23884c6f727c8108ca017fab6750",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 10,
+        "cut": 0,
+        "frames": 79,
+        "approved_sha256": "78faf9a2fb2e5fc5bc927438f6e412848a272d4f1fc3a380d84ac93b348d83ba",
+        "rendered_sha256": "78faf9a2fb2e5fc5bc927438f6e412848a272d4f1fc3a380d84ac93b348d83ba",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 11,
+        "cut": 0,
+        "frames": 105,
+        "approved_sha256": "406b6743f6d3fae2b4f5b1854b310c7d735cb3761ece38ca29daef46f33c89e2",
+        "rendered_sha256": "406b6743f6d3fae2b4f5b1854b310c7d735cb3761ece38ca29daef46f33c89e2",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 12,
+        "cut": 0,
+        "frames": 142,
+        "approved_sha256": "d72d57cf669782d832c5f03d3adf4859cb84aa6b0aec67ecda486cb787fef3df",
+        "rendered_sha256": "d72d57cf669782d832c5f03d3adf4859cb84aa6b0aec67ecda486cb787fef3df",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 13,
+        "cut": 0,
+        "frames": 487,
+        "approved_sha256": "2ea0127d8b1e0c36625eabe2e524d8566a21194681bd4540f60248392a210203",
+        "rendered_sha256": "2ea0127d8b1e0c36625eabe2e524d8566a21194681bd4540f60248392a210203",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 14,
+        "cut": 0,
+        "frames": 137,
+        "approved_sha256": "59efff718c467ab610dd32d2ef72e8d4c12096e68aa229e1c6e78e57e2cfcd3b",
+        "rendered_sha256": "59efff718c467ab610dd32d2ef72e8d4c12096e68aa229e1c6e78e57e2cfcd3b",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 15,
+        "cut": 0,
+        "frames": 128,
+        "approved_sha256": "bb52d6c38b31e35d132f1e01285ef7f6444fba791d431fe078e5d9d359be8cff",
+        "rendered_sha256": "bb52d6c38b31e35d132f1e01285ef7f6444fba791d431fe078e5d9d359be8cff",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 16,
+        "cut": 0,
+        "frames": 163,
+        "approved_sha256": "b7b4b280a7b5d433772d40747daa022912623b13d7fe8180143f8c29210bfdf5",
+        "rendered_sha256": "b7b4b280a7b5d433772d40747daa022912623b13d7fe8180143f8c29210bfdf5",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 17,
+        "cut": 0,
+        "frames": 123,
+        "approved_sha256": "dbc05aa23e151faffd7648c764e79e19eb8dff461462246fdd83517e2157adbd",
+        "rendered_sha256": "dbc05aa23e151faffd7648c764e79e19eb8dff461462246fdd83517e2157adbd",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 18,
+        "cut": 0,
+        "frames": 127,
+        "approved_sha256": "086090fb2d221f6b21245174b4a4f99ca52df86b847a8516564d88ab964f5a0c",
+        "rendered_sha256": "086090fb2d221f6b21245174b4a4f99ca52df86b847a8516564d88ab964f5a0c",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 19,
+        "cut": 0,
+        "frames": 113,
+        "approved_sha256": "040b98002b44acb65ba28ec1b6cd28c472e5b2e1851c73c44f81cc0947cc9cb0",
+        "rendered_sha256": "040b98002b44acb65ba28ec1b6cd28c472e5b2e1851c73c44f81cc0947cc9cb0",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 20,
+        "cut": 0,
+        "frames": 187,
+        "approved_sha256": "4d3c79c95eeaf247afad0b541c6b018ee1f63ca38dcd1d1d75c8df40dcf691a2",
+        "rendered_sha256": "b1d3d107fff98309422fd0b0f4611d2632f6dc05193a699254a7c9c50020a387",
+        "ssim_mean": 0.9988053315508022,
+        "ssim_min": 0.996771
+      },
+      {
+        "scene": 21,
+        "cut": 0,
+        "frames": 109,
+        "approved_sha256": "04e2e1cb85816060a3eacdcfac8d15bc3e142a84412efbda06de03b2a68deb26",
+        "rendered_sha256": "04e2e1cb85816060a3eacdcfac8d15bc3e142a84412efbda06de03b2a68deb26",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 21,
+        "cut": 1,
+        "frames": 120,
+        "approved_sha256": "b6db760ab4a773203c9ef6f017e92a5e51f5327f433c0d6ef634ceeea1f5da74",
+        "rendered_sha256": "b6db760ab4a773203c9ef6f017e92a5e51f5327f433c0d6ef634ceeea1f5da74",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 22,
+        "cut": 0,
+        "frames": 42,
+        "approved_sha256": "8af73778a5d9380168480ba2d48ba50e5ea22345612cddbd4c7af1a41bf87fa4",
+        "rendered_sha256": "ff9b1224ca5423d884839b220807b9b059decdc2b91b7befe34eacb5755bc2da",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 22,
+        "cut": 1,
+        "frames": 151,
+        "approved_sha256": "291bb1002d384ad5ecfca4a136036fb0ff2833eafea2899040f9ec43eb9a9917",
+        "rendered_sha256": "9274e8af4417422a8c40b61d34d67ce220cfde9ed3e772f23c944d0449154ca0",
+        "ssim_mean": 0.9996378940397351,
+        "ssim_min": 0.99612
+      },
+      {
+        "scene": 23,
+        "cut": 0,
+        "frames": 141,
+        "approved_sha256": "5d61b1f4f179526fcbc7d9bb10c0f5fa2b3568e2cbfe1d2b23948a7756e80603",
+        "rendered_sha256": "5d61b1f4f179526fcbc7d9bb10c0f5fa2b3568e2cbfe1d2b23948a7756e80603",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 24,
+        "cut": 0,
+        "frames": 106,
+        "approved_sha256": "56b19c76d8a51dc504b5d045113d3e4229f4387ea361e8cc1f4ff6267d4f819f",
+        "rendered_sha256": "56b19c76d8a51dc504b5d045113d3e4229f4387ea361e8cc1f4ff6267d4f819f",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 25,
+        "cut": 0,
+        "frames": 65,
+        "approved_sha256": "45a69298ffed843c9f84aee115baec3ed367226c645cdabba2a4ff777a03a0f0",
+        "rendered_sha256": "45a69298ffed843c9f84aee115baec3ed367226c645cdabba2a4ff777a03a0f0",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 25,
+        "cut": 1,
+        "frames": 92,
+        "approved_sha256": "78a325543e923b3dd658e0e28ad620ea8e34036d75b492c281734f011533a01b",
+        "rendered_sha256": "78a325543e923b3dd658e0e28ad620ea8e34036d75b492c281734f011533a01b",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 25,
+        "cut": 2,
+        "frames": 58,
+        "approved_sha256": "8f126c39584ce429249c22c55326b83cf0bdd429b849529c6257cbd1007cd498",
+        "rendered_sha256": "8f126c39584ce429249c22c55326b83cf0bdd429b849529c6257cbd1007cd498",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 26,
+        "cut": 0,
+        "frames": 233,
+        "approved_sha256": "6b05c94a7279a5cdc9131efcb5de77b1016b2d1e77eeec11b633278c6e6acdd2",
+        "rendered_sha256": "6b05c94a7279a5cdc9131efcb5de77b1016b2d1e77eeec11b633278c6e6acdd2",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 27,
+        "cut": 0,
+        "frames": 194,
+        "approved_sha256": "7f44f44a4eea3b06b4d7a66c271aadb8d03d71fa0a92da03dfc414e2486b2841",
+        "rendered_sha256": "7f44f44a4eea3b06b4d7a66c271aadb8d03d71fa0a92da03dfc414e2486b2841",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 28,
+        "cut": 0,
+        "frames": 145,
+        "approved_sha256": "126c54eba6de1f984428053a1028995e89981b9138b90be074f0c81ec0cb45d2",
+        "rendered_sha256": "56bf4646458dabbdbc1cbc49931f0ffe2d1c6c5569fa81b69cf09f819fa11124",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 28,
+        "cut": 1,
+        "frames": 91,
+        "approved_sha256": "4b85a0e10b7ae7c1f9b6cb501650b36d9b83885294c14d0ac223bd680626db6a",
+        "rendered_sha256": "4b85a0e10b7ae7c1f9b6cb501650b36d9b83885294c14d0ac223bd680626db6a",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 29,
+        "cut": 0,
+        "frames": 191,
+        "approved_sha256": "7299edf6b36b05a6202868f959147500cbf9e91e6f93e5df37304b367cbe6232",
+        "rendered_sha256": "a052c2cd96ac609976bd8545c77e584fb9ecbf8dd4a7f274800031f674667240",
+        "ssim_mean": 0.9999979947643979,
+        "ssim_min": 0.999898
+      },
+      {
+        "scene": 30,
+        "cut": 0,
+        "frames": 262,
+        "approved_sha256": "3eb80da2bd90158095f474cc8c175e16a7d00ba740106dae4e35c553406bdbcb",
+        "rendered_sha256": "3eb80da2bd90158095f474cc8c175e16a7d00ba740106dae4e35c553406bdbcb",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 31,
+        "cut": 0,
+        "frames": 255,
+        "approved_sha256": "894f575635cd9b626164a99db9c4ed362256413807efbef9d26c8b9063f4506d",
+        "rendered_sha256": "894f575635cd9b626164a99db9c4ed362256413807efbef9d26c8b9063f4506d",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      },
+      {
+        "scene": 32,
+        "cut": 0,
+        "frames": 267,
+        "approved_sha256": "442c37711a4aa510bc2b2cb5aa3a9d5f8e78260c8041451b8e2354832f38425d",
+        "rendered_sha256": "65f551c36719f765ed0aaff5178692b02427b452e9d44cc007be0b8c86d80d24",
+        "ssim_mean": 0.9999983707865169,
+        "ssim_min": 0.999899
+      },
+      {
+        "scene": 33,
+        "cut": 0,
+        "frames": 268,
+        "approved_sha256": "34904f57a8611a06052e0ef8394bcd7e1df75bf7fce233793cc8932cee3d30ed",
+        "rendered_sha256": "34904f57a8611a06052e0ef8394bcd7e1df75bf7fce233793cc8932cee3d30ed",
+        "ssim_mean": 1.0,
+        "ssim_min": 1.0
+      }
+    ],
+    "body_frames": 6077,
+    "ssim_mean": 0.9999541038341286,
+    "minimum_frame_ssim": 0.99612,
+    "identical_encoded_shots": 31
+  },
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "python": "3.12.16",
+  "pillow": "13.0.0",
+  "renderer_input_version": "ed65da8e1ca06cd668939999569de9521df8c742ec39c73afb5ec4aef00cc1a4"
+}
