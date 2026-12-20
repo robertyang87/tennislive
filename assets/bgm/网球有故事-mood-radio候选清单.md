@@ -46,3 +46,10 @@
 - 风格：Chill 电子，人声切片 + 宽广合成器，黎明感，适合大赛总结、赛季回顾类长视频。
 - 试听：各平台搜曲名即得
 - 建议截取：约 1:00 起副歌段，情绪扬起来的部分。
+
+### 9. Infraction — Gray Clouds (Inspirational Piano)
+
+- 75 BPM，钢琴起句，弦乐逐渐加入。适合老将回顾、父女故事和告别段落。
+- [InAudio 曲目与使用说明](https://inaudio.org/track/gray-clouds-inspirational-piano/) · [汽水音乐 60 秒试听](https://music.douyin.com/qishui/share/track?track_id=6948906399686461441)
+- 汽水试听段的前 25 秒适合铺旁白。约 0:26 弦乐进入，约 0:51 适合接庆祝或情绪收尾。四小节约 12.8 秒，延长时按乐句交叉淡化。
+- 5 分 05 秒版为 60 秒片段的循环剪辑。官网公开试听含语音标记。使用前核对平台授权并按曲目页署名。
