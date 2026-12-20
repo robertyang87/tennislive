@@ -300,12 +300,12 @@
       11,
       "main",
       189.8,
-      193.0
+      193
      ],
      [
       12,
       "main",
-      193.0,
+      193,
       201.3
      ],
      [
@@ -358,7 +358,7 @@
      ],
      [
       17,
-      12.0
+      12
      ]
     ],
     "sources": {
@@ -1368,6 +1368,70 @@
    },
    "dir": "wawrinka-last-backhand-2026",
    "request": "data/approved_reel_imports/wawrinka-last-backhand-2026/request.json"
+  },
+  {
+   "slug": "monfils-dad-story-2026",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "native-rerun",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 369923222,
+    "sha256": "043bb95678e21f806adbc39302a2644550521fe1cf82fd0c35908f6ddb07882a"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 25,
+    "duration": 306.44
+   },
+   "required_files": [
+    "spec.json",
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "copy.txt"
+   ],
+   "copy_files": [
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "tts_bundle.zip"
+   ],
+   "optional_files": [
+    "provenance.md",
+    "import-provenance.json",
+    "research.md",
+    "storyboard.md",
+    "manual-qc.json",
+    "subtitle_provenance.json",
+    "silence_repair.json",
+    "repair_review.json",
+    "qc_landed.txt",
+    "qc_before_repair.txt",
+    "silence_detection.txt",
+    "qc_contact.jpg"
+   ],
+   "release": {
+    "title": "网球有故事 · 孟菲尔斯｜爸爸以前是个网球运动员",
+    "notes": "1080×1440，25 fps，5分06秒。配乐 Gray Clouds (Inspirational Piano) — Infraction，Music from #InAudio: https://inaudio.org/ ，试听选段循环剪辑及混音。",
+    "create": true,
+    "tag": "reel-monfils-dad-story-2026",
+    "verify": "streaming-get",
+    "write_verification": false
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "changed"
+    },
+    "dispatch": "none-manual"
+   },
+   "dir": "monfils-dad-story-2026",
+   "request": "data/approved_reel_imports/monfils-dad-story-2026/request.json"
   }
  ]
 }
