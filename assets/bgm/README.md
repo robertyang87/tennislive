@@ -8,6 +8,8 @@
 |---|---|---|---|---|
 | `Broken-破局-DJ三喜.m4a` | Broken (破局) | DJ三喜 | 60 秒 | 抖音音乐页（music_id `7490866759538935824`），专辑《Fear Not (犹豫就会败北)》 |
 | `RISE启动曲-高燃硬-DJ版.mp3` | RISE启动曲 (高燃硬)（DJ版） | DJ铁柱 & Alon.L | 2 分 38 秒 | 酷我音乐直链。注意：此为 DJ 版，非抖音原版（Furkan Soysal） |
+| [`Pretty-Girl-Rock-副歌原段-Keri-Hilson.m4a`](./Pretty-Girl-Rock-副歌原段-Keri-Hilson.m4a) | Pretty Girl Rock（副歌原段） | Keri Hilson | 28.98 秒 | [汽水音乐](https://music.douyin.com/qishui/share/track?track_id=6732967543184558081)，保留原唱和后段节奏 |
+| [`Pretty-Girl-Rock-副歌18秒-Keri-Hilson.mp3`](./Pretty-Girl-Rock-副歌18秒-Keri-Hilson.mp3) | Pretty Girl Rock（副歌短剪） | Keri Hilson | 18 秒 | 同曲副歌起唱，尾句重剪，适合出场和快切 |
 
 ## 候选清单（待下载）
 
@@ -23,7 +25,7 @@
 
 ## 备注
 
-- 两首已下载曲均为高燃/动感风格，适合集锦、战报类视频的卡点与高潮段落。
+- 《Broken》和《RISE启动曲》均为高燃/动感风格，适合集锦、战报类视频的卡点与高潮段落。
 - `Broken-破局` 为抖音官方音乐接口直出音频；`RISE启动曲` 的抖音原版（Furkan Soysal）官方未提供下载口，当前收录的是全网可得的同名 DJ 版，成片前请先试听确认。
 - 全部候选均为英文/外语曲目（已按要求去掉中文曲目）。
 - 素材来自公开平台，注意商用场景下的版权风险。
