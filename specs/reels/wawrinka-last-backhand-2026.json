@@ -1,0 +1,377 @@
+{
+  "slug": "wawrinka-last-backhand-2026",
+  "date": "2026-12-20",
+  "_column": "网球有故事",
+  "title": "最后一拍，必须是单反？",
+  "cx": 0.5,
+  "track": false,
+  "tts_backend": "edge",
+  "_tts_backend_why": "本片在自有制作线以本地 edge-tts 通道逐句合成（zh-CN-YunjianNeural 云健），成片已定版；此字段只记录事实，不经原生渲染器重渲。待推母带为无 BGM 版（旁白云健＋原声，BGM 由所有者自配）。",
+  "_import": {
+    "kind": "finished_master_inspection",
+    "renderer": "wawrinka-last-backhand-2026 自有制作线（Tennis Channel 官方短片实拍窗组装＋PIL 字卡/引语卡/数据贴图，已批准格式体系），非原生渲染器",
+    "master_file": "wawrinka-last-backhand-2026-nobgm-v2.mp4",
+    "master_sha256": "afe268a80ce9c22ee0d019459040cb2f08f3f57b0ae80d0550575b6c1f62db59",
+    "master_bytes": 159259489,
+    "_why": "segments 的 source 一律记 approved_master，start/end 是母带自身时间轴的窗口（同巴蒂集导入先例）。母带 1080×1440、299.933 秒：1.2 秒封面帧段（不进 segments）＋50 个内容段（44 句旁白＋6 段原声，正文至 296.356 秒）＋仓内固定片尾 outro_story（296.356–299.933 秒，约 3.58 秒，不进 segments）。原声段合计 80.5 秒，占全片约 26.8%。版本链：先有带 BGM 版（300.478 秒容器时长，QC 八项全过）；所有者定无 BGM 版（旁白云健＋原声，BGM 由所有者自配，-16.01 LUFS／真峰值 -1.51 dBTP）；封面副标人名「蒙菲尔斯」改命名表「孟菲尔斯」（cover-four-v3.jpg），同步换成片第 1 帧出 v2，即本母带，时长不变。致辞原声因 RTS/SRF 地域限制取不到，穆雷/费德勒/孟菲尔斯三句以引语卡压实拍呈现，旁白不冒充原声；现场声与解说取 Tennis Channel 官方短片。"
+  },
+  "_production_status": "finished_master_nobgm_v2_pending_pipeline_landing",
+  "cover": {
+    "eyebrow": "网球有故事",
+    "layout": "solo",
+    "story_kind": "other",
+    "hook": "最后一拍\n必须是单反？",
+    "sub": "一代人，陪他打完最后一夜",
+    "topic": "瓦林卡：日内瓦告别夜",
+    "approved_image": "data/approved_reel_imports/wawrinka-last-backhand-2026/poster.jpg",
+    "_approved_image_why": "定版封面 cover-four-v3.jpg（1080×1440，封面即成片第 1 帧）：四人同框新闻图（AP/Keystone，Pierre Albouy，源图 2400×1600），左至右穆雷/费德勒/瓦林卡/孟菲尔斯四脸完整，钩子「最后一拍 必须是单反？」＋底行「一代人，陪他打完最后一夜」，眉行「日内瓦 · 四个人 26座大满贯」。v3 相对 v2 只改封面副标人名「蒙菲尔斯」→命名表「孟菲尔斯」，并同步母带首帧（nobgm-v2）。台头 topic「瓦林卡：日内瓦告别夜」与片内逐字一致。"
+  },
+  "push": {
+    "auto": true,
+    "summary": "最后一拍是单反？",
+    "_summary_why": "最终发布标题闸 ≤20 字符无空白：前缀「12.20网球有故事|」11 字＋「最后一拍是单反？」8 字＝整句 19 字，过闸。封面钩子与 spec.title 保留原句「最后一拍，必须是单反？」，不受此闸约束。",
+    "lead": "昨晚日内瓦，约1万人。费德勒、穆雷、孟菲尔斯，三个已经退役的人，回来陪第四个告别。单打一盘，他赢了老朋友；双打最后一局，费德勒打了胯下击球；最后一球，偏偏是他标志性的单手反拍。穆雷说，他把自己的潜力发挥到了极致，离开时没有遗憾。他说，这个冬天要去滑雪——怕受伤，25年没滑过了。单反的最后一夜，你给这场告别打几分？"
+  },
+  "editorial": {
+    "mode": "story",
+    "question": "三个已经退役的人回来陪第四个告别，最后一球偏偏是单手反拍制胜——单反的最后一夜，你给这场告别打几分？",
+    "thesis": "2026-12-19 日内瓦 Palexpo「One Last Backhand」告别夜，约1万人满场。台上四人合计178个单打冠军、26座大满贯。单打一盘瓦林卡6-4胜孟菲尔斯（赛点正手制胜）；双打费德勒/瓦林卡6-3、6-2胜孟菲尔斯/穆雷，22:58 最后一球是瓦林卡标志性的单手反拍制胜。孟菲尔斯今年10月退役、自己的告别赛没打成，先来陪老朋友；费德勒45岁、时隔5年半首次在本国打球，最后一局还打了胯下击球。穆雷说他把潜力发挥到了极致、离开时没有遗憾；瓦林卡说先休息几个月，这个冬天去滑雪——怕受伤，他25年没滑过雪。",
+    "beats": [
+      "冷开场：最后一球原声先行——22:58 全场起立，三个赛点，最后一拍偏偏是单手反拍",
+      "一代人同场：日内瓦约1万人，费德勒/穆雷/孟菲尔斯三个退役的人陪第四个告别；178冠/26座大满贯；瑞士红白白球场电视观众喊看不见球",
+      "先陪老友的人：孟菲尔斯10月退役、告别赛没打成，先陪瓦林卡打完单打一盘（6-4），赛后长拥抱原声",
+      "18年的搭档：2008北京奥运金牌搭档最后一夜再并肩；费德勒45岁、5年半首回本土；胯下击球原声＋「巨无霸」调侃，告别夜过成派对",
+      "没有遗憾：穆雷「潜力发挥到极致、离开时没有遗憾」＋费德勒「了不起的球员，也是了不起的人」＋孟菲尔斯「真正的朋友」三张引语卡",
+      "释然收尾：绕场、牛铃与掌声；冬天去滑雪（25年没滑）＋奶酪火锅；问题交观众打分"
+    ],
+    "human_context": {
+      "angle": "主角是「一代人陪一个人告别」：比赛淡化、情绪与故事为主，比分只一句带过；三个退役的人回来，最后一拍偏偏是单反——命运感与释然，而不是战报。",
+      "facts": [
+        "2026-12-19 日内瓦 Palexpo「One Last Backhand」，约1万人满场；四人合计178个单打冠军、26座大满贯（AP）；瑞士总统 Guy Parmelin 在场（AFP）",
+        "单打瓦林卡6-4胜孟菲尔斯，赛点正手制胜（记分牌帧＋AP/AFP/RTS/SRF/Blick 多源一致；RTS 记第5个赛点拿下）；双打费德勒/瓦林卡6-3、6-2胜孟菲尔斯/穆雷，最后一球单反制胜（记分牌帧 MATCH POINT 6-3、5-2、40-0）",
+        "孟菲尔斯2026年10月退役，自己的告别赛没打成（11月巴黎有告别仪式）；他说瓦林卡成了他真正的朋友，总给他打电话、总在他身边（RTS 法文原话）",
+        "费德勒与瓦林卡2008年北京奥运金牌搭档，18年后最后一夜再做搭档；费德勒45岁、时隔5年半首次在本国打球，最后一局打胯下击球（AP）；喜剧演员 Kev Adams 调侃瓦林卡是「Big Mac」、费德勒才是优雅的那个",
+        "穆雷：他把自己的潜力发挥到了极致，离开时没有遗憾，这是对运动员最大的夸奖；费德勒：我太喜欢这家伙了，他是了不起的球员，也是了不起的人（AFP）",
+        "瓦林卡41岁、24年职业生涯；他感谢支持他23年的人，说先休息几个月，这个冬天去滑雪——怕受伤25年没滑过雪，再吃一顿奶酪火锅（AFP/AP）；白球场是他亲手要的瑞士红白配色，电视观众投诉看不见球（bote.ch/Blick）"
+      ]
+    }
+  },
+  "sources": {
+    "approved_master": "https://github.com/robertyang87/tennislive/releases/download/reel-wawrinka-last-backhand-2026/wawrinka-last-backhand-2026.mp4"
+  },
+  "segments": [
+    {
+      "source": "approved_master",
+      "start": 1.2,
+      "end": 20.2
+    },
+    {
+      "source": "approved_master",
+      "start": 20.2,
+      "end": 25.756,
+      "narration": "这是瓦林卡告别夜的最后一球，晚上10点58分，全场起立。"
+    },
+    {
+      "source": "approved_master",
+      "start": 25.756,
+      "end": 31.312,
+      "narration": "他握着三个赛点，最后一拍，偏偏是他标志性的单手反拍。"
+    },
+    {
+      "source": "approved_master",
+      "start": 31.312,
+      "end": 35.308,
+      "narration": "好像这一夜从一开始，就只为等这一拍。"
+    },
+    {
+      "source": "approved_master",
+      "start": 35.308,
+      "end": 39.016,
+      "narration": "这一拍之后，他就再也不是职业球员了。"
+    },
+    {
+      "source": "approved_master",
+      "start": 39.016,
+      "end": 45.028,
+      "narration": "12月19日，日内瓦，约1万名观众，把告别夜坐成了满场。"
+    },
+    {
+      "source": "approved_master",
+      "start": 45.028,
+      "end": 50.944,
+      "narration": "台上四个人，合计178个单打冠军，26座大满贯。"
+    },
+    {
+      "source": "approved_master",
+      "start": 50.944,
+      "end": 57.244,
+      "narration": "费德勒、穆雷、孟菲尔斯，三个已经退役的人，回来陪第四个告别。"
+    },
+    {
+      "source": "approved_master",
+      "start": 57.244,
+      "end": 65.244
+    },
+    {
+      "source": "approved_master",
+      "start": 65.244,
+      "end": 71.088,
+      "narration": "球场是他亲手要的瑞士红白配色，白得电视观众直喊看不见球。"
+    },
+    {
+      "source": "approved_master",
+      "start": 71.088,
+      "end": 74.892,
+      "narration": "可现场的人不在乎，他们是来送一个时代的。"
+    },
+    {
+      "source": "approved_master",
+      "start": 74.892,
+      "end": 79.416,
+      "narration": "看台上满是红色，连瑞士总统都坐在人群里。"
+    },
+    {
+      "source": "approved_master",
+      "start": 79.416,
+      "end": 82.572,
+      "narration": "这一夜的名字，就叫最后一拍。"
+    },
+    {
+      "source": "approved_master",
+      "start": 82.572,
+      "end": 87.144,
+      "narration": "这一夜先打单打，一盘，对手是孟菲尔斯。"
+    },
+    {
+      "source": "approved_master",
+      "start": 87.144,
+      "end": 91.932,
+      "narration": "孟菲尔斯今年10月也退役了，自己的告别赛，没打成。"
+    },
+    {
+      "source": "approved_master",
+      "start": 91.932,
+      "end": 96.168,
+      "narration": "可他先来了，先陪老朋友，把最后一盘打完。"
+    },
+    {
+      "source": "approved_master",
+      "start": 96.168,
+      "end": 99.9,
+      "narration": "瓦林卡6-4拿下，赛点上正手制胜。"
+    },
+    {
+      "source": "approved_master",
+      "start": 99.9,
+      "end": 115.9,
+      "quote": [
+        {
+          "at": 0.5,
+          "end": 6.5,
+          "text": "Some good level at times between two very close friends\n两位挚友之间 还有真格的较量"
+        }
+      ]
+    },
+    {
+      "source": "approved_master",
+      "start": 115.9,
+      "end": 119.896,
+      "narration": "赛后两个人抱了很久，久到不像一场表演赛。"
+    },
+    {
+      "source": "approved_master",
+      "start": 119.896,
+      "end": 124.996,
+      "narration": "他今年41岁，24年职业生涯，今晚是最后一夜。"
+    },
+    {
+      "source": "approved_master",
+      "start": 124.996,
+      "end": 127.528,
+      "narration": "然后，费德勒上场了。"
+    },
+    {
+      "source": "approved_master",
+      "start": 127.528,
+      "end": 134.068,
+      "narration": "2008年北京，他们一起拿了奥运金牌，18年后，最后一夜再做搭档。"
+    },
+    {
+      "source": "approved_master",
+      "start": 134.068,
+      "end": 139.384,
+      "narration": "费德勒45岁了，这是他时隔5年半，第一次在本国打球。"
+    },
+    {
+      "source": "approved_master",
+      "start": 139.384,
+      "end": 144.508,
+      "narration": "对面是穆雷和孟菲尔斯，四个人笑着把网前打成了表演。"
+    },
+    {
+      "source": "approved_master",
+      "start": 144.508,
+      "end": 161.008
+    },
+    {
+      "source": "approved_master",
+      "start": 161.008,
+      "end": 166.924,
+      "narration": "最后一局，费德勒还打了一记胯下击球，瓦林卡在旁边笑到摇头。"
+    },
+    {
+      "source": "approved_master",
+      "start": 166.924,
+      "end": 173.248,
+      "narration": "双打前，喜剧演员调侃瓦林卡是巨无霸，费德勒才是优雅的那个。"
+    },
+    {
+      "source": "approved_master",
+      "start": 173.248,
+      "end": 177.964,
+      "narration": "全场大笑，他自己也笑，告别夜被他们过成了派对。"
+    },
+    {
+      "source": "approved_master",
+      "start": 177.964,
+      "end": 182.464,
+      "narration": "比分6-3、6-2，可这一夜没人真的在乎比分。"
+    },
+    {
+      "source": "approved_master",
+      "start": 182.464,
+      "end": 187.228,
+      "narration": "2014年戴维斯杯夺冠路上，他们的主场就在这里。"
+    },
+    {
+      "source": "approved_master",
+      "start": 187.228,
+      "end": 192.736,
+      "narration": "18年前他们并肩拿金牌，18年后，他们并肩说再见。"
+    },
+    {
+      "source": "approved_master",
+      "start": 192.736,
+      "end": 196.276,
+      "narration": "赛后，穆雷抱着他，迟迟没有松手。"
+    },
+    {
+      "source": "approved_master",
+      "start": 196.276,
+      "end": 200.104,
+      "narration": "穆雷说，他把自己的潜力发挥到了极致。"
+    },
+    {
+      "source": "approved_master",
+      "start": 200.104,
+      "end": 205.156,
+      "narration": "我想，对运动员最大的夸奖，就是他离开时没有遗憾。"
+    },
+    {
+      "source": "approved_master",
+      "start": 205.156,
+      "end": 211.264,
+      "narration": "费德勒说，我太喜欢这家伙了，他是了不起的球员，也是了不起的人。"
+    },
+    {
+      "source": "approved_master",
+      "start": 211.264,
+      "end": 219.264
+    },
+    {
+      "source": "approved_master",
+      "start": 219.264,
+      "end": 225.636,
+      "narration": "孟菲尔斯说，瓦林卡成了他真正的朋友，总给他打电话，总在他身边。"
+    },
+    {
+      "source": "approved_master",
+      "start": 225.636,
+      "end": 231.528,
+      "narration": "三座大满贯，都是从世界第一手里抢下来的，可今晚没人提这些。"
+    },
+    {
+      "source": "approved_master",
+      "start": 231.528,
+      "end": 235.98,
+      "narration": "今晚只提一件事，他要走了，而他们都来送他。"
+    },
+    {
+      "source": "approved_master",
+      "start": 235.98,
+      "end": 240.264,
+      "narration": "没有人哭，至少镜头前没有，大家都在笑。"
+    },
+    {
+      "source": "approved_master",
+      "start": 240.264,
+      "end": 244.788,
+      "narration": "瓦林卡绕场一周，牛铃和掌声，一路跟着他。"
+    },
+    {
+      "source": "approved_master",
+      "start": 244.788,
+      "end": 257.788,
+      "quote": [
+        {
+          "at": 0.5,
+          "end": 4.5,
+          "text": "One last backhand\n最后一记反拍"
+        },
+        {
+          "at": 4.5,
+          "end": 8.8,
+          "text": "to bring the curtain down on a glittering career\n为辉煌生涯落下帷幕"
+        }
+      ]
+    },
+    {
+      "source": "approved_master",
+      "start": 257.788,
+      "end": 262.36,
+      "narration": "他说，先休息几个月，这个冬天，他要去滑雪。"
+    },
+    {
+      "source": "approved_master",
+      "start": 262.36,
+      "end": 266.572,
+      "narration": "怕受伤，他整整25年，没有滑过一次雪。"
+    },
+    {
+      "source": "approved_master",
+      "start": 266.572,
+      "end": 271.696,
+      "narration": "再吃一顿奶酪火锅，然后，慢慢把日子过回普通人。"
+    },
+    {
+      "source": "approved_master",
+      "start": 271.696,
+      "end": 276.076,
+      "narration": "他感谢了支持他23年的人，掌声一直没停。"
+    },
+    {
+      "source": "approved_master",
+      "start": 276.076,
+      "end": 281.656,
+      "narration": "24年职业生涯，最后一拍是单反，最后一夜，朋友都在。"
+    },
+    {
+      "source": "approved_master",
+      "start": 281.656,
+      "end": 285.892,
+      "narration": "单反的最后一夜，你给这场告别，打几分？"
+    },
+    {
+      "source": "approved_master",
+      "start": 285.892,
+      "end": 291.16,
+      "narration": "告别不一定要眼泪，也可以是这样，朋友都在，笑声都在。"
+    },
+    {
+      "source": "approved_master",
+      "start": 291.16,
+      "end": 296.356,
+      "narration": "谢谢你，斯坦。最后一记单反，我们会记很久。"
+    }
+  ]
+}
