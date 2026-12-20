@@ -1,0 +1,1758 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "f2bb94c71d21d8b4dd34ad7cc4f573ccd03a636ef3d22180d44d16900be2c4ac",
+    "render_inputs_sha256": "d7186ab2d11f5cf3f8dda3c1984cd017ce9c4f3567cc280f858b18c3aee39672",
+    "spec_sha256": "056aa2fd1eb7e43707085a904cef4195f0833e1674d97b273246ab2a9b7555c5",
+    "film_sha256": "24733d99fda89e8937a202137ebee38a21cdd00c6168441b31ed66ddb3c59261",
+    "inventory_sha256": "7c8c7c97052496943a825f11c8244ed6dfd31739c2734f84c7eca5587ea207af"
+  },
+  "asr_model": "faster-whisper small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-12-20T07:21:07+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:9f56e7ccc45fd1e9984694c4e8b665d6700245525157daa4cd25efb49e6a138b",
+      "audio_sha256": "795eabc2b2d12eb4e4f3f45e1208c4710674b88482902070da4a31f0a7e3d554",
+      "pass": true,
+      "result_of": "bundle:9f56e7ccc45fd1e9984694c4e8b665d6700245525157daa4cd25efb49e6a138b"
+    },
+    {
+      "id": "bundle:5fd599cdb1780af0820dafd46de99b4a40c4b76959d1aeae63a8de38b2c11858",
+      "audio_sha256": "14417e21478ae0d06b810b480a307472be8ecfae9dd0872f254bc2e76e99e93a",
+      "pass": true,
+      "result_of": "bundle:5fd599cdb1780af0820dafd46de99b4a40c4b76959d1aeae63a8de38b2c11858"
+    },
+    {
+      "id": "bundle:9e64e171e08996fbb8dffc62cf11ee11622ccc271307b961c8da7c0de7331c0b",
+      "audio_sha256": "21307ab3d99b37cca5fc2b052ce2d38b4001f96dfd32e88c0cde69168b635335",
+      "pass": true,
+      "result_of": "bundle:9e64e171e08996fbb8dffc62cf11ee11622ccc271307b961c8da7c0de7331c0b"
+    },
+    {
+      "id": "bundle:7a91b50c60ff453533e1c7c7218936432b89552e234d0db9752272bc08ad6fd2",
+      "audio_sha256": "da16437112672043bb2f8856f19a8913ba0f9511987ccbc1f0b4d8c1d6476504",
+      "pass": true,
+      "result_of": "bundle:7a91b50c60ff453533e1c7c7218936432b89552e234d0db9752272bc08ad6fd2"
+    },
+    {
+      "id": "bundle:e2826eb13672a99e6ede5dc4f0169a3cee9970c7a32a8bd0863a8b469503c085",
+      "audio_sha256": "1f0c28bae7a1b9561466de29fb2bdf05dad3805c3f777e02510a972d969a8f86",
+      "pass": true,
+      "result_of": "bundle:e2826eb13672a99e6ede5dc4f0169a3cee9970c7a32a8bd0863a8b469503c085"
+    },
+    {
+      "id": "bundle:1d502868961aefbbc3f0e5e9aed2e04792903b81fa4a5fef0cd790ccd5a9ae72",
+      "audio_sha256": "a5df4203706c79745031095dbdc5021d022344fc9d665657e3b0eaa2bf995c23",
+      "pass": true,
+      "result_of": "bundle:1d502868961aefbbc3f0e5e9aed2e04792903b81fa4a5fef0cd790ccd5a9ae72"
+    },
+    {
+      "id": "bundle:5ad4a85873c344722f7019d9854b33f7bafb80b9d70ee7c397c3b223236bcf25",
+      "audio_sha256": "740231d2151d8b76089f1fdf9a2223e9114c2b326278fdb5977b493b49bb4cd1",
+      "pass": true,
+      "result_of": "bundle:5ad4a85873c344722f7019d9854b33f7bafb80b9d70ee7c397c3b223236bcf25"
+    },
+    {
+      "id": "bundle:6ae2fb67317ad409671ff8d03512f69bc99ec302aa163a4eca95f15c4def1991",
+      "audio_sha256": "20822802200300b09d81de24dc7aecd0fdd726ac9a7273239ea600a5e5a97f8a",
+      "pass": true,
+      "result_of": "bundle:6ae2fb67317ad409671ff8d03512f69bc99ec302aa163a4eca95f15c4def1991"
+    },
+    {
+      "id": "bundle:33b20aa9908de568d83066fb8fbd6786b2f41fe914925dd951a24a77ebdb55c5",
+      "audio_sha256": "6dd907e260ab47c2d59d1bf35d996515d7ac7ca509fae230637a9e98a52e34c6",
+      "pass": true,
+      "result_of": "bundle:33b20aa9908de568d83066fb8fbd6786b2f41fe914925dd951a24a77ebdb55c5"
+    },
+    {
+      "id": "bundle:197c94fcec4d8a59e6391970ddfbcb892847114306e9508df578a9e797d1bacd",
+      "audio_sha256": "8e7ca5ba8a6858dc966aee6a9aedefeb4002f5f8ab4bf2fd63355884cb5aa43b",
+      "pass": true,
+      "result_of": "bundle:197c94fcec4d8a59e6391970ddfbcb892847114306e9508df578a9e797d1bacd"
+    },
+    {
+      "id": "bundle:ca992f446b3edc8a99caccb09fa998b520f373de18e122f4d0a8243e7baa7623",
+      "audio_sha256": "ac81c36e1f1c58cfaf7baa5913156a59e7d0a4608cddc52a07e2d7796bd0d26e",
+      "pass": true,
+      "result_of": "bundle:ca992f446b3edc8a99caccb09fa998b520f373de18e122f4d0a8243e7baa7623"
+    },
+    {
+      "id": "bundle:9b0c852e1d7820d868fae9b7166d488947a8f35a27ed2e89a3c3d3338cd5bf5b",
+      "audio_sha256": "8faa5c13a88306ced565d9254fe27e0ff4953a21597510ed573aec49bbb36d65",
+      "pass": true,
+      "result_of": "bundle:9b0c852e1d7820d868fae9b7166d488947a8f35a27ed2e89a3c3d3338cd5bf5b"
+    },
+    {
+      "id": "bundle:491a0f1b949e879e2e0d47d5f5ed3586ffda3bb5e8f3850ee28e39525cff60f4",
+      "audio_sha256": "14616dbcac3b9053f8278590508a0f45d221bb80a97525974303d154da03b716",
+      "pass": true,
+      "result_of": "bundle:491a0f1b949e879e2e0d47d5f5ed3586ffda3bb5e8f3850ee28e39525cff60f4"
+    },
+    {
+      "id": "bundle:161a3b71ac58d2d5f0fe1e827a607a37edefd03ed5684dd9fe86c81bcb3b6ac2",
+      "audio_sha256": "9fe6e8f2b9c615b04311e4b75ba2e4eb7f01ff3e491b16a79af4f3219ecb05e5",
+      "pass": true,
+      "result_of": "bundle:161a3b71ac58d2d5f0fe1e827a607a37edefd03ed5684dd9fe86c81bcb3b6ac2"
+    },
+    {
+      "id": "bundle:b59fcf24f9b5a803e77b70d957f8b77a6aedbe0a91e47b0552748e82bcb18198",
+      "audio_sha256": "d1990835600f08aa8e37aaf064fc59ba3e7aa32cf584083ee36405c41224d90c",
+      "pass": true,
+      "result_of": "bundle:b59fcf24f9b5a803e77b70d957f8b77a6aedbe0a91e47b0552748e82bcb18198"
+    },
+    {
+      "id": "bundle:55809a9b8924191c0d574361594b85b08efd7a814dd1cf99967b74ef401703f8",
+      "audio_sha256": "58f3040960607264229db7a89a24408e6d0cb7a20d02a6f9e95874e815b8b4d9",
+      "pass": true,
+      "result_of": "bundle:55809a9b8924191c0d574361594b85b08efd7a814dd1cf99967b74ef401703f8"
+    },
+    {
+      "id": "bundle:79138a0aba4fe1704137c41ffdf40cdd1237e26de2560f5bd620d4b3ba04ed89",
+      "audio_sha256": "befaa65da460478e59b777fa5e7995c4bbaf4439cd019b8efab69306f6cb90f6",
+      "pass": true,
+      "result_of": "bundle:79138a0aba4fe1704137c41ffdf40cdd1237e26de2560f5bd620d4b3ba04ed89"
+    },
+    {
+      "id": "bundle:285de3e2519b8bc59b584a62b215af1529c988f830267a13646a18fabda38a8b",
+      "audio_sha256": "2da1ab7dd26bf7b49ccffdb9af15c9a58cc4d05e6012f39bb9b57f20df86f03f",
+      "pass": true,
+      "result_of": "bundle:285de3e2519b8bc59b584a62b215af1529c988f830267a13646a18fabda38a8b"
+    },
+    {
+      "id": "bundle:8a080f7534ad11e87c15d5f30f2564f61ba446384c91ffbbb5ec62d667d35747",
+      "audio_sha256": "6876e48a5a95b47228e07547e461e7be849f66a63bc6dbd50fd7424e5c49dd9a",
+      "pass": true,
+      "result_of": "bundle:8a080f7534ad11e87c15d5f30f2564f61ba446384c91ffbbb5ec62d667d35747"
+    },
+    {
+      "id": "bundle:d89a110a97d495e36403c987fe5b04b8ae1ab6c3f0a28f607aceb81acc10ba24",
+      "audio_sha256": "8ad08641df7efb303bbcb61003b1cccb368be3956adff8b5d43bedcfb0a25e8a",
+      "pass": true,
+      "result_of": "bundle:d89a110a97d495e36403c987fe5b04b8ae1ab6c3f0a28f607aceb81acc10ba24"
+    },
+    {
+      "id": "bundle:919a28f5e4090ae3e68706de5c228eb466e62089ce3d979e02ea403856dce078",
+      "audio_sha256": "d965a7aed5bf8c5377e186399dbb4542e92eb3844839711531d62399a77e27d2",
+      "pass": true,
+      "result_of": "bundle:919a28f5e4090ae3e68706de5c228eb466e62089ce3d979e02ea403856dce078"
+    },
+    {
+      "id": "bundle:a67ffda26b0674633a9cca7bc61f84de8fa2ac35fbcc8b3f78df7153b3ead929",
+      "audio_sha256": "85742a8e1ca29a0a203444b3e8238c495c4a69fd5c4038b7c193f4998752c463",
+      "pass": true,
+      "result_of": "bundle:a67ffda26b0674633a9cca7bc61f84de8fa2ac35fbcc8b3f78df7153b3ead929"
+    },
+    {
+      "id": "bundle:de47ec0c8067c0b670a60b892253816f953ec2742d60a6ddfecd8f19167491bb",
+      "audio_sha256": "6f34358ce9a3617d2b0a90a389978399ede32544d0a1b7d056b5c98bad77faca",
+      "pass": true,
+      "result_of": "bundle:de47ec0c8067c0b670a60b892253816f953ec2742d60a6ddfecd8f19167491bb"
+    },
+    {
+      "id": "bundle:8ea3de8a261f6e854fe2907b2cd79763a7667742baa4ea8142cb38ba17291dae",
+      "audio_sha256": "6677311aa3bfed7b8efe6e61ce64b2975b70bd8170a8f6399bcdaced5219fb57",
+      "pass": true,
+      "result_of": "bundle:8ea3de8a261f6e854fe2907b2cd79763a7667742baa4ea8142cb38ba17291dae"
+    },
+    {
+      "id": "bundle:ec7857a6211312be5b759e3bafed2d7708e50561be7950165672c07783e2ea86",
+      "audio_sha256": "45d78dc398d7018d644264bcd0b21ffec673abb62673be3a582c7080fd0fce1f",
+      "pass": true,
+      "result_of": "bundle:ec7857a6211312be5b759e3bafed2d7708e50561be7950165672c07783e2ea86"
+    },
+    {
+      "id": "bundle:4636cd8d4e776827bf77ecd90bb73612f72a3cd1c963a3b0f7ab75db1ec36c5c",
+      "audio_sha256": "fa9037b3d83d826e026ff00d82b89fc0b6be22547a5d7619cc0a038f770fd95c",
+      "pass": true,
+      "result_of": "bundle:4636cd8d4e776827bf77ecd90bb73612f72a3cd1c963a3b0f7ab75db1ec36c5c"
+    },
+    {
+      "id": "bundle:ae0845e716a4c12d19fdde90d612c71519f26fe59f3009eac8d5d0ff6d872834",
+      "audio_sha256": "7cb121228c49fb9cee2e5ec299400032597df74c89f0b3b86305657ab8b0c8b1",
+      "pass": true,
+      "result_of": "bundle:ae0845e716a4c12d19fdde90d612c71519f26fe59f3009eac8d5d0ff6d872834"
+    },
+    {
+      "id": "bundle:f5a8f0a586cca3a17874c8cc403b97a100b346987d3cf4363b4c52ed054008e2",
+      "audio_sha256": "21741244de3c3201e23bf87a435a3d86850b87eeac09a1f5ed26674696793c93",
+      "pass": true,
+      "result_of": "bundle:f5a8f0a586cca3a17874c8cc403b97a100b346987d3cf4363b4c52ed054008e2"
+    },
+    {
+      "id": "bundle:baa804c061d72d6427f3b0d8faec94cd449e1284732ae8f43404643dc7649af6",
+      "audio_sha256": "ed6451518642cc622871b64a6791926cde651ceec88493a1ba06022e539c49df",
+      "pass": true,
+      "result_of": "bundle:baa804c061d72d6427f3b0d8faec94cd449e1284732ae8f43404643dc7649af6"
+    },
+    {
+      "id": "bundle:c821521bc585862030a7ea5c88e11852446f45f8cc9ab067a5aa9362b7666e87",
+      "audio_sha256": "dfa62cf47d6cb16a52ac0e034507a2e2db3bbbe27524e3049f82827dadddac9e",
+      "pass": true,
+      "result_of": "bundle:c821521bc585862030a7ea5c88e11852446f45f8cc9ab067a5aa9362b7666e87"
+    },
+    {
+      "id": "bundle:4811676bad19100d3eb6e2031d9f14f34ef65b2561ec6f35267110ef40b6a9ac",
+      "audio_sha256": "3fe04530a6fe4eb9e7e712210678456621520d4fda631d4a556326ea4256ac59",
+      "pass": true,
+      "result_of": "bundle:4811676bad19100d3eb6e2031d9f14f34ef65b2561ec6f35267110ef40b6a9ac"
+    },
+    {
+      "id": "bundle:a79018b80cb146eeb083a9e77dcc6a81646ffcd37e5642b6cb9e0020732051a8",
+      "audio_sha256": "f9df1a6fa2b3368b7e6bb2c8b9c4046a578a394de5c842475206081afaec1e08",
+      "pass": true,
+      "result_of": "bundle:a79018b80cb146eeb083a9e77dcc6a81646ffcd37e5642b6cb9e0020732051a8"
+    },
+    {
+      "id": "bundle:09548ca612e2f71d5fe51376dafc833c8defe73f423fe3d6222832c330a74125",
+      "audio_sha256": "b2684595f9cba151a2d26783e9c5d71bb43bd35bf9530373e031bf0e9da1c0f1",
+      "pass": true,
+      "result_of": "bundle:09548ca612e2f71d5fe51376dafc833c8defe73f423fe3d6222832c330a74125"
+    },
+    {
+      "id": "bundle:15650b75a6573e50f4071410ad01bcb3fb07d6e0e0afe8ad052b9bd08c257333",
+      "audio_sha256": "ff0a46e328c8ddf0909b66287cb1b2332070345d1e057112f2fd5978d1a1c41f",
+      "pass": true,
+      "result_of": "bundle:15650b75a6573e50f4071410ad01bcb3fb07d6e0e0afe8ad052b9bd08c257333"
+    },
+    {
+      "id": "bundle:435f4ec00680fd10ee38d2408ed74f76d31985cb528c98ef187344eee4638218",
+      "audio_sha256": "591d22cd265b0ac80e717e6623ee49a6fbc2399c90f8ec7673fb36a0a0267fb6",
+      "pass": true,
+      "result_of": "bundle:435f4ec00680fd10ee38d2408ed74f76d31985cb528c98ef187344eee4638218"
+    },
+    {
+      "id": "bundle:d352710ff95194cc66fb1b32e546e6c0bd707bbd6245d7aee2c28eab74d9ddf2",
+      "audio_sha256": "c2a9170c7cce877937668b231e3966758e02f61f6ead61770eaf84e1086deb5d",
+      "pass": true,
+      "result_of": "bundle:d352710ff95194cc66fb1b32e546e6c0bd707bbd6245d7aee2c28eab74d9ddf2"
+    },
+    {
+      "id": "bundle:dce9def0df9d31a0d4a08f96d79e884e180aa3b9463b43332fced82f48f79644",
+      "audio_sha256": "d19e138fb1dc470de4c09eee116c398184676cc191e90af23955987cfa31c037",
+      "pass": true,
+      "result_of": "bundle:dce9def0df9d31a0d4a08f96d79e884e180aa3b9463b43332fced82f48f79644"
+    },
+    {
+      "id": "bundle:7f0e80072cbcfed696abac5aea2c873ce19197289a5361a8053d0e307999182c",
+      "audio_sha256": "c1fe031dad18f9f37ee830981c37c0578ec427b3813dc5c42062053b8ff34619",
+      "pass": true,
+      "result_of": "bundle:7f0e80072cbcfed696abac5aea2c873ce19197289a5361a8053d0e307999182c"
+    },
+    {
+      "id": "bundle:a28d59694a41eaa885169ef61e9a44cdef91bc30b278772c11101cd9ea43f0ec",
+      "audio_sha256": "0f76af743011b644be9d770c22e90664ced3f4e59d3a6dd03078fce845b48713",
+      "pass": true,
+      "result_of": "bundle:a28d59694a41eaa885169ef61e9a44cdef91bc30b278772c11101cd9ea43f0ec"
+    },
+    {
+      "id": "bundle:f4884e939387bdcc2ef60bb3f4fbc07acd678c613a0d48249907febc8ec9d38d",
+      "audio_sha256": "1ece475f01993e020f659f681cd8459012971d5fe3959f2cba1e6d8211da5a51",
+      "pass": true,
+      "result_of": "bundle:f4884e939387bdcc2ef60bb3f4fbc07acd678c613a0d48249907febc8ec9d38d"
+    },
+    {
+      "id": "bundle:84ab406c30fad6bcd222fd70b5ad4836e144b69806bc07a1ec081b0e6de2a496",
+      "audio_sha256": "107d60fbaae07c1bc78930b274204abef3e3341e8642befe82d6f1d046208979",
+      "pass": true,
+      "result_of": "bundle:84ab406c30fad6bcd222fd70b5ad4836e144b69806bc07a1ec081b0e6de2a496"
+    },
+    {
+      "id": "bundle:d88057706c455b04103897f2a7eb629a6874608a5024a0afbc9c1b7b0f4e56ba",
+      "audio_sha256": "569f7818324b017c78219cb275545ca41013174aff0a7c9c371a5c4539c7bf92",
+      "pass": true,
+      "result_of": "bundle:d88057706c455b04103897f2a7eb629a6874608a5024a0afbc9c1b7b0f4e56ba"
+    },
+    {
+      "id": "bundle:20967a884e28bc1e0e1ed547bddac02f5e8c61212406b0c1349ec0d9c0a5d233",
+      "audio_sha256": "3ba1a1d9cc4ea69f409d726413e425f5eccffb060c58c73ae49a8f1a64994184",
+      "pass": true,
+      "result_of": "bundle:20967a884e28bc1e0e1ed547bddac02f5e8c61212406b0c1349ec0d9c0a5d233"
+    },
+    {
+      "id": "bundle:05136830afbd1d7a5ba70ec7a82d34deb3ddd8fcfdd272c0fdd0208d8a0f5ecc",
+      "audio_sha256": "e13a96300d2790040923046c493cc4dce41c7ec185728fa0d1967a8a6c0dba38",
+      "pass": true,
+      "result_of": "bundle:05136830afbd1d7a5ba70ec7a82d34deb3ddd8fcfdd272c0fdd0208d8a0f5ecc"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:9f56e7ccc45fd1e9984694c4e8b665d6700245525157daa4cd25efb49e6a138b",
+      "text": "这是瓦林卡告别夜的最后一球，晚上10点58分，全场起立。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 25,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这是瓦林卡告别业的最后一球, 晚上10点58分全场起立。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 25,
+        "speech_s": 5.08,
+        "cps": 4.92,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 是 ｜ 瓦 ｜ 林 ｜ 卡 ｜ 告 ｜ 别 ｜ 夜 ｜ 的 ｜ 最 ｜ 后 ｜ 一 ｜ 球 ｜ 晚 ｜ 上 ｜ 1 ｜ 0 ｜ 点 ｜ 5 ｜ 8 ｜ 分 ｜ 全 ｜ 场 ｜ 起 ｜ 立"
+      }
+    },
+    {
+      "id": "bundle:5fd599cdb1780af0820dafd46de99b4a40c4b76959d1aeae63a8de38b2c11858",
+      "text": "他握着三个赛点，最后一拍，偏偏是他标志性的单手反拍。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 23,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "他握着三个赛点,最后一拍,偏偏是他标志性的单手反拍。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 23,
+        "speech_s": 5.06,
+        "cps": 4.55,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "他 ｜ 握 ｜ 着 ｜ 三 ｜ 个 ｜ 赛 ｜ 点 ｜ 最 ｜ 后 ｜ 一 ｜ 拍 ｜ 偏 ｜ 偏 ｜ 是 ｜ 他 ｜ 标 ｜ 志 ｜ 性 ｜ 的 ｜ 单 ｜ 手 ｜ 反 ｜ 拍"
+      }
+    },
+    {
+      "id": "bundle:9e64e171e08996fbb8dffc62cf11ee11622ccc271307b961c8da7c0de7331c0b",
+      "text": "好像这一夜从一开始，就只为等这一拍。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 16,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "好像这一页从一开始就只为等这一派。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 3.52,
+        "cps": 4.55,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "好 ｜ 像 ｜ 这 ｜ 一 ｜ 夜 ｜ 从 ｜ 一 ｜ 开 ｜ 始 ｜ 就 ｜ 只 ｜ 为 ｜ 等 ｜ 这 ｜ 一 ｜ 拍"
+      }
+    },
+    {
+      "id": "bundle:7a91b50c60ff453533e1c7c7218936432b89552e234d0db9752272bc08ad6fd2",
+      "text": "12月19日，日内瓦，约1万名观众，把告别夜坐成了满场。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 24,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "12月19日,日内瓦约一万名观众把告别页做成了满场。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 24,
+        "speech_s": 5.54,
+        "cps": 4.33,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "1 ｜ 2 ｜ 月 ｜ 1 ｜ 9 ｜ 日 ｜ 日 ｜ 内 ｜ 瓦 ｜ 约 ｜ 1 ｜ 万 ｜ 名 ｜ 观 ｜ 众 ｜ 把 ｜ 告 ｜ 别 ｜ 夜 ｜ 坐 ｜ 成 ｜ 了 ｜ 满 ｜ 场"
+      }
+    },
+    {
+      "id": "bundle:e2826eb13672a99e6ede5dc4f0169a3cee9970c7a32a8bd0863a8b469503c085",
+      "text": "台上四个人，合计178个单打冠军，26座大满贯。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 24,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "台上四个人,合计178个单打冠军,26座大满冠。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 21,
+        "speech_s": 5.44,
+        "cps": 3.86,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "台 ｜ 上 ｜ 四 ｜ 个 ｜ 人 ｜ 合 ｜ 计 ｜ 1 ｜ 7 ｜ 8 ｜ 个 ｜ 单 ｜ 打 ｜ 冠 ｜ 军 ｜ 2 ｜ 6 ｜ 座 ｜ 大 ｜ 满 ｜ 贯"
+      }
+    },
+    {
+      "id": "bundle:1d502868961aefbbc3f0e5e9aed2e04792903b81fa4a5fef0cd790ccd5a9ae72",
+      "text": "费德勒、穆雷、孟菲尔斯，三个已经退役的人，回来陪第四个告别。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 25,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "费德勒、牧磊、孟菲尔斯 三个已经退役的人 回来陪第四个告别。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 25,
+        "speech_s": 5.78,
+        "cps": 4.33,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "费 ｜ 德 ｜ 勒 ｜ 穆 ｜ 雷 ｜ 孟 ｜ 菲 ｜ 尔 ｜ 斯 ｜ 三 ｜ 个 ｜ 已 ｜ 经 ｜ 退 ｜ 役 ｜ 的 ｜ 人 ｜ 回 ｜ 来 ｜ 陪 ｜ 第 ｜ 四 ｜ 个 ｜ 告 ｜ 别"
+      }
+    },
+    {
+      "id": "bundle:5ad4a85873c344722f7019d9854b33f7bafb80b9d70ee7c397c3b223236bcf25",
+      "text": "球场是他亲手要的瑞士红白配色，白得电视观众直喊看不见球。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 26,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "球场是他亲手要的瑞士红白配色,白的电视观众只喊看不见球。"
+      },
+      "polyphones": [
+        {
+          "index": 16,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 26,
+        "speech_s": 5.38,
+        "cps": 4.83,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "球 ｜ 场 ｜ 是 ｜ 他 ｜ 亲 ｜ 手 ｜ 要 ｜ 的 ｜ 瑞 ｜ 士 ｜ 红 ｜ 白 ｜ 配 ｜ 色 ｜ 白 ｜ 得 ｜ 电 ｜ 视 ｜ 观 ｜ 众 ｜ 直 ｜ 喊 ｜ 看 ｜ 不 ｜ 见 ｜ 球"
+      }
+    },
+    {
+      "id": "bundle:6ae2fb67317ad409671ff8d03512f69bc99ec302aa163a4eca95f15c4def1991",
+      "text": "可现场的人不在乎，他们是来送一个时代的。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "可现场的人不在乎,他们是来送一个时代的。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 3.36,
+        "cps": 5.36,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "可 ｜ 现 ｜ 场 ｜ 的 ｜ 人 ｜ 不 ｜ 在 ｜ 乎 ｜ 他 ｜ 们 ｜ 是 ｜ 来 ｜ 送 ｜ 一 ｜ 个 ｜ 时 ｜ 代 ｜ 的"
+      }
+    },
+    {
+      "id": "bundle:33b20aa9908de568d83066fb8fbd6786b2f41fe914925dd951a24a77ebdb55c5",
+      "text": "看台上满是红色，连瑞士总统都坐在人群里。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "看台上满是红色,连瑞士总统都坐在人群里。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 4.04,
+        "cps": 4.46,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "看 ｜ 台 ｜ 上 ｜ 满 ｜ 是 ｜ 红 ｜ 色 ｜ 连 ｜ 瑞 ｜ 士 ｜ 总 ｜ 统 ｜ 都 ｜ 坐 ｜ 在 ｜ 人 ｜ 群 ｜ 里"
+      }
+    },
+    {
+      "id": "bundle:197c94fcec4d8a59e6391970ddfbcb892847114306e9508df578a9e797d1bacd",
+      "text": "这一夜先打单打，一盘，对手是孟菲尔斯。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 16,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这一页先打单打,一盘,对手是孟菲尔斯。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 4.08,
+        "cps": 3.92,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 一 ｜ 夜 ｜ 先 ｜ 打 ｜ 单 ｜ 打 ｜ 一 ｜ 盘 ｜ 对 ｜ 手 ｜ 是 ｜ 孟 ｜ 菲 ｜ 尔 ｜ 斯"
+      }
+    },
+    {
+      "id": "bundle:ca992f446b3edc8a99caccb09fa998b520f373de18e122f4d0a8243e7baa7623",
+      "text": "孟菲尔斯今年10月也退役了，自己的告别赛，没打成。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 21,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "孟菲尔斯今年十月也退役了,自己的告别赛没打成。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 4.28,
+        "cps": 5.14,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "孟 ｜ 菲 ｜ 尔 ｜ 斯 ｜ 今 ｜ 年 ｜ 1 ｜ 0 ｜ 月 ｜ 也 ｜ 退 ｜ 役 ｜ 了 ｜ 自 ｜ 己 ｜ 的 ｜ 告 ｜ 别 ｜ 赛 ｜ 没 ｜ 打 ｜ 成"
+      }
+    },
+    {
+      "id": "bundle:9b0c852e1d7820d868fae9b7166d488947a8f35a27ed2e89a3c3d3338cd5bf5b",
+      "text": "可他先来了，先陪老朋友，把最后一盘打完。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 17,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "可他先来了,先陪老朋友,把最后一盘打完。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 17,
+        "speech_s": 3.72,
+        "cps": 4.57,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "可 ｜ 他 ｜ 先 ｜ 来 ｜ 了 ｜ 先 ｜ 陪 ｜ 老 ｜ 朋 ｜ 友 ｜ 把 ｜ 最 ｜ 后 ｜ 一 ｜ 盘 ｜ 打 ｜ 完"
+      }
+    },
+    {
+      "id": "bundle:491a0f1b949e879e2e0d47d5f5ed3586ffda3bb5e8f3850ee28e39525cff60f4",
+      "text": "瓦林卡6-4拿下，赛点上正手制胜。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.067,
+        "longest_deletion": 0,
+        "transcript": "瓦林卡6比4拿下,赛点上正手至胜。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 2.96,
+        "cps": 4.73,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "瓦 ｜ 林 ｜ 卡 ｜ 6 ｜ 4 ｜ 拿 ｜ 下 ｜ 赛 ｜ 点 ｜ 上 ｜ 正 ｜ 手 ｜ 制 ｜ 胜"
+      }
+    },
+    {
+      "id": "bundle:161a3b71ac58d2d5f0fe1e827a607a37edefd03ed5684dd9fe86c81bcb3b6ac2",
+      "text": "赛后两个人抱了很久，久到不像一场表演赛。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "赛后两个人抱了很久,久到不像一场表演赛。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 3.54,
+        "cps": 5.08,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "赛 ｜ 后 ｜ 两 ｜ 个 ｜ 人 ｜ 抱 ｜ 了 ｜ 很 ｜ 久 ｜ 久 ｜ 到 ｜ 不 ｜ 像 ｜ 一 ｜ 场 ｜ 表 ｜ 演 ｜ 赛"
+      }
+    },
+    {
+      "id": "bundle:b59fcf24f9b5a803e77b70d957f8b77a6aedbe0a91e47b0552748e82bcb18198",
+      "text": "孟菲尔斯说，瓦林卡成了他真正的朋友，总给他打电话，总在他身边。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 27,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "孟菲尔斯说,瓦林卡成了他真正的朋友,总给他打电话,总在他身边。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 27,
+        "speech_s": 5.9,
+        "cps": 4.58,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "孟 ｜ 菲 ｜ 尔 ｜ 斯 ｜ 说 ｜ 瓦 ｜ 林 ｜ 卡 ｜ 成 ｜ 了 ｜ 他 ｜ 真 ｜ 正 ｜ 的 ｜ 朋 ｜ 友 ｜ 总 ｜ 给 ｜ 他 ｜ 打 ｜ 电 ｜ 话 ｜ 总 ｜ 在 ｜ 他 ｜ 身 ｜ 边"
+      }
+    },
+    {
+      "id": "bundle:55809a9b8924191c0d574361594b85b08efd7a814dd1cf99967b74ef401703f8",
+      "text": "然后，费德勒上场了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 8,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "然后,费德勒上场了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 8,
+        "speech_s": 2.08,
+        "cps": 3.85,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "然 ｜ 后 ｜ 费 ｜ 德 ｜ 勒 ｜ 上 ｜ 场 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:79138a0aba4fe1704137c41ffdf40cdd1237e26de2560f5bd620d4b3ba04ed89",
+      "text": "2008年北京，他们一起拿了奥运金牌，18年后，最后一夜再做搭档。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 29,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2008年北京,他们一起拿了奥运金牌,18年后,最后一页在做搭档。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 29,
+        "speech_s": 6.08,
+        "cps": 4.77,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "2 ｜ 0 ｜ 0 ｜ 8 ｜ 年 ｜ 北 ｜ 京 ｜ 他 ｜ 们 ｜ 一 ｜ 起 ｜ 拿 ｜ 了 ｜ 奥 ｜ 运 ｜ 金 ｜ 牌 ｜ 1 ｜ 8 ｜ 年 ｜ 后 ｜ 最 ｜ 后 ｜ 一 ｜ 夜 ｜ 再 ｜ 做 ｜ 搭 ｜ 档"
+      }
+    },
+    {
+      "id": "bundle:285de3e2519b8bc59b584a62b215af1529c988f830267a13646a18fabda38a8b",
+      "text": "费德勒45岁了，这是他时隔5年半，第一次在本国打球。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 24,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "费德勒四十五岁了。这是他十隔五年半第一次在本国打球。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 23,
+        "speech_s": 4.48,
+        "cps": 5.13,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "费 ｜ 德 ｜ 勒 ｜ 4 ｜ 5 ｜ 岁 ｜ 了 ｜ 这 ｜ 是 ｜ 他 ｜ 时 ｜ 隔 ｜ 5 ｜ 年 ｜ 半 ｜ 第 ｜ 一 ｜ 次 ｜ 在 ｜ 本 ｜ 国 ｜ 打 ｜ 球"
+      }
+    },
+    {
+      "id": "bundle:8a080f7534ad11e87c15d5f30f2564f61ba446384c91ffbbb5ec62d667d35747",
+      "text": "对面是穆雷和孟菲尔斯，四个人笑着把网前打成了表演。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 23,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "对面是穆雷和孟菲尔斯,四个人笑着把网前打成了表演。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 23,
+        "speech_s": 4.66,
+        "cps": 4.94,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "对 ｜ 面 ｜ 是 ｜ 穆 ｜ 雷 ｜ 和 ｜ 孟 ｜ 菲 ｜ 尔 ｜ 斯 ｜ 四 ｜ 个 ｜ 人 ｜ 笑 ｜ 着 ｜ 把 ｜ 网 ｜ 前 ｜ 打 ｜ 成 ｜ 了 ｜ 表 ｜ 演"
+      }
+    },
+    {
+      "id": "bundle:d89a110a97d495e36403c987fe5b04b8ae1ab6c3f0a28f607aceb81acc10ba24",
+      "text": "最后一局，费德勒还打了一记胯下击球，瓦林卡在旁边笑到摇头。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 26,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "最后一局,费德勒还打了一技跨下机球,瓦林卡在旁边笑到摇头。"
+      },
+      "polyphones": [
+        {
+          "index": 8,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "uncertain",
+              "score": 0.073,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 26,
+        "speech_s": 5.38,
+        "cps": 4.83,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "最 ｜ 后 ｜ 一 ｜ 局 ｜ 费 ｜ 德 ｜ 勒 ｜ 还 ｜ 打 ｜ 了 ｜ 一 ｜ 记 ｜ 胯 ｜ 下 ｜ 击 ｜ 球 ｜ 瓦 ｜ 林 ｜ 卡 ｜ 在 ｜ 旁 ｜ 边 ｜ 笑 ｜ 到 ｜ 摇 ｜ 头"
+      }
+    },
+    {
+      "id": "bundle:919a28f5e4090ae3e68706de5c228eb466e62089ce3d979e02ea403856dce078",
+      "text": "双打前，喜剧演员打趣瓦林卡是巨无霸，费德勒才是优雅的那个。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 26,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "双打前,喜剧演员打去瓦林卡是巨无霸,费德勒才是优雅的那个。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 26,
+        "speech_s": 5.6,
+        "cps": 4.64,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "双 ｜ 打 ｜ 前 ｜ 喜 ｜ 剧 ｜ 演 ｜ 员 ｜ 打 ｜ 趣 ｜ 瓦 ｜ 林 ｜ 卡 ｜ 是 ｜ 巨 ｜ 无 ｜ 霸 ｜ 费 ｜ 德 ｜ 勒 ｜ 才 ｜ 是 ｜ 优 ｜ 雅 ｜ 的 ｜ 那 ｜ 个"
+      }
+    },
+    {
+      "id": "bundle:a67ffda26b0674633a9cca7bc61f84de8fa2ac35fbcc8b3f78df7153b3ead929",
+      "text": "全场大笑，他自己也笑，告别夜被他们过成了派对。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "全场大笑：他自己也笑：告别也被他们过成了派对。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 4.22,
+        "cps": 4.74,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "全 ｜ 场 ｜ 大 ｜ 笑 ｜ 他 ｜ 自 ｜ 己 ｜ 也 ｜ 笑 ｜ 告 ｜ 别 ｜ 夜 ｜ 被 ｜ 他 ｜ 们 ｜ 过 ｜ 成 ｜ 了 ｜ 派 ｜ 对"
+      }
+    },
+    {
+      "id": "bundle:de47ec0c8067c0b670a60b892253816f953ec2742d60a6ddfecd8f19167491bb",
+      "text": "比分6-3、6-2，可这一夜没人真的在乎比分。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 2,
+        "sub_ratio": 0.1,
+        "longest_deletion": 0,
+        "transcript": "比分6比3：6比2：可这一页没人真的在乎比分。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 3.64,
+        "cps": 4.95,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "比 ｜ 分 ｜ 6 ｜ 3 ｜ 6 ｜ 2 ｜ 可 ｜ 这 ｜ 一 ｜ 夜 ｜ 没 ｜ 人 ｜ 真 ｜ 的 ｜ 在 ｜ 乎 ｜ 比 ｜ 分"
+      }
+    },
+    {
+      "id": "bundle:8ea3de8a261f6e854fe2907b2cd79763a7667742baa4ea8142cb38ba17291dae",
+      "text": "2014年戴维斯杯夺冠路上，他们的主场就在这里。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 24,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2014年带为四碑夺冠路上,他们的主场就在这里。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 4.22,
+        "cps": 5.21,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "2 ｜ 0 ｜ 1 ｜ 4 ｜ 年 ｜ 戴 ｜ 维 ｜ 斯 ｜ 杯 ｜ 夺 ｜ 冠 ｜ 路 ｜ 上 ｜ 他 ｜ 们 ｜ 的 ｜ 主 ｜ 场 ｜ 就 ｜ 在 ｜ 这 ｜ 里"
+      }
+    },
+    {
+      "id": "bundle:ec7857a6211312be5b759e3bafed2d7708e50561be7950165672c07783e2ea86",
+      "text": "赛后，穆雷抱着他，迟迟没有松手。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 13,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.077,
+        "longest_deletion": 0,
+        "transcript": "再后,穆雷抱着他,迟迟没有松手。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 13,
+        "speech_s": 3.08,
+        "cps": 4.22,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "赛 ｜ 后 ｜ 穆 ｜ 雷 ｜ 抱 ｜ 着 ｜ 他 ｜ 迟 ｜ 迟 ｜ 没 ｜ 有 ｜ 松 ｜ 手"
+      }
+    },
+    {
+      "id": "bundle:4636cd8d4e776827bf77ecd90bb73612f72a3cd1c963a3b0f7ab75db1ec36c5c",
+      "text": "穆雷说，他把自己的潜力发挥到了极致。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 16,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.062,
+        "longest_deletion": 0,
+        "transcript": "莫雷说,他把自己的潜力发挥到了极致。"
+      },
+      "polyphones": [
+        {
+          "index": 11,
+          "char": "发",
+          "word": "发挥",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.632,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 3.36,
+        "cps": 4.76,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "穆 ｜ 雷 ｜ 说 ｜ 他 ｜ 把 ｜ 自 ｜ 己 ｜ 的 ｜ 潜 ｜ 力 ｜ 发 ｜ 挥 ｜ 到 ｜ 了 ｜ 极 ｜ 致"
+      }
+    },
+    {
+      "id": "bundle:ae0845e716a4c12d19fdde90d612c71519f26fe59f3009eac8d5d0ff6d872834",
+      "text": "我想，对运动员最大的夸奖，就是他离开时没有遗憾。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 21,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "我想,对运动员最大的夸奖就是他离开时没有遗憾。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 21,
+        "speech_s": 4.58,
+        "cps": 4.59,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "我 ｜ 想 ｜ 对 ｜ 运 ｜ 动 ｜ 员 ｜ 最 ｜ 大 ｜ 的 ｜ 夸 ｜ 奖 ｜ 就 ｜ 是 ｜ 他 ｜ 离 ｜ 开 ｜ 时 ｜ 没 ｜ 有 ｜ 遗 ｜ 憾"
+      }
+    },
+    {
+      "id": "bundle:f5a8f0a586cca3a17874c8cc403b97a100b346987d3cf4363b4c52ed054008e2",
+      "text": "费德勒说，我太喜欢这家伙了，他是了不起的球员，也是了不起的人。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 27,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "费德勒说,我太喜欢这家伙了,他是了不起的球员,也是了不起的人。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 27,
+        "speech_s": 5.58,
+        "cps": 4.84,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "费 ｜ 德 ｜ 勒 ｜ 说 ｜ 我 ｜ 太 ｜ 喜 ｜ 欢 ｜ 这 ｜ 家 ｜ 伙 ｜ 了 ｜ 他 ｜ 是 ｜ 了 ｜ 不 ｜ 起 ｜ 的 ｜ 球 ｜ 员 ｜ 也 ｜ 是 ｜ 了 ｜ 不 ｜ 起 ｜ 的 ｜ 人"
+      }
+    },
+    {
+      "id": "bundle:baa804c061d72d6427f3b0d8faec94cd449e1284732ae8f43404643dc7649af6",
+      "text": "三座大满贯，都是从世界第一手里抢下来的，可今晚没人提这些。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 26,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "三座大满罐都是从世界第一手里抢下来的,可今晚没人提这些。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 26,
+        "speech_s": 5.44,
+        "cps": 4.78,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "三 ｜ 座 ｜ 大 ｜ 满 ｜ 贯 ｜ 都 ｜ 是 ｜ 从 ｜ 世 ｜ 界 ｜ 第 ｜ 一 ｜ 手 ｜ 里 ｜ 抢 ｜ 下 ｜ 来 ｜ 的 ｜ 可 ｜ 今 ｜ 晚 ｜ 没 ｜ 人 ｜ 提 ｜ 这 ｜ 些"
+      }
+    },
+    {
+      "id": "bundle:c821521bc585862030a7ea5c88e11852446f45f8cc9ab067a5aa9362b7666e87",
+      "text": "今晚只提一件事，他要走了，而他们都来送他。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "今晚只提一件事,他要走了,而他们都来送他。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 3.98,
+        "cps": 4.52,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "今 ｜ 晚 ｜ 只 ｜ 提 ｜ 一 ｜ 件 ｜ 事 ｜ 他 ｜ 要 ｜ 走 ｜ 了 ｜ 而 ｜ 他 ｜ 们 ｜ 都 ｜ 来 ｜ 送 ｜ 他"
+      }
+    },
+    {
+      "id": "bundle:4811676bad19100d3eb6e2031d9f14f34ef65b2561ec6f35267110ef40b6a9ac",
+      "text": "瓦林卡绕场一周，牛铃和掌声，一路跟着他。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 17,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "瓦林卡绕场一周,牛龄和掌声一路跟着他。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 17,
+        "speech_s": 4.0,
+        "cps": 4.25,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "瓦 ｜ 林 ｜ 卡 ｜ 绕 ｜ 场 ｜ 一 ｜ 周 ｜ 牛 ｜ 铃 ｜ 和 ｜ 掌 ｜ 声 ｜ 一 ｜ 路 ｜ 跟 ｜ 着 ｜ 他"
+      }
+    },
+    {
+      "id": "bundle:a79018b80cb146eeb083a9e77dcc6a81646ffcd37e5642b6cb9e0020732051a8",
+      "text": "他说，先休息几个月，这个冬天，他要去滑雪。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 17,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "她说,先休息几个月,这个冬天,她要去滑雪。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 17,
+        "speech_s": 4.06,
+        "cps": 4.19,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "他 ｜ 说 ｜ 先 ｜ 休 ｜ 息 ｜ 几 ｜ 个 ｜ 月 ｜ 这 ｜ 个 ｜ 冬 ｜ 天 ｜ 他 ｜ 要 ｜ 去 ｜ 滑 ｜ 雪"
+      }
+    },
+    {
+      "id": "bundle:09548ca612e2f71d5fe51376dafc833c8defe73f423fe3d6222832c330a74125",
+      "text": "怕受伤，他整整25年，没有滑过一次雪。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 17,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.059,
+        "longest_deletion": 0,
+        "transcript": "她受伤,她整整二十五年没有滑过一次血。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 3.44,
+        "cps": 4.65,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "怕 ｜ 受 ｜ 伤 ｜ 他 ｜ 整 ｜ 整 ｜ 2 ｜ 5 ｜ 年 ｜ 没 ｜ 有 ｜ 滑 ｜ 过 ｜ 一 ｜ 次 ｜ 雪"
+      }
+    },
+    {
+      "id": "bundle:15650b75a6573e50f4071410ad01bcb3fb07d6e0e0afe8ad052b9bd08c257333",
+      "text": "再吃一顿奶酪火锅，然后，慢慢把日子过回普通人。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "再吃一顿奶酪火锅,然后慢慢把日子过回普通人。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 4.64,
+        "cps": 4.31,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "再 ｜ 吃 ｜ 一 ｜ 顿 ｜ 奶 ｜ 酪 ｜ 火 ｜ 锅 ｜ 然 ｜ 后 ｜ 慢 ｜ 慢 ｜ 把 ｜ 日 ｜ 子 ｜ 过 ｜ 回 ｜ 普 ｜ 通 ｜ 人"
+      }
+    },
+    {
+      "id": "bundle:435f4ec00680fd10ee38d2408ed74f76d31985cb528c98ef187344eee4638218",
+      "text": "他感谢了支持他23年的人，掌声一直没停。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "他感谢了支持他23年的人,掌声一直没停。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 3.88,
+        "cps": 4.64,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "他 ｜ 感 ｜ 谢 ｜ 了 ｜ 支 ｜ 持 ｜ 他 ｜ 2 ｜ 3 ｜ 年 ｜ 的 ｜ 人 ｜ 掌 ｜ 声 ｜ 一 ｜ 直 ｜ 没 ｜ 停"
+      }
+    },
+    {
+      "id": "bundle:d352710ff95194cc66fb1b32e546e6c0bd707bbd6245d7aee2c28eab74d9ddf2",
+      "text": "24年职业生涯，最后一拍是单反，最后一夜，朋友都在。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 23,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "24年职业生涯,最后一拍是单反,最后一夜朋友都在。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 5.12,
+        "cps": 4.3,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "2 ｜ 4 ｜ 年 ｜ 职 ｜ 业 ｜ 生 ｜ 涯 ｜ 最 ｜ 后 ｜ 一 ｜ 拍 ｜ 是 ｜ 单 ｜ 反 ｜ 最 ｜ 后 ｜ 一 ｜ 夜 ｜ 朋 ｜ 友 ｜ 都 ｜ 在"
+      }
+    },
+    {
+      "id": "bundle:dce9def0df9d31a0d4a08f96d79e884e180aa3b9463b43332fced82f48f79644",
+      "text": "单反的最后一夜，你给这场告别，打几分？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 16,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "单反的最后一页,你给这场告别打几分。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 3.74,
+        "cps": 4.28,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "单 ｜ 反 ｜ 的 ｜ 最 ｜ 后 ｜ 一 ｜ 夜 ｜ 你 ｜ 给 ｜ 这 ｜ 场 ｜ 告 ｜ 别 ｜ 打 ｜ 几 ｜ 分"
+      }
+    },
+    {
+      "id": "bundle:7f0e80072cbcfed696abac5aea2c873ce19197289a5361a8053d0e307999182c",
+      "text": "这一拍之后，他就再也不是职业球员了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 16,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这一派之后,他就再也不是职业球员了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 3.22,
+        "cps": 4.97,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 一 ｜ 拍 ｜ 之 ｜ 后 ｜ 他 ｜ 就 ｜ 再 ｜ 也 ｜ 不 ｜ 是 ｜ 职 ｜ 业 ｜ 球 ｜ 员 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:a28d59694a41eaa885169ef61e9a44cdef91bc30b278772c11101cd9ea43f0ec",
+      "text": "这一夜的名字，就叫最后一拍。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 12,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这一页的名字就叫《最后一派》。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 12,
+        "speech_s": 2.66,
+        "cps": 4.51,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 一 ｜ 夜 ｜ 的 ｜ 名 ｜ 字 ｜ 就 ｜ 叫 ｜ 最 ｜ 后 ｜ 一 ｜ 拍"
+      }
+    },
+    {
+      "id": "bundle:f4884e939387bdcc2ef60bb3f4fbc07acd678c613a0d48249907febc8ec9d38d",
+      "text": "他今年41岁，24年职业生涯，今晚是最后一夜。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 22,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "她今年41岁,24年职业生涯,今晚是最后一夜。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 4.62,
+        "cps": 4.33,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "他 ｜ 今 ｜ 年 ｜ 4 ｜ 1 ｜ 岁 ｜ 2 ｜ 4 ｜ 年 ｜ 职 ｜ 业 ｜ 生 ｜ 涯 ｜ 今 ｜ 晚 ｜ 是 ｜ 最 ｜ 后 ｜ 一 ｜ 夜"
+      }
+    },
+    {
+      "id": "bundle:84ab406c30fad6bcd222fd70b5ad4836e144b69806bc07a1ec081b0e6de2a496",
+      "text": "18年前他们并肩拿金牌，18年后，他们并肩说再见。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 22,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "十八年前他们并肩拿金牌, 十八年后他们并肩说再见。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 4.9,
+        "cps": 4.49,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "1 ｜ 8 ｜ 年 ｜ 前 ｜ 他 ｜ 们 ｜ 并 ｜ 肩 ｜ 拿 ｜ 金 ｜ 牌 ｜ 1 ｜ 8 ｜ 年 ｜ 后 ｜ 他 ｜ 们 ｜ 并 ｜ 肩 ｜ 说 ｜ 再 ｜ 见"
+      }
+    },
+    {
+      "id": "bundle:d88057706c455b04103897f2a7eb629a6874608a5024a0afbc9c1b7b0f4e56ba",
+      "text": "没有人哭，至少镜头前没有，大家都在笑。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 16,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "没有人哭,至少镜头前没有,大家都在笑。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 3.78,
+        "cps": 4.23,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "没 ｜ 有 ｜ 人 ｜ 哭 ｜ 至 ｜ 少 ｜ 镜 ｜ 头 ｜ 前 ｜ 没 ｜ 有 ｜ 大 ｜ 家 ｜ 都 ｜ 在 ｜ 笑"
+      }
+    },
+    {
+      "id": "bundle:20967a884e28bc1e0e1ed547bddac02f5e8c61212406b0c1349ec0d9c0a5d233",
+      "text": "告别不一定要眼泪，也可以是这样，朋友都在，笑声都在。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 22,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "告别不一定要眼泪,也可以是这样,朋友都在,小声都在。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 4.82,
+        "cps": 4.56,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "告 ｜ 别 ｜ 不 ｜ 一 ｜ 定 ｜ 要 ｜ 眼 ｜ 泪 ｜ 也 ｜ 可 ｜ 以 ｜ 是 ｜ 这 ｜ 样 ｜ 朋 ｜ 友 ｜ 都 ｜ 在 ｜ 笑 ｜ 声 ｜ 都 ｜ 在"
+      }
+    },
+    {
+      "id": "bundle:05136830afbd1d7a5ba70ec7a82d34deb3ddd8fcfdd272c0fdd0208d8a0f5ecc",
+      "text": "谢谢你，斯坦。最后一记单反，我们会记很久。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 17,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "谢谢你,斯坦。最后一季单反,我们会记很久。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 17,
+        "speech_s": 4.68,
+        "cps": 3.63,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "谢 ｜ 谢 ｜ 你 ｜ 斯 ｜ 坦 ｜ 最 ｜ 后 ｜ 一 ｜ 记 ｜ 单 ｜ 反 ｜ 我 ｜ 们 ｜ 会 ｜ 记 ｜ 很 ｜ 久"
+      }
+    }
+  ]
+}
