@@ -10,8 +10,8 @@
 | `RISE启动曲-高燃硬-DJ版.mp3` | RISE启动曲 (高燃硬)（DJ版） | DJ铁柱 & Alon.L | 2 分 38 秒 | 酷我音乐直链。注意：此为 DJ 版，非抖音原版（Furkan Soysal） |
 | [`Pretty-Girl-Rock-副歌原段-Keri-Hilson.m4a`](./Pretty-Girl-Rock-副歌原段-Keri-Hilson.m4a) | Pretty Girl Rock（副歌原段） | Keri Hilson | 28.98 秒 | [汽水音乐](https://music.douyin.com/qishui/share/track?track_id=6732967543184558081)，保留原唱和后段节奏 |
 | [`Pretty-Girl-Rock-副歌18秒-Keri-Hilson.mp3`](./Pretty-Girl-Rock-副歌18秒-Keri-Hilson.mp3) | Pretty Girl Rock（副歌短剪） | Keri Hilson | 18 秒 | 同曲副歌起唱，尾句重剪，适合出场和快切 |
-| [`No-Stay-纯享版-Matrix-Tone.m4a`](./No-Stay-纯享版-Matrix-Tone.m4a) | No stay（纯享版） | Matrix Tone | 2 分 49 秒 | [汽水音乐](https://music.douyin.com/qishui/share/track?track_id=7697099540278806566)，含英文演唱 |
-| [`No-Stay-去人声伴奏-Matrix-Tone.mp3`](./No-Stay-去人声伴奏-Matrix-Tone.mp3) | No stay（去人声伴奏） | Matrix Tone | 2 分 49 秒 | 从上方纯享版分离人声，适合人物回顾，可能残留轻微人声 |
+| [`No-Stay-纯享版-Matrix-Tone.m4a`](./No-Stay-纯享版-Matrix-Tone.m4a) | No stay（纯享版） | Matrix Tone | 2 分 49 秒 | [汽水音乐](https://music.douyin.com/qishui/share/track?track_id=7697099540278806566)，含英文演唱 | <!-- system-exempt: 05 §7 EX-2026-015 保留含演唱的分享音频，供跨栏目剪辑取用，避免二次转码 -->
+| [`No-Stay-去人声伴奏-Matrix-Tone.mp3`](./No-Stay-去人声伴奏-Matrix-Tone.mp3) | No stay（去人声伴奏） | Matrix Tone | 2 分 49 秒 | 从上方纯享版分离人声，适合人物回顾，可能残留轻微人声 | <!-- system-exempt: 05 §7 EX-2026-016 保留全长去人声伴奏，供赛季混剪与人物叙事共用，避免重复分离及转码 -->
 
 ## 候选清单（待下载）
 
