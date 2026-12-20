@@ -13,7 +13,7 @@
 
 - [`高燃BGM候选清单.md`](./高燃BGM候选清单.md)：10 首英文高燃 BGM（Legends Never Die、Believer、Enemy、Warriors、Victory、Star Sky、Hall of Fame、Heart of Courage、Run Boy Run、Remember the Name），每首附风格说明、试听链接和**建议剪切的高燃片段**（时间点为约数）。
   - 用途：赛场之上、赛后开麦等集锦/战报类视频的卡点与高潮段落。
-- [`网球有故事-mood-radio候选清单.md`](./网球有故事-mood-radio候选清单.md)：12 首候选曲（含《Time to Pretend》《Mine Deep》和《Mine (ILLENIUM Remix)》去人声版），每首附风格说明、试听链接和**建议截取段落**。
+- [`网球有故事-mood-radio候选清单.md`](./网球有故事-mood-radio候选清单.md)：13 首候选曲（含《Time to Pretend》《Mine Deep》，以及《Mine (ILLENIUM Remix)》《Walk Thru Fire（纯享remixna）》的去人声版），每首附风格说明、试听链接和**建议截取段落**。
   - 用途：网球有故事栏目人物叙事、故事类视频的铺底 BGM（不抢解说）。
 
 候选清单的下载方式：QQ 音乐 / 网易云 / 汽水音乐搜曲名（均有正版）；YouTube 试听链仅供 audition。下载后按 `曲名-作者.扩展名` 命名放入本目录，并在上表追加一行。
