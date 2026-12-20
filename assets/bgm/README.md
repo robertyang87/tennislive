@@ -13,7 +13,7 @@
 
 - [`高燃BGM候选清单.md`](./高燃BGM候选清单.md)：10 首英文高燃 BGM（Legends Never Die、Believer、Enemy、Warriors、Victory、Star Sky、Hall of Fame、Heart of Courage、Run Boy Run、Remember the Name），每首附风格说明、试听链接和**建议剪切的高燃片段**（时间点为约数）。
   - 用途：赛场之上、赛后开麦等集锦/战报类视频的卡点与高潮段落。
-- [`网球有故事-mood-radio候选清单.md`](./网球有故事-mood-radio候选清单.md)：8 首 mood radio 风格纯音乐/氛围曲（Tycho、Bonobo、Emancipator、Khruangbin、Nujabes、DJ Okawari、Tomppabeats、ODESZA），每首附风格说明、试听链接和**建议截取段落**。
+- [`网球有故事-mood-radio候选清单.md`](./网球有故事-mood-radio候选清单.md)：11 首候选曲（含 Infraction《Gray Clouds》、Lazer Boomerang《Time to Pretend》和国际律音《Mine Deep》），每首附风格说明、试听链接和**建议截取段落**。
   - 用途：网球有故事栏目人物叙事、故事类视频的铺底 BGM（不抢解说）。
 
 候选清单的下载方式：QQ 音乐 / 网易云 / 汽水音乐搜曲名（均有正版）；YouTube 试听链仅供 audition。下载后按 `曲名-作者.扩展名` 命名放入本目录，并在上表追加一行。
@@ -25,7 +25,7 @@
 
 - 两首已下载曲均为高燃/动感风格，适合集锦、战报类视频的卡点与高潮段落。
 - `Broken-破局` 为抖音官方音乐接口直出音频；`RISE启动曲` 的抖音原版（Furkan Soysal）官方未提供下载口，当前收录的是全网可得的同名 DJ 版，成片前请先试听确认。
-- 全部候选均为英文/外语曲目（已按要求去掉中文曲目）。
+- 候选曲含外语歌曲和纯音乐。
 - 素材来自公开平台，注意商用场景下的版权风险。
 
 ## 待补充 / 无法获取
