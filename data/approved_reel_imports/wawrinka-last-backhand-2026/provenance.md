@@ -1,12 +1,12 @@
 # 落地来源说明 · wawrinka-last-backhand-2026（网球有故事）
 
-- 成片：`wawrinka-last-backhand-2026-nobgm-v2.mp4`，1080×1440，299.933s，159259489 字节，
-  sha256 `afe268a80ce9c22ee0d019459040cb2f08f3f57b0ae80d0550575b6c1f62db59`。自有制作线定版，非原生渲染器产物，按 approved_master 导入先例落地。
+- 成片：`wawrinka-last-backhand-2026-nobgm-v3.mp4`，1080×1440，299.933s，159259489 字节，
+  sha256 `24733d99fda89e8937a202137ebee38a21cdd00c6168441b31ed66ddb3c59261`。自有制作线定版，非原生渲染器产物，按 approved_master 导入先例落地。
   构成：封面段 1.2s＋正文 50 段至 296.356s（segments 合计 295.156s）＋片尾 outro_story 约 3.58s。
 - 版本链：先有带 BGM 版（300.478s 容器时长，音频轨比视频轨长 0.545s，QC 八项全过，
   work/qa/review_qc.md 锁定该版）；所有者定无 BGM 版（旁白云健＋原声，BGM 由所有者自配，
   -16.01 LUFS／真峰值 -1.51 dBTP）；封面副标人名「蒙菲尔斯」改命名表「孟菲尔斯」
-  （cover-four-v3.jpg），同步换成片第 1 帧出 nobgm-v2，即本母带，时长不变。
+  （cover-four-v3.jpg），同步换成片第 1 帧出 nobgm-v3，即本母带，时长不变。
 - 素材：现场声与解说取 Tennis Channel 官方短片（4 支 1080p）；致辞原声因 RTS/SRF 地域限制取不到，
   穆雷/费德勒/孟菲尔斯三句以引语卡压实拍呈现，旁白不冒充原声。原声合计 80.5s，约占全片 26.8%。
   比分记分牌帧核对：单打瓦林卡 6-4 孟菲尔斯，双打费德勒/瓦林卡 6-3、6-2，最后一球单反制胜。
