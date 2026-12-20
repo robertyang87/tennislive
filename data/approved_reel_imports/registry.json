@@ -1304,6 +1304,70 @@
    },
    "dir": "barty-hall-of-fame-story-2026",
    "request": "data/approved_reel_imports/barty-hall-of-fame-story-2026/request.json"
+  },
+  {
+   "slug": "wawrinka-last-backhand-2026",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "native-rerun",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 159259489,
+    "sha256": "afe268a80ce9c22ee0d019459040cb2f08f3f57b0ae80d0550575b6c1f62db59"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 30,
+    "duration": 299.933
+   },
+   "required_files": [
+    "spec.json",
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "copy.txt"
+   ],
+   "copy_files": [
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "tts_bundle.zip"
+   ],
+   "optional_files": [
+    "provenance.md",
+    "import-provenance.json",
+    "research.md",
+    "storyboard.md",
+    "manual-qc.json",
+    "subtitle_provenance.json",
+    "silence_repair.json",
+    "repair_review.json",
+    "qc_landed.txt",
+    "qc_before_repair.txt",
+    "silence_detection.txt",
+    "qc_contact.jpg"
+   ],
+   "release": {
+    "title": "网球有故事 · 最后一拍，必须是单反？",
+    "notes": "已审定竖版成片（无BGM版，BGM所有者自配）；按原生质检与微信发布门禁导入。",
+    "create": true,
+    "tag": "reel-wawrinka-last-backhand-2026",
+    "verify": "streaming-get",
+    "write_verification": false
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "changed"
+    },
+    "dispatch": "none-manual"
+   },
+   "dir": "wawrinka-last-backhand-2026",
+   "request": "data/approved_reel_imports/wawrinka-last-backhand-2026/request.json"
   }
  ]
 }

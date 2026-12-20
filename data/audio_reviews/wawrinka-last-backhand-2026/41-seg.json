@@ -1,0 +1,26 @@
+{
+  "schema": "tennislive.audio-review-packet.v1",
+  "reviewer": "local-asr-cross-check (faster-whisper small, zh+en dual transcription of the landed master)",
+  "method": "asr_cross_checked",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-wawrinka-last-backhand-2026/wawrinka-last-backhand-2026.mp4",
+  "source_sha256": "afe268a80ce9c22ee0d019459040cb2f08f3f57b0ae80d0550575b6c1f62db59",
+  "reviewed_at": "2026-12-20T06:16:47Z",
+  "status": "complete",
+  "reviewed_from": 244.788,
+  "reviewed_to": 257.788,
+  "foreground_english": [
+    {
+      "start": 245.29,
+      "end": 249.29,
+      "en": "One last backhand",
+      "zh": "最后一记反拍"
+    },
+    {
+      "start": 249.29,
+      "end": 253.59,
+      "en": "to bring the curtain down on a glittering career",
+      "zh": "为辉煌生涯落下帷幕"
+    }
+  ],
+  "disclosure": "英文路 ASR 全段转写：One last back-hands to bring the curtain down on a glittering career and a very, very special night of tennis here in Geneva.。定版成片只对登记句配双语字幕，其余为现场声/解说氛围未配字幕，如实登记。"
+}

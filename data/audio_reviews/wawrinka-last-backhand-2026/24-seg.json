@@ -1,0 +1,14 @@
+{
+  "schema": "tennislive.audio-review-packet.v1",
+  "reviewer": "local-asr-cross-check (faster-whisper small, zh+en dual transcription of the landed master)",
+  "method": "asr_cross_checked",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-wawrinka-last-backhand-2026/wawrinka-last-backhand-2026.mp4",
+  "source_sha256": "afe268a80ce9c22ee0d019459040cb2f08f3f57b0ae80d0550575b6c1f62db59",
+  "reviewed_at": "2026-12-20T06:16:47Z",
+  "status": "complete",
+  "reviewed_from": 144.508,
+  "reviewed_to": 161.008,
+  "foreground_english": [],
+  "no_foreground_english_reason": "本段为费德勒胯下击球回合的现场原声（击球声＋全场欢呼笑声）；定版成片按制作口径不配字幕，英文路 ASR 全段转写见 disclosure，如实登记；除现场声氛围外本段无登记为前景原声的英文。",
+  "disclosure": "英文路 ASR 全段转写：Thank you very much.；中文路 ASR 全段转写：（无）。"
+}
