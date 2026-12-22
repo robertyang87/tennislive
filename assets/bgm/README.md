@@ -11,6 +11,7 @@
 | [III-Qishui-7583554187939581230.m4a](./III-Qishui-7583554187939581230.m4a) | III | 未标明 | 2 分 39 秒 | 汽水音乐视频 · [M](https://music.douyin.com/qishui/share/ugc_video?ugc_video_id=7583554187939581230) · 2:20 起渐弱，约 2:34.5 后静音 <!-- system-exempt: 05 §1 保留原音轨 EX-2026-019 --> |
 | [BINGBIAN-0.9x-Qishui-7706543787053746810.m4a](./BINGBIAN-0.9x-Qishui-7706543787053746810.m4a) | BINGBIAN病变（纯音乐 0.9×） | Cubi / Fi9 / Younglife（画面署名） | 4 分 12 秒 | 汽水音乐视频 · [小萌.](https://music.douyin.com/qishui/share/ugc_video?ugc_video_id=7706543787053746810) · 已为慢速版 <!-- system-exempt: 05 §1 保留原音轨 EX-2026-020 --> |
 | [Your-Hand-In-Mine-Goodbye-Explosions-In-The-Sky-Qishui-6732426189555632129.m4a](./Your-Hand-In-Mine-Goodbye-Explosions-In-The-Sky-Qishui-6732426189555632129.m4a) | Your Hand In Mine（Goodbye） | Explosions In The Sky | 2 分 02 秒 | [汽水音乐](https://music.douyin.com/qishui/share/track?track_id=6732426189555632129) · 《Friday Night Lights》原声带，约 1:59.4 后静音 <!-- system-exempt: 05 §1 保留原音轨 EX-2026-021 --> |
+| [One-More-Light-kidokido-Qishui-7576849115079247918.m4a](./One-More-Light-kidokido-Qishui-7576849115079247918.m4a) | One More Light（一个普通的午后） | kidokido | 1 分 34 秒 | [汽水音乐](https://music.douyin.com/qishui/share/track?track_id=7576849115079247918) · AAC 128 kb/s <!-- system-exempt: 05 §1 保留原音轨 EX-2026-022 --> |
 | `Broken-破局-DJ三喜.m4a` | Broken (破局) | DJ三喜 | 60 秒 | 抖音音乐页（music_id `7490866759538935824`），专辑《Fear Not (犹豫就会败北)》 |
 | `RISE启动曲-高燃硬-DJ版.mp3` | RISE启动曲 (高燃硬)（DJ版） | DJ铁柱 & Alon.L | 2 分 38 秒 | 酷我音乐直链。注意：此为 DJ 版，非抖音原版（Furkan Soysal） |
 
