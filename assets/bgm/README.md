@@ -9,11 +9,15 @@
 | `Broken-破局-DJ三喜.m4a` | Broken (破局) | DJ三喜 | 60 秒 | 抖音音乐页（music_id `7490866759538935824`），专辑《Fear Not (犹豫就会败北)》 |
 | `RISE启动曲-高燃硬-DJ版.mp3` | RISE启动曲 (高燃硬)（DJ版） | DJ铁柱 & Alon.L | 2 分 38 秒 | 酷我音乐直链。注意：此为 DJ 版，非抖音原版（Furkan Soysal） |
 
+## 人物故事备选
+
+- [AM（艾玛纯享版）](https://music.douyin.com/qishui/share/track?track_id=7575116647482427438) · 大头针针 · 3 分 26 秒。含人声采样，[剪辑点见第 10 首](./网球有故事-mood-radio候选清单.md)。
+
 ## 候选清单（待下载）
 
 - [`高燃BGM候选清单.md`](./高燃BGM候选清单.md)：10 首英文高燃 BGM（Legends Never Die、Believer、Enemy、Warriors、Victory、Star Sky、Hall of Fame、Heart of Courage、Run Boy Run、Remember the Name），每首附风格说明、试听链接和**建议剪切的高燃片段**（时间点为约数）。
   - 用途：赛场之上、赛后开麦等集锦/战报类视频的卡点与高潮段落。
-- [`网球有故事-mood-radio候选清单.md`](./网球有故事-mood-radio候选清单.md)：8 首 mood radio 风格纯音乐/氛围曲（Tycho、Bonobo、Emancipator、Khruangbin、Nujabes、DJ Okawari、Tomppabeats、ODESZA），每首附风格说明、试听链接和**建议截取段落**。
+- [`网球有故事-mood-radio候选清单.md`](./网球有故事-mood-radio候选清单.md)：10 首 mood radio 风格纯音乐/氛围曲（Tycho、Bonobo、Emancipator、Khruangbin、Nujabes、DJ Okawari、Tomppabeats、ODESZA），每首附风格说明、试听链接和**建议截取段落**。
   - 用途：网球有故事栏目人物叙事、故事类视频的铺底 BGM（不抢解说）。
 
 候选清单的下载方式：QQ 音乐 / 网易云 / 汽水音乐搜曲名（均有正版）；YouTube 试听链仅供 audition。下载后按 `曲名-作者.扩展名` 命名放入本目录，并在上表追加一行。
