@@ -12,6 +12,7 @@
 - `_screenshot_pages` + `_SHED_STAT_ROWS_JS`：一次会话多页截图与渲染后收行
 """
 
+# design-tokens: enforced
 from __future__ import annotations
 
 import base64
@@ -20,6 +21,8 @@ import logging
 import os
 from functools import lru_cache
 from pathlib import Path
+
+from ..zh.countries import country_iso2
 
 logger = logging.getLogger(__name__)
 

@@ -113,6 +113,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           # detect_highlights._cookie_args() 读这个；没配就是空串，行为不变。
           YT_COOKIES: ${{ steps.cookies.outputs.path }}
+          APPLY_INPUT: ${{ github.event.inputs.apply }}
+          MAX_INPUT: ${{ github.event.inputs.max }}
+          NO_ASSEMBLE_INPUT: ${{ github.event.inputs.no_assemble }}
         run: |
           # ⚠️ pipefail 不能省：默认 shell 下 `python … | tee` 的退出码是 tee 的，
           # 编排器崩了这一步照样绿——「脚本炸了」和「今天没候选」长得一模一样。
@@ -122,9 +125,9 @@ jobs:
             # 定时班次无人值守真执行；--max 走 CLI 的单一默认值，避免 YAML/CLI 漂移。
             ARGS+=(--apply)
           elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && \
-             [ "${{ github.event.inputs.apply }}" = "true" ]; then
-            ARGS+=(--apply --max "${{ github.event.inputs.max }}")
-            if [ "${{ github.event.inputs.no_assemble }}" = "true" ]; then
+             [ "$APPLY_INPUT" = "true" ]; then
+            ARGS+=(--apply --max "$MAX_INPUT")
+            if [ "$NO_ASSEMBLE_INPUT" = "true" ]; then
               ARGS+=(--no-assemble)
             fi
           fi
@@ -163,11 +166,11 @@ jobs:
             cp data/orchestration_state.json "$OURS_STATE"
             git commit -m "orchestrate: 记录已 dispatch 状态"
             for attempt in $(seq 1 5); do
-              if git push origin "HEAD:${{ github.ref_name }}"; then
+              if git push origin "HEAD:$GITHUB_REF_NAME"; then
                 exit 0
               fi
               echo "push 被拒（第 $attempt 次），拿远端最新做 JSON 级三方合并再试"
-              git fetch origin "${{ github.ref_name }}"
+              git fetch origin "$GITHUB_REF_NAME"
               git show FETCH_HEAD:data/orchestration_state.json > "$THEIRS_STATE" 2>/dev/null \
                 || echo '{"dispatched":{}}' > "$THEIRS_STATE"
               python tools/merge_orchestration_state.py \

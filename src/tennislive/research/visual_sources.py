@@ -1376,18 +1376,25 @@ def resolve_story_visuals(
                 )
             found = {name: [] for name, _loader in provider_loaders}
             fetches = []
+            def _run_story_loader(loader_fn, query_text):
+                worker_session = requests.Session()
+                worker_session.headers.update({"User-Agent": _UA})
+                try:
+                    return loader_fn(query_text, worker_session)
+                finally:
+                    if hasattr(worker_session, "close"):
+                        worker_session.close()
+
             with ThreadPoolExecutor(
                 max_workers=min(12, len(variants) * len(provider_loaders))
             ) as pool:
                 for variant in variants:
                     for provider, loader in provider_loaders:
-                        worker_session = requests.Session()
-                        worker_session.headers.update({"User-Agent": _UA})
                         fetches.append(
                             (
                                 provider,
                                 variant,
-                                pool.submit(loader, variant, worker_session),
+                                pool.submit(_run_story_loader, loader, variant),
                             )
                         )
             for provider, variant, future in fetches:
@@ -2811,15 +2818,18 @@ def resolve_match_cover_visual(
 
     def fetch_job(job):
         player, query, provider, loader = job
-        worker_session = requests.Session()
-        worker_session.headers.update({"User-Agent": _UA})
         # 图片检索器各自吞掉网络异常并返回空列表，于是"这个源本来就没有这位
         # 球员的照片"和"这个源今天调不通"在报告里长得一样。2026-07-25 四个头条
         # 候选全部 attempts=0、只能退回品牌底图，却无从判断该修哪个源。
+        worker_session = requests.Session()
+        worker_session.headers.update({"User-Agent": _UA})
         try:
             return player, query, provider, loader(query, worker_session), None
         except Exception as exc:  # noqa: BLE001 - 单个源失败不该中断整轮检索
             return player, query, provider, [], f"{type(exc).__name__}: {exc}"
+        finally:
+            if hasattr(worker_session, "close"):
+                worker_session.close()
 
     # 每个源各自记账：返回了多少候选、报了什么错，直接写进 cover_visual.json。
     provider_results: dict[str, dict] = {

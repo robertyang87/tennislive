@@ -1492,7 +1492,7 @@ def test_quote宽度闸真的接在validate_spec里不是白写了没人调():
         "这条闸写出来了，但没有接进 dry-run 会走的那条路")
 
 
-def test_两种封面版式的钩子字号是同一个出处():
+def test_两种封面版式的钩子字号是同一个出处(tmp_path):
     """账号所有者 2026-08-31：「**钩子文案大小修改后，同步到全局**」。
 
     钩子在两个地方渲：solo 的 `.storytitle`（默认版式，163 条）和 VS 那几版
@@ -1528,7 +1528,7 @@ def test_两种封面版式的钩子字号是同一个出处():
         },
     }
     try:
-        versus_poster.build_poster(cover, Path("/tmp/_vs_probe.jpg"), layout="cutout")
+        versus_poster.build_poster(cover, tmp_path / "_vs_probe.jpg", layout="cutout")
     except Exception:            # noqa: BLE001 - 只要 HTML 拼出来了就够
         pass
     finally:

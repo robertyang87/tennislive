@@ -182,9 +182,13 @@ def main() -> int:
     else:
         merged = merge_states(_load(args.base), _load(args.ours),
                               _load(args.theirs))
-    args.out.write_text(
-        json.dumps(merged, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8")
+    import os  # noqa: PLC0415
+
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(merged, ensure_ascii=False, indent=2) + "\n"
+    tmp = args.out.with_name(f".{args.out.name}.{os.getpid()}.tmp")
+    tmp.write_text(payload, encoding="utf-8")
+    os.replace(tmp, args.out)
     entries_key = "slugs" if args.kind == "interview" else "dispatched"
     added = sorted(set((merged.get(entries_key) or {}))
                    - set((_load(args.theirs).get(entries_key) or {})))

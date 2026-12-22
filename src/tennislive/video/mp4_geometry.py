@@ -3,6 +3,7 @@
 Only an unambiguous video sample entry is accepted. The full render still
 uses ffprobe and the decoder; this header reader keeps early dry-runs light.
 """
+# design-tokens: enforced
 from pathlib import Path
 import struct
 

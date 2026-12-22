@@ -323,9 +323,13 @@ jobs:
 
       - name: 生成解说视频
         id: gen
+        env:
+          INPUT_SLUG: ${{ github.event.inputs.slug }}
+          VOICE: ${{ github.event.inputs.voice }}
+          RATE: ${{ github.event.inputs.rate }}
         run: |
           OUT_DATE=$(TZ=Asia/Shanghai date +%F)
-          SLUG="${{ github.event.inputs.slug }}"
+          SLUG="$INPUT_SLUG"
           if [ -z "$SLUG" ]; then SLUG="hawkeye"; fi
           OUT_DIR="output/$OUT_DATE/explainer/$SLUG"
           echo "outdir=$OUT_DIR" >> "$GITHUB_OUTPUT"
@@ -340,8 +344,6 @@ jobs:
           # `bash -e`, where a top-level AND-list whose test fails aborts the
           # whole step.
           ARGS=(--slug "$SLUG" --outdir "$OUT_DIR")
-          VOICE="${{ github.event.inputs.voice }}"
-          RATE="${{ github.event.inputs.rate }}"
           if [ -n "$VOICE" ]; then ARGS+=(--voice "$VOICE"); fi
           if [ -n "$RATE" ]; then ARGS+=(--rate "$RATE"); fi
           echo "生成参数：${ARGS[*]}"

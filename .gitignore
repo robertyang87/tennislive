@@ -113,8 +113,8 @@ output/**/*.png
 !output/**/poster*.png
 !output/**/*cover*.jpg
 !output/**/*cover*.png
-# 调研/证据/单集素材字节不进仓（结论与台账 json 照常进）
-research/
+# 调研/证据/单集素材字节不进仓（结论与台账 json 照常进）；根级 /research/ 加斜杠避免误伤 src/tennislive/research/
+/research/
 data/evidence/
 data/research/
 data/source_asr/**/*.mp3
@@ -153,3 +153,7 @@ import-zv/
 upload/
 workspace/
 tools/vibetennis/**/*.wav
+# 商业合作大体积包体/成片走温层 Release，不入代码仓（05 §1 / §7）
+fila-collab/**/*.zip
+fila-collab/**/*.mp4
+fila-collab/**/*.mov

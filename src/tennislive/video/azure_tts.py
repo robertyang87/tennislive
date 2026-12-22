@@ -209,16 +209,22 @@ def build_ssml(text: str, *, voice: str, rate: str, pitch: str,
                style: str = "", styledegree: str = "",
                lead_pause: float = 0.0) -> str:
     """拼 SSML。**文本一定要转义**——旁白里出现 `&` 就会让整段 XML 解析失败。"""
-    body = f"<prosody rate='{rate}' pitch='{pitch}'>{html.escape(text)}</prosody>"
+    body = (
+        f"<prosody rate='{html.escape(rate, quote=True)}' "
+        f"pitch='{html.escape(pitch, quote=True)}'>{html.escape(text)}</prosody>"
+    )
     if style:
-        degree = f" styledegree='{styledegree}'" if styledegree else ""
-        body = f"<mstts:express-as style='{style}'{degree}>{body}</mstts:express-as>"
+        degree = (
+            f" styledegree='{html.escape(styledegree, quote=True)}'"
+            if styledegree else ""
+        )
+        body = f"<mstts:express-as style='{html.escape(style, quote=True)}'{degree}>{body}</mstts:express-as>"
     if lead_pause > 0:
         body = f"<break time='{int(round(lead_pause * 1000))}ms'/>" + body
     return (
         "<speak version='1.0' xmlns='https://www.w3.org/2001/10/synthesis'"
         " xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang='zh-CN'>"
-        f"<voice name='{voice}'>{body}</voice></speak>"
+        f"<voice name='{html.escape(voice, quote=True)}'>{body}</voice></speak>"
     )
 
 
@@ -336,7 +342,7 @@ def synthesize(text: str, path: Path, *, voice: str, rate: str, pitch: str,
             cancel = result.cancellation_details
             detail = f"{cancel.reason}: {cancel.error_details}"
         kind = _classify(detail)
-        if kind == "fatal" or attempt == len(_BACKOFF):
+        if kind in ("fatal", "unknown") or attempt == len(_BACKOFF):
             # 用尽了也要说清是**哪一类**：限流用尽和密钥写错，下一步完全不同。
             why = {"fatal": "Azure 明确拒绝（密钥／区域／权限），重试没有意义",
                    "retry": f"重试 {attempt} 次仍被挡回来",

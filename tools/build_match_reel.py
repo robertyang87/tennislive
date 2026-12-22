@@ -959,8 +959,11 @@ from source_url_check import (  # noqa: E402
 SEGMENT_STAGE = "分段编码" + PARALLEL_MARK
 
 
-def run(*args: str, quiet: bool = True) -> subprocess.CompletedProcess:
-    proc = subprocess.run(list(args), capture_output=True, text=True)
+def run(*args: str, quiet: bool = True, timeout: int | float | None = 600) -> subprocess.CompletedProcess:
+    try:
+        proc = subprocess.run(list(args), capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        raise ReelError(f"命令超时（{timeout}s）{args[0]}：\n{' '.join(args)[:400]}") from exc
     if proc.returncode != 0:
         tail = (proc.stderr or "")[-2500:]
         raise ReelError(f"命令失败 {args[0]}：\n{' '.join(args)[:400]}\n{tail}")

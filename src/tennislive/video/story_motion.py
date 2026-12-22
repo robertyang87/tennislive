@@ -4,6 +4,7 @@ Blocks describe independently timed editorial relationships, never a whole-film
 recipe. Authentic match footage stays in native source segments and its review
 pipeline; this module accepts photography and graphics only.
 """
+# design-tokens: enforced
 from __future__ import annotations
 
 import html

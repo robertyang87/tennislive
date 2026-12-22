@@ -3,6 +3,7 @@
 A bundle is input evidence, never editorial or publication approval. Unlike the
 opportunistic content cache, an explicitly supplied bundle fails closed.
 """
+# design-tokens: enforced
 from __future__ import annotations
 
 from contextvars import ContextVar

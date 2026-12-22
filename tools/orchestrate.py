@@ -23,6 +23,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -102,9 +104,14 @@ def _surname(name: str) -> str:
     return surname_en(name)
 
 
+def _slug_part(raw: str) -> str:
+    cleaned = re.sub(r"[^a-z0-9]+", "-", raw.lower()).strip("-")
+    return cleaned or "unknown"
+
+
 def slug_for(m) -> str:
     """从两个球员的英文名取姓，拼成 slug（和 specs/reels/<slug>.json 一个形状）。"""
-    return f"{_surname(m.home[0].name).lower()}-{_surname(m.away[0].name).lower()}"
+    return f"{_slug_part(_surname(m.home[0].name))}-{_slug_part(_surname(m.away[0].name))}"
 
 
 def route(m) -> str:
@@ -440,8 +447,10 @@ def load_state() -> dict:
 
 def save_state(state: dict) -> None:
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2),
-                          encoding="utf-8")
+    payload = json.dumps(state, ensure_ascii=False, indent=2)
+    tmp = STATE_PATH.with_name(f".{STATE_PATH.name}.{os.getpid()}.tmp")
+    tmp.write_text(payload, encoding="utf-8")
+    os.replace(tmp, STATE_PATH)
 
 
 def _same_match_day(a: str | None, b: str | None) -> bool:
@@ -800,7 +809,7 @@ def main() -> int:
             cmd += ["-f", "received_at=" + datetime.now(timezone.utc).strftime(
                 "%Y-%m-%dT%H:%M:%SZ")]
         print(f"[dispatch] {' '.join(cmd)}")
-        subprocess.run(cmd, check=True)
+        subprocess.run(cmd, check=True, timeout=60)
         # ⚠️ **每条 dispatch 成功立即落盘**，不是循环完再记：第 N 条 gh 失败时
         # 前 N-1 条已经点出去了——攒到最后一次性记的话，一条失败就让之前全部
         # 失忆，下一班同一场 probe 重复点。state 提交回仓库仍在工作流末尾一次。

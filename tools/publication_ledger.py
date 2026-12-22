@@ -135,6 +135,9 @@ def write(repo: Path, column: str, slug: str, fingerprint: str, *,
         row.update(receipt_fields(receipt))
     path = path_for(repo, column, slug)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    payload = json.dumps(ledger, ensure_ascii=False, indent=2) + "\n"
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(payload, encoding="utf-8")
+    os.replace(tmp, path)
     print(f"[自动推送] {column} 发布账本 {status}：{path}")
     return path

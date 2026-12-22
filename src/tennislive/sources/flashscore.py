@@ -224,8 +224,13 @@ class FlashscoreSource(TennisSource):
         self.session = make_session(FS_HEADERS)
 
     def _fetch_offset(self, offset: int) -> str:
+        import requests  # noqa: PLC0415
+
         url = FEED_URL.format(offset=offset)
-        resp = self.session.get(url, timeout=self.timeout)
+        try:
+            resp = self.session.get(url, timeout=self.timeout)
+        except requests.RequestException as e:
+            raise SourceError(f"flashscore offset={offset} 请求失败: {e}") from e
         if resp.status_code != 200:
             raise SourceError(f"flashscore offset={offset} HTTP {resp.status_code}")
         return resp.text

@@ -21,7 +21,6 @@ import time
 from pathlib import Path
 
 from . import azure_tts
-from .tts_bundle import TTSBundleError
 
 
 class TTSError(RuntimeError):

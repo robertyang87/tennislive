@@ -148,13 +148,15 @@ jobs:
           test -f "$OUTDIR/voice_quality_review.json"
           python tools/voice_quality_gate.py --outdir "$OUTDIR" --check
       - name: Commit voice review evidence
+        env:
+          SLUG: ${{ inputs.slug }}
         run: |
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"
           git add --sparse "$OUTDIR/voice_auto_review.json" "$OUTDIR/voice_quality_review.json"
           python tools/check_staged_file_sizes.py
           if ! git diff --cached --quiet; then
-            git commit -m 'reel: ${{ inputs.slug }} 配音自动听审证据（五项全过）'
+            git commit -m "reel: ${SLUG} 配音自动听审证据（五项全过）"
           fi
           source tools/git_push_retry.sh
           push_with_rebase_retry main

@@ -1054,7 +1054,9 @@ def render_wta_video(
     output_path = output_dir / "official-highlight.mp4"
     subtitle_path.write_text(render_srt(localized), encoding="utf-8")
 
-    escaped = subtitle_path.as_posix().replace(":", r"\:").replace("'", r"\'")
+    escaped = subtitle_path.as_posix()
+    for ch in ("\\", ":", "'", ",", ";", "[", "]"):
+        escaped = escaped.replace(ch, f"\\{ch}")
     subtitle_filter = (
         f"subtitles=filename='{escaped}':force_style='"
         "FontName=Noto Sans CJK SC,FontSize=18,Bold=-1,"

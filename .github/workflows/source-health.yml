@@ -583,6 +583,7 @@ jobs:
           # 判「是不是被挡了」的，少了它会把「我装少了」误报成「片子被挡」。
           pip install -q "yt-dlp[default]" numpy imageio-ffmpeg
           if [ -n "$YT_COOKIES_TXT" ]; then
+            install -m 600 /dev/null "$RUNNER_TEMP/yt-cookies.txt"
             printf '%s' "$YT_COOKIES_TXT" > "$RUNNER_TEMP/yt-cookies.txt"
             echo "path=$RUNNER_TEMP/yt-cookies.txt" >> "$GITHUB_OUTPUT"
             echo "已写入 cookies（$(wc -l < "$RUNNER_TEMP/yt-cookies.txt") 行）"
@@ -592,10 +593,13 @@ jobs:
 
       - name: 验观众声
         if: inputs.audio_url != ''
+        env:
+          AUDIO_URL: ${{ inputs.audio_url }}
+          COOKIES_PATH: ${{ steps.cookies.outputs.path }}
         run: |
-          A=""
-          [ -n "${{ steps.cookies.outputs.path }}" ] && A="--cookies ${{ steps.cookies.outputs.path }}"
-          python tools/check_crowd_rise.py --url "${{ inputs.audio_url }}" $A
+          args=(--url "$AUDIO_URL")
+          [ -n "$COOKIES_PATH" ] && args+=(--cookies "$COOKIES_PATH")
+          python tools/check_crowd_rise.py "${args[@]}"
 
       - name: 探
         if: inputs.audio_url == ''

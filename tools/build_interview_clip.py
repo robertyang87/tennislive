@@ -70,6 +70,7 @@ import functools
 import contextlib
 import difflib
 import hashlib
+import html
 import io
 import json
 import math
@@ -2033,8 +2034,16 @@ def watermark_filter(outdir: Path, spec: dict, *,
 
     png = brand_watermark(outdir / "_watermark.png", column, cover_topic(spec))
     x, y = watermark_xy(VIDEO_TOP)
-    return (f"movie={png},format=rgba[wm];"
+    return (f"movie={_ff_escape(png)},format=rgba[wm];"
             f"[{src}][wm]overlay={x}:{y}[{dst}]")
+
+
+def _ff_escape(path: Path | str) -> str:
+    """Escape a filesystem path for ffmpeg filtergraph options (movie=/subtitles=/fontsdir=)."""
+    escaped = str(path)
+    for ch in ("\\", ":", "'", ",", ";", "[", "]"):
+        escaped = escaped.replace(ch, f"\\{ch}")
+    return escaped
 
 
 _SUBJECT_FONT_CACHE: dict[int, object] = {}
@@ -4096,9 +4105,9 @@ def _lockup_html(column: str, topic: str = "") -> str:
         f'<img class=brand-icon src="data:image/png;base64,'
         f'{base64.b64encode(icon.read_bytes()).decode()}">' if icon.is_file() else ""
     )
-    topic_html = f"\n<span class=topic>{topic}</span>" if topic else ""
+    topic_html = f"\n<span class=topic>{html.escape(topic)}</span>" if topic else ""
     return (f"<div class=bar></div>\n<div class=head><div class=brandwrap>{brand_icon}"
-            f"<div class=brandlines>\n<span class=brand>网球时差 · {column}</span>"
+            f"<div class=brandlines>\n<span class=brand>网球时差 · {html.escape(column)}</span>"
             f"{topic_html}</div></div></div>")
 
 
@@ -4118,7 +4127,7 @@ def cover_html(spec: dict, frame: Path) -> str:
     topic = cover_topic(spec, cov)
     ink = ",".join(str(c) for c in rgb(_INK_BG))
     sub = str(cov.get("sub", "")).strip()
-    sub_html = f"\n<div class=sub>{sub}</div>" if sub else ""
+    sub_html = f"\n<div class=sub>{html.escape(sub)}</div>" if sub else ""
     return f"""<!doctype html><meta charset=utf-8><style>{_font_css()}
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:{CANVAS_W}px;height:{CANVAS_H}px;position:relative;overflow:hidden;
@@ -4231,12 +4240,12 @@ def takeaway_html(spec: dict, which: str) -> str:
     from tennislive.render.web_assets import _font_css  # noqa: PLC0415
 
     card = (spec.get("takeaway") or {})[which]
-    facts = "".join(f"<li>{f}</li>" for f in (card.get("facts") or []))
+    facts = "".join(f"<li>{html.escape(str(f))}</li>" for f in (card.get("facts") or []))
     body = "".join([
-        f'<div class=lead>{card["lead"]}</div>' if card.get("lead") else "",
-        f'<div class=point>{card["point"]}</div>' if card.get("point") else "",
+        f'<div class=lead>{html.escape(str(card["lead"]))}</div>' if card.get("lead") else "",
+        f'<div class=point>{html.escape(str(card["point"]))}</div>' if card.get("point") else "",
         f"<ul class=facts>{facts}</ul>" if facts else "",
-        f'<div class=ask>{card["ask"]}</div>' if card.get("ask") else "",
+        f'<div class=ask>{html.escape(str(card["ask"]))}</div>' if card.get("ask") else "",
     ])
     return f"""<!doctype html><meta charset=utf-8><style>{_font_css()}
 *{{margin:0;padding:0;box-sizing:border-box}}
@@ -5934,10 +5943,10 @@ def _side_segment(spec: dict, outdir: Path, key: str = "lead_in") -> Path | None
         use_ass = topbar_layout(spec) != "subject_primary"
     topbar_png = _subject_topbar_png(spec, outdir)
     topbar_filter = (
-        f"movie={topbar_png},format=rgba[topbar];"
+        f"movie={_ff_escape(topbar_png)},format=rgba[topbar];"
         f"[base][topbar]overlay=0:0[v]"
         if topbar_png else "[base]null[v]")
-    finish = (f";[vw]subtitles={ass}:fontsdir={ROOT / 'assets/fonts'}[out]"
+    finish = (f";[vw]subtitles={_ff_escape(ass)}:fontsdir={_ff_escape(ROOT / 'assets/fonts')}[out]"
               if use_ass else ";[vw]null[out]")
     chain = (
         f"color=c={_BG_COLOUR}:s={CANVAS_W}x{CANVAS_H}:d={dur}:r=25[bg];"
@@ -6260,7 +6269,7 @@ def render(spec: dict, ass: Path, outdir: Path) -> Path:
     shift = float(spec.get("crop_shift_x", 0.0))
     topbar_png = _subject_topbar_png(spec, outdir)
     topbar_filter = (
-        f"movie={topbar_png},format=rgba[topbar];"
+        f"movie={_ff_escape(topbar_png)},format=rgba[topbar];"
         f"[base][topbar]overlay=0:0[v];"
         if topbar_png else "[base]null[v];")
     # 常驻角标：出处是 `watermark_filter`（冷开场那条路也用它）。范围不用
@@ -6282,7 +6291,7 @@ def render(spec: dict, ass: Path, outdir: Path) -> Path:
         # `fontsdir` 指向**仓库里的字体目录**（得意黑的 ttf 在那儿）。
         # 系统字体照旧走 fontconfig，思源黑体不受影响——`fontsdir` 是**追加**
         # 一个目录，不是替换。验过：只给这个目录，中文照样渲得出来。
-        f"[vw]subtitles={ass}:fontsdir={ROOT / 'assets/fonts'}[out]"
+        f"[vw]subtitles={_ff_escape(ass)}:fontsdir={_ff_escape(ROOT / 'assets/fonts')}[out]"
     )
 
     # 先拿**同一份源片、同一条 filter_complex、同一份 ASS** 烧 1 秒，再去跑

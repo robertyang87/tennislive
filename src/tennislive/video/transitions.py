@@ -29,6 +29,7 @@
 判据 `tests/test_transitions.py::test_每个转场中间都不闪黑不闪成一块纯色`
 真跑 ffmpeg 逐帧量，谁要加新的预设，先过这一条。
 """
+# design-tokens: enforced
 from __future__ import annotations
 
 from dataclasses import dataclass

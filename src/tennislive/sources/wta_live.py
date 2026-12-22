@@ -211,17 +211,22 @@ class WtaLiveSource(TennisSource):
         self.session = make_session()
 
     def _active_tournaments(self, d8: str, d8b: str) -> list[dict[str, Any]]:
-        resp = self.session.get(
-            TOURNAMENTS_URL,
-            params={
-                "page": 0,
-                "pageSize": 100,
-                "excludeLevels": "ITF",
-                "from": d8,
-                "to": d8b,
-            },
-            timeout=self.timeout,
-        )
+        import requests  # noqa: PLC0415
+
+        try:
+            resp = self.session.get(
+                TOURNAMENTS_URL,
+                params={
+                    "page": 0,
+                    "pageSize": 100,
+                    "excludeLevels": "ITF",
+                    "from": d8,
+                    "to": d8b,
+                },
+                timeout=self.timeout,
+            )
+        except requests.RequestException as e:
+            raise SourceError(f"WTA tournaments 请求失败: {e}") from e
         if resp.status_code != 200:
             raise SourceError(f"WTA tournaments HTTP {resp.status_code}")
         try:
@@ -231,8 +236,13 @@ class WtaLiveSource(TennisSource):
         return data.get("content") or []
 
     def _matches_of(self, tid: int, year: int, d8: str, d8b: str) -> list[dict[str, Any]]:
+        import requests  # noqa: PLC0415
+
         url = MATCHES_URL.format(tid=tid, year=year)
-        resp = self.session.get(url, params={"from": d8, "to": d8b}, timeout=self.timeout)
+        try:
+            resp = self.session.get(url, params={"from": d8, "to": d8b}, timeout=self.timeout)
+        except requests.RequestException as e:
+            raise SourceError(f"WTA matches({tid}) 请求失败: {e}") from e
         if resp.status_code != 200:
             raise SourceError(f"WTA matches({tid}) HTTP {resp.status_code}")
         try:

@@ -79,7 +79,7 @@ def test_uncertain_or_foundation_changes_are_full_even_when_mixed_with_one_film(
 def test_actual_shared_renderer_and_qc_consumers_are_covered(catalog, monkeypatch):
     consumers = S.dependency_consumers(ROOT, catalog[1])
     monkeypatch.setattr(S, 'dependency_consumers', lambda *_a: consumers)
-    cases = json.loads((ROOT / 'data/evidence/production-test-scopes/cross-line-cases.json').read_text())['cases']
+    cases = json.loads((ROOT / 'tests/fixtures/production_test_scopes_cross_line_cases.json').read_text(encoding='utf-8'))['cases']
     for case in cases:
         report = chosen([('M', path) for path in case['changed_paths']], catalog)
         for target in case['required_tests']:

@@ -186,9 +186,10 @@ jobs:
 
       - name: 打上这一趟的标记
         id: stamp
+        env:
+          NOTE: ${{ github.event.inputs.note }}
         run: |
           STAMP="$(TZ=Asia/Shanghai date '+%m-%d %H:%M')"
-          NOTE="${{ github.event.inputs.note }}"
           [ -n "$NOTE" ] && STAMP="$STAMP · $NOTE"
           echo "stamp=$STAMP" >> "$GITHUB_OUTPUT"
           echo "这一趟的标记：$STAMP"

@@ -174,11 +174,16 @@ class SportradarOfficialStats:
         return self._get_json(url).get("summaries") or []
 
     def _get_json(self, url: str) -> dict:
-        response = self.session.get(
-            url,
-            params={"api_key": self.api_key},
-            timeout=self.timeout,
-        )
+        import requests  # noqa: PLC0415
+
+        try:
+            response = self.session.get(
+                url,
+                params={"api_key": self.api_key},
+                timeout=self.timeout,
+            )
+        except requests.RequestException as exc:
+            raise SourceError(f"Sportradar request failed: {exc}") from exc
         if response.status_code != 200:
             raise SourceError(f"Sportradar HTTP {response.status_code}")
         try:

@@ -50,17 +50,23 @@ jobs:
         run: pip install -q edge-tts
       - name: 找出要合成的集
         id: eps
+        env:
+          EPISODE: ${{ github.event.inputs.episode }}
         run: |
-          if [ -n "${{ github.event.inputs.episode }}" ]; then echo "list=${{ github.event.inputs.episode }}" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -n "$EPISODE" ]; then echo "list=$EPISODE" >> "$GITHUB_OUTPUT"; exit 0; fi
           L=$(git diff --name-only HEAD~1 HEAD -- 'tools/vibetennis/episodes/*/narration.json' | xargs -r -n1 dirname | sort -u | tr '\n' ' ')
           echo "list=$L" >> "$GITHUB_OUTPUT"; echo "要合成：$L"
       - name: 合成
         timeout-minutes: 12
-        run: for e in ${{ steps.eps.outputs.list }}; do python3 tools/vibetennis/tts_synth.py "$e"; done
+        env:
+          EPS_LIST: ${{ steps.eps.outputs.list }}
+        run: for e in $EPS_LIST; do python3 tools/vibetennis/tts_synth.py "$e"; done
       - name: 提交回分支
+        env:
+          EPS_LIST: ${{ steps.eps.outputs.list }}
         run: |
           git config user.name 'Claude'; git config user.email 'noreply@anthropic.com'
-          for e in ${{ steps.eps.outputs.list }}; do git add -A "$e/voice"; done
+          for e in $EPS_LIST; do git add -A "$e/voice"; done
           git diff --cached --quiet && { echo "没有变化"; exit 0; }
           python3 tools/check_staged_file_sizes.py   # 体积闸：单个文件超限当场停，别等 GitHub 拒收（稀疏检出 tools/vibetennis 时 tools/ 根下的文件也在）
           git commit -m "vibetennis 配音：runner 合成（edge-tts）"

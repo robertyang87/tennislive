@@ -211,8 +211,13 @@ class EspnSource(TennisSource):
         self.session = make_session()
 
     def _fetch_scoreboard(self, league: str, d8: str) -> dict[str, Any]:
+        import requests  # noqa: PLC0415
+
         url = SCOREBOARD_URL.format(league=league)
-        resp = self.session.get(url, params={"dates": d8}, timeout=self.timeout)
+        try:
+            resp = self.session.get(url, params={"dates": d8}, timeout=self.timeout)
+        except requests.RequestException as e:
+            raise SourceError(f"ESPN {league} scoreboard 请求失败: {e}") from e
         if resp.status_code != 200:
             raise SourceError(f"ESPN {league} scoreboard HTTP {resp.status_code}")
         try:

@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "id": "shared-watermark",
+      "changed_paths": ["src/tennislive/video/watermark.py"],
+      "required_tests": ["tests/test_reel_cover_watermark.py", "tests/test_interview_visual.py", "tests/test_explainer_visual.py"]
+    },
+    {
+      "id": "shared-design-tokens",
+      "changed_paths": ["src/tennislive/design_tokens.py"],
+      "required_mode": "full",
+      "required_tests": ["tests/test_design_tokens.py"]
+    },
+    {
+      "id": "shared-foreground-audio-gate",
+      "changed_paths": ["tools/foreground_audio_gate.py"],
+      "required_tests": ["tests/test_foreground_audio_gate.py", "tests/test_match_reel.py", "tests/test_interview_clip.py"]
+    },
+    {
+      "id": "shared-voice-quality-gate",
+      "changed_paths": ["tools/voice_quality_gate.py"],
+      "required_tests": ["tests/test_voice_quality_gate.py", "tests/test_match_reel.py"]
+    },
+    {
+      "id": "shared-versus-poster",
+      "changed_paths": ["tools/versus_poster.py"],
+      "required_tests": ["tests/test_match_reel.py", "tests/test_vibetennis.py"]
+    }
+  ]
+}

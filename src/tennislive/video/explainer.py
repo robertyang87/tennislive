@@ -6120,8 +6120,11 @@ def write_subtitles(cues: Sequence[tuple[float, float, str]], path: Path,
 
 
 def _filter_path(path: Path) -> str:
-    """filter_complex 里的文件名要转义，冒号和反斜杠会被当成参数分隔符。"""
-    return str(path).replace("\\", "\\\\").replace(":", r"\:").replace("'", r"\'")
+    """filter_complex 里的文件名要转义，冒号、括号、分号和反斜杠会被当成参数分隔符。"""
+    escaped = str(path)
+    for ch in ("\\", ":", "'", ",", ";", "[", "]"):
+        escaped = escaped.replace(ch, f"\\{ch}")
+    return escaped
 
 
 def _platform_logo_filter(bbox) -> str:

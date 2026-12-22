@@ -110,6 +110,8 @@ jobs:
 
       - name: 生成今日简报
         id: brief
+        env:
+          DEEP_COUNT: ${{ inputs.deep || '0' }}
         run: |
           OUT_DATE=$(TZ=Asia/Shanghai date +%F)
           echo "date=$OUT_DATE" >> "$GITHUB_OUTPUT"
@@ -118,9 +120,11 @@ jobs:
           # 那一版先铺回工作区，铺完再生成才是对的顺序（反过来会拿旧内容
           # 盖掉刚生成的）。
           git sparse-checkout add "output/$DATE"
-          tennislive brief --outdir output --deep "${{ inputs.deep || '0' }}"
+          tennislive brief --outdir output --deep "$DEEP_COUNT"
 
       - name: 提交简报到仓库
+        env:
+          BRIEF_DATE: ${{ steps.brief.outputs.date }}
         run: |
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"
@@ -131,9 +135,9 @@ jobs:
             echo "没有新的简报"
           else
             python tools/check_staged_file_sizes.py
-            git commit -m "content: 网球热点简报 ${{ steps.brief.outputs.date }}"
-            git pull --rebase origin "${{ github.ref_name }}"
-            git push origin "${{ github.ref_name }}"
+            git commit -m "content: 网球热点简报 $BRIEF_DATE"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "$GITHUB_REF_NAME"
           fi
 
       - name: 推送简报到微信
