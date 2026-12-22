@@ -66,8 +66,8 @@ cutout = ["rembg[cpu]>=2.0.60"]
 # 且装上来是 5.x，会把上面那个 `<5` 的 cv2 顶掉、`CascadeClassifier` 当场没了
 # （2026-09-27 在干净 venv 里实装量过）。onnxruntime 冷装 2.7 秒，rembg[cpu] 也带它。
 faces = ["onnxruntime>=1.17,<2"]
-# 竖屏科普样片渲染（Pillow 合成 + 便携版 ffmpeg + 中文配音）
-shortvideo = ["Pillow>=10.0", "imageio-ffmpeg>=0.5", "gTTS>=2.5", "edge-tts>=7.0"]
+# 竖屏科普样片渲染（Pillow 已在主依赖声明 + 便携版 ffmpeg + 中文配音）
+shortvideo = ["imageio-ffmpeg>=0.5", "gTTS>=2.5", "edge-tts>=7.0"]
 
 [project.scripts]
 tennislive = "tennislive.cli:main"
@@ -82,8 +82,3 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-
-[tool.ruff.lint.per-file-ignores]
-# cards.py 的主题色是 `globals().update(_THEMES[...])` 灌进来的——静态看不见，
-# 72 条全是假阳性。**排除写在这儿而不是藏在测试里**，让它是一个看得见的决定。
-"src/tennislive/render/cards.py" = ["F821"]

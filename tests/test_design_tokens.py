@@ -400,9 +400,15 @@ _ENFORCED_FLOOR = (
     "dashboard/styles.css",                  # WP1 看板：样式只写 var(--tl-…)
     "src/tennislive/render/knowledge.py",    # WP2 推送：字卡那条推送正文
     "src/tennislive/render/push_style.py",   # WP2 推送 + 复制页的唯一样式出处
+    "src/tennislive/render/web_assets.py",   # P4-H 共用网页基建（无字面色）
+    "src/tennislive/video/column_outro.py",  # 三栏统一品牌片尾（无字面色）
     "src/tennislive/video/diagram_palette.py",
     "src/tennislive/video/explainer_card_palette.py",  # WP4 字卡
+    "src/tennislive/video/mp4_geometry.py",  # 纯几何读取（无字面色）
     "src/tennislive/video/outro_page.py",    # WP7 片尾
+    "src/tennislive/video/story_motion.py",  # 走 design_tokens.DARK（无字面色）
+    "src/tennislive/video/transitions.py",   # 转场预设表（无字面色）
+    "src/tennislive/video/tts_bundle.py",    # 语音包载体（无字面色）
     "src/tennislive/video/watermark.py",     # WP6 常驻角标
     "tools/build_dashboard_snapshot.py",     # WP1 看板：快照构建（无字面色）
     "tools/build_interview_clip.py",         # WP3 赛后开麦封面、收尾卡、字幕
@@ -599,8 +605,7 @@ def test_示意图色板只换了出处_值一个没动():
     """`diagram_palette` 的五个名字改成从 token 取；值钉在迁移前的字面值上。
 
     重渲 weeks-at-no1 / golden-masters / heat-rule 共 19 屏，前后 JPEG 逐字节
-    相同。卡片那一头的判据（`test_card_palette.py`、`test_示意图的颜色要和卡片本身是同一套`）
-    照旧管着 CSS 和色板对不对得上。
+    相同（原晨报卡片组判据已随 P4-H SUN-2026-114/115 退场，此处钉住色板 token 对应关系）。
     """
     from tennislive.video import diagram_palette as P  # noqa: PLC0415
 

@@ -4,7 +4,6 @@ from datetime import date, datetime, timezone
 
 import pytest
 
-from tennislive.digest import Digest
 from tennislive.models import Match, MatchStatus, Player, SetScore, Tour, Tournament
 
 
@@ -160,7 +159,9 @@ def make_match(
 
 
 @pytest.fixture
-def sample_digest() -> Digest:
+def sample_digest():
+    from tennislive.digest import Digest  # noqa: PLC0415
+
     finished = make_match()
     finished_zheng = make_match(
         home_name="Qinwen Zheng",

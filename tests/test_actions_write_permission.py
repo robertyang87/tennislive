@@ -72,7 +72,7 @@ _DISPATCH_ENTRIES = (
     # ⚠️ **必须排除 `test_` 前缀**：`tests/test_dispatch_reel_queue.py` 这个
     # 文件名本身，从下标 5 开始读就是裸的 `dispatch_reel_queue.py`——一个不带
     # 词边界的子串正则会把「跑测试」误判成「真的在 dispatch」。
-    (r"(?<!test_)dispatch_reel_queue\.py", "tools/dispatch_reel_queue.py"),
+    (r"\bpython3?\s+[^\n]*(?<!test_)dispatch_reel_queue\.py", "tools/dispatch_reel_queue.py"),
     (r"gh\s+workflow\s+run", "gh workflow run（直接写在 run: 里）"),
     (r"gh\s+api\b[^\n]*/dispatches", "gh api …/dispatches"),
     # 「顺手叫醒挨饿班次」经 tools/nudge_stale_ticks.sh 间接 dispatch——

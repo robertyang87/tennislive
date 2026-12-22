@@ -3,6 +3,7 @@
 Render the rigid official logo once, then reuse per-column masters. No JS
 libraries, network, new speech, loudness processing or frame-dependent timers.
 """
+# design-tokens: enforced
 from __future__ import annotations
 
 import hashlib
