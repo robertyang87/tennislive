@@ -66,7 +66,6 @@ jobs:
           print("heads now",lsremote("refs/heads/*"),flush=True)
           print("tags now",len(lsremote("refs/tags/*")),flush=True)
           PYEOF
-          sed -i 's/^          //' /tmp/refs_graphql.py
           python3 /tmp/refs_graphql.py
       - name: verify fresh clone and release downloads
         run: |
