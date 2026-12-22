@@ -232,12 +232,12 @@ jobs:
           # Explicit file list: movie bytes must never become Git tree entries.
           git add --sparse "$SPEC" "${SPEC%.json}.xhs.txt"
           git add --sparse "$OUTDIR/render.json" "$OUTDIR/poster.jpg" "$OUTDIR/push.html"
-          for name in qc_attestation.json render_inputs.json subtitles.ass topbar.ass \
+          for name in qc_attestation.json render_inputs.json \
                       previous-pushed.json \
-                      stat_card.jpg team-results.json import-provenance.json \
+                      team-results.json import-provenance.json \
                       release-verification.json research.md storyboard.md manual-qc.json \
                       subtitle_provenance.json silence_repair.json repair_review.json \
-                      qc_landed.txt qc_before_repair.txt silence_detection.txt qc_contact.jpg \
+                      qc_landed.txt qc_before_repair.txt silence_detection.txt \
                       cover_visual_attestation.json; do
             if [ -f "$OUTDIR/$name" ]; then git add --sparse "$OUTDIR/$name"; fi
           done
