@@ -1896,10 +1896,8 @@ jobs:
           git add -u "specs/reels/pending" 2>/dev/null || true
           # assemble_spec --cover 把 WTA 官方赛后稿头图写到 assets/reel/，不在
           # OUTDIR 或 pending/ 里。漏 add 会让草稿引用一张 runner 消失后不存在的图。
+          # 2026-12-22 瘦身：assets/reel 封面字节不再回仓，封面走 OUTDIR/poster.jpg 与 Release
           COVER_ASSET="assets/reel/${{ github.event.inputs.slug }}-cover.jpg"
-          if [ -f "$COVER_ASSET" ]; then
-            git add "$COVER_ASSET"
-          fi
           # 提交前重新核验，按真实 index 引用逐文件 add；不假设 sibling
           # 目录存在，也不把原片/音轨/审片 ZIP 等媒体一起带进 Git。
           if [ -f "data/audio_reviews/${{ github.event.inputs.slug }}.json" ]; then
