@@ -354,7 +354,7 @@ jobs:
                 continue
               fi
               if [ -f "output/interviews/$slug/cap_asr.json3" ]; then
-                git add -f "output/interviews/$slug/cap_asr.json3"
+                git add "output/interviews/$slug/cap_asr.json3"
               fi
             done < /tmp/request-slugs.txt
           fi
