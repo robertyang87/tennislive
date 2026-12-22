@@ -4,11 +4,8 @@
 推送，整条链跑在 GitHub Actions 上。底层是一套 WTA / ATP 巡回赛的北京时间
 赛程赛果 CLI——它现在是这条线的取数底座，不再是这个仓库的主业。
 
-> ⚠️ **动手之前先读 [`CLAUDE.md`](CLAUDE.md)**，不是这份。那里是协作约定：
-> 授权边界、不可逆动作的闸、选题与栏目口径、方法论；更深一层的档案按主题分在
-> `.claude/skills/`（封面、源片、流水线、版式、出片手艺、文案、开发实践七份，
-> 撞上那类工作时才加载）。
->
+> ⚠️ **动手之前先读 [`docs/system/00-总纲.md`](docs/system/00-总纲.md)**（本仓唯一平台中立规范源：视觉、流水线 SOP、闸门、命名归档、资源分层与代码红线）。
+> [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md) 仅作各平台入口指针与操作约定；
 > 这份 README 只回答一件事：**这个仓库里有什么，怎么跑起来。**
 
 ## 栏目
@@ -18,11 +15,10 @@
 
 | 栏目 | 相对握手 | 承诺 | 单位 | 生产线 |
 |---|---|---|---|---|
-| **赛场之上** | 打到握手为止 | 比赛本身：集锦画面 ＋ 配音讲清走势、转折和回应 | 一场 | 集锦视频 |
-| **赛后开麦** | 话筒递过来 | 打完的人自己怎么说 | 一句话 | 采访视频 |
-| **昨日好球** | —— | 昨夜官方剪出来的那一个回合 | 一分 | 单分视频 |
-| **网球有故事** | —— | 一个人人见过、没人讲得清的网球现象，讲清它的来历和现在 | 一个现象 | 解说视频 |
-| **历史上的今天** | —— | 这一天发生过的那件事 | 一个日子 | 图文知识帖 |
+| **赛场之上** | 打到握手为止 | 比赛本身：集锦画面 ＋ 配音讲清走势、转折和回应（含 Flash 变体） | 一场 | 集锦视频 |
+| **网球有故事** | —— | 一个人人见过、没人讲得清的网球现象，讲清它的来历和现在（含嵌入采访段） | 一个现象 | 解说视频 |
+| **vibeTennis** | —— | 网球背后的物理、生物力学与数据硬核科普（3D 渲染 + 双语） | 一个命题 | 3D 科普视频 |
+| ~~**赛后开麦**~~ | 话筒递过来 | ~~打完的人自己怎么说~~ **2026-11-30 起停作独立栏目**，采访段并入「网球有故事」（`docs/system/02-流水线SOP.md`） | 一句话 | 嵌入采访段 |
 | ~~**开球之前**~~ | 之前 | ~~还没开打的比赛，把两边这几年的来路摆在一起~~ **2026-08-17 起不做新的**（判据 `test_解说视频的栏目只剩网球有故事一个`） | 一场 | 解说视频 |
 
 栏目怎么选、撤掉过哪些、为什么只留这几个，见 [`docs/columns.md`](docs/columns.md)；
@@ -38,8 +34,7 @@ tennislive results --date yesterday # 昨日赛果
 tennislive schedule --date tomorrow # 明日赛程
 tennislive live                     # 进行中的比赛
 tennislive coverage                 # 数据源与赛事覆盖报告（一张 coverage.txt）
-tennislive brief                    # 网球热点简报：扫新闻 → 聚热点 → 中文要点 → 一条推送
-tennislive content                  # 内容雷达：赛前焦点的完整小红书内容包
+tennislive brief                    # 网球热点简报：扫新闻 → 聚热点 → 一条推送
 ```
 
 所有时间均为北京时间；`--date` 支持 `YYYY-MM-DD` / `today` / `yesterday` /
@@ -47,10 +42,9 @@ tennislive content                  # 内容雷达：赛前焦点的完整小红
 （Ubuntu：`sudo apt install fonts-noto-cjk fonts-noto-color-emoji`）。
 
 还有几条底层命令，日常不直接用：`topic-radar` / `flash-radar`（只出候选队列，
-日常走 `brief`）、`flash-card`（单图快讯卡）、`knowledge-adhoc`（单篇知识帖）、
-`explainer`（解说视频）、`video`（已授权素材中文化）、`publish`（发布）。
+日常走 `brief`）、`explainer`（解说视频）、`publish`（发布）。
 
-> `tennislive digest` 已删除：它的产物没人用，覆盖率报告抽成了 `coverage` 自己一条。
+> `tennislive digest`、`content`、`flash-card`、`knowledge-adhoc` 已退场删除（见 `docs/system/sunset-registry.md` `SUN-2026-114`–`117`）。
 
 ## 三条视频生产线
 
@@ -60,8 +54,9 @@ tennislive content                  # 内容雷达：赛前焦点的完整小红
 | 线 | 工作流 | spec | mode |
 |---|---|---|---|
 | **赛场之上**（集锦复盘） | `match-reel.yml` | `specs/reels/<slug>.json` | `probe` 下源片出缩略图墙和死球切点 → `cover` 只出封面 → `narration` 只查旁白装不装得下 → `render` 出成片（渲完只改了注解/推送字段就 `reattest`：不重渲、重出质检凭证，先跑 `tools/reattest_check.py --slug <slug>`）→ `push` 推已落库的成片 |
-| **赛后开麦**（采访） | `interview-clip.yml` | `specs/interviews/<slug>.json` | `subs` 取字幕切行（之后顺手跑第二份 ASR、交报告）→ `cover` 扫一段封面候选（`cover_candidates.json` 进仓库，候选墙走 artifact）→ `render` 先验封面再转写校验再编码 → `push` |
-| **网球有故事**（解说） | `explainer.yml` | 脚本在 `video/explainer.py` 的 `_SCRIPTS` | 直接 `slug` 出片 |
+| **网球有故事**（解说） | `explainer.yml` | `specs/explainers/<slug>.json` | 直接 `slug` 出片 |
+| **vibeTennis**（3D 科普） | `vibetennis.yml` | `specs/vibetennis/<slug>.json` | Three.js 分段渲染 + 字幕叠加 + `finalize` / `release` / `push` |
+| **赛后开麦**（存量/嵌入采访） | `interview-clip.yml` | `specs/interviews/<slug>.json` | `subs` 取字幕切行 → `cover` 扫封面候选 → `render` 验封面与转写后编码 → `push` |
 
 配套的小红书正文是同名的 `.xhs.txt`（改文案不用重渲，它不在渲染那条哈希链上）。
 
@@ -107,17 +102,16 @@ python -m edge_tts --voice zh-CN-YunjianNeural --rate=+6% --pitch=+0Hz \
 
 `orchestrate.yml` 每 10 分钟扫一次赛果赛程，打分、路由、去重，再自动 dispatch
 probe 并备料；候选报告写进 job summary，不用翻日志。往下接
-`reel-auto-ready.yml`（草稿转正）、`reel-dispatch-queue.yml`、
-`auto-push-reel.yml` / `auto-push-interview.yml` / `auto-push-explainer.yml`
-（合进 main 之后按 `push.auto` 自动推送）。发出去之后，`reel-cover-upgrade.yml`
+`reel-auto-ready.yml`（草稿转正）、`auto-push.yml`（合进 main 之后按 `push.auto`
+统一自动推送各栏目）。发出去之后，`reel-cover-upgrade.yml`
 每 20 分钟查一次近 48 小时的抽帧封面：官方图一到、机器闸全过就换图重渲重推
 （`tools/cover_upgrade.py`，账在 `data/cover_upgrades.json`）。
 
 状态看板和复制页共用一个 GitHub Pages 部署（`pages.yml`），
 观测口径见 [`docs/orchestration-observability.md`](docs/orchestration-observability.md)。
 
-仓库里一共 50 条工作流，其余多是一次性的补救、探测和自检（`probe.yml`、
-`source-health.yml`、`pipeline-health.yml`、`pushplus-selftest.yml`…）。
+其余工作流覆盖健康巡检与探测（`source-health.yml`、`pipeline-health.yml`、
+`fetch-media.yml`、`voice-review.yml`、`import-source.yml` 等，详见 `.github/workflows/`）。
 
 ## 发布链路
 
@@ -265,12 +259,14 @@ src/tennislive/
 ├── video/            # 解说视频、TTS、字幕、示意图、水印、片尾
 └── publish/          # 公众号草稿 API / PushPlus
 
-specs/                # 片子的内容真相：reels 239 / interviews 100 / explainers 2
-tools/                # 181 个脚本：出片、探测、质检、编排（别每次现搓）
-tests/                # 161 个测试文件——仓库里几乎每条规矩都在这儿有判据
-docs/                 # 栏目、快路、版式、取材、复盘
-.claude/skills/       # 七份主题档案，按需加载
-.github/workflows/    # 50 条：生产线、自动推送、编排、探测与自检
+specs/                # 片子的内容真相：reels / explainers / vibetennis / interviews / stories
+tools/                # 出片、探测、质检、编排脚本（别每次现搓）
+tests/                # 全仓规范、合同与行为判据测试集
+docs/system/          # 唯一平台中立规范源（00–11、exceptions、sunset-registry）
+docs/                 # 栏目、快路、版式、取材、复盘档案
+.claude/skills/       # 主题档案，按需加载
+.github/workflows/    # 生产线、自动推送、编排、探测与自检工作流
+.github/actions/      # 共用 CI Composite Actions（setup-tennislive）
 ```
 
 ## 开发
