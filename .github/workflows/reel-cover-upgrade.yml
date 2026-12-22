@@ -200,7 +200,7 @@ jobs:
           while read -r SLUG; do
             [ -n "$SLUG" ] || continue
             git add --sparse specs/reels/"$SLUG".json
-            git add --sparse assets/reel/"$SLUG"-official.*
+            # 2026-12-22 瘦身：官方图字节不再回仓（assets/reel 已剥离），spec+账照常提交
           done < "$RUNNER_TEMP/upgraded.txt"
           git add --sparse data/cover_upgrades.json
           # python3：0 条目标的那一班没跑 setup-python，而对账重派照样要提交账
