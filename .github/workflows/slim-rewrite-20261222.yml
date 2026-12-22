@@ -44,10 +44,10 @@ jobs:
             echo "$r:refs/keep/tag/${r#refs/tags/}"
           done > /tmp/keep-tags.txt
           wc -l /tmp/keep-branches.txt /tmp/keep-tags.txt
-          split -l 200 /tmp/keep-branches.txt /tmp/kb-
-          for f in /tmp/kb-*; do git push origin $(cat "$f"); done
-          split -l 200 /tmp/keep-tags.txt /tmp/kt-
-          for f in /tmp/kt-*; do git push origin $(cat "$f"); done
+          split -l 25 /tmp/keep-branches.txt /tmp/kb-
+          for f in /tmp/kb-*; do for i in 1 2 3; do git push origin $(cat "$f") && break || sleep 10; done; done
+          split -l 25 /tmp/keep-tags.txt /tmp/kt-
+          for f in /tmp/kt-*; do for i in 1 2 3; do git push origin $(cat "$f") && break || sleep 10; done; done
           echo "keep branch refs: $(git ls-remote origin 'refs/keep/branch/*' | wc -l)"
           echo "keep tag refs: $(git ls-remote origin 'refs/keep/tag/*' | wc -l)"
       - name: prune rewrite main
@@ -155,11 +155,11 @@ jobs:
           git push --force origin "$NEW:refs/heads/main"
           git ls-remote --heads origin | awk '{print $2}' | sed 's#refs/heads/##' | grep -vx main > /tmp/del-branches.txt
           wc -l /tmp/del-branches.txt
-          split -l 100 /tmp/del-branches.txt /tmp/db-
+          split -l 50 /tmp/del-branches.txt /tmp/db-
           for f in /tmp/db-*; do git push origin --delete $(cat "$f"); done
           git for-each-ref refs/tags --format='%(refname)' > /tmp/tags.txt
           while read -r t; do git update-ref "$t" "$NEW"; done < /tmp/tags.txt
-          split -l 200 /tmp/tags.txt /tmp/tg-
+          split -l 50 /tmp/tags.txt /tmp/tg-
           for f in /tmp/tg-*; do
             git push --force origin $(while read -r t; do echo "$t:$t"; done < "$f")
           done
