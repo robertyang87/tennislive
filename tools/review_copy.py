@@ -90,6 +90,14 @@ def fetch_released_film(slug: str) -> Path:
     #
     # ⚠️ **先按「有 render.json」筛一道**：两种深度混在一起排序没有意义，而
     # `render.json` 正是下一步要读的那份产物——筛掉的必然也用不了。
+    import atexit
+    import re
+    import shutil
+    from urllib.parse import urlparse
+
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", slug) or ".." in slug:
+        raise SystemExit(f"非法 slug（拒绝 glob / 路径穿越）：{slug!r}")
+
     found = {*root.glob(f"output/*/*/{slug}"), *root.glob(f"output/*/{slug}")}
     hits = sorted((d for d in found if (d / "render.json").is_file()),
                   key=lambda d: d.as_posix(), reverse=True)
@@ -113,14 +121,25 @@ def fetch_released_film(slug: str) -> Path:
             f"{outdir}/render.json 里没有 video_url，{local} 也不在。\n"
             "  这条片子还没渲完？先看一眼那份 render.json。")
 
-    import urllib.request
+    scheme = urlparse(url).scheme.lower()
+    if scheme not in ("http", "https"):
+        raise SystemExit(f"拒绝非 http/https 的成片链接：{url!r}")
+
+    import requests
 
     tmp = Path(tempfile.mkdtemp(prefix="review-copy-"))
+    atexit.register(shutil.rmtree, tmp, True)
     dest = tmp / f"{slug}.mp4"
     print(f"[审片版] 从 Release 拉成片：{url}")
     try:
-        urllib.request.urlretrieve(url, dest)  # noqa: S310  # 只认 render.json 里的链接
+        with requests.get(url, stream=True, timeout=(15, 180)) as resp:
+            resp.raise_for_status()
+            with dest.open("wb") as fh:
+                for chunk in resp.iter_content(chunk_size=1024 * 1024):
+                    if chunk:
+                        fh.write(chunk)
     except Exception as exc:  # noqa: BLE001
+        shutil.rmtree(tmp, ignore_errors=True)
         raise SystemExit(f"成片下不下来（{exc}）——Release 链接过期或者网络不通？") from exc
     print(f"[审片版] 拿到 {dest.stat().st_size / MIB:.1f} MiB → {dest}")
     return dest

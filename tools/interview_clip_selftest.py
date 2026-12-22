@@ -76,9 +76,18 @@ def make_venv(path: Path) -> Path:
     if not (py := path / "bin" / "python").exists():
         print(f"建 venv：{path}")
         subprocess.run([sys.executable, "-m", "venv", str(path)], check=True)
+    import shlex  # noqa: PLC0415
+
     line = _pip_line()
     print(f"照工作流装：{line}")
-    subprocess.run(f"{path}/bin/{line}", shell=True, check=True, cwd=ROOT)
+    tokens = shlex.split(line)
+    if tokens and tokens[0] in ("pip", "pip3"):
+        cmd = [str(py), "-m", "pip", *tokens[1:]]
+    elif len(tokens) >= 3 and tokens[0] in ("python", "python3") and tokens[1:3] == ["-m", "pip"]:
+        cmd = [str(py), *tokens[1:]]
+    else:
+        raise SystemExit(f"不支持的 pip 安装行（拒绝 shell=True 执行）：{line}")
+    subprocess.run(cmd, check=True, cwd=ROOT)
     subprocess.run([str(py), "-m", "playwright", "install", "chromium"], check=False)
     return py
 

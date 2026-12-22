@@ -63,10 +63,11 @@ push_interview_dispatch_retry() {
       return 0
     fi
     if [ "$attempt" -eq "$attempts" ]; then break; fi
+    sleep "${GIT_PUSH_RETRY_SLEEP:-2}"
     git fetch origin "$ref" || { rm -f "$theirs"; return 1; }
     git show "FETCH_HEAD:$state" > "$theirs" \
       || { rm -f "$theirs"; return 1; }
-    python tools/merge_orchestration_state.py --kind interview \
+    python3 tools/merge_orchestration_state.py --kind interview \
       --base "$base" --ours "$ours" --theirs "$theirs" --out "$state" \
       || { rm -f "$theirs"; return 1; }
     git reset --mixed FETCH_HEAD || { rm -f "$theirs"; return 1; }

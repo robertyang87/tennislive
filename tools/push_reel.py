@@ -124,7 +124,7 @@ def video_url(outdir: Path, name: str) -> str:
     size = (outdir / name).stat().st_size
     path = f"{outdir.as_posix()}/{name}"
     if size <= JSDELIVR_MAX_BYTES:
-        return f"{jsdelivr_base(REPO, BRANCH)}/{path}"
+        return f"{jsdelivr_base(REPO, asset_ref())}/{path}"
     print(f"[链接] 成片 {size / 1e6:.1f} MB 超过 jsDelivr 的 20 MB 上限，改用 raw")
     return f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{path}"
 
@@ -740,7 +740,7 @@ def stat_card_omitted_for_film(copy_path: Path) -> bool:
         import stat_card_omission_gate  # noqa: PLC0415
 
         return stat_card_omission_gate.omitted(spec_of(copy_path))
-    except Exception:  # noqa: BLE001 - 读不到就照原闸拒发，不放行
+    except (Exception, SystemExit):  # noqa: BLE001 - 读不到就照原闸拒发，不放行
         return False
 
 
