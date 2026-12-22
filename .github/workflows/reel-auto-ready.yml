@@ -7,7 +7,6 @@ on:
     branches: [main]
     paths:
       - 'specs/reels/pending/*.draft.json'
-      - 'assets/reel/*-cover.jpg'
       - '.github/workflows/reel-auto-ready.yml'
   schedule:
     - cron: "6,16,26,36,46,56 * * * *"
@@ -213,7 +212,7 @@ jobs:
           # retry_feed_blocks 先写 <slug>.draft.json.tmp 再换名：被掐在两步之间会留下它，别提交进去
           rm -f specs/reels/pending/*.tmp
           mkdir -p data/reel-dispatch-outbox
-          git add specs/reels assets/reel data/reel-dispatch-outbox
+          git add specs/reels data/reel-dispatch-outbox
           if git diff --cached --quiet; then
             echo "没有新证据/正式 spec"
             exit 0
