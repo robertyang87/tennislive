@@ -16,11 +16,11 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import mimetypes
 import os
-import re
-import tempfile
+import time
 from pathlib import Path
 
 import requests
@@ -79,6 +79,7 @@ class WeChatPublisher:
         if proxy:
             self.session.proxies = {"https": proxy, "http": proxy}
         self._token: str | None = None
+        self._token_expires_at: float = 0.0
 
     # ---- 基础 ----
 
@@ -87,23 +88,41 @@ class WeChatPublisher:
             raise WeChatError(_explain(data["errcode"], data.get("errmsg", "")))
         return data
 
+    def _request_json(self, method: str, url: str, **kwargs) -> dict:
+        try:
+            resp = getattr(self.session, method)(url, timeout=self.timeout, **kwargs)
+            resp.raise_for_status()
+        except requests.RequestException as exc:
+            raise WeChatError(f"微信接口请求失败 ({url}): {exc}") from exc
+        try:
+            data = resp.json()
+        except ValueError as exc:
+            raise WeChatError(f"微信接口返回非 JSON ({url}): {exc}") from exc
+        return self._check(data)
+
+    def _post_utf8_json(self, url: str, payload: dict, **kwargs) -> dict:
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        headers = {"Content-Type": "application/json; charset=utf-8"}
+        return self._request_json("post", url, data=body, headers=headers, **kwargs)
+
     def access_token(self) -> str:
-        if self._token:
+        if self._token and time.monotonic() < self._token_expires_at:
             return self._token
-        resp = self.session.get(
+        data = self._request_json(
+            "get",
             f"{API}/token",
             params={
                 "grant_type": "client_credential",
                 "appid": self.appid,
                 "secret": self.secret,
             },
-            timeout=self.timeout,
         )
-        data = self._check(resp.json())
         token = data.get("access_token")
         if not token:
             raise WeChatError(f"获取 access_token 失败: {data}")
+        expires_in = int(data.get("expires_in") or 7200)
         self._token = token
+        self._token_expires_at = time.monotonic() + max(60, expires_in - 300)
         return token
 
     # ---- 素材 ----
@@ -111,7 +130,8 @@ class WeChatPublisher:
     def upload_thumb(self, image_path: str | Path) -> str:
         """上传封面图为永久素材，返回 thumb_media_id."""
         with open(image_path, "rb") as f:
-            resp = self.session.post(
+            data = self._request_json(
+                "post",
                 f"{API}/material/add_material",
                 params={"access_token": self.access_token(), "type": "image"},
                 files={
@@ -121,9 +141,7 @@ class WeChatPublisher:
                         mimetypes.guess_type(str(image_path))[0] or "image/jpeg",
                     )
                 },
-                timeout=self.timeout,
             )
-        data = self._check(resp.json())
         media_id = data.get("media_id")
         if not media_id:
             raise WeChatError(f"上传封面素材失败: {data}")
@@ -132,7 +150,8 @@ class WeChatPublisher:
     def upload_content_image(self, image_path: str | Path) -> str:
         """上传正文图片（不占素材库配额），返回可嵌入正文的 URL."""
         with open(image_path, "rb") as f:
-            resp = self.session.post(
+            data = self._request_json(
+                "post",
                 f"{API}/media/uploadimg",
                 params={"access_token": self.access_token()},
                 files={
@@ -142,9 +161,7 @@ class WeChatPublisher:
                         mimetypes.guess_type(str(image_path))[0] or "image/jpeg",
                     )
                 },
-                timeout=self.timeout,
             )
-        data = self._check(resp.json())
         url = data.get("url")
         if not url:
             raise WeChatError(f"上传正文图片失败: {data}")
@@ -170,14 +187,12 @@ class WeChatPublisher:
             "need_open_comment": 1,
             "only_fans_can_comment": 0,
         }
-        resp = self.session.post(
+        # requests 的 json= 会把中文转成 \uXXXX，手动编码 UTF-8 原文更稳妥
+        data = self._post_utf8_json(
             f"{API}/draft/add",
+            {"articles": [article]},
             params={"access_token": self.access_token()},
-            json={"articles": [article]},
-            timeout=self.timeout,
         )
-        # requests 的 json= 会把中文转成 \uXXXX，微信接口兼容；但保险起见手动编码
-        data = self._check(resp.json())
         media_id = data.get("media_id")
         if not media_id:
             raise WeChatError(f"新建草稿失败: {data}")
@@ -206,13 +221,11 @@ class WeChatPublisher:
                 ]
             },
         }
-        resp = self.session.post(
+        data = self._post_utf8_json(
             f"{API}/draft/add",
+            {"articles": [article]},
             params={"access_token": self.access_token()},
-            json={"articles": [article]},
-            timeout=self.timeout,
         )
-        data = self._check(resp.json())
         media_id = data.get("media_id")
         if not media_id:
             raise WeChatError(f"新建图片消息草稿失败: {data}")
@@ -221,13 +234,11 @@ class WeChatPublisher:
 
     def publish_draft(self, media_id: str) -> str:
         """把草稿提交发布（异步），返回 publish_id."""
-        resp = self.session.post(
+        data = self._post_utf8_json(
             f"{API}/freepublish/submit",
+            {"media_id": media_id},
             params={"access_token": self.access_token()},
-            json={"media_id": media_id},
-            timeout=self.timeout,
         )
-        data = self._check(resp.json())
         publish_id = data.get("publish_id")
         if not publish_id:
             raise WeChatError(f"提交发布失败: {data}")

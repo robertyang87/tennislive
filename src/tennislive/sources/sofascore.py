@@ -92,8 +92,13 @@ class SofaScoreSource(TennisSource):
         )
 
     def _fetch(self, d: date) -> list[dict]:
+        import requests  # noqa: PLC0415
+
         url = URL.format(d=d.isoformat())
-        resp = self.session.get(url, timeout=self.timeout)
+        try:
+            resp = self.session.get(url, timeout=self.timeout)
+        except requests.RequestException as e:
+            raise SourceError(f"SofaScore 请求失败: {e}") from e
         if resp.status_code != 200:
             raise SourceError(f"SofaScore HTTP {resp.status_code}（数据中心 IP 可能被封）")
         try:

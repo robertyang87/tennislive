@@ -415,7 +415,9 @@ def translate_cues(
 
 
 def _subtitle_filter(subtitle_path: Path) -> str:
-    escaped = subtitle_path.resolve().as_posix().replace(":", r"\:").replace("'", r"\'")
+    escaped = subtitle_path.resolve().as_posix()
+    for ch in ("\\", ":", "'", ",", ";", "[", "]"):
+        escaped = escaped.replace(ch, f"\\{ch}")
     style = "FontName=Noto Sans CJK SC,FontSize=18,Outline=1,Shadow=0,MarginV=28"
     return f"subtitles=filename='{escaped}':force_style='{style}'"
 
