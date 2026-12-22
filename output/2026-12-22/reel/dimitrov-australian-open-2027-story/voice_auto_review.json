@@ -1,0 +1,2133 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "3c0b8720c4288679949ff103bccb4b67a9e2c562a8d4d4834c77609b39b5adf1",
+    "render_inputs_sha256": "6ebe0f52e1f1d8083502e359e0d49a4f953b54485c595531f782cb87d146124b",
+    "spec_sha256": "d3a5fb2a10d429d829c95813d018688ecd8a893aa92cf36f18f45d024cad2365",
+    "film_sha256": "a84153f98a90e586a76500e60fa6d87934ec14c9b0a1b80b7fe74f16b0c1d69c",
+    "inventory_sha256": "7e4ce8a4730bb0c9fb26a45c71dc73e132330d12c9b20ee9ef5243efc487f463"
+  },
+  "asr_model": "faster-whisper small (CPU, independent recognition on 44 tracks, context 没落下 méi là xià, 他得 tā děi with paired homophones)",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-12-22T16:02:59+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:38f87ed19a17e55d53b73411b1f2d84744477a593b1ecb77c900a5945d896d16",
+      "audio_sha256": "cf9765a07eb82e1292df43c5c012c052b5f23a1be5c01aaf081b627f7dfd1dc3",
+      "pass": true,
+      "result_of": "bundle:38f87ed19a17e55d53b73411b1f2d84744477a593b1ecb77c900a5945d896d16"
+    },
+    {
+      "id": "bundle:e5122de29acaf6a817376c398bd034e01fb0ca6410d030af1d16687b6ebd56a6",
+      "audio_sha256": "c9c10520153e072451e5b24c44e0b70ca312460ce7926d4e42fe54db347a6ff6",
+      "pass": true,
+      "result_of": "bundle:e5122de29acaf6a817376c398bd034e01fb0ca6410d030af1d16687b6ebd56a6"
+    },
+    {
+      "id": "bundle:10d8a0b5334c54ebb16e15b17805e9eb0e6a0cb008dceaa729f2aa16e767f42e",
+      "audio_sha256": "1f099d5b9edd28a1e55cf141969c39d276a7c6fe6966725e2e22057f933b24ec",
+      "pass": true,
+      "result_of": "bundle:10d8a0b5334c54ebb16e15b17805e9eb0e6a0cb008dceaa729f2aa16e767f42e"
+    },
+    {
+      "id": "bundle:efdcedf3f4d1dc01b79b80ec1006a921a0c9973459e885d3f676e4618d5d6c59",
+      "audio_sha256": "9972d394e34268091742ccada25cf608da23cd13ea38b84cb7d65d8bb2b785b6",
+      "pass": true,
+      "result_of": "bundle:efdcedf3f4d1dc01b79b80ec1006a921a0c9973459e885d3f676e4618d5d6c59"
+    },
+    {
+      "id": "bundle:abfd9e813b39b022ac52ff2bc1fe2d1903f23f65ff3627093ad40071085f8805",
+      "audio_sha256": "5f64575d45cf2ae1c70b80d8ca4b49f5a6932e883c92e31234a0c9fa73e0e564",
+      "pass": true,
+      "result_of": "bundle:abfd9e813b39b022ac52ff2bc1fe2d1903f23f65ff3627093ad40071085f8805"
+    },
+    {
+      "id": "bundle:c965a55d408b669570cccd8513e15b69481d874f67c14ac5895e0a72f803afd6",
+      "audio_sha256": "1c9cd55c9b37d9b4c2205c9d2ea02fe285d102881fc0b3b8132f4965bc320e78",
+      "pass": true,
+      "result_of": "bundle:c965a55d408b669570cccd8513e15b69481d874f67c14ac5895e0a72f803afd6"
+    },
+    {
+      "id": "bundle:240fdeca136e10f5709f87fc36a81baa9e9ea7d186373addcb2aabd60c1c1536",
+      "audio_sha256": "4da39e382cfa7c93dcfb07cedff3318ede00c2b1c0af2e9bf3648e3c28b4c8ff",
+      "pass": true,
+      "result_of": "bundle:240fdeca136e10f5709f87fc36a81baa9e9ea7d186373addcb2aabd60c1c1536"
+    },
+    {
+      "id": "bundle:ea5bbae05e2075fe51ebf8ced575c9c06cc8c010f843003de50e65051038aa0b",
+      "audio_sha256": "52e110fdded7bbdae4045fca59d5f054756a3d7ba035bbb5fad1c9cc5ee45d7d",
+      "pass": true,
+      "result_of": "bundle:ea5bbae05e2075fe51ebf8ced575c9c06cc8c010f843003de50e65051038aa0b"
+    },
+    {
+      "id": "bundle:c9c6a07c6e5b1e8729b06821f80a456e895a176380cec42f7cabf6614dc10dec",
+      "audio_sha256": "f6262c7ae2633f7645fd63358e5b8959573fac946a749d928b279baff0f8bf30",
+      "pass": true,
+      "result_of": "bundle:c9c6a07c6e5b1e8729b06821f80a456e895a176380cec42f7cabf6614dc10dec"
+    },
+    {
+      "id": "bundle:0583068571b604f26ea4f8bdb7fbcf359ba5f3d6eedafab784cfb36315490158",
+      "audio_sha256": "0e29ce9a78976369841c38ecd53aa4ffd9b9dcf47ab1d2aa5ce9d7c0a46a3024",
+      "pass": true,
+      "result_of": "bundle:0583068571b604f26ea4f8bdb7fbcf359ba5f3d6eedafab784cfb36315490158"
+    },
+    {
+      "id": "bundle:6a790b6c5a3b8b478612d82fcd87b88979b9f08adc049139e1018ef9fa1ee3e2",
+      "audio_sha256": "ecf1c92ebb0e3e9dfd8ccf5db00c171a5062ae88c9a2295f4e9d59ee5b730d39",
+      "pass": true,
+      "result_of": "bundle:6a790b6c5a3b8b478612d82fcd87b88979b9f08adc049139e1018ef9fa1ee3e2"
+    },
+    {
+      "id": "bundle:8161b12b39e367fb45e35505c0573c3471bdee707a2313c00ad67828340e6473",
+      "audio_sha256": "0cb4d36d8a5dbd0ef2466a42f19b88449d1dc3ede6b494ee5eac5d283366f18d",
+      "pass": true,
+      "result_of": "bundle:8161b12b39e367fb45e35505c0573c3471bdee707a2313c00ad67828340e6473"
+    },
+    {
+      "id": "bundle:6ed46c42eb4836ee5ff0f1bdab788f05d922637dfbf16a447f910b52b40ea429",
+      "audio_sha256": "9f020851a84c64ac903a8322ce99ce5703d0108acfb2774b2d528c7221f6cb5e",
+      "pass": true,
+      "result_of": "bundle:6ed46c42eb4836ee5ff0f1bdab788f05d922637dfbf16a447f910b52b40ea429"
+    },
+    {
+      "id": "bundle:ed3ae4cd855495cd31837c85a72448d4bd62dcc236044f3190c32f28fe24400c",
+      "audio_sha256": "1c88533d9a806e6cdc20f0deadd5aee36ae57f6d3feaa47b7e2537e66541c05d",
+      "pass": true,
+      "result_of": "bundle:ed3ae4cd855495cd31837c85a72448d4bd62dcc236044f3190c32f28fe24400c"
+    },
+    {
+      "id": "bundle:e1714fd9e389621be85ad9fec976a262683fb8333608db2ce4aa9afbdec22f3d",
+      "audio_sha256": "d3a88f567356b6a34225e63dd541c9b5a01e88cb800b44f573fe0950d6ff81f5",
+      "pass": true,
+      "result_of": "bundle:e1714fd9e389621be85ad9fec976a262683fb8333608db2ce4aa9afbdec22f3d"
+    },
+    {
+      "id": "bundle:d5599c86078b87bfd6a9e5c5c86e9e8533376f9002a858bc925c4efdd5b6c9fb",
+      "audio_sha256": "ed26411f4b0adb08f5effc9272c7bcf76677431986c9d186e180ab50284f1b2e",
+      "pass": true,
+      "result_of": "bundle:d5599c86078b87bfd6a9e5c5c86e9e8533376f9002a858bc925c4efdd5b6c9fb"
+    },
+    {
+      "id": "bundle:606c4500d12773b908271d971094ce0d0e4c8c54fa1b39da9b07087f38c84baa",
+      "audio_sha256": "f6dfa96f426c49281a5c0da14fee728bcfc204d366565cb6c9f9acfe1f78dd74",
+      "pass": true,
+      "result_of": "bundle:606c4500d12773b908271d971094ce0d0e4c8c54fa1b39da9b07087f38c84baa"
+    },
+    {
+      "id": "bundle:7375199ac2e14c7d21db152f25c2b436773ddedf782687293e1297af101bd81a",
+      "audio_sha256": "6fa7c88b0bb11002957b071d79ab7756976f555f0c7af0d66ac4e083c1e2bb5e",
+      "pass": true,
+      "result_of": "bundle:7375199ac2e14c7d21db152f25c2b436773ddedf782687293e1297af101bd81a"
+    },
+    {
+      "id": "bundle:39818b226bb1bf009126c6b012351c41f686a816a601d7d46e184f3249118b96",
+      "audio_sha256": "696a33324587ffb6fe97f061fb73da94a2e714478d476734c4f0bde09b87d45b",
+      "pass": true,
+      "result_of": "bundle:39818b226bb1bf009126c6b012351c41f686a816a601d7d46e184f3249118b96"
+    },
+    {
+      "id": "bundle:246553d884dfafcfc69181a681c51d405d6941ef7c8f44c3c63c34c789d62c19",
+      "audio_sha256": "fee1046021fd6f42ba2d6cd964f44709596da44acc36c2bd271bb3a1b46908a0",
+      "pass": true,
+      "result_of": "bundle:246553d884dfafcfc69181a681c51d405d6941ef7c8f44c3c63c34c789d62c19"
+    },
+    {
+      "id": "bundle:6e27d1eebd7f913af116847c3fc98bb277a468f67cc560c2fc0f7e7462de38ed",
+      "audio_sha256": "12a4cf01e7434d827c8ad11bbbdb8c555843ef909c9e6e7f19e7c3a1aa9e726e",
+      "pass": true,
+      "result_of": "bundle:6e27d1eebd7f913af116847c3fc98bb277a468f67cc560c2fc0f7e7462de38ed"
+    },
+    {
+      "id": "bundle:94366f6455a844152f860693d942540dd55a509b009192242001194893b4cbe9",
+      "audio_sha256": "8c790c7027b396ffbd5ea1a6c27fac55573b2c1b1abe6de2ebf25e6fb49eb54e",
+      "pass": true,
+      "result_of": "bundle:94366f6455a844152f860693d942540dd55a509b009192242001194893b4cbe9"
+    },
+    {
+      "id": "bundle:d4b3b50849407b1ec329f026de27694eebc4a456a5326a2dd35a5b4eb00616be",
+      "audio_sha256": "faf89629865b37bec1dc3d2730600e41c098dad1686ad9c52945f0a448299a46",
+      "pass": true,
+      "result_of": "bundle:d4b3b50849407b1ec329f026de27694eebc4a456a5326a2dd35a5b4eb00616be"
+    },
+    {
+      "id": "bundle:f519cee160fa0666d3981138e95ef9746ab3bf908558508b642032818db18c28",
+      "audio_sha256": "d9ad902c091e1a084686ba5e51c99ec3e8b0602320cf24a050bccfc4741afaf7",
+      "pass": true,
+      "result_of": "bundle:f519cee160fa0666d3981138e95ef9746ab3bf908558508b642032818db18c28"
+    },
+    {
+      "id": "bundle:a6248de2298f5058532f1a084f3ec401d7f43c1b8a5713ff3ba60b119cb52132",
+      "audio_sha256": "1457eaaa384060650c0148c4edc60d1a371439be03416ccb76efc92cb953fb42",
+      "pass": true,
+      "result_of": "bundle:a6248de2298f5058532f1a084f3ec401d7f43c1b8a5713ff3ba60b119cb52132"
+    },
+    {
+      "id": "bundle:5cd7edd050e4078655253f0ce9bf5ced5268de7dbbc3012f6e2b95acc020c757",
+      "audio_sha256": "aba39991a6f8ed8222c92c796b1909977fce94a1b46d1b408e40db56d11eae2a",
+      "pass": true,
+      "result_of": "bundle:5cd7edd050e4078655253f0ce9bf5ced5268de7dbbc3012f6e2b95acc020c757"
+    },
+    {
+      "id": "bundle:42f9d064e2bd629996f1929a805c935a675d149dbf1ab91599ea1cdacc34b3b3",
+      "audio_sha256": "0fc3f48a9c92057c451ad7512b584c4e3649f27eeb4e4732076d6bdf4f14d8ff",
+      "pass": true,
+      "result_of": "bundle:42f9d064e2bd629996f1929a805c935a675d149dbf1ab91599ea1cdacc34b3b3"
+    },
+    {
+      "id": "bundle:29e7366f008e12593a8cf7b0015d24b599992622c141033ddab3d46db149d05f",
+      "audio_sha256": "2b3b4efaaf162d952196386dbcf48e7251b0dbc9c91ceded0429b061ce539c62",
+      "pass": true,
+      "result_of": "bundle:29e7366f008e12593a8cf7b0015d24b599992622c141033ddab3d46db149d05f"
+    },
+    {
+      "id": "bundle:664d8ab1726856528a778c05ec8e7b2c14084d3583a756244b76223a4b21b98a",
+      "audio_sha256": "489f782d0bd1c186244fcbbae0d285a9410c5eba5783f25bfcb266763efabacb",
+      "pass": true,
+      "result_of": "bundle:664d8ab1726856528a778c05ec8e7b2c14084d3583a756244b76223a4b21b98a"
+    },
+    {
+      "id": "bundle:333ae48d90d180bbd4efdf80178ba6d8791ee7a536a9c8c59da90b8e9a21dee9",
+      "audio_sha256": "0af94f86798bb7339f4ea1ad7d0bba8ce9e390acef744323d9005f939f342c8a",
+      "pass": true,
+      "result_of": "bundle:333ae48d90d180bbd4efdf80178ba6d8791ee7a536a9c8c59da90b8e9a21dee9"
+    },
+    {
+      "id": "bundle:a751e5f045b09c7879aaca45436d5b6394364b5669c457d94e45408f03d41025",
+      "audio_sha256": "a708cbe7d020151f779162afc35e7efbaa7b67de7e8f8ec08bdb257ff4047ae6",
+      "pass": true,
+      "result_of": "bundle:a751e5f045b09c7879aaca45436d5b6394364b5669c457d94e45408f03d41025"
+    },
+    {
+      "id": "bundle:b6c6e80f4638389fb6cb7c0272900e887c8cef47af2b1e733b8ad202f9afbc86",
+      "audio_sha256": "598befc619d6266b82ea0ea0ecc38f4573927a823a2d5705e7538b37fd60f8b2",
+      "pass": true,
+      "result_of": "bundle:b6c6e80f4638389fb6cb7c0272900e887c8cef47af2b1e733b8ad202f9afbc86"
+    },
+    {
+      "id": "bundle:3cb2a8a3f106e3b10b13bd8e61aa92b596d8f47e186f8361c3fa695ad618ff1c",
+      "audio_sha256": "bd0a2f0aa22b1afc83d96c4b83acf5fb91e4aa31143bcd23b078eee7a7854f82",
+      "pass": true,
+      "result_of": "bundle:3cb2a8a3f106e3b10b13bd8e61aa92b596d8f47e186f8361c3fa695ad618ff1c"
+    },
+    {
+      "id": "bundle:d666cb10f54d860004e485b45f137ce8bf0fa2f33fb0ffa04074e040e2949bdb",
+      "audio_sha256": "4576f840b93a6f8af70b6b18defc877cc096d3af3c6b7c1c97be1b89e625caf2",
+      "pass": true,
+      "result_of": "bundle:d666cb10f54d860004e485b45f137ce8bf0fa2f33fb0ffa04074e040e2949bdb"
+    },
+    {
+      "id": "bundle:0b2c9867847ad369be7b0858b1474c1d9f48b0c1a7d879f28e5b0a1d953014bc",
+      "audio_sha256": "ba030e63d769a9604dcd0f0a644fd1978c53d7ece7ffa11bdba68cb12ae7c59f",
+      "pass": true,
+      "result_of": "bundle:0b2c9867847ad369be7b0858b1474c1d9f48b0c1a7d879f28e5b0a1d953014bc"
+    },
+    {
+      "id": "bundle:e6874711f036278b163aac2b39f1236f3702a636ad130b86b5fde0a0571510c5",
+      "audio_sha256": "6633722d4e03cb785c97eb3b824aa00c25030d946efa7900bd94941b68adf4a1",
+      "pass": true,
+      "result_of": "bundle:e6874711f036278b163aac2b39f1236f3702a636ad130b86b5fde0a0571510c5"
+    },
+    {
+      "id": "bundle:cac048ada72d9f1af345c4ad5d0c36dddbb6f01e27fb4f99b5247dafb8c2ecc8",
+      "audio_sha256": "704be16a6080527edb7e29bbe921f5987908d7250a644b64bdc8cd328c2ec984",
+      "pass": true,
+      "result_of": "bundle:cac048ada72d9f1af345c4ad5d0c36dddbb6f01e27fb4f99b5247dafb8c2ecc8"
+    },
+    {
+      "id": "bundle:8c4bfd5093f110161506ba866bef81aec5024864abd919472322e6a877abc45e",
+      "audio_sha256": "bc7632e2cefd55cf6442d14420317541ffc6115283d20a21a6e0c400b7c844bd",
+      "pass": true,
+      "result_of": "bundle:8c4bfd5093f110161506ba866bef81aec5024864abd919472322e6a877abc45e"
+    },
+    {
+      "id": "bundle:8f3bb9636d1e2926b9b3ef72b074914ad06485fe0fdd9da486b9a18b9d84b880",
+      "audio_sha256": "9015558b3928d068d32d8aca15ef26a026e0a320369d7a4020b4ad98c5b3e037",
+      "pass": true,
+      "result_of": "bundle:8f3bb9636d1e2926b9b3ef72b074914ad06485fe0fdd9da486b9a18b9d84b880"
+    },
+    {
+      "id": "bundle:e3b91077a89c25f4015351ece340a924e61667eeec63a3786c71750b2837b5f7",
+      "audio_sha256": "660073728e65e94fb9de545365bc2bf64be0fc82044931f54344f795aa08f4e4",
+      "pass": true,
+      "result_of": "bundle:e3b91077a89c25f4015351ece340a924e61667eeec63a3786c71750b2837b5f7"
+    },
+    {
+      "id": "bundle:aff0de1f3138874de9444e6bf5f0bb3f56115fbc209718c5428a83990bb5e3e4",
+      "audio_sha256": "d2642ccf4bd83edd316616ad86fb0dd0212ec1957aae7724f741f002041c4b08",
+      "pass": true,
+      "result_of": "bundle:aff0de1f3138874de9444e6bf5f0bb3f56115fbc209718c5428a83990bb5e3e4"
+    },
+    {
+      "id": "bundle:c086328069a6e569a649b2ba2e3141c4d531b6000266db3b8a27dd1b59736e0e",
+      "audio_sha256": "4728dd811f84ddb469177a23118e40435ffdbfb29e23dbaff43f8b5719facc66",
+      "pass": true,
+      "result_of": "bundle:c086328069a6e569a649b2ba2e3141c4d531b6000266db3b8a27dd1b59736e0e"
+    },
+    {
+      "id": "bundle:456c4cc1f41bab400237ff08ab5bb23deecfabfda3f8edd57fb2ec544a1b53bc",
+      "audio_sha256": "de930bdb3c59b97954e1dca6172f5a2a7f09ad0a55dcac778340650dbd6ecee5",
+      "pass": true,
+      "result_of": "bundle:456c4cc1f41bab400237ff08ab5bb23deecfabfda3f8edd57fb2ec544a1b53bc"
+    },
+    {
+      "id": "bundle:a755123a3a6aac344656265bbe44156d46e9e4e085ff7fa526418d67d83f417a",
+      "audio_sha256": "6e6cf64ccaf8acede16a20c0bccca4f365cbf2ef4a96031fa18f445e8d8c09fb",
+      "pass": true,
+      "result_of": "bundle:a755123a3a6aac344656265bbe44156d46e9e4e085ff7fa526418d67d83f417a"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:38f87ed19a17e55d53b73411b1f2d84744477a593b1ecb77c900a5945d896d16",
+      "text": "二零二七年澳网，男单资格赛的报名名单公布了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2027年澳网,南丹资格赛的报名名单公布了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 3.856,
+        "cps": 5.19,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零二七年 ｜ 澳 ｜ 网 ｜ 男单 ｜ 资格 ｜ 赛 ｜ 的 ｜ 报名 ｜ 名单 ｜ 公布 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:e5122de29acaf6a817376c398bd034e01fb0ca6410d030af1d16687b6ebd56a6",
+      "text": "这份名单里，有一位曾经的世界第三。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这份名单里,有一位曾经的世界第三。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 2.972,
+        "cps": 5.05,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 份 ｜ 名单 ｜ 里 ｜ 有 ｜ 一 ｜ 位 ｜ 曾经 ｜ 的 ｜ 世界 ｜ 第三"
+      }
+    },
+    {
+      "id": "bundle:10d8a0b5334c54ebb16e15b17805e9eb0e6a0cb008dceaa729f2aa16e767f42e",
+      "text": "从世界第一往下翻，翻过前十，前五十，前一百。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "从世界第一往下翻,翻过前十,前五十,前一百。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 4.245,
+        "cps": 4.24,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "从 ｜ 世界 ｜ 第一 ｜ 往下 ｜ 翻 ｜ 翻 ｜ 过 ｜ 前 ｜ 十 ｜ 前 ｜ 五十 ｜ 前 ｜ 一百"
+      }
+    },
+    {
+      "id": "bundle:efdcedf3f4d1dc01b79b80ec1006a921a0c9973459e885d3f676e4618d5d6c59",
+      "text": "第一百三十七位，格里戈尔，迪米特洛夫。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 16,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第137位——格里戈尔、迪米特洛夫"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 3.231,
+        "cps": 4.95,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第一百三十七 ｜ 位 ｜ 格里戈尔 ｜ 迪米特洛夫"
+      }
+    },
+    {
+      "id": "bundle:abfd9e813b39b022ac52ff2bc1fe2d1903f23f65ff3627093ad40071085f8805",
+      "text": "如今，他得连赢三场资格赛，才能拿到一张正赛门票。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 21,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "如今,他得联赢三场资格赛,才能拿到一张正赛门票。"
+      },
+      "polyphones": [
+        {
+          "index": 4,
+          "char": "得",
+          "word": "他得",
+          "intended": "dei3",
+          "wrong": [
+            "de2"
+          ],
+          "tier": "A",
+          "single_character_check": {
+            "index": 4,
+            "char": "得",
+            "word": "他得",
+            "intended": "dei3",
+            "wrong": [
+              "de2"
+            ],
+            "tier": "A",
+            "verdict": "unmeasurable",
+            "why": "找不到只读 dei3 的常用字当参考"
+          },
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "de2",
+              "intended_refs": [
+                "她得",
+                "它得"
+              ],
+              "wrong_refs": [
+                "他德",
+                "他锝",
+                "她德"
+              ],
+              "char": "得",
+              "score": 0.341,
+              "verdict": "correct",
+              "confidence": "medium",
+              "selftest_pass": true,
+              "selftest_loo": {
+                "她得": {
+                  "expect": "correct",
+                  "got": "correct",
+                  "score": 0.774
+                },
+                "它得": {
+                  "expect": "correct",
+                  "got": "correct",
+                  "score": 0.781
+                },
+                "他德": {
+                  "expect": "misread",
+                  "got": "misread",
+                  "score": -0.806
+                },
+                "他锝": {
+                  "expect": "misread",
+                  "got": "misread",
+                  "score": -0.579
+                },
+                "她德": {
+                  "expect": "misread",
+                  "got": "misread",
+                  "score": -0.813
+                }
+              },
+              "window_s": [
+                0.812,
+                1.01
+              ],
+              "boundary_token": "得",
+              "margin": 0.2,
+              "far_from_both": false,
+              "near_identical_to": null,
+              "distances_from_orig": {
+                "A:她得": {
+                  "spec": 2.78,
+                  "f0": 0.789,
+                  "vmis": 0.0,
+                  "frames": 20,
+                  "comb": 2.179
+                },
+                "A:它得": {
+                  "spec": 2.807,
+                  "f0": 0.764,
+                  "vmis": 0.0,
+                  "frames": 20,
+                  "comb": 2.168
+                },
+                "B:他德": {
+                  "spec": 3.889,
+                  "f0": 2.465,
+                  "vmis": 0.045,
+                  "frames": 22,
+                  "comb": 4.41
+                },
+                "B:他锝": {
+                  "spec": 4.4,
+                  "f0": 2.64,
+                  "vmis": 0.045,
+                  "frames": 22,
+                  "comb": 4.839
+                },
+                "B:她德": {
+                  "spec": 4.012,
+                  "f0": 2.554,
+                  "vmis": 0.045,
+                  "frames": 22,
+                  "comb": 4.56
+                }
+              }
+            },
+            {
+              "wrong": "de2",
+              "intended_refs": [
+                "她得",
+                "它得"
+              ],
+              "wrong_refs": [
+                "他德",
+                "他锝",
+                "她德"
+              ],
+              "char": "他得",
+              "score": 0.295,
+              "verdict": "correct",
+              "confidence": "low",
+              "selftest_pass": true,
+              "selftest_loo": {
+                "她得": {
+                  "expect": "correct",
+                  "got": "correct",
+                  "score": 0.793
+                },
+                "它得": {
+                  "expect": "correct",
+                  "got": "correct",
+                  "score": 0.812
+                },
+                "他德": {
+                  "expect": "misread",
+                  "got": "misread",
+                  "score": -0.884
+                },
+                "他锝": {
+                  "expect": "misread",
+                  "got": "misread",
+                  "score": -0.376
+                },
+                "她德": {
+                  "expect": "misread",
+                  "got": "misread",
+                  "score": -0.883
+                }
+              },
+              "window_s": [
+                0.67,
+                0.892
+              ],
+              "boundary_token": "他",
+              "margin": 0.2,
+              "far_from_both": true,
+              "near_identical_to": null,
+              "distances_from_orig": {
+                "A:她得": {
+                  "spec": 2.017,
+                  "f0": 0.282,
+                  "vmis": 0.0,
+                  "frames": 24,
+                  "comb": 1.291
+                },
+                "A:它得": {
+                  "spec": 2.022,
+                  "f0": 0.231,
+                  "vmis": 0.0,
+                  "frames": 24,
+                  "comb": 1.242
+                },
+                "B:他德": {
+                  "spec": 2.119,
+                  "f0": 1.22,
+                  "vmis": 0.042,
+                  "frames": 24,
+                  "comb": 2.279
+                },
+                "B:他锝": {
+                  "spec": 2.357,
+                  "f0": 1.149,
+                  "vmis": 0.087,
+                  "frames": 23,
+                  "comb": 2.328
+                },
+                "B:她德": {
+                  "spec": 2.119,
+                  "f0": 1.234,
+                  "vmis": 0.042,
+                  "frames": 24,
+                  "comb": 2.294
+                }
+              }
+            }
+          ],
+          "ok_refs": "她得、它得",
+          "method": "Contextual homophones for 他得 (no distinct děi ideogram). Same Edge voice/rate/pitch. Focus on 得 with preceding homophonic tā replaced in reference; also check pair onset. Same DTW, 0.2 margin and both reference self-tests. Contextual reading inferred, not human review."
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 21,
+        "speech_s": 4.151,
+        "cps": 5.06,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "如今 ｜ 他 ｜ 得 ｜ 连赢 ｜ 三 ｜ 场 ｜ 资格 ｜ 赛 ｜ 才能 ｜ 拿到 ｜ 一 ｜ 张 ｜ 正 ｜ 赛 ｜ 门票"
+      }
+    },
+    {
+      "id": "bundle:c965a55d408b669570cccd8513e15b69481d874f67c14ac5895e0a72f803afd6",
+      "text": "十年前，在墨尔本，他和纳达尔争的是决赛门票。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "十年前,在莫尔本,他和纳达尔争的是决赛门票。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 19,
+        "speech_s": 3.951,
+        "cps": 4.81,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "十年 ｜ 前 ｜ 在 ｜ 墨尔本 ｜ 他 ｜ 和 ｜ 纳达尔 ｜ 争 ｜ 的 ｜ 是 ｜ 决赛 ｜ 门票"
+      }
+    },
+    {
+      "id": "bundle:240fdeca136e10f5709f87fc36a81baa9e9ea7d186373addcb2aabd60c1c1536",
+      "text": "那天晚上，多少人守在电视机前，就等一场费纳决。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "那天晚上,多少人守在电视机前就等一场废纳决。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 4.151,
+        "cps": 4.82,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "那天晚上 ｜ 多少 ｜ 人 ｜ 守 ｜ 在 ｜ 电视机 ｜ 前 ｜ 就 ｜ 等 ｜ 一 ｜ 场 ｜ 费纳决"
+      }
+    },
+    {
+      "id": "bundle:ea5bbae05e2075fe51ebf8ced575c9c06cc8c010f843003de50e65051038aa0b",
+      "text": "可迪米跟纳达尔拼了四小时五十六分钟，差一点，就让我们等不到了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 28,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.036,
+        "longest_deletion": 0,
+        "transcript": "可迪米跟戴达尔拼了4小时56分钟,差一点就让我们等不到了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 28,
+        "speech_s": 5.189,
+        "cps": 5.4,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "可迪米 ｜ 跟 ｜ 纳达尔 ｜ 拼 ｜ 了 ｜ 四小时 ｜ 五十六分钟 ｜ 差 ｜ 一点 ｜ 就 ｜ 让 ｜ 我们 ｜ 等 ｜ 不 ｜ 到 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:c9c6a07c6e5b1e8729b06821f80a456e895a176380cec42f7cabf6614dc10dec",
+      "text": "决胜盘，迪米四比三领先。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 10,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "决胜盘,迪米4比3领线。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 10,
+        "speech_s": 2.158,
+        "cps": 4.63,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "决胜 ｜ 盘 ｜ 迪米 ｜ 四 ｜ 比 ｜ 三 ｜ 领先"
+      }
+    },
+    {
+      "id": "bundle:0583068571b604f26ea4f8bdb7fbcf359ba5f3d6eedafab784cfb36315490158",
+      "text": "纳达尔发球，十五比四十。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 10,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "纳达尔发球,15比40。"
+      },
+      "polyphones": [
+        {
+          "index": 3,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.221,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 10,
+        "speech_s": 1.981,
+        "cps": 5.05,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "纳达尔 ｜ 发球 ｜ 十五 ｜ 比 ｜ 四十"
+      }
+    },
+    {
+      "id": "bundle:6a790b6c5a3b8b478612d82fcd87b88979b9f08adc049139e1018ef9fa1ee3e2",
+      "text": "再拿一分，迪米就能以五比三的优势，迎来自己的发球胜赛局。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 25,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "再拿一分,迪米就能以5比3的优势迎来自己的发球胜赛局。"
+      },
+      "polyphones": [
+        {
+          "index": 22,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.841,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 25,
+        "speech_s": 4.646,
+        "cps": 5.38,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "再 ｜ 拿 ｜ 一 ｜ 分 ｜ 迪米 ｜ 就 ｜ 能 ｜ 以 ｜ 五比三 ｜ 的 ｜ 优势 ｜ 迎来 ｜ 自己 ｜ 的 ｜ 发球 ｜ 胜赛 ｜ 局"
+      }
+    },
+    {
+      "id": "bundle:8161b12b39e367fb45e35505c0573c3471bdee707a2313c00ad67828340e6473",
+      "text": "第一个破发点，纳达尔反手抢攻。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 13,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第一个破发点,纳达尔反手抢攻。"
+      },
+      "polyphones": [
+        {
+          "index": 4,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.292,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 13,
+        "speech_s": 2.63,
+        "cps": 4.94,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第一个 ｜ 破发点 ｜ 纳达尔 ｜ 反手 ｜ 抢攻"
+      }
+    },
+    {
+      "id": "bundle:6ed46c42eb4836ee5ff0f1bdab788f05d922637dfbf16a447f910b52b40ea429",
+      "text": "第二个，上网截击。两个都救回来了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第二个,上网结计。两个都就回来了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 3.323,
+        "cps": 4.21,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第二个 ｜ 上网 ｜ 截击 ｜ 两 ｜ 个 ｜ 都 ｜ 救 ｜ 回来 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:ed3ae4cd855495cd31837c85a72448d4bd62dcc236044f3190c32f28fe24400c",
+      "text": "四比三，变成了四比六。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 9,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "4比3变成了4比6。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 9,
+        "speech_s": 1.887,
+        "cps": 4.77,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "四比三 ｜ 变成 ｜ 了 ｜ 四比六"
+      }
+    },
+    {
+      "id": "bundle:e1714fd9e389621be85ad9fec976a262683fb8333608db2ce4aa9afbdec22f3d",
+      "text": "可到了网前，你看迪米的手。他轻轻地，托住了纳达尔的头。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 23,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "可到了往前,你看迪米的手。他轻轻地托住了纳达尔的头。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 23,
+        "speech_s": 5.257,
+        "cps": 4.38,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "可到 ｜ 了 ｜ 网 ｜ 前 ｜ 你 ｜ 看 ｜ 迪米 ｜ 的 ｜ 手 ｜ 他 ｜ 轻轻 ｜ 地 ｜ 托住 ｜ 了 ｜ 纳达尔 ｜ 的 ｜ 头"
+      }
+    },
+    {
+      "id": "bundle:d5599c86078b87bfd6a9e5c5c86e9e8533376f9002a858bc925c4efdd5b6c9fb",
+      "text": "那年，他才二十五岁。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 8,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "那年他才25岁。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 8,
+        "speech_s": 1.769,
+        "cps": 4.52,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "那 ｜ 年 ｜ 他 ｜ 才 ｜ 二十五 ｜ 岁"
+      }
+    },
+    {
+      "id": "bundle:606c4500d12773b908271d971094ce0d0e4c8c54fa1b39da9b07087f38c84baa",
+      "text": "十个月后，伦敦。这一次，轮到迪米，拿到冠军点了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "十个月后,伦敦,这一次伦到迪米,拿到冠军点了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 19,
+        "speech_s": 5.056,
+        "cps": 3.76,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "十个月 ｜ 后 ｜ 伦敦 ｜ 这 ｜ 一次 ｜ 轮 ｜ 到 ｜ 迪米 ｜ 拿到 ｜ 冠军 ｜ 点 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:7375199ac2e14c7d21db152f25c2b436773ddedf782687293e1297af101bd81a",
+      "text": "第一次打年终总决赛，五战全胜。那一周，他成了世界第三。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 23,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第一次打年中总决赛,五战全胜。那一周,他成了世界第三。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 23,
+        "speech_s": 5.139,
+        "cps": 4.48,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第一 ｜ 次 ｜ 打 ｜ 年终 ｜ 总决赛 ｜ 五战全胜 ｜ 那 ｜ 一 ｜ 周 ｜ 他 ｜ 成 ｜ 了 ｜ 世界 ｜ 第三"
+      }
+    },
+    {
+      "id": "bundle:39818b226bb1bf009126c6b012351c41f686a816a601d7d46e184f3249118b96",
+      "text": "两年后，纽约。前七次交手，他一次也没赢过费德勒。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "两年后,纽约,前七次交手,他一次也没赢过费德勒。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 4.596,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "两年 ｜ 后 ｜ 纽约 ｜ 前 ｜ 七次 ｜ 交手 ｜ 他 ｜ 一次 ｜ 也 ｜ 没 ｜ 赢过 ｜ 费德勒"
+      }
+    },
+    {
+      "id": "bundle:246553d884dfafcfc69181a681c51d405d6941ef7c8f44c3c63c34c789d62c19",
+      "text": "第八次，他赢了。第一次，闯进美网四强。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第八次,他赢了。第一次闯进美网四墙。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 3.936,
+        "cps": 3.81,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第八 ｜ 次 ｜ 他 ｜ 赢 ｜ 了 ｜ 第一 ｜ 次 ｜ 闯进 ｜ 美网 ｜ 四 ｜ 强"
+      }
+    },
+    {
+      "id": "bundle:6e27d1eebd7f913af116847c3fc98bb277a468f67cc560c2fc0f7e7462de38ed",
+      "text": "六年后，温网。你听，中央球场。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 11,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "六年后,温网。你听中央球场。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 11,
+        "speech_s": 3.405,
+        "cps": 3.23,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "六年 ｜ 后 ｜ 温网 ｜ 你 ｜ 听 ｜ 中央 ｜ 球场"
+      }
+    },
+    {
+      "id": "bundle:94366f6455a844152f860693d942540dd55a509b009192242001194893b4cbe9",
+      "text": "再赢一盘，迪米就能淘汰世界第一，打进八强。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "在赢一盘,迪米就能淘汰世界第一,打进八强。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 3.891,
+        "cps": 4.63,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "再 ｜ 赢 ｜ 一 ｜ 盘 ｜ 迪米 ｜ 就 ｜ 能 ｜ 淘汰 ｜ 世界 ｜ 第一 ｜ 打进 ｜ 八 ｜ 强"
+      }
+    },
+    {
+      "id": "bundle:d4b3b50849407b1ec329f026de27694eebc4a456a5326a2dd35a5b4eb00616be",
+      "text": "可接下来这一分，请你留意他的左手。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "可接下来这一分,请你留意他的左手。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 2.677,
+        "cps": 5.6,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "可 ｜ 接下来 ｜ 这 ｜ 一 ｜ 分 ｜ 请 ｜ 你 ｜ 留意 ｜ 他 ｜ 的 ｜ 左手"
+      }
+    },
+    {
+      "id": "bundle:f519cee160fa0666d3981138e95ef9746ab3bf908558508b642032818db18c28",
+      "text": "这一球，辛纳连碰都没碰到。迪米保发，二比二。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这一球,辛纳连碰都没碰到。迪米宝发,2比2。"
+      },
+      "polyphones": [
+        {
+          "index": 16,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.622,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 4.537,
+        "cps": 3.97,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 一 ｜ 球 ｜ 辛纳 ｜ 连 ｜ 碰 ｜ 都 ｜ 没 ｜ 碰到 ｜ 迪米 ｜ 保发 ｜ 二比二"
+      }
+    },
+    {
+      "id": "bundle:a6248de2298f5058532f1a084f3ec401d7f43c1b8a5713ff3ba60b119cb52132",
+      "text": "他赢了这一分，却没能再打下一分。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "他赢了这一分,却没能再打下一分。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 2.63,
+        "cps": 5.32,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "他 ｜ 赢 ｜ 了 ｜ 这 ｜ 一 ｜ 分 ｜ 却 ｜ 没 ｜ 能 ｜ 再 ｜ 打下 ｜ 一 ｜ 分"
+      }
+    },
+    {
+      "id": "bundle:5cd7edd050e4078655253f0ce9bf5ced5268de7dbbc3012f6e2b95acc020c757",
+      "text": "他伤了右胸。刚才还在接他发球的辛纳，走到椅子旁，帮他收拾球包。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 27,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.037,
+        "longest_deletion": 0,
+        "transcript": "他伤得又凶。刚才还在接他发球的辛纳,走到椅子旁,帮他收拾球包。"
+      },
+      "polyphones": [
+        {
+          "index": 8,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.657,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        },
+        {
+          "index": 12,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.466,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 27,
+        "speech_s": 5.528,
+        "cps": 4.88,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "他伤 ｜ 了 ｜ 右 ｜ 胸 ｜ 刚才 ｜ 还 ｜ 在 ｜ 接 ｜ 他 ｜ 发球 ｜ 的 ｜ 辛纳 ｜ 走 ｜ 到 ｜ 椅子 ｜ 旁 ｜ 帮 ｜ 他 ｜ 收拾 ｜ 球包"
+      }
+    },
+    {
+      "id": "bundle:42f9d064e2bd629996f1929a805c935a675d149dbf1ab91599ea1cdacc34b3b3",
+      "text": "接着，他又错过了美网。在那之前，连续五十八届大满贯，他一届都没落下。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 29,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "接着,他又错过了美网。在那之前,连续五十八届大满冠,他一届都没落下。"
+      },
+      "polyphones": [
+        {
+          "index": 31,
+          "char": "落",
+          "word": "没落下",
+          "intended": "la4",
+          "wrong": [
+            "luo4",
+            "lao4"
+          ],
+          "tier": "A",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "luo4",
+              "verdict": "correct",
+              "score": 0.669,
+              "confidence": "medium",
+              "near": null
+            },
+            {
+              "wrong": "lao4",
+              "verdict": "correct",
+              "score": 0.568,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "辣瘌腊"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 29,
+        "speech_s": 6.754,
+        "cps": 4.29,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "接着 ｜ 他 ｜ 又 ｜ 错过 ｜ 了 ｜ 美网 ｜ 在 ｜ 那 ｜ 之前 ｜ 连续 ｜ 五十八 ｜ 届 ｜ 大满贯 ｜ 他 ｜ 一 ｜ 届 ｜ 都 ｜ 没 ｜ 落下"
+      }
+    },
+    {
+      "id": "bundle:29e7366f008e12593a8cf7b0015d24b599992622c141033ddab3d46db149d05f",
+      "text": "养伤近四个月，迪米才重回赛场。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 13,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "养伤近四个月,迪米才重回赛场。"
+      },
+      "polyphones": [
+        {
+          "index": 10,
+          "char": "重",
+          "word": "重",
+          "intended": "chong2",
+          "wrong": [
+            "zhong4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "zhong4",
+              "verdict": "unreliable",
+              "score": 0.474,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "崇虫"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 13,
+        "speech_s": 2.606,
+        "cps": 4.99,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "养伤 ｜ 近 ｜ 四 ｜ 个 ｜ 月 ｜ 迪米 ｜ 才 ｜ 重回 ｜ 赛场"
+      }
+    },
+    {
+      "id": "bundle:664d8ab1726856528a778c05ec8e7b2c14084d3583a756244b76223a4b21b98a",
+      "text": "复出后，旧积分陆续到期，新挣的补不上。四月，他跌出了世界前一百。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 27,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.037,
+        "longest_deletion": 0,
+        "transcript": "付出后,就积分陆续到期,新正地补补上。4月,他跌出了世界前100。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 27,
+        "speech_s": 6.082,
+        "cps": 4.44,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "复出 ｜ 后 ｜ 旧 ｜ 积分 ｜ 陆续 ｜ 到期 ｜ 新 ｜ 挣 ｜ 的 ｜ 补 ｜ 不 ｜ 上 ｜ 四月 ｜ 他 ｜ 跌 ｜ 出 ｜ 了 ｜ 世界 ｜ 前 ｜ 一百"
+      }
+    },
+    {
+      "id": "bundle:333ae48d90d180bbd4efdf80178ba6d8791ee7a536a9c8c59da90b8e9a21dee9",
+      "text": "去打低一级的挑战赛，连续两站，他都没闯过第一轮。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 21,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "去打第一集的挑战赛,连续两战,他都没闯过第一轮。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 21,
+        "speech_s": 4.186,
+        "cps": 5.02,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "去 ｜ 打低 ｜ 一级 ｜ 的 ｜ 挑战 ｜ 赛 ｜ 连续 ｜ 两 ｜ 站 ｜ 他 ｜ 都 ｜ 没 ｜ 闯 ｜ 过 ｜ 第一 ｜ 轮"
+      }
+    },
+    {
+      "id": "bundle:a751e5f045b09c7879aaca45436d5b6394364b5669c457d94e45408f03d41025",
+      "text": "到了法网，连资格赛第一轮，他也没能闯过去。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "到了法网,连资格赛第一轮,他也没能闯过去。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 3.632,
+        "cps": 4.96,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "到 ｜ 了 ｜ 法网 ｜ 连 ｜ 资格 ｜ 赛 ｜ 第一 ｜ 轮 ｜ 他 ｜ 也 ｜ 没 ｜ 能 ｜ 闯 ｜ 过去"
+      }
+    },
+    {
+      "id": "bundle:b6c6e80f4638389fb6cb7c0272900e887c8cef47af2b1e733b8ad202f9afbc86",
+      "text": "第二年夏天，温网给了三十五岁的迪米一张外卡。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第二年夏天,温网给了35岁的迪米一张外卡。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 3.821,
+        "cps": 5.23,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第二年 ｜ 夏天 ｜ 温网 ｜ 给 ｜ 了 ｜ 三十五 ｜ 岁 ｜ 的 ｜ 迪米 ｜ 一 ｜ 张 ｜ 外卡"
+      }
+    },
+    {
+      "id": "bundle:3cb2a8a3f106e3b10b13bd8e61aa92b596d8f47e186f8361c3fa695ad618ff1c",
+      "text": "还是这座中央球场。你看，这一次，他自己把球包背回来了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 23,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "还是这座中央球场。你看,这一次,他自己把球包背回来了。"
+      },
+      "polyphones": [
+        {
+          "index": 0,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.41,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 23,
+        "speech_s": 5.268,
+        "cps": 4.37,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "还是 ｜ 这 ｜ 座 ｜ 中央 ｜ 球场 ｜ 你 ｜ 看 ｜ 这 ｜ 一次 ｜ 他 ｜ 自己 ｜ 把 ｜ 球包 ｜ 背 ｜ 回来 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:d666cb10f54d860004e485b45f137ce8bf0fa2f33fb0ffa04074e040e2949bdb",
+      "text": "对面换成了贝雷蒂尼。迪米又赢了前两盘。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 17,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "对面换成了贝雷蒂尼,迪米又赢了前两盘。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 17,
+        "speech_s": 3.771,
+        "cps": 4.51,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "对面 ｜ 换成 ｜ 了 ｜ 贝雷蒂尼 ｜ 迪米 ｜ 又 ｜ 赢 ｜ 了 ｜ 前 ｜ 两 ｜ 盘"
+      }
+    },
+    {
+      "id": "bundle:0b2c9867847ad369be7b0858b1474c1d9f48b0c1a7d879f28e5b0a1d953014bc",
+      "text": "第三盘，第四盘，贝雷蒂尼全追回来了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第三盘,第四盘,贝雷蒂尼全追回来了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 3.42,
+        "cps": 4.39,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第三 ｜ 盘 ｜ 第四盘 ｜ 贝雷蒂尼 ｜ 全 ｜ 追 ｜ 回来 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:e6874711f036278b163aac2b39f1236f3702a636ad130b86b5fde0a0571510c5",
+      "text": "一年前，多少人坐在这里，盼着他能把那场球打完。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "一年前,多少人坐在这里, 盼着他能把那场球打完。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 4.068,
+        "cps": 4.92,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "一年 ｜ 前 ｜ 多少 ｜ 人 ｜ 坐 ｜ 在 ｜ 这里 ｜ 盼 ｜ 着 ｜ 他 ｜ 能 ｜ 把 ｜ 那 ｜ 场 ｜ 球 ｜ 打完"
+      }
+    },
+    {
+      "id": "bundle:cac048ada72d9f1af345c4ad5d0c36dddbb6f01e27fb4f99b5247dafb8c2ecc8",
+      "text": "现在，他还有第五盘。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 8,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "现在他还有第五盘。"
+      },
+      "polyphones": [
+        {
+          "index": 4,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.371,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 8,
+        "speech_s": 1.84,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "现在 ｜ 他 ｜ 还有 ｜ 第五 ｜ 盘"
+      }
+    },
+    {
+      "id": "bundle:8c4bfd5093f110161506ba866bef81aec5024864abd919472322e6a877abc45e",
+      "text": "七年前，他在这里打进四强。再回纽约，却要打资格赛。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 21,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "七年前,他在这里打进四墙。再回纽约,却要打资格赛。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 21,
+        "speech_s": 5.021,
+        "cps": 4.18,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "七 ｜ 年 ｜ 前 ｜ 他 ｜ 在 ｜ 这里 ｜ 打进 ｜ 四 ｜ 强 ｜ 再 ｜ 回 ｜ 纽约 ｜ 却 ｜ 要 ｜ 打 ｜ 资格 ｜ 赛"
+      }
+    },
+    {
+      "id": "bundle:8f3bb9636d1e2926b9b3ef72b074914ad06485fe0fdd9da486b9a18b9d84b880",
+      "text": "他连赢两场。决胜轮，对手退赛。迪米，又打进了美网正赛。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 22,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "他连赢两场,绝胜轮对手退赛,迪米又打进了美网正赛。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 5.882,
+        "cps": 3.74,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "他 ｜ 连赢 ｜ 两 ｜ 场 ｜ 决胜 ｜ 轮 ｜ 对手 ｜ 退赛 ｜ 迪米 ｜ 又 ｜ 打进 ｜ 了 ｜ 美网 ｜ 正赛"
+      }
+    },
+    {
+      "id": "bundle:e3b91077a89c25f4015351ece340a924e61667eeec63a3786c71750b2837b5f7",
+      "text": "现在再看开头那张名单，我才听懂了他那句话。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "现在再看开头那张名单,我才听懂了他那句话。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 19,
+        "speech_s": 3.573,
+        "cps": 5.32,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "现在 ｜ 再 ｜ 看 ｜ 开头 ｜ 那 ｜ 张 ｜ 名单 ｜ 我 ｜ 才 ｜ 听懂 ｜ 了 ｜ 他 ｜ 那 ｜ 句 ｜ 话"
+      }
+    },
+    {
+      "id": "bundle:aff0de1f3138874de9444e6bf5f0bb3f56115fbc209718c5428a83990bb5e3e4",
+      "text": "十年前，迪米差一点，就能在墨尔本，打到最后一个星期天。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 23,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "十年前,迪米差一点,就能在莫尔本打到最后一个星期天。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 23,
+        "speech_s": 4.847,
+        "cps": 4.75,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "十年 ｜ 前 ｜ 迪米 ｜ 差 ｜ 一点 ｜ 就 ｜ 能 ｜ 在 ｜ 墨尔本 ｜ 打 ｜ 到 ｜ 最后 ｜ 一个 ｜ 星期天"
+      }
+    },
+    {
+      "id": "bundle:c086328069a6e569a649b2ba2e3141c4d531b6000266db3b8a27dd1b59736e0e",
+      "text": "十年后，为了赶上正赛第一天，他愿意从头打起。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "十年后,为了赶上正赛第一天,他愿意从头打起。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 19,
+        "speech_s": 3.88,
+        "cps": 4.9,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "十年 ｜ 后 ｜ 为了 ｜ 赶上 ｜ 正 ｜ 赛 ｜ 第一 ｜ 天 ｜ 他 ｜ 愿意 ｜ 从头 ｜ 打起"
+      }
+    },
+    {
+      "id": "bundle:456c4cc1f41bab400237ff08ab5bb23deecfabfda3f8edd57fb2ec544a1b53bc",
+      "text": "格里戈尔，迪米特洛夫。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 9,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "格里戈尔、迪米特洛夫"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 9,
+        "speech_s": 2.028,
+        "cps": 4.44,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "格里戈尔 ｜ 迪米特洛夫"
+      }
+    },
+    {
+      "id": "bundle:a755123a3a6aac344656265bbe44156d46e9e4e085ff7fa526418d67d83f417a",
+      "text": "当年，我们等的是费纳决。这一次，我们等你上场。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "当年我们等的是菲纳决。这一次我们等你上场。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 19,
+        "speech_s": 4.184,
+        "cps": 4.54,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "当年 ｜ 我们 ｜ 等 ｜ 的 ｜ 是 ｜ 费纳决 ｜ 这 ｜ 一次 ｜ 我们 ｜ 等 ｜ 你 ｜ 上场"
+      }
+    }
+  ]
+}
