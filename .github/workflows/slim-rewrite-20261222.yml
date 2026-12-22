@@ -14,6 +14,8 @@ jobs:
   slim:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - name: confirm gate
         env:
@@ -21,8 +23,6 @@ jobs:
         run: |
           [ "$CONFIRM" = "SLIM" ] || { echo "::error::confirm must be SLIM"; exit 1; }
       - name: partial clone (trees and commits only)
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git clone --filter=blob:none --no-checkout "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" repo
           cd repo
@@ -32,25 +32,21 @@ jobs:
           echo "tags: $(git tag | wc -l)"
           echo "main: $(git rev-parse refs/remotes/origin/main)"
           du -sh .
-      - name: archive old refs under refs/keep
+      - name: archive all branch/tag tips in one octopus commit
         working-directory: repo
         run: |
           set -e
-          git push origin "refs/remotes/origin/main:refs/keep/pre-slim-20261222"
-          git for-each-ref refs/remotes/origin --format='%(refname)' | grep -v 'refs/remotes/origin/HEAD' | while read -r r; do
-            echo "$r:refs/keep/branch/${r#refs/remotes/origin/}"
-          done > /tmp/keep-branches.txt
-          git for-each-ref refs/tags --format='%(refname)' | while read -r r; do
-            echo "$r:refs/keep/tag/${r#refs/tags/}"
-          done > /tmp/keep-tags.txt
-          wc -l /tmp/keep-branches.txt /tmp/keep-tags.txt
-          split -l 25 /tmp/keep-branches.txt /tmp/kb-
-          for f in /tmp/kb-*; do for i in 1 2 3; do git push origin $(cat "$f") && break || sleep 10; done; done
-          split -l 25 /tmp/keep-tags.txt /tmp/kt-
-          for f in /tmp/kt-*; do for i in 1 2 3; do git push origin $(cat "$f") && break || sleep 10; done; done
-          KB=$(git ls-remote origin 'refs/keep/branch/*' | wc -l); echo "keep branch refs: $KB"
-          KT=$(git ls-remote origin 'refs/keep/tag/*' | wc -l); echo "keep tag refs: $KT"
-          [ "$KB" -ge 600 ] && [ "$KT" -ge 2200 ]
+          git for-each-ref refs/remotes/origin --format='%(refname) %(objectname)' | grep -v 'origin/HEAD' > /tmp/refs-manifest.txt
+          git for-each-ref refs/tags --format='%(refname) %(objectname)' >> /tmp/refs-manifest.txt
+          wc -l /tmp/refs-manifest.txt
+          BLOB=$(git hash-object -w /tmp/refs-manifest.txt)
+          TREE=$(printf '100644 blob %s\trefs-manifest.txt\n' "$BLOB" | git mktree)
+          awk '{print $2}' /tmp/refs-manifest.txt | sort -u > /tmp/tips.txt
+          wc -l /tmp/tips.txt
+          ARCHIVE=$(git commit-tree "$TREE" $(sed 's/^/-p /' /tmp/tips.txt) -m "archive: pre-slim 2026-12-22, parents = all branch/tag tips")
+          echo "archive commit $ARCHIVE parents $(git cat-file -p "$ARCHIVE" | grep -c '^parent ')"
+          time git push origin "$ARCHIVE:refs/keep/archive-20261222"
+          git ls-remote origin 'refs/keep/archive-20261222'
       - name: prune rewrite main
         working-directory: repo
         run: |
@@ -146,29 +142,51 @@ jobs:
           echo "stripped-top residue: $BAD"; [ "$BAD" = "0" ]
           BAD2=$(git ls-tree -r --name-only refs/slim/main -- output | grep -vE '\.html$|poster|cover|pushed\.json$|render\.json$' | wc -l)
           echo "output residue: $BAD2"; [ "$BAD2" = "0" ]
-      - name: push candidate, force main, delete branches, retarget tags
+      - name: push candidate and force main
         working-directory: repo
         run: |
           set -e
           NEW=$(git rev-parse refs/slim/main)
           echo "new main $NEW"
-          git push origin "$NEW:refs/keep/slim-candidate-20261222"
-          git push --force origin "$NEW:refs/heads/main"
-          git ls-remote --heads origin | awk '{print $2}' | sed 's#refs/heads/##' | grep -vx main > /tmp/del-branches.txt
-          wc -l /tmp/del-branches.txt
-          split -l 50 /tmp/del-branches.txt /tmp/db-
-          for f in /tmp/db-*; do git push origin --delete $(cat "$f"); done
-          git for-each-ref refs/tags --format='%(refname)' > /tmp/tags.txt
-          while read -r t; do git update-ref "$t" "$NEW"; done < /tmp/tags.txt
-          split -l 50 /tmp/tags.txt /tmp/tg-
-          for f in /tmp/tg-*; do
-            git push --force origin $(while read -r t; do echo "$t:$t"; done < "$f")
-          done
+          time git push origin "$NEW:refs/keep/slim-candidate-20261222"
+          time git push --force origin "$NEW:refs/heads/main"
+          git ls-remote origin refs/heads/main
+      - name: retarget tags and delete branches via GraphQL updateRefs
+        working-directory: repo
+        run: |
+          cat > /tmp/refs_graphql.py <<'PYEOF'
+          import json, os, subprocess, urllib.request
+          token=os.environ["GH_TOKEN"]; repo=os.environ["GITHUB_REPOSITORY"]
+          def api(path, data=None):
+              req=urllib.request.Request("https://api.github.com"+path,
+                  data=json.dumps(data).encode() if data else None,
+                  headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json"})
+              with urllib.request.urlopen(req, timeout=120) as r:
+                  return json.loads(r.read() or b"{}")
+          repo_id=api(f"/repos/{repo}")["node_id"]
+          new=subprocess.check_output(["git","rev-parse","refs/slim/main"],text=True).strip()
+          zero="0"*40
+          def refs(pattern):
+              out=subprocess.check_output(["git","for-each-ref",pattern,"--format=%(refname) %(objectname)"],text=True)
+              return [l.split() for l in out.splitlines() if l.strip()]
+          def update(updates, label):
+              for i in range(0,len(updates),100):
+                  batch=updates[i:i+100]
+                  q="mutation($repo: ID!, $updates: [RefUpdate!]!) { updateRefs(input: {repositoryId: $repo, refUpdates: $updates}) { clientMutationId } }"
+                  r=api("/graphql",{"query":q,"variables":{"repo":repo_id,"updates":batch}})
+                  if r.get("errors"): raise SystemExit(f"{label} batch {i}: {r['errors']}")
+                  print(label, i+len(batch), "/", len(updates), flush=True)
+          tags=refs("refs/tags")
+          update([{"name":n,"beforeOid":s,"afterOid":new,"force":True} for n,s in tags],"tags")
+          branches=[(n.replace("refs/remotes/origin/","refs/heads/"),s) for n,s in refs("refs/remotes/origin") if not n.endswith("/HEAD") and not n.endswith("/main")]
+          update([{"name":n,"beforeOid":s,"afterOid":zero,"force":True} for n,s in branches],"delete-branches")
+          print("done tags",len(tags),"branches",len(branches))
+          PYEOF
+          sed -i 's/^          //' /tmp/refs_graphql.py
+          python3 /tmp/refs_graphql.py
           echo "heads now:"; git ls-remote --heads origin
           echo "tags now: $(git ls-remote --tags origin | wc -l)"
       - name: verify fresh clone and release downloads
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           time git clone --single-branch --branch main "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" verify
