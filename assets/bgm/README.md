@@ -6,6 +6,11 @@
 
 | 文件 | 曲名 | 作者 | 时长 | 来源 |
 |---|---|---|---|---|
+| [Sacred-Play-Secret-Place-Qishui-7528385415788383548.m4a](./Sacred-Play-Secret-Place-Qishui-7528385415788383548.m4a) | Sacred Play Secret Place | matryoshka（原曲） | 2 分 32 秒 | 汽水音乐视频 · [徐长卿](https://music.douyin.com/qishui/share/ugc_video?ugc_video_id=7528385415788383548) · 约 0:30 音量上升，2:00 起回落 <!-- system-exempt: 05 §1 保留原音轨 EX-2026-018 --> |
+| [Back-to-the-80s-Qishui-7576167880133395685.m4a](./Back-to-the-80s-Qishui-7576167880133395685.m4a) | Back to the 80’s | 未标明 | 1 分 05 秒 | 汽水音乐视频 · [听歌悟道](https://music.douyin.com/qishui/share/ugc_video?ugc_video_id=7576167880133395685) · 全段音量较平稳 |
+| [III-Qishui-7583554187939581230.m4a](./III-Qishui-7583554187939581230.m4a) | III | 未标明 | 2 分 39 秒 | 汽水音乐视频 · [M](https://music.douyin.com/qishui/share/ugc_video?ugc_video_id=7583554187939581230) · 2:20 起渐弱，约 2:34.5 后静音 <!-- system-exempt: 05 §1 保留原音轨 EX-2026-019 --> |
+| [BINGBIAN-0.9x-Qishui-7706543787053746810.m4a](./BINGBIAN-0.9x-Qishui-7706543787053746810.m4a) | BINGBIAN病变（纯音乐 0.9×） | Cubi / Fi9 / Younglife（画面署名） | 4 分 12 秒 | 汽水音乐视频 · [小萌.](https://music.douyin.com/qishui/share/ugc_video?ugc_video_id=7706543787053746810) · 已为慢速版 <!-- system-exempt: 05 §1 保留原音轨 EX-2026-020 --> |
+| [Your-Hand-In-Mine-Goodbye-Explosions-In-The-Sky-Qishui-6732426189555632129.m4a](./Your-Hand-In-Mine-Goodbye-Explosions-In-The-Sky-Qishui-6732426189555632129.m4a) | Your Hand In Mine（Goodbye） | Explosions In The Sky | 2 分 02 秒 | [汽水音乐](https://music.douyin.com/qishui/share/track?track_id=6732426189555632129) · 《Friday Night Lights》原声带，约 1:59.4 后静音 <!-- system-exempt: 05 §1 保留原音轨 EX-2026-021 --> |
 | `Broken-破局-DJ三喜.m4a` | Broken (破局) | DJ三喜 | 60 秒 | 抖音音乐页（music_id `7490866759538935824`），专辑《Fear Not (犹豫就会败北)》 |
 | `RISE启动曲-高燃硬-DJ版.mp3` | RISE启动曲 (高燃硬)（DJ版） | DJ铁柱 & Alon.L | 2 分 38 秒 | 酷我音乐直链。注意：此为 DJ 版，非抖音原版（Furkan Soysal） |
 
@@ -23,7 +28,7 @@
 
 ## 备注
 
-- 两首已下载曲均为高燃/动感风格，适合集锦、战报类视频的卡点与高潮段落。
+- 汽水音乐视频条目保留分享视频中的原始 AAC 音轨，来源列注明发布者。曲名依视频画面核对，时长按分享版本取整。
 - `Broken-破局` 为抖音官方音乐接口直出音频；`RISE启动曲` 的抖音原版（Furkan Soysal）官方未提供下载口，当前收录的是全网可得的同名 DJ 版，成片前请先试听确认。
 - 全部候选均为英文/外语曲目（已按要求去掉中文曲目）。
 - 素材来自公开平台，注意商用场景下的版权风险。
