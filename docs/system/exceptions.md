@@ -67,4 +67,5 @@
 | EX-2026-025 | `assets/bgm/Zhongyi-LYRES-Huashu-Qishui-7556646626440153123.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《忠义（LYRES）》，保留分享版 AAC 原音轨（2013427 字节），避免二次转码 | 2026-12-23 | 2027-03-22 | Robert | 续登 |
 | EX-2026-026 | `assets/bgm/Human-Legacy-Qishui-7570290503409732898.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《Human Legacy》，保留分享版 AAC 原音轨（2020065 字节），避免二次转码 | 2026-12-23 | 2027-03-22 | Robert | 续登 |
 | EX-2026-027 | `assets/bgm/Zouzei-Funk-DJTienan-Qishui-7673456102266062858.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《Zouzei Funk（旋律高燃版）》，保留分享版 AAC 原音轨（2038947 字节），避免二次转码 | 2026-12-23 | 2027-03-22 | Robert | 续登 |
+| EX-2026-028 | `assets/bgm/Red-Carpet-PraskMusic-Qishui-7008960144688072706.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《Red Carpet》，保留分享版 AAC 原音轨（1100879 字节），避免二次转码 | 2026-12-23 | 2027-03-22 | Robert | 续登 |
 | EX-2026-V10 | `assets/vibetennis/vibetennis-live-faster-2026/cover-3d.jpg` | 05 §1 / 08 #1 | EP01 单集封面遗留图（1.41 MiB），过渡期登记，P2 迁往温层 Release 后删除 | 2026-12-22 | 2027-02-28 | Robert | 迁移删除 |
