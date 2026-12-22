@@ -19,6 +19,7 @@
 | [Human-Legacy-Qishui-7570290503409732898.m4a](./Human-Legacy-Qishui-7570290503409732898.m4a) | Human Legacy | 未标明 | 4 分 07 秒 | 汽水音乐视频 · [源-起](https://music.douyin.com/qishui/share/ugc_video?ugc_video_id=7570290503409732898) · 试听 1:42–1:57 <!-- system-exempt: 05 §1 保留原音轨 EX-2026-026 --> |
 | [Zouzei-Funk-DJTienan-Qishui-7673456102266062858.m4a](./Zouzei-Funk-DJTienan-Qishui-7673456102266062858.m4a) | Zouzei Funk（旋律高燃版） | DJ铁男 | 2 分 06 秒 | [汽水音乐](https://music.douyin.com/qishui/share/track?track_id=7673456102266062858) · 旋律高燃版 · 试听 0:47–1:02 <!-- system-exempt: 05 §1 保留原音轨 EX-2026-027 --> |
 | [Red-Carpet-PraskMusic-Qishui-7008960144688072706.m4a](./Red-Carpet-PraskMusic-Qishui-7008960144688072706.m4a) | Red Carpet | PraskMusic | 1 分 08 秒 | [汽水音乐](https://music.douyin.com/qishui/share/track?track_id=7008960144688072706) · AAC 128 kb/s · 试听 0:29–0:44 <!-- system-exempt: 05 §1 保留原音轨 EX-2026-028 --> |
+| [Elation-PraskMusic-Qishui-7080962743968204801.m4a](./Elation-PraskMusic-Qishui-7080962743968204801.m4a) | Elation | PraskMusic | 1 分 39 秒 | [汽水音乐](https://music.douyin.com/qishui/share/track?track_id=7080962743968204801) · AAC 128 kb/s · 试听 0:58–1:13 <!-- system-exempt: 05 §1 保留原音轨 EX-2026-029 --> |
 | `Broken-破局-DJ三喜.m4a` | Broken (破局) | DJ三喜 | 60 秒 | 抖音音乐页（music_id `7490866759538935824`），专辑《Fear Not (犹豫就会败北)》 |
 | `RISE启动曲-高燃硬-DJ版.mp3` | RISE启动曲 (高燃硬)（DJ版） | DJ铁柱 & Alon.L | 2 分 38 秒 | 酷我音乐直链。注意：此为 DJ 版，非抖音原版（Furkan Soysal） |
 
