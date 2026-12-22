@@ -347,7 +347,7 @@ jobs:
           set -euo pipefail
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"
-          git add -f "data/source_asr/$KEY"
+          git add "data/source_asr/$KEY"
           if git diff --cached --quiet; then
             echo "转写和仓库里已有的一样，不提交"
             exit 0
