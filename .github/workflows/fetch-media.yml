@@ -472,7 +472,7 @@ jobs:
         run: |
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"
-          git add assets/flags assets/venues assets/players assets/trivia assets/reel
+          git add assets/flags
           git diff --cached --quiet && echo "no changes" && exit 0
           python tools/check_staged_file_sizes.py
           git commit -m "assets: flags and licensed venue/player images for story cards"
