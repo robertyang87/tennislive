@@ -48,8 +48,9 @@ jobs:
           for f in /tmp/kb-*; do for i in 1 2 3; do git push origin $(cat "$f") && break || sleep 10; done; done
           split -l 25 /tmp/keep-tags.txt /tmp/kt-
           for f in /tmp/kt-*; do for i in 1 2 3; do git push origin $(cat "$f") && break || sleep 10; done; done
-          echo "keep branch refs: $(git ls-remote origin 'refs/keep/branch/*' | wc -l)"
-          echo "keep tag refs: $(git ls-remote origin 'refs/keep/tag/*' | wc -l)"
+          KB=$(git ls-remote origin 'refs/keep/branch/*' | wc -l); echo "keep branch refs: $KB"
+          KT=$(git ls-remote origin 'refs/keep/tag/*' | wc -l); echo "keep tag refs: $KT"
+          [ "$KB" -ge 600 ] && [ "$KT" -ge 2200 ]
       - name: prune rewrite main
         working-directory: repo
         run: |
