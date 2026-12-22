@@ -335,6 +335,7 @@ jobs:
           YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
         run: |
           if [ -n "$YT_COOKIES_TXT" ]; then
+            install -m 600 /dev/null "$RUNNER_TEMP/yt-cookies.txt"
             printf '%s' "$YT_COOKIES_TXT" > "$RUNNER_TEMP/yt-cookies.txt"
             echo "path=$RUNNER_TEMP/yt-cookies.txt" >> "$GITHUB_OUTPUT"
             echo "已写入 cookies（$(wc -l < "$RUNNER_TEMP/yt-cookies.txt") 行）"
@@ -346,9 +347,11 @@ jobs:
       # 工作区，反过来会拿旧内容盖掉刚生成的。
       - name: 算目录
         id: paths
+        env:
+          SLUG: ${{ github.event.inputs.slug }}
         run: |
           OUT_DATE=$(TZ=Asia/Shanghai date +%F)
-          OUT_DIR="output/$OUT_DATE/frames/${{ github.event.inputs.slug }}"
+          OUT_DIR="output/$OUT_DATE/frames/$SLUG"
           echo "outdir=$OUT_DIR" >> "$GITHUB_OUTPUT"
           git sparse-checkout add "$OUT_DIR" || true
           mkdir -p "$OUT_DIR"
@@ -365,16 +368,20 @@ jobs:
           # （CLAUDE.md 记过 `${{ inputs.x }}` 直接拼进 run 正文的引号打架。）
           GRAB_START: ${{ github.event.inputs.start }}
           GRAB_END: ${{ github.event.inputs.end }}
+          GRAB_URL: ${{ github.event.inputs.url }}
+          GRAB_OUTDIR: ${{ steps.paths.outputs.outdir }}
+          GRAB_EVERY: ${{ github.event.inputs.every }}
+          GRAB_WIDTH: ${{ github.event.inputs.width }}
         run: |
           RANGE=()
           [ -n "$GRAB_START" ] && RANGE+=(--start "$GRAB_START")
           [ -n "$GRAB_END" ] && RANGE+=(--end "$GRAB_END")
-          python tools/grab_frames.py "${{ github.event.inputs.url }}" \
-            -o "${{ steps.paths.outputs.outdir }}" \
-            --every "${{ github.event.inputs.every }}" \
-            --width "${{ github.event.inputs.width }}" \
+          python tools/grab_frames.py "$GRAB_URL" \
+            -o "$GRAB_OUTDIR" \
+            --every "$GRAB_EVERY" \
+            --width "$GRAB_WIDTH" \
             "${RANGE[@]}"
-          ls -la "${{ steps.paths.outputs.outdir }}" | head -20
+          ls -la "$GRAB_OUTDIR" | head -20
 
       # push 重试走共享脚本 tools/git_push_retry.sh（和另外十条工作流同一份）。
       # 原来这里手搓的循环是「fetch → reset → 重放 → **睡 5~35 秒** → push」：睡在
@@ -384,20 +391,25 @@ jobs:
       # 共享脚本先退避、再 rebase、rebase 完立刻推，撞车窗口只剩 rebase 那一两秒；
       # 帧目录是本趟独有的（output/<日期>/frames/<slug>/），rebase 不会有内容冲突。
       - name: 提交候选帧
+        env:
+          OUTDIR: ${{ steps.paths.outputs.outdir }}
+          SLUG: ${{ github.event.inputs.slug }}
         run: |
-          OUTDIR="${{ steps.paths.outputs.outdir }}"
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"
           # 稀疏模式下裸的 git add 只警告、退出码 0，产物会静默丢掉
           git add --sparse "$OUTDIR"
           python tools/check_staged_file_sizes.py
           git diff --cached --quiet && { echo "没有新内容"; exit 0; }
-          git commit -m "frames: ${{ github.event.inputs.slug }} 候选帧"
+          git commit -m "frames: $SLUG 候选帧"
           source tools/git_push_retry.sh
-          push_with_rebase_retry "${{ github.ref_name }}" 8
+          push_with_rebase_retry "$GITHUB_REF_NAME" 8
 
   assets:
     if: inputs.mode == 'assets'
+    concurrency:
+      group: fetch-media-assets
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -780,12 +792,13 @@ jobs:
             exit 1
           fi
           git filter-repo --invert-paths --paths-from-file /tmp/strip.txt --force
-          # filter-repo 会把 origin remote 删掉，重新挂回去才能推
-          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git push --force origin main
+          # filter-repo 会把 origin remote 删掉；重挂裸 URL，令牌走瞬时 header 不写进 .git/config
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.extraheader=$AUTH_HEADER" push --force origin main
           # tags 必须跟着重写后的历史一起重推：不推的话老 tag 还钉在老历史
           # 上，会把整条老历史重新拽进每一个 clone
-          git push --force origin --tags
+          git -c "http.extraheader=$AUTH_HEADER" push --force origin --tags
 
       - name: 验收：重写真的生效了、已发推送的图还取得到
         if: inputs.archive_action == 'purge'

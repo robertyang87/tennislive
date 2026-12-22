@@ -1,0 +1,88 @@
+name: Setup tennislive
+description: Shared CI setup for Python, pip dependencies, optional apt packages, and restricted YouTube cookies (docs/system/06 §4.4).
+
+inputs:
+  python-version:
+    description: Python version to install
+    required: false
+    default: "3.11"
+  extras:
+    description: Optional pyproject.toml extras (e.g. "dev" or "webrender,visualqa")
+    required: false
+    default: ""
+  extra-packages:
+    description: Space-separated additional pip packages to install
+    required: false
+    default: ""
+  install-editable:
+    description: Whether to run pip install -e . (with optional extras)
+    required: false
+    default: "true"
+  apt-packages:
+    description: Space-separated apt packages to install via tools/ci_apt_install.sh
+    required: false
+    default: ""
+  yt-cookies-txt:
+    description: Optional Netscape-format YouTube cookies content (written 0600 to RUNNER_TEMP)
+    required: false
+    default: ""
+
+outputs:
+  cookies-path:
+    description: Path to temporary cookies file (empty if yt-cookies-txt was unset)
+    value: ${{ steps.cookies.outputs.path }}
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+        cache: pip
+
+    - name: Install Python dependencies
+      shell: bash
+      env:
+        INSTALL_EDITABLE: ${{ inputs.install-editable }}
+        EXTRAS: ${{ inputs.extras }}
+        EXTRA_PKGS: ${{ inputs.extra-packages }}
+      run: |
+        set -euo pipefail
+        if [ "$INSTALL_EDITABLE" = "true" ]; then
+          if [ -n "$EXTRAS" ]; then
+            pip install -q -e ".[$EXTRAS]"
+          else
+            pip install -q -e .
+          fi
+        fi
+        if [ -n "$EXTRA_PKGS" ]; then
+          # shellcheck disable=SC2086
+          pip install -q $EXTRA_PKGS
+        fi
+
+    - name: Install apt packages
+      if: inputs.apt-packages != ''
+      shell: bash
+      env:
+        APT_PKGS: ${{ inputs.apt-packages }}
+      run: |
+        set -euo pipefail
+        # shellcheck disable=SC2086
+        bash tools/ci_apt_install.sh $APT_PKGS
+
+    - name: Write restricted YouTube cookies
+      id: cookies
+      shell: bash
+      env:
+        YT_COOKIES_TXT: ${{ inputs.yt-cookies-txt }}
+      run: |
+        set -euo pipefail
+        if [ -n "$YT_COOKIES_TXT" ]; then
+          install -m 600 /dev/null "$RUNNER_TEMP/yt-cookies.txt"
+          printf '%s' "$YT_COOKIES_TXT" > "$RUNNER_TEMP/yt-cookies.txt"
+          echo "path=$RUNNER_TEMP/yt-cookies.txt" >> "$GITHUB_OUTPUT"
+          echo "已写入 cookies（$(wc -l < "$RUNNER_TEMP/yt-cookies.txt") 行）"
+        else
+          echo "path=" >> "$GITHUB_OUTPUT"
+        fi

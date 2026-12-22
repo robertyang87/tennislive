@@ -127,12 +127,14 @@ jobs:
         # United Cup 84、Hopman Cup 118），它们不在任何官方清单上。
         # 新的还会不断冒出来，搬运号尤其如此，所以把发现本身自动化。
         # 只在周一跑一次：搜索有配额，每天跑没必要——新源不会天天出现。
+        env:
+          ONLY_INPUT: ${{ github.event.inputs.only }}
         run: |
           # 星期几按**上海时间**算（「产物在哪个日期目录下按上海时间算」同一个坑）。
           # cron 现在是每 15 分钟一轮（`7,22,37,52`），只看星期几的话周一会搜
           # 九十几遍；只看钟点也还有四遍——所以钉到 21 点那一小时里**第一班**
           # （分钟数 < 20，给 schedule 的延迟留余量）。手动 dispatch 带 only 时照旧放行。
-          if [ -n "${{ github.event.inputs.only }}" ] || { [ "$(TZ=Asia/Shanghai date +%u)" = "1" ] && [ "$(date -u +%H)" = "21" ] && [ "$(date -u +%M)" -lt 20 ]; }; then
+          if [ -n "$ONLY_INPUT" ] || { [ "$(TZ=Asia/Shanghai date +%u)" = "1" ] && [ "$(date -u +%H)" = "21" ] && [ "$(date -u +%M)" -lt 20 ]; }; then
             python tools/discover_oncourt_sources.py --min 2 | tee -a /tmp/oncourt.log || true
           else
             echo "非周一 21 时那一轮（上海 $(TZ=Asia/Shanghai date '+%F %A')，UTC $(date -u +%H) 时），跳过来源发现。"
