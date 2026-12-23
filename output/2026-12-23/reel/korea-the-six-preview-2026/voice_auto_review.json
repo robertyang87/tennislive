@@ -3,13 +3,13 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "099abac2cbcef6a5667d862850dd1ca013509f61c538739ef0c39efa281c219b",
-    "render_inputs_sha256": "1818d574c9c43c1b8075486f51f53adc97c3d891ed998ef3d4745ecad77af3e2",
-    "spec_sha256": "98f05b607762dd3c73ae77b0847b41d6d802a2e8c0cefa3567314201e57b329f",
-    "film_sha256": "2d694fcd339f5cdd30d9306c2b793de19fd5dd699a6f9b819dabbd120a69ee83",
-    "inventory_sha256": "dba68fb0c0b3a7dc022187a99dfd5cba8ff45bd42fe30ddf864288c5cee0680d"
+    "render_sha256": "5a8af1ea3576e9a50216b5c434834a4d2e7aee5f83d4efa3214568bd762e89d0",
+    "render_inputs_sha256": "5700ab6d6bf00d8080f1b38abcdf0314df46b90c2864ab7db48f592a00467c49",
+    "spec_sha256": "decb184c0e0d79396be2f3aa97712e4075dcd41953ced7db278255fb9beb9cf4",
+    "film_sha256": "a36bf1a0b531a869c03c465617340483ecb10518eeb89b4d67aa8b92e370f060",
+    "inventory_sha256": "67f072f556f428fdd19a5fc2aff30d916137113f61415fd5b4ba47eac7270c14"
   },
-  "asr_model": "faster-whisper small (new segment); original multilingual ASR for byte-identical windows",
+  "asr_model": "faster-whisper small (6 edited segments); original multilingual ASR for byte-identical windows",
   "thresholds": {
     "MAX_INNER_GAP": 0.18,
     "MAX_CPS": 6.3,
@@ -18,16 +18,10 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-12-23T11:19:47+00:00",
+  "reviewed_at": "2026-12-23T11:52:26+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
-    {
-      "id": "bundle:12f4e3ec3452fc0654b274cf75fdf2daaf6fd2dbdb747504bce0dfa501a471f6",
-      "audio_sha256": "f814a530ae63f61d5d14b84a6055dbb3bb129da897a3643c82fd4b748c29b26d",
-      "pass": true,
-      "result_of": "bundle:12f4e3ec3452fc0654b274cf75fdf2daaf6fd2dbdb747504bce0dfa501a471f6"
-    },
     {
       "id": "bundle:2d026bca2d97c22fd14493d36a5d234f678e505356e036bdb39e25ab6a2056c5",
       "audio_sha256": "cc0d032cc2ca7661956d874cc318f2f6c8498a4a6de0517caf9045e50967adc0",
@@ -65,12 +59,6 @@
       "result_of": "bundle:56f2fb7c4e515d5463754d143431db5b61df6103b8e53d0a4fed5c9f54e68104"
     },
     {
-      "id": "bundle:5c8d8b7118d34ffede8636835feff4f7b9934dd4882684df5d2f1222e07e261f",
-      "audio_sha256": "d4e205985714e9759815eaeda703cb0e8209b0d7efbc82c8228709cc875e558b",
-      "pass": true,
-      "result_of": "bundle:5c8d8b7118d34ffede8636835feff4f7b9934dd4882684df5d2f1222e07e261f"
-    },
-    {
       "id": "bundle:5e72f97e108b6a8b6af0b57743ce4d3f74e9fb0a655a6ce7f55231768cfba2cc",
       "audio_sha256": "06baf9446ad1c5a30c501ea0b3c7c5a3a8eebb932967a4ef1311948d73cd38ed",
       "pass": true,
@@ -89,10 +77,16 @@
       "result_of": "bundle:7367734408cf08ad771f2444b5d89c2ef62550c3822f27ebd7b800b6dc6d65c6"
     },
     {
-      "id": "bundle:878bb91e7d5809d1b251d7eb2f27cf597692eb2e7a307979faff5cc9e95614fa",
-      "audio_sha256": "a8d436abbd6127028eee48f6b530e2196973366d80b075fbbba91db7418cf19b",
+      "id": "bundle:7e7bd0b89d42e21b88fd6bac98fea8934782527fc8efd14544373559111a84c5",
+      "audio_sha256": "975b649565954dec7ef85c1ebe8f096a1605a56a3f0f2beb87966a86991126b7",
       "pass": true,
-      "result_of": "bundle:878bb91e7d5809d1b251d7eb2f27cf597692eb2e7a307979faff5cc9e95614fa"
+      "result_of": "bundle:7e7bd0b89d42e21b88fd6bac98fea8934782527fc8efd14544373559111a84c5"
+    },
+    {
+      "id": "bundle:861b1d9971ac867f5b9af834ff8382ec18f798f7cd734a5f253831dd3d46b194",
+      "audio_sha256": "f30dfc1e5e1234734ae1e7eff8c8dde0868bf516e699d1da8d1e95370e5fe027",
+      "pass": true,
+      "result_of": "bundle:861b1d9971ac867f5b9af834ff8382ec18f798f7cd734a5f253831dd3d46b194"
     },
     {
       "id": "bundle:8fb3e5cb63705f86a877648fe8510aef86c9854165d87be6cfb992f0237b2dfa",
@@ -107,10 +101,10 @@
       "result_of": "bundle:9645e6be58c461588c0771abea52c57d1552d65f874d7be7eb3ca96fbc8c1eca"
     },
     {
-      "id": "bundle:a12f6ff545c8bfa98f97d72fd2625d7773bfa8bdcb09579b501ee55778be0bf9",
-      "audio_sha256": "870af37c9bed23d28dd6891c4a30f94c89fbbe653758518f54863e4e82426724",
+      "id": "bundle:a486526107d2e99a93a9c255e6bf7f9f4010124f757e7feb614fae7d1f363d15",
+      "audio_sha256": "6ec55a44f20823c34a022df60d88d0fb6f68ce853ba4455725c8c564bf5cf9c8",
       "pass": true,
-      "result_of": "bundle:a12f6ff545c8bfa98f97d72fd2625d7773bfa8bdcb09579b501ee55778be0bf9"
+      "result_of": "bundle:a486526107d2e99a93a9c255e6bf7f9f4010124f757e7feb614fae7d1f363d15"
     },
     {
       "id": "bundle:a500baece90af809e3c074d364ee9aa538bcb47c527abf2d161f5e590f6c6c9b",
@@ -119,10 +113,16 @@
       "result_of": "bundle:a500baece90af809e3c074d364ee9aa538bcb47c527abf2d161f5e590f6c6c9b"
     },
     {
-      "id": "bundle:acfc87ad7b33d509f808600a067731afd21e45d32016bbbaad53f42e13d1911c",
-      "audio_sha256": "e59aa4ac482e2e7a4c232959c8331ce38dca731521bdff7f9f837ca9e0d4796d",
+      "id": "bundle:aabeee9660010af794a95764a77cefdf1b3234d1f8c141f55ab363a2a430a135",
+      "audio_sha256": "5728bc27a7d0ad01783721e9834876aa78ed0f5cc28b8b81ec571274d08292e0",
       "pass": true,
-      "result_of": "bundle:acfc87ad7b33d509f808600a067731afd21e45d32016bbbaad53f42e13d1911c"
+      "result_of": "bundle:aabeee9660010af794a95764a77cefdf1b3234d1f8c141f55ab363a2a430a135"
+    },
+    {
+      "id": "bundle:b73cbccd9e0c07cd7de5238344c08647705a387777f8ea22fd095d3585838412",
+      "audio_sha256": "d9c31e890712c72edb5fe21f21fb4e5ac9bb6a52089088cdcb64d580233c977d",
+      "pass": true,
+      "result_of": "bundle:b73cbccd9e0c07cd7de5238344c08647705a387777f8ea22fd095d3585838412"
     },
     {
       "id": "bundle:b86efdb740a1aae2b5af72c0ddd24c53f162f1918690790a9e0e6291d47986aa",
@@ -210,38 +210,6 @@
     }
   ],
   "audio": [
-    {
-      "id": "bundle:12f4e3ec3452fc0654b274cf75fdf2daaf6fd2dbdb747504bce0dfa501a471f6",
-      "text": "先看签表。萨巴伦卡对大坂直美，胜者挑战世界第一莱巴金娜。",
-      "pass": true,
-      "checks": {
-        "completeness": true,
-        "polyphones": true,
-        "pauses": true,
-        "speed": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 25,
-        "deleted": 0,
-        "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.04,
-        "longest_deletion": 0,
-        "transcript": "先看签表,莎巴伦卡对大坂直美,胜者挑战世界第一来巴金娜。"
-      },
-      "polyphones": [],
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 25,
-        "speech_s": 5.386,
-        "cps": 4.64,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "先 ｜ 看 ｜ 签表 ｜ 萨巴伦卡 ｜ 对 ｜ 大坂 ｜ 直 ｜ 美 ｜ 胜者 ｜ 挑战 ｜ 世界 ｜ 第一莱 ｜ 巴 ｜ 金娜"
-      }
-    },
     {
       "id": "bundle:2d026bca2d97c22fd14493d36a5d234f678e505356e036bdb39e25ab6a2056c5",
       "text": "这么一来，半决赛就有意思了。",
@@ -479,38 +447,6 @@
       }
     },
     {
-      "id": "bundle:5c8d8b7118d34ffede8636835feff4f7b9934dd4882684df5d2f1222e07e261f",
-      "text": "斯瓦泰克对保利尼，赢的人，半决赛碰安德烈耶娃。",
-      "pass": true,
-      "checks": {
-        "completeness": true,
-        "polyphones": true,
-        "pauses": true,
-        "speed": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 20,
-        "deleted": 0,
-        "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.05,
-        "longest_deletion": 0,
-        "transcript": "斯瓦泰克�对保利尼，赢得人伴举赛碰安德烈耶娃。"
-      },
-      "polyphones": [],
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 20,
-        "speech_s": 3.888,
-        "cps": 5.14,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "斯瓦泰克 ｜ 对 ｜ 保利尼 ｜ 赢 ｜ 的 ｜ 人 ｜ 半决赛 ｜ 碰 ｜ 安德 ｜ 烈耶娃"
-      }
-    },
-    {
       "id": "bundle:5e72f97e108b6a8b6af0b57743ce4d3f74e9fb0a655a6ce7f55231768cfba2cc",
       "text": "所以我会盯着斯瓦泰克的二发。",
       "pass": true,
@@ -708,8 +644,8 @@
       }
     },
     {
-      "id": "bundle:878bb91e7d5809d1b251d7eb2f27cf597692eb2e7a307979faff5cc9e95614fa",
-      "text": "今年九月，现代卡和合作了七年的韩国互联网公司 Naver，宣布要办一场女子邀请赛。",
+      "id": "bundle:7e7bd0b89d42e21b88fd6bac98fea8934782527fc8efd14544373559111a84c5",
+      "text": "所以这次在仁川，我选，安德烈耶娃夺冠。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -719,24 +655,56 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 32,
+        "ref_syllables": 16,
         "deleted": 0,
         "inserted": 0,
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "今年9月,现代卡和合作了7年的韩国互联网公司Naver宣布要办一场女子邀请赛。"
+        "transcript": "所以这次在仁川,我选安德烈叶瓦夺冠。"
       },
       "polyphones": [],
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 32,
-        "speech_s": 6.353,
-        "cps": 5.04,
+        "chars": 16,
+        "speech_s": 3.601,
+        "cps": 4.44,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "今年 ｜ 九月 ｜ 现代卡 ｜ 和 ｜ 合作 ｜ 了 ｜ 七年 ｜ 的 ｜ 韩国 ｜ 互联网 ｜ 公司 ｜ Naver ｜ 宣布 ｜ 要 ｜ 办 ｜ 一 ｜ 场 ｜ 女子 ｜ 邀请赛"
+        "tokens": "所以 ｜ 这 ｜ 次 ｜ 在 ｜ 仁川 ｜ 我 ｜ 选 ｜ 安德烈耶娃 ｜ 夺冠"
+      }
+    },
+    {
+      "id": "bundle:861b1d9971ac867f5b9af834ff8382ec18f798f7cd734a5f253831dd3d46b194",
+      "text": "斯瓦泰克对保利尼。赢的人半决赛碰安德烈耶娃。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "斯瓦泰克对保利尼,赢的人半决赛,碰安德烈耶娃。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 4.296,
+        "cps": 4.66,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "斯瓦泰克 ｜ 对 ｜ 保利尼 ｜ 赢 ｜ 的 ｜ 人 ｜ 半决赛 ｜ 碰 ｜ 安德 ｜ 烈耶娃"
       }
     },
     {
@@ -804,8 +772,8 @@
       }
     },
     {
-      "id": "bundle:a12f6ff545c8bfa98f97d72fd2625d7773bfa8bdcb09579b501ee55778be0bf9",
-      "text": "今年印第安维尔斯，萨巴伦卡发出八记艾斯球，零双误。",
+      "id": "bundle:a486526107d2e99a93a9c255e6bf7f9f4010124f757e7feb614fae7d1f363d15",
+      "text": "先看签表。萨巴伦卡对大坂直美，胜者挑战世界第一，莱巴金娜。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -815,46 +783,24 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 22,
+        "ref_syllables": 25,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 2,
-        "sub_ratio": 0.091,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "今年印第安美尔斯,莎巴伦卡發出巴基艾斯球零雙誤。"
+        "transcript": "先看签表。萨巴伦卡对大坂直美、圣者挑战世界第一来扒金娜。"
       },
-      "polyphones": [
-        {
-          "index": 13,
-          "char": "发",
-          "word": "发出",
-          "intended": "fa1",
-          "wrong": [
-            "fa4"
-          ],
-          "tier": "B",
-          "verdict": "correct",
-          "runs": [
-            {
-              "wrong": "fa4",
-              "verdict": "correct",
-              "score": 0.36,
-              "confidence": "low",
-              "near": null
-            }
-          ],
-          "ok_refs": "彂沷発"
-        }
-      ],
+      "polyphones": [],
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 22,
-        "speech_s": 4.163,
-        "cps": 5.28,
+        "chars": 25,
+        "speech_s": 5.661,
+        "cps": 4.42,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "今年 ｜ 印 ｜ 第 ｜ 安维尔斯 ｜ 萨巴伦卡 ｜ 发出 ｜ 八 ｜ 记 ｜ 艾斯球 ｜ 零双 ｜ 误"
+        "tokens": "先 ｜ 看 ｜ 签表 ｜ 萨巴伦卡 ｜ 对 ｜ 大坂 ｜ 直 ｜ 美 ｜ 胜者 ｜ 挑战 ｜ 世界 ｜ 第一 ｜ 莱巴金娜"
       }
     },
     {
@@ -890,8 +836,8 @@
       }
     },
     {
-      "id": "bundle:acfc87ad7b33d509f808600a067731afd21e45d32016bbbaad53f42e13d1911c",
-      "text": "所以这次在仁川，我选安德烈耶娃夺冠。",
+      "id": "bundle:aabeee9660010af794a95764a77cefdf1b3234d1f8c141f55ab363a2a430a135",
+      "text": "今年印第安维尔斯，萨巴伦卡发出八记 ace 球，零双误。",
       "pass": true,
       "checks": {
         "completeness": true,
@@ -901,24 +847,78 @@
       },
       "completeness": {
         "ok": true,
-        "ref_syllables": 16,
+        "ref_syllables": 20,
         "deleted": 0,
         "inserted": 0,
         "substituted": 0,
         "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "所以,这次在仁川,我选安德烈耶娃多官。"
+        "transcript": "今年印第安维尔斯、萨巴伦卡发出八记、ace球、零双误。"
+      },
+      "polyphones": [
+        {
+          "index": 13,
+          "char": "发",
+          "word": "发出",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.328,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 4.094,
+        "cps": 4.89,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "今年 ｜ 印 ｜ 第 ｜ 安维尔斯 ｜ 萨巴伦卡 ｜ 发出 ｜ 八 ｜ 记 ｜ ace ｜ 球 ｜ 零双 ｜ 误"
+      }
+    },
+    {
+      "id": "bundle:b73cbccd9e0c07cd7de5238344c08647705a387777f8ea22fd095d3585838412",
+      "text": "今年九月，现代卡，和合作了七年的韩国互联网公司 Naver，宣布要办一场女子邀请赛。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 32,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "今年9月,现代卡和合作了7年的韩国互联网公司Naver宣布要办一场女子邀请赛。"
       },
       "polyphones": [],
       "pauses": {
         "inner_pauses": [],
         "fake_tokens": [],
-        "chars": 16,
-        "speech_s": 3.36,
-        "cps": 4.76,
+        "chars": 32,
+        "speech_s": 6.594,
+        "cps": 4.85,
         "pause_ok": true,
         "speed_ok": true,
-        "tokens": "所以 ｜ 这 ｜ 次 ｜ 在 ｜ 仁川 ｜ 我 ｜ 选安 ｜ 德烈耶娃 ｜ 夺冠"
+        "tokens": "今年 ｜ 九月 ｜ 现代卡 ｜ 和 ｜ 合作 ｜ 了 ｜ 七 ｜ 年 ｜ 的 ｜ 韩国 ｜ 互联网 ｜ 公司 ｜ Naver ｜ 宣布 ｜ 要 ｜ 办 ｜ 一 ｜ 场 ｜ 女子 ｜ 邀请赛"
       }
     },
     {
@@ -1320,10 +1320,10 @@
         "ref_syllables": 21,
         "deleted": 0,
         "inserted": 0,
-        "substituted": 1,
-        "sub_ratio": 0.048,
+        "substituted": 0,
+        "sub_ratio": 0.0,
         "longest_deletion": 0,
-        "transcript": "但那是红土。两人最近两次印第教授赢得都是米拉。"
+        "transcript": "但那是红图,两人最近两次硬帝交手赢的都是米拉。"
       },
       "polyphones": [],
       "pauses": {

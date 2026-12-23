@@ -1440,8 +1440,8 @@
    "qc": "preserve-original",
    "old_tool": "tools/import_approved.py",
    "identity": {
-    "bytes": 79674908,
-    "sha256": "2d694fcd339f5cdd30d9306c2b793de19fd5dd699a6f9b819dabbd120a69ee83"
+    "bytes": 80434009,
+    "sha256": "a36bf1a0b531a869c03c465617340483ecb10518eeb89b4d67aa8b92e370f060"
    },
    "probe": {
     "width": 1080,
@@ -1476,15 +1476,15 @@
     "copy.html"
    ],
    "pins": {
-    "spec": "98f05b607762dd3c73ae77b0847b41d6d802a2e8c0cefa3567314201e57b329f",
-    "qc": "30b34e7339708b4edd2eb3a0aa950ad01db182b3a668fa28659db68eab03b99a",
-    "manifest": "1818d574c9c43c1b8075486f51f53adc97c3d891ed998ef3d4745ecad77af3e2"
+    "spec": "decb184c0e0d79396be2f3aa97712e4075dcd41953ced7db278255fb9beb9cf4",
+    "qc": "2e6a64c09bfda67436b447ae886e60b46a7e58ad9655abf72d14bb8ad5aada19",
+    "manifest": "5700ab6d6bf00d8080f1b38abcdf0314df46b90c2864ab7db48f592a00467c49"
    },
    "release": {
-    "title": "网球有故事 · 韩国女子六王赛前瞻（修订版）",
-    "notes": "首次提到主办方时，配音和字幕均使用“韩国现代信用卡公司”全称。1080×1440，30 fps。",
+    "title": "网球有故事 · 韩国女子六王赛前瞻（年终总决赛照片修订版）",
+    "notes": "修订 ACE 读音和解说停顿，更新片尾冠军预测照片。摄影 Mauricio Paiz / NurPhoto via Getty Images，来源 https://www.wtatennis.com/news/4609878 。1080×1440，30 fps。",
     "create": true,
-    "tag": "reel-korea-the-six-preview-2026-hyundai-card-v2",
+    "tag": "reel-korea-the-six-preview-2026-finals-ace-v3",
     "verify": "streaming-get",
     "write_verification": true
    },
@@ -1497,16 +1497,16 @@
    },
    "dir": "korea-the-six-preview-2026",
    "request": "data/approved_reel_imports/korea-the-six-preview-2026/request.json",
-   "revision": "hyundai-card-v2",
+   "revision": "finals-ace-v3",
    "validators": [
     "previous-publication"
    ],
    "previous_publication": {
-    "path": "data/evidence/korea-the-six-preview-2026/hyundai-card-v2/previous-publication.json",
-    "sha256": "39b6feeeb32970da5d869c06ac2e60f8bae2fc555bd8273e6393fc4cf6b05b80",
-    "user_request": "首次出现时旁白和字幕使用“韩国现代信用卡公司”，重新推送微信。",
-    "receipt": "e43f57c1ca6b4bf5a57e7c0e57d5f78e",
-    "film": "159fc9afe4d2207541b593be203ea9d0be131ed3c174c46defe8117fbad8b334"
+    "path": "data/evidence/korea-the-six-preview-2026/finals-ace-v3/previous-publication.json",
+    "sha256": "8b7b05f49609c72b7551360139ae879a67966d7ff9e5b07b53ff41c6ddfea7ae",
+    "user_request": "修正 ACE 发音及断句，片尾改用今年年终总决赛安德烈耶娃与奖杯合影，按要求重新推送微信。",
+    "receipt": "7bdee0db0a7a419199d2ec81a59a0824",
+    "film": "2d694fcd339f5cdd30d9306c2b793de19fd5dd699a6f9b819dabbd120a69ee83"
    }
   }
  ]
