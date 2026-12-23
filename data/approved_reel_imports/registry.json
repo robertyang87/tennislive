@@ -1432,6 +1432,71 @@
    },
    "dir": "monfils-dad-story-2026",
    "request": "data/approved_reel_imports/monfils-dad-story-2026/request.json"
+  },
+  {
+   "slug": "korea-the-six-preview-2026",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 79680605,
+    "sha256": "159fc9afe4d2207541b593be203ea9d0be131ed3c174c46defe8117fbad8b334"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 30,
+    "duration": 149.366667
+   },
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "voice_auto_review.json",
+    "voice_quality_review.json",
+    "qc_attestation.json",
+    "copy.html"
+   ],
+   "copy_files": [
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "voice_auto_review.json",
+    "voice_quality_review.json",
+    "qc_attestation.json",
+    "copy.html"
+   ],
+   "pins": {
+    "spec": "6d8a011bbd9eb6175d0f5904a8accff53cb9dc442d24746c0a14ab85b3526ab1",
+    "qc": "fc8be595015abdce7a4179948d8e8528ef4a842ff17ae9909f8cc0646bef3744",
+    "manifest": "f3efa5ff14438373f5aee4ae3bea187852e70ba46564daa447ae4d4800037fa1"
+   },
+   "release": {
+    "title": "网球有故事 · 韩国女子六王赛前瞻",
+    "notes": "仁川 THE SIX，三天五场，谁能拿走50万美元？1080×1440，30 fps，2分29秒。",
+    "create": true,
+    "tag": "reel-korea-the-six-preview-2026",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "changed"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "korea-the-six-preview-2026",
+   "request": "data/approved_reel_imports/korea-the-six-preview-2026/request.json"
   }
  ]
 }
