@@ -3,13 +3,13 @@
   "suite_version": 2,
   "method": "automated_voice_suite",
   "identity": {
-    "render_sha256": "a8c22c2a6bf28ade6d4c6d4fd3b3bdaaa1d66513e30248ed36d6177936d019eb",
-    "render_inputs_sha256": "c1c1aca5b47133d09ed1c0fa759e3dd4240f1c31cee7792a6228d94c1794c693",
-    "spec_sha256": "6d8a011bbd9eb6175d0f5904a8accff53cb9dc442d24746c0a14ab85b3526ab1",
-    "film_sha256": "159fc9afe4d2207541b593be203ea9d0be131ed3c174c46defe8117fbad8b334",
-    "inventory_sha256": "fe015a7fa55cb1792076ca7a35107764ea538b80c11124f87893030d9229c1f2"
+    "render_sha256": "099abac2cbcef6a5667d862850dd1ca013509f61c538739ef0c39efa281c219b",
+    "render_inputs_sha256": "1818d574c9c43c1b8075486f51f53adc97c3d891ed998ef3d4745ecad77af3e2",
+    "spec_sha256": "98f05b607762dd3c73ae77b0847b41d6d802a2e8c0cefa3567314201e57b329f",
+    "film_sha256": "2d694fcd339f5cdd30d9306c2b793de19fd5dd699a6f9b819dabbd120a69ee83",
+    "inventory_sha256": "dba68fb0c0b3a7dc022187a99dfd5cba8ff45bd42fe30ddf864288c5cee0680d"
   },
-  "asr_model": "faster-whisper multilingual / finished master windows, ASR cross-check with 31 reconstructed Edge requests",
+  "asr_model": "faster-whisper small (new segment); original multilingual ASR for byte-identical windows",
   "thresholds": {
     "MAX_INNER_GAP": 0.18,
     "MAX_CPS": 6.3,
@@ -18,193 +18,193 @@
     "MAX_SUB_RATIO": 0.15
   },
   "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
-  "reviewed_at": "2026-12-23T05:13:08+00:00",
+  "reviewed_at": "2026-12-23T11:19:47+00:00",
   "pass": true,
   "sentence_splits": [],
   "entries": [
     {
       "id": "bundle:12f4e3ec3452fc0654b274cf75fdf2daaf6fd2dbdb747504bce0dfa501a471f6",
-      "audio_sha256": "2353a4cf82abdad6951530f6cc5be6424905c122a8703cbf6f5cb44a92c27c06",
+      "audio_sha256": "f814a530ae63f61d5d14b84a6055dbb3bb129da897a3643c82fd4b748c29b26d",
       "pass": true,
       "result_of": "bundle:12f4e3ec3452fc0654b274cf75fdf2daaf6fd2dbdb747504bce0dfa501a471f6"
     },
     {
       "id": "bundle:2d026bca2d97c22fd14493d36a5d234f678e505356e036bdb39e25ab6a2056c5",
-      "audio_sha256": "256230ddd12b505fc931cce76ec3ef37e2a820c7543ea159232e7658c9edf6ad",
+      "audio_sha256": "cc0d032cc2ca7661956d874cc318f2f6c8498a4a6de0517caf9045e50967adc0",
       "pass": true,
       "result_of": "bundle:2d026bca2d97c22fd14493d36a5d234f678e505356e036bdb39e25ab6a2056c5"
     },
     {
       "id": "bundle:3b4e67ceb9384c38936ecec1ff6e446fd59f3cf6b5a9f0520d679baae88cb291",
-      "audio_sha256": "78b1335e15e7468d5296f6f506808501218507cebf9c7b0709ceecf38def0b65",
+      "audio_sha256": "2bdaaf7d0b7a8627ecbd0f39e9123027dbf65166f26a911d5b27cfd14a93e238",
       "pass": true,
       "result_of": "bundle:3b4e67ceb9384c38936ecec1ff6e446fd59f3cf6b5a9f0520d679baae88cb291"
     },
     {
+      "id": "bundle:3d8cb7fb1700d53f90b27298be3741f965d8c89272da473c450a32d98fb1f6d8",
+      "audio_sha256": "4ee2add4d025df94c64d9c256cebb6725b6203644ef4ae474e2dc12fc06b7fe4",
+      "pass": true,
+      "result_of": "bundle:3d8cb7fb1700d53f90b27298be3741f965d8c89272da473c450a32d98fb1f6d8"
+    },
+    {
       "id": "bundle:49438985bfe4fd5c7f2fc614f62db5f052b84c388ba53d2c29bf4976a382c7b6",
-      "audio_sha256": "aa058ce3e8a366c79b85eada2439a62eee6175773e45c42133a911320ae43b91",
+      "audio_sha256": "02d5983fd22aa1961384f25bcf8e2ae2362d638e28ad6b62b0747e4b452e197a",
       "pass": true,
       "result_of": "bundle:49438985bfe4fd5c7f2fc614f62db5f052b84c388ba53d2c29bf4976a382c7b6"
     },
     {
       "id": "bundle:534acf6251cb2877b81b27c44bafede511b8a5f7ba1078bd7a89b83f61d2412e",
-      "audio_sha256": "56f5995f3fe5a6f02250449bfa9c8756ea34200c01af09b44c637ce7c37bd6e0",
+      "audio_sha256": "98b6d2197292b129f937ffef3f4497e62d2c5878e6ae8001b76127248a67b619",
       "pass": true,
       "result_of": "bundle:534acf6251cb2877b81b27c44bafede511b8a5f7ba1078bd7a89b83f61d2412e"
     },
     {
       "id": "bundle:56f2fb7c4e515d5463754d143431db5b61df6103b8e53d0a4fed5c9f54e68104",
-      "audio_sha256": "24a576e1a943b851d17f4680d7ea0ab38b55867cd2b6e56db668a11a86f7acdd",
+      "audio_sha256": "04c337f2473ecf8f24e88ed6c2af8fe7629a2e9ae9677fe29acbb3be8e21dbae",
       "pass": true,
       "result_of": "bundle:56f2fb7c4e515d5463754d143431db5b61df6103b8e53d0a4fed5c9f54e68104"
     },
     {
       "id": "bundle:5c8d8b7118d34ffede8636835feff4f7b9934dd4882684df5d2f1222e07e261f",
-      "audio_sha256": "6d0146f93423e2c4ab77c6ea67f81a4361585631e4b2a06d48b5076a9c46b730",
+      "audio_sha256": "d4e205985714e9759815eaeda703cb0e8209b0d7efbc82c8228709cc875e558b",
       "pass": true,
       "result_of": "bundle:5c8d8b7118d34ffede8636835feff4f7b9934dd4882684df5d2f1222e07e261f"
     },
     {
       "id": "bundle:5e72f97e108b6a8b6af0b57743ce4d3f74e9fb0a655a6ce7f55231768cfba2cc",
-      "audio_sha256": "747d16d923b2460f7a4b049a3c6e69163062c5f98087b092c1ff798301e325c6",
+      "audio_sha256": "06baf9446ad1c5a30c501ea0b3c7c5a3a8eebb932967a4ef1311948d73cd38ed",
       "pass": true,
       "result_of": "bundle:5e72f97e108b6a8b6af0b57743ce4d3f74e9fb0a655a6ce7f55231768cfba2cc"
     },
     {
       "id": "bundle:60dd6be18840968b33ca5e4035a696d5b5f00122088b126b954eb6ca74eac796",
-      "audio_sha256": "92d2b64e76f88613e87d914abfd2e49b29f4c755ab61cc9e681b24e057ea3ee6",
+      "audio_sha256": "ba221efc0650193dffa7bb6ce905867e9f8b2f16c54dba2cceb16b3b5c87ef5a",
       "pass": true,
       "result_of": "bundle:60dd6be18840968b33ca5e4035a696d5b5f00122088b126b954eb6ca74eac796"
     },
     {
       "id": "bundle:7367734408cf08ad771f2444b5d89c2ef62550c3822f27ebd7b800b6dc6d65c6",
-      "audio_sha256": "f651be398d4836542eec2ef42d348197783da7d0463255d1c8fdcdc36a93e852",
+      "audio_sha256": "5dbf727698c42ffb20086ca7aee9188742041b508b464acda72236fa3d3a6d31",
       "pass": true,
       "result_of": "bundle:7367734408cf08ad771f2444b5d89c2ef62550c3822f27ebd7b800b6dc6d65c6"
     },
     {
       "id": "bundle:878bb91e7d5809d1b251d7eb2f27cf597692eb2e7a307979faff5cc9e95614fa",
-      "audio_sha256": "2819f6255bd9bf05ab2038eba2abc1f82f301e50974fcf2211dc0a25b14751c4",
+      "audio_sha256": "a8d436abbd6127028eee48f6b530e2196973366d80b075fbbba91db7418cf19b",
       "pass": true,
       "result_of": "bundle:878bb91e7d5809d1b251d7eb2f27cf597692eb2e7a307979faff5cc9e95614fa"
     },
     {
       "id": "bundle:8fb3e5cb63705f86a877648fe8510aef86c9854165d87be6cfb992f0237b2dfa",
-      "audio_sha256": "1ad68f41ba805c8c2fa5000647950e14e8062f149919c6612fb9421def6fff3e",
+      "audio_sha256": "61b498fbb43c652237f6665b1cbcf7f4311829fc6dc3a1c7965881e5ad52d3bc",
       "pass": true,
       "result_of": "bundle:8fb3e5cb63705f86a877648fe8510aef86c9854165d87be6cfb992f0237b2dfa"
     },
     {
       "id": "bundle:9645e6be58c461588c0771abea52c57d1552d65f874d7be7eb3ca96fbc8c1eca",
-      "audio_sha256": "911b968cd2169f119ed24c05402d5f5490452364aac863fae2b8e945dec4cbcc",
+      "audio_sha256": "4fd8ed32302e5284ead55cf264b07716aca047957283345a55d1fb8c04d7860e",
       "pass": true,
       "result_of": "bundle:9645e6be58c461588c0771abea52c57d1552d65f874d7be7eb3ca96fbc8c1eca"
     },
     {
       "id": "bundle:a12f6ff545c8bfa98f97d72fd2625d7773bfa8bdcb09579b501ee55778be0bf9",
-      "audio_sha256": "b251e2497cd9749378cc70cb98dbfbb60a130dd9343edd53d2de60c9edad7488",
+      "audio_sha256": "870af37c9bed23d28dd6891c4a30f94c89fbbe653758518f54863e4e82426724",
       "pass": true,
       "result_of": "bundle:a12f6ff545c8bfa98f97d72fd2625d7773bfa8bdcb09579b501ee55778be0bf9"
     },
     {
       "id": "bundle:a500baece90af809e3c074d364ee9aa538bcb47c527abf2d161f5e590f6c6c9b",
-      "audio_sha256": "4cbaf8daeb6f72c87ebfedf31f1ce58307438c4f02e048e3dcb043a8a1742cec",
+      "audio_sha256": "26c1b79d13bedf1e7556e104a2ca05ce785d78292cb3a063d29c040267e3c71a",
       "pass": true,
       "result_of": "bundle:a500baece90af809e3c074d364ee9aa538bcb47c527abf2d161f5e590f6c6c9b"
     },
     {
       "id": "bundle:acfc87ad7b33d509f808600a067731afd21e45d32016bbbaad53f42e13d1911c",
-      "audio_sha256": "5a3aec53f0998d1807edaf4e1701dc8e0b710cca00909321500adec4b5da3dad",
+      "audio_sha256": "e59aa4ac482e2e7a4c232959c8331ce38dca731521bdff7f9f837ca9e0d4796d",
       "pass": true,
       "result_of": "bundle:acfc87ad7b33d509f808600a067731afd21e45d32016bbbaad53f42e13d1911c"
     },
     {
-      "id": "bundle:b85549b556a881ee9b51e7f51c6125a4dba948cdab96ab8de9267345be4c075e",
-      "audio_sha256": "30e8682ffdc3b30dc8b1daa292bc3526e8d2d17f433ce4673ae1cbe4aea21bc8",
-      "pass": true,
-      "result_of": "bundle:b85549b556a881ee9b51e7f51c6125a4dba948cdab96ab8de9267345be4c075e"
-    },
-    {
       "id": "bundle:b86efdb740a1aae2b5af72c0ddd24c53f162f1918690790a9e0e6291d47986aa",
-      "audio_sha256": "7ca8452af6e1fccd087642db1bcff94289f732072f112f3dc3f3cf5247b6c1a1",
+      "audio_sha256": "4f11554c400528900ed29df91c04f44725d8e7ac132ea274bd129239fdf2ae34",
       "pass": true,
       "result_of": "bundle:b86efdb740a1aae2b5af72c0ddd24c53f162f1918690790a9e0e6291d47986aa"
     },
     {
       "id": "bundle:b8b0ad7214f06df7ae6b5beab8cd6fc43e42e5f6c3ef97b583ca86bb09179bea",
-      "audio_sha256": "47cc80dd03499f1379824923715bc6f30d076ff7eb9b15448a15657fdba6ffd5",
+      "audio_sha256": "eeb32b7521a83f799e73eaca7ebe238aaf496a4fc0a840dbdf916c3792e74d00",
       "pass": true,
       "result_of": "bundle:b8b0ad7214f06df7ae6b5beab8cd6fc43e42e5f6c3ef97b583ca86bb09179bea"
     },
     {
       "id": "bundle:b94dc7b2170783e95ce3d80336fbdea6f65722903a7f97f319ed576d05c605cc",
-      "audio_sha256": "b4960b9e733f440b6af538b55de8b47691f0ba11f966b343d6c75c388bb13e47",
+      "audio_sha256": "3cd9334a9a7cb582f50c78247938160ab08b2c0440ed1105e845529e2efbbf5f",
       "pass": true,
       "result_of": "bundle:b94dc7b2170783e95ce3d80336fbdea6f65722903a7f97f319ed576d05c605cc"
     },
     {
       "id": "bundle:b9ba8991b8cce628ef9e2bf38cf96d440d8718bc0908407a469f2da463251893",
-      "audio_sha256": "fc5f1c1b2728441bd5bfc8f1e7766188618186098e0471e73198303286aa7a8b",
+      "audio_sha256": "0131b9109f354a707278fe31d043e4b17aebdc42bf09f55fda0b4b18f13ca62d",
       "pass": true,
       "result_of": "bundle:b9ba8991b8cce628ef9e2bf38cf96d440d8718bc0908407a469f2da463251893"
     },
     {
       "id": "bundle:d0662960ef053b10017bc666a22c5881c63ef66bc1be5c6f3c2046349c6bce46",
-      "audio_sha256": "574fa67a0d0f81b16f3d04f48c3b6a3a5b7888b74b87948d01490d4e6a76980d",
+      "audio_sha256": "0603214a08b869cfedeb907331314344f152069eedcf23c177ac8f3c51e62639",
       "pass": true,
       "result_of": "bundle:d0662960ef053b10017bc666a22c5881c63ef66bc1be5c6f3c2046349c6bce46"
     },
     {
       "id": "bundle:d9a363ce56573bd93df59df40acad978a68f7acf2ec0510206bcf0dac57f1e8e",
-      "audio_sha256": "e81cfe15ffdb067d0a343b60cb18c4efa98ce5e066620e8280a7cbb393f32fcc",
+      "audio_sha256": "7a0ecd58b0e2b164de0f70ca6ce6f124300c305b255bad3701bbfd54b963418a",
       "pass": true,
       "result_of": "bundle:d9a363ce56573bd93df59df40acad978a68f7acf2ec0510206bcf0dac57f1e8e"
     },
     {
       "id": "bundle:dd77f9f55d97a93e3a4490016786300455d1c658c0a7781ab7dfe3bb7edd7b4c",
-      "audio_sha256": "2f2179a4eee89795970d08c1652e6eec60e7a6db917a853c8a31278051a7f213",
+      "audio_sha256": "f300d1e28284e48de54e55f0c57f07907031954cf3b2309690b82a1c8fd816ed",
       "pass": true,
       "result_of": "bundle:dd77f9f55d97a93e3a4490016786300455d1c658c0a7781ab7dfe3bb7edd7b4c"
     },
     {
       "id": "bundle:e502bc31a0c0e5c3220b626926c7a80f2be66b3a8fe7c2fcd2f390e1ed301e61",
-      "audio_sha256": "0fb9b9da892facbfa82ab3bea5bdab2db47b9a9abe6d0193c51d84034a1c9d3a",
+      "audio_sha256": "56f147f40ab1e97cb5a9999f02f2a00ea1b5b0dccf1e0bc4ab0bcee94e35084a",
       "pass": true,
       "result_of": "bundle:e502bc31a0c0e5c3220b626926c7a80f2be66b3a8fe7c2fcd2f390e1ed301e61"
     },
     {
       "id": "bundle:e9ee779c2c92beecfc062d0722fc0a364b9504ba197fc8e356569f69f8515de9",
-      "audio_sha256": "8715364e3f0f57897ed5d518e81f013e4351eb3fda506f94973b7b3b318d8b33",
+      "audio_sha256": "d732e2bbc9ce032f41bddacc866b1c2b30629512e60f61966e0ba67f0814d77a",
       "pass": true,
       "result_of": "bundle:e9ee779c2c92beecfc062d0722fc0a364b9504ba197fc8e356569f69f8515de9"
     },
     {
       "id": "bundle:ee16d0c9f07ceef58d9b0c4f210e73e8cfa9f23f5373d86988ef330ad977616e",
-      "audio_sha256": "9decec79ee28e495df59fd276b7e241b08e8061b5cfa62c1e04f50be4baad95a",
+      "audio_sha256": "abb618fb029f9953e7857cf3b2d08a8d0261cff53bb84e24db5830460067f662",
       "pass": true,
       "result_of": "bundle:ee16d0c9f07ceef58d9b0c4f210e73e8cfa9f23f5373d86988ef330ad977616e"
     },
     {
       "id": "bundle:ee216817cc496f4071ae8434be968d53652341cb60b49a3082052d09c332ce5f",
-      "audio_sha256": "c89b7c3462b49461e21699819e4de8a1aec59d957183c7cb143d5f91a39ca936",
+      "audio_sha256": "237263520ae92d761250cd653d30fb5c6d529d8704bb8af4416f27e20c710fb9",
       "pass": true,
       "result_of": "bundle:ee216817cc496f4071ae8434be968d53652341cb60b49a3082052d09c332ce5f"
     },
     {
       "id": "bundle:ee75b82945be4e8fdc212da2f962bc243dea5839942c87c69fd83a83e58032ee",
-      "audio_sha256": "2944098e126ab05d071355bcf57e37bb75f216fc3ba5aff26d2a09e9dbe9064a",
+      "audio_sha256": "4353677b486e93f9d9286d9cf7228d794b599f245df9e79ef1766e46530e05b8",
       "pass": true,
       "result_of": "bundle:ee75b82945be4e8fdc212da2f962bc243dea5839942c87c69fd83a83e58032ee"
     },
     {
       "id": "bundle:f572a6ad2087ab829566f71613d9ed6af83ce23f5b4e320d0f74fcec27a97c77",
-      "audio_sha256": "a7a98d700b75e5995623ffaf6635ba8476afc1ea18e777373c5bdf24368c604d",
+      "audio_sha256": "e0a21c2ed22f93f6122bd80e9237fddf66366892a88a448d5188e434e96237d9",
       "pass": true,
       "result_of": "bundle:f572a6ad2087ab829566f71613d9ed6af83ce23f5b4e320d0f74fcec27a97c77"
     },
     {
       "id": "bundle:fc814c333dc9aa8f290326b41bc8f551b7edd10ab3e7844bf53d2140846d9507",
-      "audio_sha256": "80f36b09d83ef43fa7587107759a3e06798c5eb6b51609445434e4e57c42b28f",
+      "audio_sha256": "d1f9b97efc2a6d5b57412a20809f7a6ddc25cf7a63581c583a93f9ba663a4f94",
       "pass": true,
       "result_of": "bundle:fc814c333dc9aa8f290326b41bc8f551b7edd10ab3e7844bf53d2140846d9507"
     }
@@ -309,7 +309,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.977,
+              "score": 0.995,
               "confidence": "low",
               "near": "intended"
             }
@@ -326,6 +326,38 @@
         "pause_ok": true,
         "speed_ok": true,
         "tokens": "首 ｜ 轮 ｜ 最 ｜ 有 ｜ 悬念 ｜ 的 ｜ 是 ｜ 大坂 ｜ 能 ｜ 不能 ｜ 破发"
+      }
+    },
+    {
+      "id": "bundle:3d8cb7fb1700d53f90b27298be3741f965d8c89272da473c450a32d98fb1f6d8",
+      "text": "早在二零零五年，韩国现代信用卡公司就把莎拉波娃和大威请到首尔，打了第一届超级对决。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 38,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "早在2005年,韩国现代信用卡公司就把莎拉波娃和大威请到首尔,打了第一届超级队决。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 38,
+        "speech_s": 6.831,
+        "cps": 5.56,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "早 ｜ 在 ｜ 二零零五年 ｜ 韩国 ｜ 现代 ｜ 信用卡 ｜ 公司 ｜ 就 ｜ 把 ｜ 莎拉波娃 ｜ 和 ｜ 大威 ｜ 请到 ｜ 首尔 ｜ 打 ｜ 了 ｜ 第一 ｜ 届 ｜ 超级 ｜ 对决"
       }
     },
     {
@@ -358,13 +390,13 @@
             "fa4"
           ],
           "tier": "B",
-          "verdict": "correct",
+          "verdict": "uncertain",
           "runs": [
             {
               "wrong": "fa4",
-              "verdict": "correct",
-              "score": 0.222,
-              "confidence": "low",
+              "verdict": "uncertain",
+              "score": 0.191,
+              "confidence": null,
               "near": null
             }
           ],
@@ -513,7 +545,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.959,
+              "score": 0.985,
               "confidence": "low",
               "near": "intended"
             }
@@ -563,13 +595,13 @@
             "dei3"
           ],
           "tier": "B",
-          "verdict": "uncertain",
+          "verdict": "correct",
           "runs": [
             {
               "wrong": "de2",
-              "verdict": "unreliable",
-              "score": 0.105,
-              "confidence": null,
+              "verdict": "correct",
+              "score": 0.202,
+              "confidence": "low",
               "near": null
             }
           ],
@@ -617,14 +649,14 @@
             "fa4"
           ],
           "tier": "B",
-          "verdict": "uncertain",
+          "verdict": "misread",
           "runs": [
             {
               "wrong": "fa4",
-              "verdict": "unreliable",
-              "score": -0.023,
-              "confidence": null,
-              "near": null
+              "verdict": "misread",
+              "score": -0.98,
+              "confidence": "low",
+              "near": "wrong"
             }
           ],
           "ok_refs": "彂沷発"
@@ -656,7 +688,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.667,
+              "score": 0.627,
               "confidence": "low",
               "near": null
             }
@@ -806,7 +838,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.347,
+              "score": 0.36,
               "confidence": "low",
               "near": null
             }
@@ -887,38 +919,6 @@
         "pause_ok": true,
         "speed_ok": true,
         "tokens": "所以 ｜ 这 ｜ 次 ｜ 在 ｜ 仁川 ｜ 我 ｜ 选安 ｜ 德烈耶娃 ｜ 夺冠"
-      }
-    },
-    {
-      "id": "bundle:b85549b556a881ee9b51e7f51c6125a4dba948cdab96ab8de9267345be4c075e",
-      "text": "早在二零零五年，韩国现代卡就把莎拉波娃和大威请到首尔，打了第一届超级对决。",
-      "pass": true,
-      "checks": {
-        "completeness": true,
-        "polyphones": true,
-        "pauses": true,
-        "speed": true
-      },
-      "completeness": {
-        "ok": true,
-        "ref_syllables": 34,
-        "deleted": 1,
-        "inserted": 0,
-        "substituted": 0,
-        "sub_ratio": 0.0,
-        "longest_deletion": 1,
-        "transcript": "早在2005年,韩国现代卡，就把莎拉波娃和大威，到首尔,打了第一届超级对决。"
-      },
-      "polyphones": [],
-      "pauses": {
-        "inner_pauses": [],
-        "fake_tokens": [],
-        "chars": 34,
-        "speech_s": 6.605,
-        "cps": 5.15,
-        "pause_ok": true,
-        "speed_ok": true,
-        "tokens": "早 ｜ 在 ｜ 二零零五年 ｜ 韩国 ｜ 现代卡 ｜ 就 ｜ 把 ｜ 莎拉波娃 ｜ 和 ｜ 大威 ｜ 请到 ｜ 首尔 ｜ 打 ｜ 了 ｜ 第一 ｜ 届 ｜ 超级 ｜ 对决"
       }
     },
     {
@@ -1020,7 +1020,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.841,
+              "score": 0.855,
               "confidence": "low",
               "near": null
             }
@@ -1075,14 +1075,14 @@
             {
               "wrong": "la4",
               "verdict": "correct",
-              "score": 0.322,
+              "score": 0.316,
               "confidence": "medium",
               "near": null
             },
             {
               "wrong": "lao4",
               "verdict": "uncertain",
-              "score": 0.181,
+              "score": 0.171,
               "confidence": null,
               "near": null
             }
@@ -1200,7 +1200,7 @@
             {
               "wrong": "huan2",
               "verdict": "uncertain",
-              "score": 0.014,
+              "score": 0.005,
               "confidence": null,
               "near": null
             }
@@ -1286,7 +1286,7 @@
             {
               "wrong": "zhong4",
               "verdict": "uncertain",
-              "score": 0.002,
+              "score": 0.005,
               "confidence": null,
               "near": null
             }
@@ -1404,7 +1404,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.323,
+              "score": 0.417,
               "confidence": "low",
               "near": null
             }
@@ -1439,14 +1439,14 @@
             {
               "wrong": "la4",
               "verdict": "correct",
-              "score": 0.486,
+              "score": 0.341,
               "confidence": "medium",
               "near": null
             },
             {
               "wrong": "lao4",
               "verdict": "correct",
-              "score": 0.497,
+              "score": 0.393,
               "confidence": "medium",
               "near": null
             }
@@ -1500,7 +1500,7 @@
             {
               "wrong": "fa4",
               "verdict": "correct",
-              "score": 0.333,
+              "score": 0.31,
               "confidence": "low",
               "near": null
             }

@@ -1440,8 +1440,8 @@
    "qc": "preserve-original",
    "old_tool": "tools/import_approved.py",
    "identity": {
-    "bytes": 79680605,
-    "sha256": "159fc9afe4d2207541b593be203ea9d0be131ed3c174c46defe8117fbad8b334"
+    "bytes": 79674908,
+    "sha256": "2d694fcd339f5cdd30d9306c2b793de19fd5dd699a6f9b819dabbd120a69ee83"
    },
    "probe": {
     "width": 1080,
@@ -1476,15 +1476,15 @@
     "copy.html"
    ],
    "pins": {
-    "spec": "6d8a011bbd9eb6175d0f5904a8accff53cb9dc442d24746c0a14ab85b3526ab1",
-    "qc": "173a57e1fd88ba1218fa8229316911b3fd186c08c001ce62f2752c9b790474b0",
-    "manifest": "c1c1aca5b47133d09ed1c0fa759e3dd4240f1c31cee7792a6228d94c1794c693"
+    "spec": "98f05b607762dd3c73ae77b0847b41d6d802a2e8c0cefa3567314201e57b329f",
+    "qc": "30b34e7339708b4edd2eb3a0aa950ad01db182b3a668fa28659db68eab03b99a",
+    "manifest": "1818d574c9c43c1b8075486f51f53adc97c3d891ed998ef3d4745ecad77af3e2"
    },
    "release": {
-    "title": "网球有故事 · 韩国女子六王赛前瞻",
-    "notes": "仁川 THE SIX，三天五场，谁能拿走50万美元？1080×1440，30 fps，2分29秒。",
+    "title": "网球有故事 · 韩国女子六王赛前瞻（修订版）",
+    "notes": "首次提到主办方时，配音和字幕均使用“韩国现代信用卡公司”全称。1080×1440，30 fps。",
     "create": true,
-    "tag": "reel-korea-the-six-preview-2026",
+    "tag": "reel-korea-the-six-preview-2026-hyundai-card-v2",
     "verify": "streaming-get",
     "write_verification": true
    },
@@ -1496,7 +1496,18 @@
     "dispatch": "match-reel"
    },
    "dir": "korea-the-six-preview-2026",
-   "request": "data/approved_reel_imports/korea-the-six-preview-2026/request.json"
+   "request": "data/approved_reel_imports/korea-the-six-preview-2026/request.json",
+   "revision": "hyundai-card-v2",
+   "validators": [
+    "previous-publication"
+   ],
+   "previous_publication": {
+    "path": "data/evidence/korea-the-six-preview-2026/hyundai-card-v2/previous-publication.json",
+    "sha256": "39b6feeeb32970da5d869c06ac2e60f8bae2fc555bd8273e6393fc4cf6b05b80",
+    "user_request": "首次出现时旁白和字幕使用“韩国现代信用卡公司”，重新推送微信。",
+    "receipt": "e43f57c1ca6b4bf5a57e7c0e57d5f78e",
+    "film": "159fc9afe4d2207541b593be203ea9d0be131ed3c174c46defe8117fbad8b334"
+   }
   }
  ]
 }

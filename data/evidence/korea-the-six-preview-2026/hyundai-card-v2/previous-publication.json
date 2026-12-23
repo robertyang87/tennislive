@@ -1,0 +1,49 @@
+{
+  "schema": "tennislive.reel-revision-baseline.v1",
+  "revision": "hyundai-card-v2",
+  "historical_evidence_only": true,
+  "user_request": "首次出现时旁白和字幕使用“韩国现代信用卡公司”，重新推送微信。",
+  "previous_ledger": {
+    "slug": "korea-the-six-preview-2026",
+    "channel": "pushplus",
+    "attempts": [
+      {
+        "key": "pushplus:reel:korea-the-six-preview-2026:159fc9afe4d2207541b593be203ea9d0be131ed3c174c46defe8117fbad8b334",
+        "fingerprint": "159fc9afe4d2207541b593be203ea9d0be131ed3c174c46defe8117fbad8b334",
+        "status": "sent",
+        "at": "2026-12-23T05:14:40Z",
+        "run": "https://github.com/robertyang87/tennislive/actions/runs/51254160264",
+        "pushplus_receipt": "e43f57c1ca6b4bf5a57e7c0e57d5f78e",
+        "message_url": "https://www.pushplus.plus/shortMessage/e43f57c1ca6b4bf5a57e7c0e57d5f78e"
+      }
+    ]
+  },
+  "previous_pushed": {
+    "at": "2026-12-23T05:14:40Z",
+    "run": "https://github.com/robertyang87/tennislive/actions/runs/51254160264",
+    "pushplus_receipt": "e43f57c1ca6b4bf5a57e7c0e57d5f78e",
+    "message_url": "https://www.pushplus.plus/shortMessage/e43f57c1ca6b4bf5a57e7c0e57d5f78e"
+  },
+  "previous_render": {
+    "slug": "korea-the-six-preview-2026",
+    "date": "2026-12-23",
+    "film_bytes": 79680605,
+    "video_bytes": 79680605,
+    "film_seconds": 149.36666666666667,
+    "film_sha256": "159fc9afe4d2207541b593be203ea9d0be131ed3c174c46defe8117fbad8b334",
+    "title": "韩国女子六王赛，谁能带走50万美元？",
+    "cover_seconds": 3.8333333333333335,
+    "cover_narrated": true,
+    "outro_seconds": 4.133333333333354,
+    "segments_seconds": 141.39999999999998,
+    "narration_backend": "edge",
+    "narration_voice": "zh-CN-YunjianNeural",
+    "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-korea-the-six-preview-2026/korea-the-six-preview-2026.mp4",
+    "tts_bundle": {
+      "bundle_sha256": "2bb3fee1be58b1c9c19a015a1aaa4916df1a719aa1145a54d18e077d2c60600e",
+      "request_count": 31
+    },
+    "render_inputs_sha256": "c1c1aca5b47133d09ed1c0fa759e3dd4240f1c31cee7792a6228d94c1794c693",
+    "qc_attestation_sha256": "173a57e1fd88ba1218fa8229316911b3fd186c08c001ce62f2752c9b790474b0"
+  }
+}

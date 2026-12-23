@@ -1,9 +1,9 @@
 {
-  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-korea-the-six-preview-2026/korea-the-six-preview-2026.mp4",
-  "source_sha256": "159fc9afe4d2207541b593be203ea9d0be131ed3c174c46defe8117fbad8b334",
+  "source_url": "https://github.com/robertyang87/tennislive/releases/download/reel-korea-the-six-preview-2026-hyundai-card-v2/korea-the-six-preview-2026.mp4",
+  "source_sha256": "2d694fcd339f5cdd30d9306c2b793de19fd5dd699a6f9b819dabbd120a69ee83",
   "method": "asr_cross_checked",
-  "reviewer": "Codex / faster-whisper + Edge reference waveform cross-correlation",
-  "reviewed_at": "2026-12-23T05:12:10.301180+00:00",
+  "reviewer": "Codex / faster-whisper small for replaced clip, original ASR for unchanged clips, waveform comparison across full film",
+  "reviewed_at": "2026-12-23T11:19:25.170753+00:00",
   "reviewed_from": 0,
   "reviewed_to": 149.36666666666667,
   "status": "complete",
@@ -12,7 +12,7 @@
   "no_foreground_english_reason": "逐段核对成片中文旁白和固定片尾。Naver、The Six 为中文解说内专名，无额外前景英文原声。",
   "asr": [
     "韩国这场女子六王赛是怎么来的?",
-    "早在2005年,韩国现代卡，就把莎拉波娃和大威，到首尔,打了第一届超级对决。",
+    "早在2005年,韩国现代信用卡公司就把莎拉波娃和大威请到首尔,打了第一届超级队决。",
     "今年9月,现代卡和合作了7年的韩国互联网公司Naver宣布要办一场女子邀请赛。",
     "他的正式名字叫The Six，",
     "前两号种子直接进四强。因为赛指跟沙特男子六王赛很像,大家就叫他女子六王赛。",
@@ -46,7 +46,7 @@
   ],
   "script": [
     "韩国这场女子六王赛，是怎么来的？",
-    "早在二零零五年，韩国现代卡就把莎拉波娃和大威请到首尔，打了第一届超级对决。",
+    "早在二零零五年，韩国现代信用卡公司就把莎拉波娃和大威请到首尔，打了第一届超级对决。",
     "今年九月，现代卡和合作了七年的韩国互联网公司 Naver，宣布要办一场女子邀请赛。",
     "它的正式名字叫，The Six。",
     "前两号种子直接进四强。因为赛制跟沙特男子六王赛很像，大家就叫它女子六王赛。",
@@ -80,187 +80,187 @@
   "correlation": [
     {
       "window": 0,
-      "peak": 0.9964087009429932,
+      "peak": 0.9968350529670715,
       "lag_samples": 3000,
       "hz": 16000
     },
     {
       "window": 1,
-      "peak": 0.9861137270927429,
+      "peak": 0.9856472611427307,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 2,
-      "peak": 0.9954193234443665,
+      "peak": 0.9962416291236877,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 3,
-      "peak": 0.9946514964103699,
+      "peak": 0.9944016337394714,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 4,
-      "peak": 0.9875171780586243,
+      "peak": 0.9878461360931396,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 5,
-      "peak": 0.9847952127456665,
+      "peak": 0.9842706322669983,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 6,
-      "peak": 0.9908574223518372,
+      "peak": 0.9906995296478271,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 7,
-      "peak": 0.9824522137641907,
+      "peak": 0.9811636805534363,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 8,
-      "peak": 0.9974067807197571,
+      "peak": 0.9975140690803528,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 9,
-      "peak": 0.9881166219711304,
+      "peak": 0.9884757399559021,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 10,
-      "peak": 0.9882133603096008,
+      "peak": 0.9883062839508057,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 11,
-      "peak": 0.9828633069992065,
+      "peak": 0.9828058481216431,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 12,
-      "peak": 0.9790850877761841,
+      "peak": 0.979282557964325,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 13,
-      "peak": 0.9936196208000183,
+      "peak": 0.9939755201339722,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 14,
-      "peak": 0.9789380431175232,
+      "peak": 0.9792200326919556,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 15,
-      "peak": 0.9902210831642151,
+      "peak": 0.9899733066558838,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 16,
-      "peak": 0.9971336722373962,
+      "peak": 0.9966805577278137,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 17,
-      "peak": 0.9857982993125916,
+      "peak": 0.9856401085853577,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 18,
-      "peak": 0.9913563132286072,
+      "peak": 0.990692138671875,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 19,
-      "peak": 0.9905935525894165,
+      "peak": 0.9908832311630249,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 20,
-      "peak": 0.9778470993041992,
+      "peak": 0.9783524870872498,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 21,
-      "peak": 0.9833260178565979,
+      "peak": 0.9825556874275208,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 22,
-      "peak": 0.9950975775718689,
+      "peak": 0.994951069355011,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 23,
-      "peak": 0.9780423045158386,
+      "peak": 0.9779744148254395,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 24,
-      "peak": 0.9875981211662292,
+      "peak": 0.9876350164413452,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 25,
-      "peak": 0.9830732941627502,
+      "peak": 0.9832492470741272,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 26,
-      "peak": 0.9911741018295288,
+      "peak": 0.9912539720535278,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 27,
-      "peak": 0.9763866662979126,
+      "peak": 0.9767018556594849,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 28,
-      "peak": 0.9772939085960388,
+      "peak": 0.97745680809021,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 29,
-      "peak": 0.9896443486213684,
+      "peak": 0.9896898865699768,
       "lag_samples": 0,
       "hz": 16000
     },
     {
       "window": 30,
-      "peak": 0.9881442785263062,
+      "peak": 0.9882041215896606,
       "lag_samples": 0,
       "hz": 16000
     }
