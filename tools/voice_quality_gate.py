@@ -192,11 +192,12 @@ def _identity(outdir, root, render):
     spec_sha = manifest.get('spec_sha256')
     candidates = [root / f'specs/{kind}/{outdir.name}.json'
                   for kind in ('reels', 'interviews', 'explainers')]
+    candidates.append(root / f'specs/explainers/scripts/{outdir.name}.json')
     candidates.append(root / f'src/tennislive/video/episodes/{outdir.name}.json')
     spec = next((p for p in candidates if p.is_file()), None)
     if spec is None:
         raise VoiceQualityError('Current reel/interview spec is unavailable; other lanes need explicit native provenance support')
-    if spec.parent == root / 'src/tennislive/video/episodes':
+    if spec.parent in (root / 'src/tennislive/video/episodes', root / 'specs/explainers/scripts'):
         native_film = outdir / 'explainer.mp4'
         if native_film.is_file() and (_file_sha(native_film) != film_sha
                                       or native_film.stat().st_size != manifest.get('film_bytes')):
