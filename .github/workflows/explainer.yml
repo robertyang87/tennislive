@@ -584,6 +584,9 @@ jobs:
           fi
           rm -f "$OUTDIR/tts_bundle.zip"
           rm -f "$CLIP"
+          if [ -f "$OUTDIR/slide_00.jpg" ]; then
+            cp -f "$OUTDIR/slide_00.jpg" "$OUTDIR/poster.jpg"
+          fi
           # **重渲 push.html。** 它是「生成解说视频」那一步写的，那一刻
           # render.json 还没有 video_url，▶ 按钮拼的是 jsDelivr 老路——而这条
           # mp4 从这天起不进 git，那个链接**必然 404**。render.json 落定之后
