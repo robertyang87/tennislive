@@ -6887,7 +6887,11 @@ def explainer_push_html(
     # `date` 原来只给药丸上「知识解说视频 · 9.26」那个日期用；药丸现在写栏目名
     # （2026-09-27 UI 评审 WP2），参数留着，调用方不用跟着改。
     del date
-    slides = [f"slide_{i:02d}.jpg" for i in range(len(segments))]
+    slides = (
+        ["poster.jpg"]
+        if (outdir / "poster.jpg").is_file()
+        else [f"slide_{i:02d}.jpg" for i in range(len(segments))]
+    )
     rel = outdir.as_posix()
     if "output/" in rel:
         rel = rel[rel.index("output/") :]
