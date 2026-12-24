@@ -1508,6 +1508,71 @@
     "receipt": "7bdee0db0a7a419199d2ec81a59a0824",
     "film": "2d694fcd339f5cdd30d9306c2b793de19fd5dd699a6f9b819dabbd120a69ee83"
    }
+  },
+  {
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "voice_auto_review.json",
+    "voice_quality_review.json",
+    "qc_attestation.json",
+    "copy.html"
+   ],
+   "copy_files": [
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "voice_auto_review.json",
+    "voice_quality_review.json",
+    "qc_attestation.json",
+    "copy.html"
+   ],
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "changed"
+    },
+    "dispatch": "match-reel"
+   },
+   "slug": "dellavedova-111-story-2026",
+   "identity": {
+    "bytes": 101601557,
+    "sha256": "52ba17b4abdf11c248fd6f51e8395270990c73d047d73b185236740011e4a561"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 30,
+    "duration": 184.6
+   },
+   "pins": {
+    "spec": "428445c81f2c6c64242dcee6b7637b110137e406e5593d407abe5b3bad0a17ec",
+    "qc": "40f4e0e2d460ba4ccbb2a8fde9805091566a9c585de490214776f56d239b4921",
+    "manifest": "07da4fbd41e33b5b9116a4b0e05a5e9f7690ebfb0104da03aaba642ea2016736"
+   },
+   "release": {
+    "title": "网球有故事 · 赢了111场，才被世界看见",
+    "notes": "马修·德拉维多瓦的2026赛季。中文解说、双语采访，配乐版。1080×1440，30 fps，3分04.6秒。",
+    "create": true,
+    "tag": "reel-dellavedova-111-story-2026",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "dir": "dellavedova-111-story-2026",
+   "request": "data/approved_reel_imports/dellavedova-111-story-2026/request.json"
   }
  ]
 }
