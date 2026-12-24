@@ -349,7 +349,7 @@ jobs:
           echo "生成参数：${ARGS[*]}"
           # Installed console scripts do not put the repository/tools on sys.path.
           # Native transition cards load the existing title-card renderer there.
-          if [ -f "src/tennislive/video/episodes/$SLUG.json" ]; then
+          if [ -f "src/tennislive/video/episodes/$SLUG.json" ] || [ -f "specs/explainers/scripts/$SLUG.json" ]; then
             PYTHONPATH="$PWD:$PWD/tools${PYTHONPATH:+:$PYTHONPATH}" python - "$OUT_DIR" "${ARGS[@]}" <<'PY_CAPTURE'
           import json, sys, os
           from pathlib import Path
@@ -564,15 +564,23 @@ jobs:
                           encoding="utf-8")
           print("render.json 记下 video_url")
           PY
+          SPEC_PATH=""
           if [ -f "src/tennislive/video/episodes/$SLUG.json" ]; then
-            PYTHONPATH="$PWD/tools${PYTHONPATH:+:$PYTHONPATH}" python - "$OUTDIR" "$SLUG" <<'PY_SEAL'
+            SPEC_PATH="src/tennislive/video/episodes/$SLUG.json"
+          elif [ -f "specs/explainers/scripts/$SLUG.json" ]; then
+            SPEC_PATH="specs/explainers/scripts/$SLUG.json"
+          fi
+          if [ -n "$SPEC_PATH" ]; then
+            PYTHONPATH="$PWD/tools${PYTHONPATH:+:$PYTHONPATH}" python - "$OUTDIR" "$SPEC_PATH" <<'PY_SEAL'
           import sys
           from pathlib import Path
           from render_inputs import record
-          out, slug = Path(sys.argv[1]), sys.argv[2]
-          record(Path('src/tennislive/video/episodes') / (slug + '.json'),
-                 out, out / 'explainer.mp4', Path.cwd())
+          out, spec_path = Path(sys.argv[1]), Path(sys.argv[2])
+          record(spec_path, out, out / 'explainer.mp4', Path.cwd())
           PY_SEAL
+          fi
+          if [ -f "$OUTDIR/tts_bundle.zip" ]; then
+            mv -f "$OUTDIR/tts_bundle.zip" "$RUNNER_TEMP/explainer-tts-bundle.zip"
           fi
           rm -f "$OUTDIR/tts_bundle.zip"
           rm -f "$CLIP"
@@ -599,6 +607,30 @@ jobs:
                                   date=parse_date_arg("today"), xhs_text=xhs),
               encoding="utf-8")
           PY
+
+      - name: 缓存配音自动听审的模型与参考音
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/tennislive/polyphone
+          key: voice-auto-${{ runner.os }}-v1-${{ github.run_id }}
+          restore-keys: voice-auto-${{ runner.os }}-v1-
+
+      - name: 配音自动听审（实际配音字节，五项全过才放行）
+        run: |
+          BUNDLE="$RUNNER_TEMP/explainer-tts-bundle.zip"
+          if [ ! -f "$BUNDLE" ]; then
+            echo "本趟无冻结配音包，跳过配音自动听审"
+            exit 0
+          fi
+          pip install -q -e ".[polyphone]" faster-whisper
+          python tools/voice_auto_review.py \
+            --outdir "${{ steps.gen.outputs.outdir }}" \
+            --bundle "$BUNDLE"
+          python tools/voice_quality_gate.py \
+            --outdir "${{ steps.gen.outputs.outdir }}" \
+            --check
 
       - name: 提交成片到仓库
         run: |

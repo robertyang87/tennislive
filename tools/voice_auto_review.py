@@ -474,12 +474,19 @@ def review(outdir: Path, bundle: Path, *, model: str = "small", second_model: st
     if _file_sha(bundle) != inventory.get("bundle_sha256"):
         raise SystemExit("小包和封存的配音库存不是同一份")
     spec_paths = [ROOT / f"specs/{k}/{outdir.name}.json" for k in ("reels", "interviews", "explainers")]
+    spec_paths.append(ROOT / f"specs/explainers/scripts/{outdir.name}.json")
     spec_paths.append(ROOT / f"src/tennislive/video/episodes/{outdir.name}.json")
     spec_path = next(p for p in spec_paths if p.is_file())
     spec = json.loads(spec_path.read_text("utf-8"))
+    is_explainer_spec = spec_path.parent.name in {"episodes", "scripts"}
     if spec_path.parent.name == "episodes":
         spec["segments"] = [{"narration": row["narration"]} for row in
                             [spec["opening"], *spec["beats"]]]
+    elif spec_path.parent.name == "scripts":
+        openings = json.loads((ROOT / "specs/explainers/openings.json").read_text("utf-8"))
+        opening = (openings.get("entries") or {}).get(outdir.name) or {}
+        rows = ([opening] if opening.get("narration") else []) + list(spec.get("beats") or [])
+        spec["segments"] = [{"narration": row["narration"]} for row in rows if row.get("narration")]
     names = _names(spec)
     with tempfile.TemporaryDirectory() as tmp:
         entries = load_bundle(bundle, Path(tmp))
@@ -524,7 +531,7 @@ def review(outdir: Path, bundle: Path, *, model: str = "small", second_model: st
                                "MAX_INDEL": MAX_INDEL, "MAX_RUN_DELETE": MAX_RUN_DELETE,
                                "MAX_SUB_RATIO": MAX_SUB_RATIO},
                 "seams": ("原生解说按每段实际音频时长组装并保留首尾静音；本工具未另行检查成片混音接缝"
-                          if spec_path.parent.name == "episodes" else
+                          if is_explainer_spec else
                           "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝"),
                 "reviewed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "pass": ok, "sentence_splits": splits, "entries": rows,

@@ -1,0 +1,588 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "0c066f513b053a49ff0a3116c4ac0a175020739fa9033ef6907f11877c63b270",
+    "render_inputs_sha256": "f6889d8bfb0b4e693d13cab3aa26cca53f60e526590301abc799d1a2b6a5d443",
+    "spec_sha256": "674a105812bf9fcd028c729894286359f04f3fd9b6e1c8c7bb8b075fe0d9778b",
+    "film_sha256": "bd21f322e02df8acb020c2a0cb4937e854ad6a1f9a12b3efb666bceabbc1d511",
+    "inventory_sha256": "a8246da8d542a68ad4b4ea6bebd8f9cd800a6f749c5a70849d6cd70a5aaea188"
+  },
+  "asr_model": "faster-whisper small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "原生解说按每段实际音频时长组装并保留首尾静音；本工具未另行检查成片混音接缝",
+  "reviewed_at": "2026-12-24T12:42:48+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:323946a8301813945f2c83d799708b2694ecb43dccdec423cda7d5a7cf861e69",
+      "audio_sha256": "7477fe1a2d51956720d37e8ff32d24014ebf0fc5773fed08657925f3cb0bbdf9",
+      "pass": true,
+      "result_of": "bundle:323946a8301813945f2c83d799708b2694ecb43dccdec423cda7d5a7cf861e69"
+    },
+    {
+      "id": "bundle:41e16190cd5bf79a83e5190bb27fbb87fcd55fc4064ee7f00fcefdeedcde94b3",
+      "audio_sha256": "69e253043fa74262fa25627813f12604fa99ef2fef93430604e818617d48d5ea",
+      "pass": true,
+      "result_of": "bundle:41e16190cd5bf79a83e5190bb27fbb87fcd55fc4064ee7f00fcefdeedcde94b3"
+    },
+    {
+      "id": "bundle:5a34ab550bb6f50a81f2c4ae94dca00e6c567e70b7c3787ccb42fc13c7efa319",
+      "audio_sha256": "97d0c78a3380bdd485199dba4e908a334d992ead20059bb69aa32f2f0345f3a4",
+      "pass": true,
+      "result_of": "bundle:5a34ab550bb6f50a81f2c4ae94dca00e6c567e70b7c3787ccb42fc13c7efa319"
+    },
+    {
+      "id": "bundle:603bf13c18c205a51cb08cca36cf000e45ee767d3547238bdaccd407fa4dcea7",
+      "audio_sha256": "f67967c0baa11ed846aad4b1c97ae437cd707dd4f13145a4eea28a80e11ee46b",
+      "pass": true,
+      "result_of": "bundle:603bf13c18c205a51cb08cca36cf000e45ee767d3547238bdaccd407fa4dcea7"
+    },
+    {
+      "id": "bundle:7d42c29563fa6440eedb1e840d2687ef9b01050a762f58ec5eff36c7539e817c",
+      "audio_sha256": "5f24704a24a00647ca89538b475359c5d290dc77b80daca2dd62dda6d0d99e90",
+      "pass": true,
+      "result_of": "bundle:7d42c29563fa6440eedb1e840d2687ef9b01050a762f58ec5eff36c7539e817c"
+    },
+    {
+      "id": "bundle:b4412caee84297a778cc85daddc6f643211188aa99238f061299fe912ea43271",
+      "audio_sha256": "3ee08b6f7b0d87222c0b8b1f97cfd74fc4c56dbd2856d7bf512bd709957dc5af",
+      "pass": true,
+      "result_of": "bundle:b4412caee84297a778cc85daddc6f643211188aa99238f061299fe912ea43271"
+    },
+    {
+      "id": "bundle:e5ed2397311846304aae1bd12c86ba4bddb8911de48d37069e20cea7d595c5c9",
+      "audio_sha256": "7a41eca4bfdb5f98899d57d41463804d1bb4c2bcffc3c26bbbfc733d5f3e81f2",
+      "pass": true,
+      "result_of": "bundle:e5ed2397311846304aae1bd12c86ba4bddb8911de48d37069e20cea7d595c5c9"
+    },
+    {
+      "id": "voice_00.mp3",
+      "audio_sha256": "f67967c0baa11ed846aad4b1c97ae437cd707dd4f13145a4eea28a80e11ee46b",
+      "pass": true,
+      "result_of": "bundle:603bf13c18c205a51cb08cca36cf000e45ee767d3547238bdaccd407fa4dcea7"
+    },
+    {
+      "id": "voice_01.mp3",
+      "audio_sha256": "7a41eca4bfdb5f98899d57d41463804d1bb4c2bcffc3c26bbbfc733d5f3e81f2",
+      "pass": true,
+      "result_of": "bundle:e5ed2397311846304aae1bd12c86ba4bddb8911de48d37069e20cea7d595c5c9"
+    },
+    {
+      "id": "voice_02.mp3",
+      "audio_sha256": "5f24704a24a00647ca89538b475359c5d290dc77b80daca2dd62dda6d0d99e90",
+      "pass": true,
+      "result_of": "bundle:7d42c29563fa6440eedb1e840d2687ef9b01050a762f58ec5eff36c7539e817c"
+    },
+    {
+      "id": "voice_03.mp3",
+      "audio_sha256": "69e253043fa74262fa25627813f12604fa99ef2fef93430604e818617d48d5ea",
+      "pass": true,
+      "result_of": "bundle:41e16190cd5bf79a83e5190bb27fbb87fcd55fc4064ee7f00fcefdeedcde94b3"
+    },
+    {
+      "id": "voice_04.mp3",
+      "audio_sha256": "7477fe1a2d51956720d37e8ff32d24014ebf0fc5773fed08657925f3cb0bbdf9",
+      "pass": true,
+      "result_of": "bundle:323946a8301813945f2c83d799708b2694ecb43dccdec423cda7d5a7cf861e69"
+    },
+    {
+      "id": "voice_05.mp3",
+      "audio_sha256": "97d0c78a3380bdd485199dba4e908a334d992ead20059bb69aa32f2f0345f3a4",
+      "pass": true,
+      "result_of": "bundle:5a34ab550bb6f50a81f2c4ae94dca00e6c567e70b7c3787ccb42fc13c7efa319"
+    },
+    {
+      "id": "voice_06.mp3",
+      "audio_sha256": "3ee08b6f7b0d87222c0b8b1f97cfd74fc4c56dbd2856d7bf512bd709957dc5af",
+      "pass": true,
+      "result_of": "bundle:b4412caee84297a778cc85daddc6f643211188aa99238f061299fe912ea43271"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:323946a8301813945f2c83d799708b2694ecb43dccdec423cda7d5a7cf861e69",
+      "text": "那十二月已经休赛了，二十九号为啥还是不敢打？谜底藏在很多人漏读的，规则书一点二二条「白金福利」。职业球员是独立承包商，不是 ATP 雇员，巡回赛很难直接禁赛，于是改用经济杠杆。条文写明：巡回赛外赛事，只要有世界前一百球员参加，且在七天内连续举办三天及以上，或同一主办方全年累计办满十一天，球员参赛就会失去「白金福利」资格——也就是被踢出 ATP 年终奖金池，和退休金计划。二零二六年，大师赛加年终总决赛固定奖金池，超过两千一百五十三万美元，头名固定部分就近三百九十二万；ATP 五百奖金池，也有三百零七万五千美元。二零二三年之前创办的老表演赛有豁免，二零二四年才首办的六王大满贯，不在名单里。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 252,
+        "deleted": 1,
+        "inserted": 0,
+        "substituted": 2,
+        "sub_ratio": 0.008,
+        "longest_deletion": 1,
+        "transcript": "那十二月已经休赛了,二十九号为啥还是不敢打?米底藏在很多人漏读的《规则书1.2条白金福利》。职业球员是独立承包商,不是ATP雇员,循回赛很难直接进赛,于是改用经济杠杆。条文写明,循回赛外赛事,只要有世界前一百球员参加,且在七天内连续举办三天级以上或同一主办方全年累计半满十一天,球员参赛就会失去白金福利资格,也就是被提出ATP年终奖金池和退休金计划。2026年,大师赛加年种总决赛固定奖金池超过2153万美元,同名固定部分就近392万,ATP500奖金池也有3075000美元。2023年之前创办的老表演赛有豁免,2024年才首办的六王大蛮冠不在名单里。"
+      },
+      "polyphones": [
+        {
+          "index": 225,
+          "char": "分",
+          "word": "部分",
+          "intended": "fen4",
+          "wrong": [
+            "fen1"
+          ],
+          "tier": "A",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fen1",
+              "verdict": "correct",
+              "score": 0.289,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "忿愤粪"
+        },
+        {
+          "index": 16,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.25,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 252,
+        "speech_s": 46.268,
+        "cps": 5.45,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "那 ｜ 十二月 ｜ 已经 ｜ 休赛 ｜ 了 ｜ 二十九号 ｜ 为啥 ｜ 还是 ｜ 不敢 ｜ 打 ｜ 谜 ｜ 底 ｜ 藏 ｜ 在 ｜ 很多 ｜ 人 ｜ 漏读 ｜ 的 ｜ 规则书 ｜ 一点二二条 ｜ 白金 ｜ 福利 ｜ 职业 ｜ 球员 ｜ 是 ｜ 独立 ｜ 承包商 ｜ 不是 ｜ ATP ｜ 雇员 ｜ 巡回 ｜ 赛 ｜ 很难 ｜ 直接 ｜ 禁赛 ｜ 于是 ｜ 改用 ｜ 经济杠杆 ｜ 条文 ｜ 写 ｜ 明 ｜ 巡回 ｜ 赛 ｜ 外 ｜ 赛事 ｜ 只要 ｜ 有 ｜ 世界 ｜ 前 ｜ 一百 ｜ 球员 ｜ 参加 ｜ 且 ｜ 在 ｜ 七天 ｜ 内 ｜ 连续 ｜ 举办 ｜ 三天 ｜ 及 ｜ 以上 ｜ 或 ｜ 同一 ｜ 主办方 ｜ 全年 ｜ 累计 ｜ 办 ｜ 满 ｜ 十 ｜ 一天 ｜ 球员 ｜ 参赛 ｜ 就 ｜ 会 ｜ 失去 ｜ 白金 ｜ 福利 ｜ 资格 ｜ 也就是 ｜ 被 ｜ 踢 ｜ 出 ｜ ATP ｜ 年终 ｜ 奖金 ｜ 池 ｜ 和 ｜ 退休金 ｜ 计划 ｜ 二零二六年 ｜ 大师 ｜ 赛 ｜ 加 ｜ 年终 ｜ 总决赛 ｜ 固定 ｜ 奖金 ｜ 池 ｜ 超过 ｜ 两千一百五十三万 ｜ 美元 ｜ 头名 ｜ 固定 ｜ 部分 ｜ 就近 ｜ 三百九十二万 ｜ ATP ｜ 五百 ｜ 奖金 ｜ 池 ｜ 也有 ｜ 三百零七万五千 ｜ 美元 ｜ 二零二三年 ｜ 之前 ｜ 创办 ｜ 的 ｜ 老 ｜ 表演赛 ｜ 有 ｜ 豁免 ｜ 二零二四年 ｜ 才 ｜ 首办 ｜ 的 ｜ 六 ｜ 王 ｜ 大满贯 ｜ 不在 ｜ 名单 ｜ 里"
+      }
+    },
+    {
+      "id": "bundle:41e16190cd5bf79a83e5190bb27fbb87fcd55fc4064ee7f00fcefdeedcde94b3",
+      "text": "这么大一笔钱，ATP 怎么管？翻开二零二六年，ATP 官方规则书第一章，其实藏着两把锁。先看规则书一点一五条，「特殊赛事与表演赛」，专门管上赛季年终世界前三十的球员。条文里划了三条红线：凡是大师赛、ATP 五百和年终总决赛的比赛周，前三十球员不许打表演赛；这些大赛前后三十天、一百六十公里或同一城市市场内，也不许办；唯独 ATP 两百五十比赛周，只防同城一百六十公里，不防跨洲。所以前两年和原定十月档期，利雅得精准踩在上海大师赛之后、维也纳和巴塞尔之前，那一周纯两百五十赛周。改到十二月底落进休赛期，更是直接绕开了这把锁。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 218,
+        "deleted": 1,
+        "inserted": 0,
+        "substituted": 2,
+        "sub_ratio": 0.009,
+        "longest_deletion": 1,
+        "transcript": "这么大一笔钱,ATP怎么管?翻开二零二六年,ATP官方规则书第一账,其实藏着两把锁。先看规则书1.15条,特殊赛事与表演赛,专门管上赛季年中世界前30的球员。条文里画了三条红线,凡是大师赛,ATP500和年中总决赛的比赛周,前30球员不许打表演赛。这些大赛前后30天,160公里或同一城市市场内,也不许办。唯独ATP250比赛周,只防同城160公里,不妨跨周。所以前两年和原顶10月档期利亚德精准采在上海大师赛之后维也纳和巴赛之前那一周纯250赛周改到12月底落进休赛期更是直接绕开了这把锁"
+      },
+      "polyphones": [
+        {
+          "index": 204,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        },
+        {
+          "index": 244,
+          "char": "落",
+          "word": "落",
+          "intended": "luo4",
+          "wrong": [
+            "la4",
+            "lao4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "la4",
+              "verdict": "unreliable",
+              "score": 0.466,
+              "confidence": null,
+              "near": null
+            },
+            {
+              "wrong": "lao4",
+              "verdict": "unreliable",
+              "score": 0.473,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "洛骆摞"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 218,
+        "speech_s": 40.09,
+        "cps": 5.44,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这么 ｜ 大 ｜ 一 ｜ 笔 ｜ 钱 ｜ ATP ｜ 怎么 ｜ 管 ｜ 翻开 ｜ 二零二六年 ｜ ATP ｜ 官方 ｜ 规则书 ｜ 第一章 ｜ 其实 ｜ 藏 ｜ 着 ｜ 两把 ｜ 锁 ｜ 先 ｜ 看 ｜ 规则书 ｜ 一点一五条 ｜ 特殊 ｜ 赛事 ｜ 与 ｜ 表演赛 ｜ 专门 ｜ 管 ｜ 上 ｜ 赛季 ｜ 年终 ｜ 世界 ｜ 前三十 ｜ 的 ｜ 球员 ｜ 条文 ｜ 里 ｜ 划 ｜ 了 ｜ 三条 ｜ 红线 ｜ 凡是 ｜ 大师 ｜ 赛 ｜ ATP ｜ 五百和 ｜ 年终 ｜ 总决赛 ｜ 的 ｜ 比赛 ｜ 周 ｜ 前三十 ｜ 球员 ｜ 不许 ｜ 打 ｜ 表演赛 ｜ 这些 ｜ 大赛 ｜ 前后 ｜ 三十天 ｜ 一百六十公里 ｜ 或 ｜ 同一 ｜ 城市 ｜ 市场 ｜ 内 ｜ 也 ｜ 不许 ｜ 办 ｜ 唯独 ｜ ATP ｜ 两百五十 ｜ 比赛 ｜ 周 ｜ 只 ｜ 防 ｜ 同城 ｜ 一百六十公里 ｜ 不防 ｜ 跨 ｜ 洲 ｜ 所以 ｜ 前两年 ｜ 和 ｜ 原定 ｜ 十月 ｜ 档期 ｜ 利雅得 ｜ 精 ｜ 准 ｜ 踩 ｜ 在 ｜ 上海 ｜ 大师 ｜ 赛 ｜ 之后 ｜ 维也纳 ｜ 和 ｜ 巴塞尔 ｜ 之前 ｜ 那 ｜ 一周 ｜ 纯 ｜ 两百五十 ｜ 赛 ｜ 周 ｜ 改 ｜ 到 ｜ 十二月底 ｜ 落 ｜ 进 ｜ 休 ｜ 赛期 ｜ 更 ｜ 是 ｜ 直接 ｜ 绕 ｜ 开 ｜ 了 ｜ 这 ｜ 把 ｜ 锁"
+      }
+    },
+    {
+      "id": "bundle:5a34ab550bb6f50a81f2c4ae94dca00e6c567e70b7c3787ccb42fc13c7efa319",
+      "text": "读懂了条款字眼，办法就简单得让人意外。红线卡的是「连续三天及以上」。主办方把三天比赛拆成两段：二十七、二十八连打两天，二十九号全体歇一天，三十号再打决赛。最长连续比赛日永远只有两天，压根碰不到连续三天的红线。六百万美元的表演赛照打，ATP 奖金池和退休金一分不丢。也正因为 WTA 规则里，没有「连续三天扣白金福利」的条款，同周韩国仁川的女子六人表演赛，才能从圣诞节连打三天，一天不歇。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 163,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 3,
+        "sub_ratio": 0.018,
+        "longest_deletion": 0,
+        "transcript": "读懂了条款字眼,办法就简单地让人意外。红线卡的是连续三天级以上。主办方法三天比赛拆成两段,27、28连打两天,29号全体吸一天,30号再打决赛。最长连续比赛日,永远只有两天,亚根碰不到连续三天的红线。600万美元的表演赛照打,ATP奖金池和退休金一分不丢。也正因为WTA规则里,没有连续三天口白金福利的条款,同州韩国人穿的女子六人表演赛,才能从圣诞节连打三天一天不歇"
+      },
+      "polyphones": [
+        {
+          "index": 13,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        },
+        {
+          "index": 78,
+          "char": "长",
+          "word": "长",
+          "intended": "chang2",
+          "wrong": [
+            "zhang3"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "zhang3",
+              "verdict": "correct",
+              "score": 0.678,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "偿尝常"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 163,
+        "speech_s": 30.902,
+        "cps": 5.27,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "读 ｜ 懂 ｜ 了 ｜ 条款 ｜ 字眼 ｜ 办法 ｜ 就 ｜ 简单 ｜ 得 ｜ 让 ｜ 人 ｜ 意外 ｜ 红线 ｜ 卡 ｜ 的 ｜ 是 ｜ 连续 ｜ 三天 ｜ 及 ｜ 以上 ｜ 主办方 ｜ 把 ｜ 三天 ｜ 比赛 ｜ 拆 ｜ 成 ｜ 两段 ｜ 二十七 ｜ 二十八 ｜ 连 ｜ 打 ｜ 两天 ｜ 二十九号 ｜ 全体 ｜ 歇 ｜ 一天 ｜ 三十号 ｜ 再 ｜ 打 ｜ 决赛 ｜ 最 ｜ 长 ｜ 连续 ｜ 比赛 ｜ 日 ｜ 永远 ｜ 只有 ｜ 两天 ｜ 压根 ｜ 碰 ｜ 不 ｜ 到 ｜ 连续 ｜ 三天 ｜ 的 ｜ 红线 ｜ 六百万美元 ｜ 的 ｜ 表演赛 ｜ 照 ｜ 打 ｜ ATP ｜ 奖金 ｜ 池 ｜ 和 ｜ 退休金 ｜ 一 ｜ 分 ｜ 不 ｜ 丢 ｜ 也 ｜ 正 ｜ 因为 ｜ WTA ｜ 规则 ｜ 里 ｜ 没有 ｜ 连续 ｜ 三天 ｜ 扣 ｜ 白金 ｜ 福利 ｜ 的 ｜ 条款 ｜ 同 ｜ 周 ｜ 韩国 ｜ 仁川 ｜ 的 ｜ 女子 ｜ 六 ｜ 人 ｜ 表演赛 ｜ 才能 ｜ 从 ｜ 圣诞节 ｜ 连 ｜ 打 ｜ 三天 ｜ 一天 ｜ 不 ｜ 歇"
+      }
+    },
+    {
+      "id": "bundle:603bf13c18c205a51cb08cca36cf000e45ee767d3547238bdaccd407fa4dcea7",
+      "text": "六百万美元的表演赛，为啥打两天非要休一天？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "600万美元的表演赛,为啥打两天,非要修一天?"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 19,
+        "speech_s": 3.289,
+        "cps": 5.78,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "六百万美元 ｜ 的 ｜ 表演赛 ｜ 为啥 ｜ 打 ｜ 两天 ｜ 非要 ｜ 休 ｜ 一天"
+      }
+    },
+    {
+      "id": "bundle:7d42c29563fa6440eedb1e840d2687ef9b01050a762f58ec5eff36c7539e817c",
+      "text": "先看这笔钱的分量。六王大满贯不是 ATP 官方赛事，一分排名积分都不算，交手记录也不进巡回赛总账。但据多家媒体披露并沿用前两届口径：六人出场保底各拿一百五十万美元，冠军再加四百五十万，合计六百万美元，总奖金池一千三百五十万。对比二零二六年，官方网坛最高的几张单站支票：美网单打冠军打七场五盘三胜，奖金五百五十万美元；温网单打冠军三百六十万英镑；ATP 年终总决赛全胜夺冠连赢五场，奖金五百一十七万一千美元。而在利雅得，德约科维奇和阿尔卡拉斯首轮轮空，直通半决赛——赢两场三盘两胜，就能拿走六百万美元。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 219,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 3,
+        "sub_ratio": 0.014,
+        "longest_deletion": 0,
+        "transcript": "先看这笔钱的分量。流亡大满冠不是、ETP官方赛事、一分、排名积分都不算,交手记录也不进寻回赛总赵。但据多家媒体披露并沿用前两届口径,六人出场保底,更拿150万美元,冠军再加450万,合计600万美元,总奖金持1350万。对比2026年,官方网盘最高的几张单战支票,美网单打冠军,打气场五盘三胜,奖金550万美元,文网单打冠军360万英镑ATP年终总决赛全胜夺冠连营五场奖金517万1000美元而在利亚德德约科维奇和阿尔卡拉斯手轮轮空直通半决赛赢两场三盘两胜就能拿走600万美元"
+      },
+      "polyphones": [
+        {
+          "index": 6,
+          "char": "分",
+          "word": "分量",
+          "intended": "fen4",
+          "wrong": [
+            "fen1"
+          ],
+          "tier": "A",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fen1",
+              "verdict": "correct",
+              "score": 0.271,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "忿愤粪"
+        },
+        {
+          "index": 207,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 219,
+        "speech_s": 40.817,
+        "cps": 5.37,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "先 ｜ 看 ｜ 这 ｜ 笔 ｜ 钱 ｜ 的 ｜ 分量 ｜ 六 ｜ 王 ｜ 大满贯 ｜ 不是 ｜ ATP ｜ 官方 ｜ 赛事 ｜ 一 ｜ 分 ｜ 排名 ｜ 积分 ｜ 都 ｜ 不 ｜ 算 ｜ 交手 ｜ 记录 ｜ 也 ｜ 不 ｜ 进 ｜ 巡回 ｜ 赛 ｜ 总账 ｜ 但 ｜ 据 ｜ 多 ｜ 家 ｜ 媒体 ｜ 披露 ｜ 并 ｜ 沿用 ｜ 前 ｜ 两届 ｜ 口径 ｜ 六 ｜ 人 ｜ 出场 ｜ 保底 ｜ 各 ｜ 拿 ｜ 一百五十万 ｜ 美元 ｜ 冠军 ｜ 再 ｜ 加 ｜ 四百五十万 ｜ 合计 ｜ 六百万美元 ｜ 总 ｜ 奖金 ｜ 池 ｜ 一千三百五十万 ｜ 对比 ｜ 二零二六年 ｜ 官方 ｜ 网坛 ｜ 最高 ｜ 的 ｜ 几张 ｜ 单 ｜ 站 ｜ 支票 ｜ 美 ｜ 网 ｜ 单打 ｜ 冠军 ｜ 打 ｜ 七场 ｜ 五盘 ｜ 三胜 ｜ 奖金 ｜ 五百五十万 ｜ 美元 ｜ 温 ｜ 网 ｜ 单打 ｜ 冠军 ｜ 三百六十万 ｜ 英镑 ｜ ATP ｜ 年终 ｜ 总决赛 ｜ 全胜 ｜ 夺冠 ｜ 连 ｜ 赢 ｜ 五场 ｜ 奖金 ｜ 五百一十七万一千美元 ｜ 而 ｜ 在 ｜ 利雅得 ｜ 德约科维奇 ｜ 和 ｜ 阿尔卡拉 ｜ 斯 ｜ 首轮 ｜ 轮空 ｜ 直通 ｜ 半决赛 ｜ 赢 ｜ 两场 ｜ 三盘 ｜ 两 ｜ 胜 ｜ 就 ｜ 能 ｜ 拿 ｜ 走 ｜ 六百万美元"
+      }
+    },
+    {
+      "id": "bundle:b4412caee84297a778cc85daddc6f643211188aa99238f061299fe912ea43271",
+      "text": "不过二零二六这一届，并不像前两年那么顺。先是受地区安全影响，从十月下旬推迟到十二月底；两届卫冕冠军辛纳，因右膝伤病在十一月接受手术，无缘卫冕。原本前两届决赛，他都在这里击败阿尔卡拉斯，合计拿走一千两百万美元。十二月下旬，弗里茨训练受伤、德米纳尔也先后退赛，原定六人走掉一半，最终由梅德韦德夫、鲁德和穆塞蒂补位。耐人寻味的是全局：一边，ATP 还在用规则书，把利雅得表演赛卡在休赛日的缝隙里；另一边，沙特公共投资基金，已经和 ATP 敲定，从二零二八年起，举办全新的第十站大师赛。一边打两天休一天卡规则的缝，一边又把金主请进门办大师赛——这笔账，是 ATP 守住了底线，还是沙特赢下了牌桌？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 249,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "不过二零二六这一届并不像前两年那么顺。先是受地区安全影响,从十月下旬推迟到十二月底,两届未免冠军心那,因有悉伤病,在十一月接受手术无缘未免。原本前两届决赛,他都在这里击败阿尔卡拉斯,合计拿走一千两百万美元。十二月下旬,弗里茨训练受伤,德米纳尔也先后退赛,原定六人走掉一半,最终由梅德维德夫、鲁德和穆塞蒂补位。奈人尋味的是全局一边ATP还在用规则书把利亚德表演赛卡在修赛日的缝隙里另一边沙特公共投资基金已经和ATP敲定从2028年起举办全新的第十战大失赛一边打两天修一天卡规则的缝一边又把金主请进门办大失赛这笔账是ATP守住了底线还是沙特赢下了牌桌"
+      },
+      "polyphones": [
+        {
+          "index": 171,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "uncertain",
+              "score": -0.134,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        },
+        {
+          "index": 181,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        },
+        {
+          "index": 284,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.423,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 249,
+        "speech_s": 45.656,
+        "cps": 5.45,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "不过 ｜ 二零二六 ｜ 这 ｜ 一 ｜ 届 ｜ 并 ｜ 不 ｜ 像 ｜ 前两年 ｜ 那么 ｜ 顺 ｜ 先是 ｜ 受 ｜ 地区 ｜ 安全 ｜ 影响 ｜ 从 ｜ 十月下旬 ｜ 推迟 ｜ 到 ｜ 十二月底 ｜ 两届 ｜ 卫冕 ｜ 冠军 ｜ 辛纳 ｜ 因 ｜ 右 ｜ 膝 ｜ 伤病 ｜ 在 ｜ 十一月 ｜ 接受 ｜ 手术 ｜ 无缘 ｜ 卫冕 ｜ 原本 ｜ 前 ｜ 两届 ｜ 决赛 ｜ 他 ｜ 都 ｜ 在 ｜ 这里 ｜ 击败 ｜ 阿尔卡拉 ｜ 斯 ｜ 合计 ｜ 拿 ｜ 走 ｜ 一千两百万 ｜ 美元 ｜ 十二月下旬 ｜ 弗里茨 ｜ 训练 ｜ 受伤 ｜ 德米纳尔 ｜ 也 ｜ 先后 ｜ 退赛 ｜ 原定 ｜ 六 ｜ 人 ｜ 走 ｜ 掉 ｜ 一半 ｜ 最终 ｜ 由 ｜ 梅德韦德夫 ｜ 鲁德 ｜ 和 ｜ 穆塞蒂 ｜ 补 ｜ 位 ｜ 耐人寻味 ｜ 的 ｜ 是 ｜ 全局 ｜ 一边 ｜ ATP ｜ 还 ｜ 在 ｜ 用 ｜ 规则书 ｜ 把 ｜ 利雅得 ｜ 表演赛 ｜ 卡 ｜ 在 ｜ 休 ｜ 赛 ｜ 日 ｜ 的 ｜ 缝隙 ｜ 里 ｜ 另 ｜ 一边 ｜ 沙特 ｜ 公共 ｜ 投资基金 ｜ 已经 ｜ 和 ｜ ATP ｜ 敲定 ｜ 从 ｜ 二零二八年 ｜ 起 ｜ 举办 ｜ 全新 ｜ 的 ｜ 第十站 ｜ 大师 ｜ 赛 ｜ 一边 ｜ 打 ｜ 两天 ｜ 休 ｜ 一天 ｜ 卡 ｜ 规则 ｜ 的 ｜ 缝 ｜ 一边 ｜ 又 ｜ 把 ｜ 金主 ｜ 请 ｜ 进门 ｜ 办 ｜ 大师 ｜ 赛 ｜ 这 ｜ 笔 ｜ 账 ｜ 是 ｜ ATP ｜ 守 ｜ 住 ｜ 了 ｜ 底线 ｜ 还是 ｜ 沙特 ｜ 赢 ｜ 下 ｜ 了 ｜ 牌桌"
+      }
+    },
+    {
+      "id": "bundle:e5ed2397311846304aae1bd12c86ba4bddb8911de48d37069e20cea7d595c5c9",
+      "text": "二零二六年十二月二十七号，利雅得六王大满贯开打。六个男子顶尖球员，一共只有六场球，三天本就能打完。可赛程表偏偏怪得很：头两天打完八强和半决赛，二十九号整天休战，三十号再打季军赛和决赛。从首届办赛起，连着三年都是如此，哪怕改期到十二月，依然死守「打两天、休一天、再打一天」。可同一周在韩国仁川，女子六人表演赛，从圣诞节连打三天，一天没休。为什么偏偏利雅得，非控出这一天不可？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 163,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2026年12月27号,利亚德六王大满冠开打。六个男子顶尖球员,一共只有六场球,三天本就能打完。可赛程表偏偏怪得很,头两天打完八强和半决赛,29号整天休战,30号再打继军赛和决赛。从手界半赛起,连这三年都是如此,哪怕改七到十二月,依然死守打两天,休一天,再打一天。可同一周在韩国人穿,女子六人表演赛,从圣诞节连打三天,一天没休。为什么偏偏利亚德非控出这一天不可?"
+      },
+      "polyphones": [
+        {
+          "index": 15,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        },
+        {
+          "index": 56,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        },
+        {
+          "index": 175,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 163,
+        "speech_s": 31.066,
+        "cps": 5.25,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零二六年 ｜ 十二月 ｜ 二十七号 ｜ 利雅得 ｜ 六 ｜ 王 ｜ 大满贯 ｜ 开打 ｜ 六个 ｜ 男子 ｜ 顶尖 ｜ 球员 ｜ 一共 ｜ 只有 ｜ 六场 ｜ 球 ｜ 三天 ｜ 本 ｜ 就 ｜ 能 ｜ 打 ｜ 完 ｜ 可 ｜ 赛程表 ｜ 偏偏 ｜ 怪 ｜ 得 ｜ 很 ｜ 头两天 ｜ 打 ｜ 完 ｜ 八 ｜ 强 ｜ 和 ｜ 半决赛 ｜ 二十九号 ｜ 整天 ｜ 休战 ｜ 三十号 ｜ 再 ｜ 打 ｜ 季军赛 ｜ 和 ｜ 决赛 ｜ 从 ｜ 首届 ｜ 办 ｜ 赛 ｜ 起 ｜ 连着 ｜ 三年 ｜ 都是 ｜ 如此 ｜ 哪怕 ｜ 改期 ｜ 到 ｜ 十二月 ｜ 依然 ｜ 死守 ｜ 打 ｜ 两天 ｜ 休 ｜ 一天 ｜ 再 ｜ 打 ｜ 一天 ｜ 可 ｜ 同一周 ｜ 在 ｜ 韩国 ｜ 仁川 ｜ 女子 ｜ 六 ｜ 人 ｜ 表演赛 ｜ 从 ｜ 圣诞节 ｜ 连 ｜ 打 ｜ 三天 ｜ 一天 ｜ 没 ｜ 休 ｜ 为什么 ｜ 偏偏 ｜ 利雅得 ｜ 非 ｜ 控 ｜ 出 ｜ 这 ｜ 一天 ｜ 不可"
+      }
+    }
+  ]
+}
