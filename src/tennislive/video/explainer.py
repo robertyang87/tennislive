@@ -2030,6 +2030,11 @@ _ACADEMY_SPAN_DIAGRAM = _academy_span_diagram()
 # ⚠️ 加进来之前先问一句：这条片子**验过了吗**。加进来之后它就不再经过人的手，
 # 而微信那条消息发出去收不回来。
 AUTO_PUSH_SLUGS: frozenset[str] = frozenset({
+    # 2026-12-23 验过才加进来的：run 51303572888（explainer.yml push=false）落库成功，
+    # 成片 8,329,310 字节（Release explainer-six-kings-slam-rest-day/explainer.mp4），
+    # check_explainer_voice（zh-CN-YunjianNeural +22%、7 屏）与 check_explainer_landed 全绿，
+    # 全部 7 张静帧（slide_00–06）已拉回逐屏视觉复核无贴边/断词。
+    "six-kings-slam-rest-day",
     # Owner-requested Davis Cup forecast; sealed speech and final-film gates apply.
     "davis-cup-preview-2026",
     # Owner-requested 2026 season review annual special (transferred); sealed speech and final-film gates apply.
