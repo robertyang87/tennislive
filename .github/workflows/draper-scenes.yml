@@ -1,0 +1,90 @@
+name: Draper short scenes · 20261225
+on:
+  push:
+    branches: ["production/draper-next-round-20261225"]
+    paths: [".github/workflows/draper-scenes.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: draper-20261225
+  cancel-in-progress: false
+jobs:
+  scenes:
+    if: github.repository == 'robertyang87/tennislive'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 安装 YouTube 下载器
+        run: pip install -q "yt-dlp[default]" bgutil-ytdlp-pot-provider
+
+      - name: Check ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -q -y ffmpeg
+          fi
+          ffmpeg -version | head -1
+      - name: 启动 PO token provider
+        continue-on-error: true
+        run: |
+          docker run --name bgutil-pot -d -p 127.0.0.1:4416:4416 \
+            brainicism/bgutil-ytdlp-pot-provider
+          for attempt in $(seq 1 25); do
+            if curl -sf http://127.0.0.1:4416/ping >/dev/null; then
+              echo "PO token provider 已就绪"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::warning::PO token provider 50 秒内未就绪，继续尝试 cookies/client 通道"
+
+      - name: Excerpt and decode only selected scenes
+        env:
+          YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p clips
+          args=(--js-runtimes node --no-playlist --socket-timeout 16 --retries 1 --extractor-retries 0)
+          if [[ -n "${YT_COOKIES_TXT:-}" ]]; then
+            printf '%s' "$YT_COOKIES_TXT" > "$RUNNER_TEMP/session.txt"
+            args+=(--cookies "$RUNNER_TEMP/session.txt")
+          fi
+          unset YT_COOKIES_TXT
+          trap 'rm -f "$RUNNER_TEMP/session.txt" raw.log' EXIT
+          for s in mBTjA5xJZyI:5:22 KZcX7a9qBW0:151:177 EDHq5pQBt84:269:299; do
+            IFS=: read -r id a b <<< "$s"
+            (( b>a && b-a<=32 )) || exit 1
+            file="clips/$id-$a-$b.mp4"
+            if timeout 155 yt-dlp "${args[@]}" -f 'bv[height=1080][ext=mp4]/bv[height=1080]' --remux-video mp4 --download-sections "*$a-$b" --force-keyframes-at-cuts -o "clips/$id-$a-$b.%(ext)s" "https://www.youtube.com/watch?v=$id" > raw.log 2>&1; then
+              wh=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$file")
+              dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$file")
+              echo "$id: $wh $dur"
+              if [[ "$wh" != "1920,1080" ]] || ! awk -v t="$dur" -v goal="$((b-a))" 'BEGIN {exit !(t>=goal-1 && t<=goal+1)}' || ! ffmpeg -v error -xerror -i "$file" -map 0:v:0 -f null -; then rm -f "$file"; fi
+            else
+              rm -f "$file"
+              if grep -iqE 'not a bot|sign in to confirm|429 Too Many' raw.log; then echo "$id | login or rate limit"; break; fi
+              grep -ioE 'HTTP Error [0-9]+|requested format is not available|video unavailable|timed out|access denied|no video formats' raw.log | sort -u || true
+              echo "$id not retrieved"
+            fi
+          done
+      - name: Publish verified short clips
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          tag=draper-next-round-clips-20261225
+          shopt -s nullglob
+          files=(clips/*.mp4)
+          (( ${#files[@]} > 0 )) || exit 1
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --title '德雷珀 · 短镜头' --prerelease --notes '2025–2026 Jack Draper. Source IDs and excerpt times in filenames.'
+          gh release upload "$tag" "${files[@]}"
