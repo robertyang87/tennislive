@@ -47,6 +47,7 @@
 | liekkas（当时光的列车缓缓驶过） | [汽水音乐](https://qishui.douyin.com/s/i4MLxTdT/) | 退役告别、职业生涯回望 | 保留分享副标题 |
 | 曲名待确认（纯音乐） | [心懿音乐 · 戴上耳机，聆听纯音乐的舒畅感](https://qishui.douyin.com/s/i4MLDakK/) | 赛前热身、训练日常 | 分享文案未标注曲名与演奏者 |
 | Mine Ambient | [汽水音乐](https://qishui.douyin.com/s/i4MLu6Y9/) | 赛前独处、人物回忆段落 | 按分享标题单列，与 Mine Deep、Mine (ILLENIUM Remix) 分开登记 |
+| 曲名待确认（硬曲、燃曲） | [The · “未来拥有无限可能”](https://qishui.douyin.com/s/i4MLpnXj/) | 连续破发、逆转后的振臂庆祝 | “未来拥有无限可能”为分享文案，曲名待核实 |
 
 ## 使用规则
 - 应用 BGM 时，音量按 36% 混入视频（BGM 音轨音量设为 36%，解说/现场原声保持主导）。
