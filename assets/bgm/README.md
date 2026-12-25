@@ -55,6 +55,7 @@
 | 曲名待确认 | [近远行 · 我们还年轻，勇敢点，做自己喜欢的事](https://qishui.douyin.com/s/i4MMTxp7/) | 少年训练、首次登上巡回赛赛场 | 分享文案未标明曲名，暂无音频 |
 | Right Above It Cosy | [汽水音乐](https://qishui.douyin.com/s/i4Mr1KsL/) | 待试听后确定 | 沿用分享标题，暂无音频 |
 | Daydream | [汽水音乐](https://qishui.douyin.com/s/i4MMc9EC/) | 待试听后确定 | 分享标题未注明作者，按链接区分同名曲，暂无音频 |
+| Global Vision | [汽水音乐](https://qishui.douyin.com/s/i4MrLSrw/) | 待试听后确定 | 分享标题未注明作者，暂无音频 |
 
 ### 汽水音乐公开歌单 · 2026-12-25
 
