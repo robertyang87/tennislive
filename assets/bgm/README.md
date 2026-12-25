@@ -51,6 +51,16 @@
 | Back to thee（纯享版） | [汽水音乐](https://qishui.douyin.com/s/i4MLAUmo/) | 待试听后确定 | 按分享标题保留“纯享版”标注 |
 | Monsters（爱你不止三千遍） | [汽水音乐](https://qishui.douyin.com/s/i4MLGER9/) | 待试听后确定 | 保留分享副标题，便于区分同名版本 |
 
+### 汽水音乐公开歌单 · 2026-12-25
+
+仅登记曲目信息，待补音频。链接指向歌单，序号以查询时为准。若顺序有变化，可按署名、专辑和时长核对版本。
+
+| 曲名 | 署名 | 原声专辑 | 时长 | 汽水音乐 | 剪辑建议 |
+|---|---|---|---|---|---|
+| Lost but Won | Hans Zimmer | Rush (Original Motion Picture Soundtrack) | 06:19 | [第 7 首](https://m.douyin.com/qishui/playlist/7475591113982625846) | 从漫长康复过渡到复出首胜 |
+| Mountains | Hans Zimmer | Interstellar (Original Motion Picture Soundtrack) [Expanded Edition] | 03:39 | [第 7 首](https://m.douyin.com/qishui/playlist/7486733385218705434) | 决胜盘连续挽救赛点 |
+| The Imitation Game | Alexandre Desplat、London Symphony Orchestra | The Imitation Game (Original Motion Picture Soundtrack) | 02:37 | [第 22 首](https://m.douyin.com/qishui/playlist/7476747223217473555) | 排名变化、晋级路径等解说段落 |
+
 ## 使用规则
 - 应用 BGM 时，音量按 36% 混入视频（BGM 音轨音量设为 36%，解说/现场原声保持主导）。
 
