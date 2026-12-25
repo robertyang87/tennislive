@@ -50,6 +50,7 @@
 | 曲名待确认（硬曲、燃曲） | [The · “未来拥有无限可能”](https://qishui.douyin.com/s/i4MLpnXj/) | 连续破发、逆转后的振臂庆祝 | “未来拥有无限可能”为分享文案，曲名待核实 |
 | Back to thee（纯享版） | [汽水音乐](https://qishui.douyin.com/s/i4MLAUmo/) | 待试听后确定 | 按分享标题保留“纯享版”标注 |
 | Monsters（爱你不止三千遍） | [汽水音乐](https://qishui.douyin.com/s/i4MLGER9/) | 待试听后确定 | 保留分享副标题，便于区分同名版本 |
+| 曲名待确认（标签《戒不掉》《春娇与志明》） | [kaki · 时间的参照物不再是越来越长的头发](https://qishui.douyin.com/s/i4Mr8Q1t/) | 生涯回望、与过去和解 | 两个标签来自同一条分享，是否为混剪版待核实，暂无音频 |
 
 ### 汽水音乐公开歌单 · 2026-12-25
 
