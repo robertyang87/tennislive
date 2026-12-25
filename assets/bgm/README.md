@@ -49,6 +49,7 @@
 | Mine Ambient | [汽水音乐](https://qishui.douyin.com/s/i4MLu6Y9/) | 赛前独处、人物回忆段落 | 按分享标题单列，与 Mine Deep、Mine (ILLENIUM Remix) 分开登记 |
 | 曲名待确认（硬曲、燃曲） | [The · “未来拥有无限可能”](https://qishui.douyin.com/s/i4MLpnXj/) | 连续破发、逆转后的振臂庆祝 | “未来拥有无限可能”为分享文案，曲名待核实 |
 | Back to thee（纯享版） | [汽水音乐](https://qishui.douyin.com/s/i4MLAUmo/) | 待试听后确定 | 按分享标题保留“纯享版”标注 |
+| Monsters（爱你不止三千遍） | [汽水音乐](https://qishui.douyin.com/s/i4MLGER9/) | 待试听后确定 | 保留分享副标题，便于区分同名版本 |
 
 ## 使用规则
 - 应用 BGM 时，音量按 36% 混入视频（BGM 音轨音量设为 36%，解说/现场原声保持主导）。
