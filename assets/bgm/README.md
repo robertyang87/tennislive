@@ -52,6 +52,7 @@
 | Monsters（爱你不止三千遍） | [汽水音乐](https://qishui.douyin.com/s/i4MLGER9/) | 待试听后确定 | 保留分享副标题，便于区分同名版本 |
 | 曲名待确认（标签《戒不掉》《春娇与志明》） | [kaki · 时间的参照物不再是越来越长的头发](https://qishui.douyin.com/s/i4Mr8Q1t/) | 生涯回望、与过去和解 | 两个标签来自同一条分享，是否为混剪版待核实，暂无音频 |
 | Lost and Found | [Emily · Lost and Found](https://qishui.douyin.com/s/i4MrJfdx/) | 赛点快切、连续制胜分 | 分享标签为“硬曲”，原作者与具体版本待核实，暂无音频 |
+| 曲名待确认 | [近远行 · 我们还年轻，勇敢点，做自己喜欢的事](https://qishui.douyin.com/s/i4MMTxp7/) | 少年训练、首次登上巡回赛赛场 | 分享文案未标明曲名，暂无音频 |
 
 ### 汽水音乐公开歌单 · 2026-12-25
 
