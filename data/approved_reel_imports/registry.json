@@ -1638,6 +1638,71 @@
    },
    "dir": "draper-next-round-2026",
    "request": "data/approved_reel_imports/draper-next-round-2026/request.json"
+  },
+  {
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "voice_auto_review.json",
+    "voice_quality_review.json",
+    "qc_attestation.json",
+    "copy.html"
+   ],
+   "copy_files": [
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "voice_auto_review.json",
+    "voice_quality_review.json",
+    "qc_attestation.json",
+    "copy.html"
+   ],
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "changed"
+    },
+    "dispatch": "match-reel"
+   },
+   "slug": "draper-next-round-2026-gold",
+   "identity": {
+    "bytes": 178406166,
+    "sha256": "dca3208a1544874c0f7306bf84e43eaef6f9fc3de73ad3f9ef1c72c3cd7d8802"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 25,
+    "duration": 376.24
+   },
+   "pins": {
+    "spec": "836a7edcd6e3ee8497752108324e5d4c64c48367039b25de9dfb35fb8d7a30ea",
+    "qc": "7c656769649a6f9175eb5f8a897e351992479634b74791eb12d61a073d7dfddb",
+    "manifest": "a5a04f3bc48c7cec303fe3594d976030617b496c5295d2859b4c7ce4c098bf8c"
+   },
+   "release": {
+    "title": "网球有故事 · 德雷珀，赢球之后还有下一场吗？",
+    "notes": "深蓝金字版，固定斜向网球场。德雷珀的两个赛季。中文解说，马德里全身封面，1080×1440，25 fps，6分16秒。",
+    "create": true,
+    "tag": "reel-draper-next-round-2026-gold",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "dir": "draper-next-round-2026-gold",
+   "request": "data/approved_reel_imports/draper-next-round-2026-gold/request.json"
   }
  ]
 }
