@@ -45,6 +45,7 @@
 | Restar sutri（宿命感拉满） | [汽水音乐](https://qishui.douyin.com/s/i4MLsPRw/) | 老对手再次隔网相遇 | 保留分享标题拼写 |
 | Into the sun | [David · 百听不厌的旋律](https://qishui.douyin.com/s/i4MLUcTq/) | 重返赛场、赛季高光 | 按发布者区分同名曲 |
 | liekkas（当时光的列车缓缓驶过） | [汽水音乐](https://qishui.douyin.com/s/i4MLxTdT/) | 退役告别、职业生涯回望 | 保留分享副标题 |
+| 曲名待确认（纯音乐） | [心懿音乐 · 戴上耳机，聆听纯音乐的舒畅感](https://qishui.douyin.com/s/i4MLDakK/) | 赛前热身、训练日常 | 分享文案未标注曲名与演奏者 |
 
 ## 使用规则
 - 应用 BGM 时，音量按 36% 混入视频（BGM 音轨音量设为 36%，解说/现场原声保持主导）。
