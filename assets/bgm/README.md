@@ -56,6 +56,7 @@
 | Right Above It Cosy | [汽水音乐](https://qishui.douyin.com/s/i4Mr1KsL/) | 待试听后确定 | 沿用分享标题，暂无音频 |
 | Daydream | [汽水音乐](https://qishui.douyin.com/s/i4MMc9EC/) | 待试听后确定 | 分享标题未注明作者，按链接区分同名曲，暂无音频 |
 | Global Vision | [汽水音乐](https://qishui.douyin.com/s/i4MrLSrw/) | 待试听后确定 | 分享标题未注明作者，暂无音频 |
+| 大气宣传-前程似锦 | [汽水音乐](https://qishui.douyin.com/s/i4Mr13Bh/) | 赛事开幕、新赛季前瞻 | 按分享标题暂列，暂无音频，待试听 |
 
 ### 汽水音乐公开歌单 · 2026-12-25
 
