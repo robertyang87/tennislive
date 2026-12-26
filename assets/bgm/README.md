@@ -84,6 +84,7 @@
 | Breath And Life | [R先生 · 你好，十一月！](https://qishui.douyin.com/s/i4MHQD8S/) | 按分享文案登记，具体录音版本与时长待核 |
 | Echo Ascent | [汽水音乐](https://qishui.douyin.com/s/i4MHkN7F/) | 按分享标题登记，作者与版本待核 |
 | 曲名待确认（标签 POWER、冷战小曲） | [THE ISLE · 战列舰带来的压迫感](https://qishui.douyin.com/s/i4MHBF9c/) | 按文案暂归入压迫感、强敌登场。POWER 为分享标签，原作者与版本待核 |
+| Kiss At Dusk（纯享版） | [汽水音乐](https://qishui.douyin.com/s/i4MHxKrP/) | 按分享标题保留“纯享版”标注，作者、时长及人声情况待核 |
 
 ## 使用规则
 - 应用 BGM 时，音量按 36% 混入视频（BGM 音轨音量设为 36%，解说/现场原声保持主导）。
