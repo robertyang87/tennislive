@@ -1,0 +1,56 @@
+{
+  "scoreboard_qc_sha256": "666927850de6bf8d87e86260db0e8ddcd8f48fb5c1131e984b59c97c990357d1",
+  "source_audio_policy": "unity_no_loudness_v1",
+  "tts_bundle": {
+    "schema": "tennislive.frozen-tts-bundle.v1",
+    "bundle_sha256": "90a3880e15e443711f027c158da47728a448fe54fadea109818494d0394baad4",
+    "request_count": 6,
+    "mode": "strict_import",
+    "strict_reused": true,
+    "artifact_kind": "native_tts_inputs",
+    "quality_approval": false,
+    "audio_decoding_verified": true
+  },
+  "cover_seconds": 1.2,
+  "cover_narrated": false,
+  "outro_seconds": 4.554,
+  "layout": "full",
+  "segments_seconds": 143.34,
+  "topbar": {
+    "line1": "2026 韩国女子六王赛 仁川 半决赛",
+    "line2": "萨巴伦卡 5-7 6-3 6-4 莱巴金娜",
+    "start": 1.2,
+    "end": 144.54
+  },
+  "film_seconds": 149.133,
+  "narration_voice": "zh-CN-YunjianNeural",
+  "narration_rate": "+6%",
+  "narration_backend": "edge-tts",
+  "narration_seconds": {
+    "1": 8.832,
+    "2": 7.032,
+    "5": 11.448,
+    "7": 10.8,
+    "9": 9.744
+  },
+  "face_checks": {
+    "cover": {
+      "status": "not_applicable",
+      "why": "封面不是抽帧"
+    },
+    "segments": {
+      "status": "unavailable",
+      "error": "人脸模型不全：缺 det_500m.onnx, w600k_mbf.onnx, 2d106det.onnx（/home/agent/.cache/tennislive/face-models/buffalo_s-v0.7）",
+      "report_only": true,
+      "warnings": [
+        "人脸模型不可用，分段画面没查：人脸模型不全：缺 det_500m.onnx, w600k_mbf.onnx, 2d106det.onnx（/home/agent/.cache/tennislive/face-models/buffalo_s-v0.7）"
+      ]
+    }
+  },
+  "render_inputs_sha256": "e750cc175a2e56d84c10a0e057d3e4aa4f7a62d006b975e868628047282088d6",
+  "film_sha256": "507ba91026752126afb140c564de420028a14d5f7cf59af4f3c80a51f295d1c8",
+  "film_bytes": 66550860,
+  "qc_attestation_sha256": "3f9385e224f989646db707f6e3d73117e2ba32d96dc96bf195f644369b2709e6",
+  "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-sabalenka-rybakina-incheon-the-six-2026-sf/sabalenka-rybakina-incheon-the-six-2026-sf.mp4",
+  "video_bytes": 66550860
+}
