@@ -1768,6 +1768,71 @@
    },
    "dir": "riyadh-six-kings-preview-2026-gold",
    "request": "data/approved_reel_imports/riyadh-six-kings-preview-2026-gold/request.json"
+  },
+  {
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "voice_auto_review.json",
+    "voice_quality_review.json",
+    "qc_attestation.json",
+    "copy.html"
+   ],
+   "copy_files": [
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "voice_auto_review.json",
+    "voice_quality_review.json",
+    "qc_attestation.json",
+    "copy.html"
+   ],
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "changed"
+    },
+    "dispatch": "match-reel"
+   },
+   "slug": "dimitrov-australian-open-2027-gold",
+   "identity": {
+    "bytes": 157093313,
+    "sha256": "5dc1f954e79bb06d2649393d4aa8104b731e3a42e5776b00bf527a7c9cd8c5bb"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 25,
+    "duration": 250.52
+   },
+   "pins": {
+    "spec": "378b123c7d74ec54bac78cd047fa3c5b22a7bb0ca7b9879b550adb5c10dcd61f",
+    "qc": "2430bfa122442c7c3c66cffba96ed6ada6aaa248ea0409f05f63543e48944687",
+    "manifest": "7d5db9fa87b2c2a0659df2687eed9e9453cb1b668016cbf39c79f0e2dc3d2871"
+   },
+   "release": {
+    "title": "网球有故事 · 迪米特洛夫｜这次等你上场（深蓝金字版）",
+    "notes": "当年等费纳决，这次等你上场。迪米特洛夫人物篇，1080×1440，25 帧。更新比赛画面与字卡，保留原声、配音和音乐。",
+    "create": true,
+    "tag": "reel-dimitrov-australian-open-2027-gold",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "dir": "dimitrov-australian-open-2027-gold",
+   "request": "data/approved_reel_imports/dimitrov-australian-open-2027-gold/request.json"
   }
  ]
 }
