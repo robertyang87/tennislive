@@ -57,4 +57,17 @@
 | EX-2026-V07 | `assets/fonts/SmileySans-Oblique.woff2` | 05 §1 热层例外 / 08 #1 | 全站共用网页标题字体（1.10 MiB），多线网页渲染热层资产 | 2026-12-22 | 2027-02-28 | Robert | 续登 |
 | EX-2026-V08 | `assets/brand/outro_master.mp4` | 05 §1 热层例外 / 08 #1 | 三栏共用固定品牌片尾母版（1.46 MiB），05 §1 明列热层 | 2026-12-22 | 2027-02-28 | Robert | 续登 |
 | EX-2026-V09 | `assets/bgm/RISE启动曲-高燃硬-DJ版.mp3` | 05 §1 热层例外 / 08 #1 | 全站共用 BGM（2.42 MiB），多集渲染热层资产 | 2026-12-22 | 2027-02-28 | Robert | 续登 |
+| EX-2026-018 | `assets/bgm/Sacred-Play-Secret-Place-Qishui-7528385415788383548.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《Sacred Play Secret Place》，保留分享版 AAC 原音轨（1227419 字节），避免二次转码 | 2026-12-22 | 2027-03-22 | Robert | 续登 |
+| EX-2026-019 | `assets/bgm/III-Qishui-7583554187939581230.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《III》，保留分享版 AAC 原音轨（1159425 字节），避免二次转码 | 2026-12-22 | 2027-03-22 | Robert | 续登 |
+| EX-2026-020 | `assets/bgm/BINGBIAN-0.9x-Qishui-7706543787053746810.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《BINGBIAN病变（纯音乐 0.9×）》，保留汽水音乐 AAC 原音轨（2063480 字节），避免二次转码 | 2026-12-23 | 2027-03-22 | Robert | 续登 |
+| EX-2026-021 | `assets/bgm/Your-Hand-In-Mine-Goodbye-Explosions-In-The-Sky-Qishui-6732426189555632129.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《Your Hand In Mine（Goodbye）》，保留汽水音乐 AAC 原音轨（1978163 字节），避免二次转码 | 2026-12-23 | 2027-03-22 | Robert | 续登 |
+| EX-2026-022 | `assets/bgm/One-More-Light-kidokido-Qishui-7576849115079247918.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《One More Light（一个普通的午后）》，保留汽水音乐 AAC 原音轨（1515121 字节），避免二次转码 | 2026-12-23 | 2027-03-22 | Robert | 续登 |
+| EX-2026-023 | `assets/bgm/My-Heart-Will-Go-On-Instrumental-Qishui-7623257753980689545.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《My Heart Will Go On》纯音乐版，保留分享版 AAC 原音轨（1987718 字节），避免二次转码 | 2026-12-23 | 2027-03-22 | Robert | 续登 |
+| EX-2026-024 | `assets/bgm/Time-To-Pretend-Memory-Reboot-0.9x-Qishui-7514948600070802745.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《Time To Pretend + Memory Reboot（降调 0.9× 完整版）》，保留分享版 AAC 原音轨（4879018 字节），避免二次转码 | 2026-12-23 | 2027-03-22 | Robert | 续登 |
+| EX-2026-025 | `assets/bgm/Zhongyi-LYRES-Huashu-Qishui-7556646626440153123.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《忠义（LYRES）》，保留分享版 AAC 原音轨（2013427 字节），避免二次转码 | 2026-12-23 | 2027-03-22 | Robert | 续登 |
+| EX-2026-026 | `assets/bgm/Human-Legacy-Qishui-7570290503409732898.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《Human Legacy》，保留分享版 AAC 原音轨（2020065 字节），避免二次转码 | 2026-12-23 | 2027-03-22 | Robert | 续登 |
+| EX-2026-027 | `assets/bgm/Zouzei-Funk-DJTienan-Qishui-7673456102266062858.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《Zouzei Funk（旋律高燃版）》，保留分享版 AAC 原音轨（2038947 字节），避免二次转码 | 2026-12-23 | 2027-03-22 | Robert | 续登 |
+| EX-2026-028 | `assets/bgm/Red-Carpet-PraskMusic-Qishui-7008960144688072706.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《Red Carpet》，保留分享版 AAC 原音轨（1100879 字节），避免二次转码 | 2026-12-23 | 2027-03-22 | Robert | 续登 |
+| EX-2026-029 | `assets/bgm/Elation-PraskMusic-Qishui-7080962743968204801.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《Elation》，保留分享版 AAC 原音轨（1608203 字节），避免二次转码 | 2026-12-23 | 2027-03-22 | Robert | 续登 |
+| EX-2026-030 | `assets/bgm/Inspiration-WavebeatsMusic-Qishui-7484544204702633250.m4a` | 05 §1 热层例外 / 08 #1 | 跨栏目共用 BGM《Inspiration》，保留分享版 AAC 原音轨（1418208 字节），避免二次转码 | 2026-12-23 | 2027-03-22 | Robert | 续登 |
 | EX-2026-V10 | `assets/vibetennis/vibetennis-live-faster-2026/cover-3d.jpg` | 05 §1 / 08 #1 | EP01 单集封面遗留图（1.41 MiB），过渡期登记，P2 迁往温层 Release 后删除 | 2026-12-22 | 2027-02-28 | Robert | 迁移删除 |
