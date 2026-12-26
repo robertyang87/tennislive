@@ -54,3 +54,24 @@ def media_issues(probe: dict, *, master: bool) -> list[str]:
     if not any(s.get("codec_type") == "audio" for s in streams):
         issues.append("成片缺少音轨")
     return issues
+
+
+def shot_layout(kind: str, *, needs_full_court: bool = False) -> str:
+    """Decide per shot, including every cut away from a rally. See 01 §7A."""
+    if kind in {"ranking", "stats", "event_info"}:
+        return "data_card"
+    if kind == "rally" and needs_full_court:
+        return "court_inset"
+    return "full_bleed"
+
+
+def portrait_crop(width: int, height: int, *, center_x: float = 0.5,
+                  center_y: float = 0.5) -> tuple[int, int, int, int]:
+    """Fixed source rectangle (x, y, w, h). Resize once to SIZE, then draw labels."""
+    unit = min(width // 3, height // 4)
+    if unit < 1 or not (0 <= center_x <= 1 and 0 <= center_y <= 1):
+        raise ValueError("Invalid source size or focal point")
+    w, h = 3 * unit, 4 * unit
+    x = min(width - w, max(0, round(width * center_x - w / 2)))
+    y = min(height - h, max(0, round(height * center_y - h / 2)))
+    return x, y, w, h
