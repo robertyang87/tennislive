@@ -40,12 +40,12 @@
 
 | 曲名与版本 | 汽水音乐来源 | 建议画面 | 版本备注 |
 |---|---|---|---|
-| III（降调） | [Nebula. · 在低谷中寻觅人生，于山之巅看尽百态](https://qishui.douyin.com/s/i4MLPvQf/) | 从伤病低谷切入复出之战 | 单列降调版，保留 M 分享的同名音轨 |
-| Sacred Play Secret Place | [发如雪.🅥 · 如果觉得很累，那就先休息一下](https://qishui.douyin.com/s/i4MLXHPj/) | 失利后的球员席、空场独处 | 待与徐长卿分享的音轨比对 |
-| Restar sutri（宿命感拉满） | [汽水音乐](https://qishui.douyin.com/s/i4MLsPRw/) | 老对手再次隔网相遇 | 保留分享标题拼写 |
-| Into the sun | [David · 百听不厌的旋律](https://qishui.douyin.com/s/i4MLUcTq/) | 重返赛场、赛季高光 | 按发布者区分同名曲 |
-| liekkas（当时光的列车缓缓驶过） | [汽水音乐](https://qishui.douyin.com/s/i4MLxTdT/) | 退役告别、职业生涯回望 | 保留分享副标题 |
-| 曲名待确认（纯音乐） | [心懿音乐 · 戴上耳机，聆听纯音乐的舒畅感](https://qishui.douyin.com/s/i4MLDakK/) | 赛前热身、训练日常 | 分享文案未标注曲名与演奏者 |
+| III（降调） | [Nebula. · 在低谷中寻觅人生，于山之巅看尽百态](https://qishui.douyin.com/s/i4MLPvQf/) | 从伤病低谷切入复出之战 | 分享视频 01:45，离线包 07 为 M 分享的 02:39 版本，分开保留 |
+| Sacred Play Secret Place | [发如雪.🅥 · 如果觉得很累，那就先休息一下](https://qishui.douyin.com/s/i4MLXHPj/) | 失利后的球员席、空场独处 | 分享视频 02:31，离线包 08 为徐长卿分享版，音轨是否一致待核 |
+| Restar sutri（宿命感拉满） | [汽水音乐](https://qishui.douyin.com/s/i4MLsPRw/) | 老对手再次隔网相遇 | 署名一口汽水Drop，曲目 ID 7687845491356403721 |
+| Into the sun | [David · 百听不厌的旋律](https://qishui.douyin.com/s/i4MLUcTq/) | 重返赛场、赛季高光 | David 分享视频 01:36，按发布者区分同名曲 |
+| liekkas（当时光的列车缓缓驶过） | [汽水音乐](https://qishui.douyin.com/s/i4MLxTdT/) | 退役告别、职业生涯回望 | 署名 GouD，曲目 ID 7717498971405551666 |
+| 曲名待确认（纯音乐） | [心懿音乐 · 戴上耳机，聆听纯音乐的舒畅感](https://qishui.douyin.com/s/i4MLDakK/) | 赛前热身、训练日常 | 分享视频 01:06，文案未标注曲名与演奏者 |
 | Mine Ambient | [汽水音乐](https://qishui.douyin.com/s/i4MLu6Y9/) | 赛前独处、人物回忆段落 | 按分享标题单列，与 Mine Deep、Mine (ILLENIUM Remix) 分开登记 |
 | 曲名待确认（硬曲、燃曲） | [The · “未来拥有无限可能”](https://qishui.douyin.com/s/i4MLpnXj/) | 连续破发、逆转后的振臂庆祝 | “未来拥有无限可能”为分享文案，曲名待核实 |
 | Back to thee（纯享版） | [汽水音乐](https://qishui.douyin.com/s/i4MLAUmo/) | 待试听后确定 | 按分享标题保留“纯享版”标注 |
@@ -68,6 +68,19 @@
 | Lost but Won | Hans Zimmer | Rush (Original Motion Picture Soundtrack) | 06:19 | [第 7 首](https://m.douyin.com/qishui/playlist/7475591113982625846) | 从漫长康复过渡到复出首胜 |
 | Mountains | Hans Zimmer | Interstellar (Original Motion Picture Soundtrack) [Expanded Edition] | 03:39 | [第 7 首](https://m.douyin.com/qishui/playlist/7486733385218705434) | 决胜盘连续挽救赛点 |
 | The Imitation Game | Alexandre Desplat、London Symphony Orchestra | The Imitation Game (Original Motion Picture Soundtrack) | 02:37 | [第 22 首](https://m.douyin.com/qishui/playlist/7476747223217473555) | 排名变化、晋级路径等解说段落 |
+
+### 汽水音乐分享 · 2026-12-26
+
+本组仅有来源信息，尚未取得音频。视频时长仅指分享页显示的片段长度。
+
+| 曲名 | 汽水音乐来源 | 核对结果 |
+|---|---|---|
+| The King (Funk) | [羽笙 · 人为什么会在极端天气下感到兴奋？](https://qishui.douyin.com/s/i4MHLNsK/) | 视频封面标注，片段 01:00，原作者待核。视频 ID 7630037613533023522 |
+| Pure Success | [OdinMann](https://qishui.douyin.com/s/i4MHrVcx/) | 单曲页已核对署名，曲目 ID 7078751450662193154 |
+| Nova | [汽水音乐](https://qishui.douyin.com/s/i4MHy6NL/) | 按分享标题登记，作者与版本待核 |
+| Mars | [花花是奶牛](https://qishui.douyin.com/s/i4MHrBXn/) | 按分享文案登记，原作者与版本待核 |
+| Wake | [启航2025](https://qishui.douyin.com/s/i4MHAuV6/) | 分享标签含纯音乐、治愈，版本待核 |
+| 阿波罗的胜利 | [小何🌺](https://qishui.douyin.com/s/i4MHyhYJ/) | 按分享文案登记，未核实音质或版本 |
 
 ## 使用规则
 - 应用 BGM 时，音量按 36% 混入视频（BGM 音轨音量设为 36%，解说/现场原声保持主导）。
