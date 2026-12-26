@@ -1,0 +1,1628 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "d6c6c1bee24375ab145eecde7f559377282baa450b49690293e78469495fb299",
+    "render_inputs_sha256": "a6656d03eae9e08168af30d035d5a0b0570ed6c9dec5d8a0e031e16169bfc8ed",
+    "spec_sha256": "670c83b79916036a9668964bfc1ccf79d83d7c903f09f085553405e4e7c5b86d",
+    "film_sha256": "0622158e92fc56c7b135605165b22973902c9def9a1b4db2a0caf6477f3c1c79",
+    "inventory_sha256": "364f146e95c97d47170a404c34a091ed71a89b943e12f17dd087e9c96cd23f8c"
+  },
+  "asr_model": "faster-whisper small zh, CPU int8",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "reviewer": "Codex AI. Adapted five-part review as in Draper. Native ASR, pinyin, pause, speed and sentence checks. Direct AI listening of all 36 original cues and full mix for contextual polyphones instead of synthetic reference scoring. No human review claimed.",
+  "seams": "分段听完193.64秒成片并核对时间轴，尾句完整。144.52秒重录句在人名前断开。36段成片与干声最低波形相关度 0.8133。",
+  "reviewed_at": "2026-12-26T02:15:11.901508+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:9be0dab7baea1aeeeca0b8e6106b3b56c213697c363e5ef50ec50a8336e5c8a5",
+      "audio_sha256": "f871d0467298beacefaa8e17a66ebc8aacec2704af8ea4413c790319f22295ae",
+      "pass": true,
+      "result_of": "bundle:9be0dab7baea1aeeeca0b8e6106b3b56c213697c363e5ef50ec50a8336e5c8a5"
+    },
+    {
+      "id": "bundle:6653620681a0cb75f87450cf9915e100e6e5bb376ea6a2057ad4288cdb19d306",
+      "audio_sha256": "a15d51e44691b7803b33c7799cbde49c36db96b87ff1527fdaaa5d72f45fbebb",
+      "pass": true,
+      "result_of": "bundle:6653620681a0cb75f87450cf9915e100e6e5bb376ea6a2057ad4288cdb19d306"
+    },
+    {
+      "id": "bundle:ab83259e933485351c0662223f1d7eff871465e82c641c5b7022342791edf4b2",
+      "audio_sha256": "6ac67c6e76da58755137b81f5b4b4983d101a2fbf8b6b667072754ea5079b4eb",
+      "pass": true,
+      "result_of": "bundle:ab83259e933485351c0662223f1d7eff871465e82c641c5b7022342791edf4b2"
+    },
+    {
+      "id": "bundle:4cf35c6110da8d0cf000402cbb02df91e6c1c6ec1af4e5e4d9c7d288b13899b2",
+      "audio_sha256": "d7e2868a9791c180c96c239418aaa41d0311fb955185340bc2f572833745f634",
+      "pass": true,
+      "result_of": "bundle:4cf35c6110da8d0cf000402cbb02df91e6c1c6ec1af4e5e4d9c7d288b13899b2"
+    },
+    {
+      "id": "bundle:3e5ed710f6b206d6abe882ceb4fa3644e16e1febce2d6f79e7e2b48ce801d7b3",
+      "audio_sha256": "9bb85295cc4f56affbfcfc9880ea62458921114a3fc88ce057011e952c8d04a3",
+      "pass": true,
+      "result_of": "bundle:3e5ed710f6b206d6abe882ceb4fa3644e16e1febce2d6f79e7e2b48ce801d7b3"
+    },
+    {
+      "id": "bundle:ee07fa08db84944473463aa5956b830b208d52800bb59de573842c702ce60333",
+      "audio_sha256": "b3b3a03cf7e7f864cdd04386bdc8dc66c25d209bfeded2a281583d81117e2853",
+      "pass": true,
+      "result_of": "bundle:ee07fa08db84944473463aa5956b830b208d52800bb59de573842c702ce60333"
+    },
+    {
+      "id": "bundle:ff39ae01d54a841c18432ef7f8c62403fde29193ac714d22548b8b557d2df556",
+      "audio_sha256": "50244dea88974a058bae2a4842cb945450c1458ef31ab4f8452b71c80fc2b284",
+      "pass": true,
+      "result_of": "bundle:ff39ae01d54a841c18432ef7f8c62403fde29193ac714d22548b8b557d2df556"
+    },
+    {
+      "id": "bundle:5b19daec53ecbdcfeaca4fd2faabbc89332f10907ff39bd9ad1b14f074e1cc4e",
+      "audio_sha256": "672c800a9f56ed0f72e3e2bf2e6a597963a91bad12d56a029437dda527df253e",
+      "pass": true,
+      "result_of": "bundle:5b19daec53ecbdcfeaca4fd2faabbc89332f10907ff39bd9ad1b14f074e1cc4e"
+    },
+    {
+      "id": "bundle:d9d1d2b691f6be4ce3d7b1feb889074f2ec19b2f150120e4a64e49050fad1025",
+      "audio_sha256": "2eb28e684fc56ff743e0f9254ad340579e5aea95264f029b1ad5b10504f8cfd7",
+      "pass": true,
+      "result_of": "bundle:d9d1d2b691f6be4ce3d7b1feb889074f2ec19b2f150120e4a64e49050fad1025"
+    },
+    {
+      "id": "bundle:02357ae7e64cc33e4bd83dad9b262dcc00e5dfd7681ae9ae8d2d6424886babd2",
+      "audio_sha256": "34762fcc079ac70b0d7627037959e540967ce814a5ec156e22ef48fe24ddbc68",
+      "pass": true,
+      "result_of": "bundle:02357ae7e64cc33e4bd83dad9b262dcc00e5dfd7681ae9ae8d2d6424886babd2"
+    },
+    {
+      "id": "bundle:16b43797bcff9a7d0bbd1f2a01ef636fb55a590f134a248333c333e8998ff360",
+      "audio_sha256": "6f6a81006b9d96c4bf847f30b782eac37b0eb67a970a517a5c094275364a572c",
+      "pass": true,
+      "result_of": "bundle:16b43797bcff9a7d0bbd1f2a01ef636fb55a590f134a248333c333e8998ff360"
+    },
+    {
+      "id": "bundle:8a57635c343d3d1b666b4a4d7b8e3f00c355ce83142c97df5e6315ccd7d4cd76",
+      "audio_sha256": "fdb7791b6a3c836033c49b840b3b65e20e3d807b845080d4291eeba08c60c8df",
+      "pass": true,
+      "result_of": "bundle:8a57635c343d3d1b666b4a4d7b8e3f00c355ce83142c97df5e6315ccd7d4cd76"
+    },
+    {
+      "id": "bundle:1eb962cdad60984f9bb095bf8ec5e2d96ebbbad206765ac689ed8646dbb1fc6c",
+      "audio_sha256": "e5c699d53e1d6bf4419fc3475b2797109cdf77ce842c52093753614de4040a90",
+      "pass": true,
+      "result_of": "bundle:1eb962cdad60984f9bb095bf8ec5e2d96ebbbad206765ac689ed8646dbb1fc6c"
+    },
+    {
+      "id": "bundle:61950492a1af6588c35c69d122cf333ad9b30f51d9c88f09fbfc48bdda32cd16",
+      "audio_sha256": "ffaa4496af98636036ecad8fe73e94a3baca864a1c16e88ab7454ac183eb25d7",
+      "pass": true,
+      "result_of": "bundle:61950492a1af6588c35c69d122cf333ad9b30f51d9c88f09fbfc48bdda32cd16"
+    },
+    {
+      "id": "bundle:08fd2e196f2672b34c3362078986acf3cb21365143ce55c92e06aff7be925b18",
+      "audio_sha256": "5a42532b25e2f71cee8323fbee39f1c9d9dfdf5367d95fdc4e11303a3830bfb2",
+      "pass": true,
+      "result_of": "bundle:08fd2e196f2672b34c3362078986acf3cb21365143ce55c92e06aff7be925b18"
+    },
+    {
+      "id": "bundle:4c355535518cc7d077712823e5024ac280d60f7c097e00b11f3ddde1ff0eee1f",
+      "audio_sha256": "d48c17a8678d2135f0b83d23c18f98209f94f979b7450679b7d5f59fa8f5807b",
+      "pass": true,
+      "result_of": "bundle:4c355535518cc7d077712823e5024ac280d60f7c097e00b11f3ddde1ff0eee1f"
+    },
+    {
+      "id": "bundle:33e93876daf2ff944be8a3ee020ef3e4cb6a6df24fe24d47b65850b5ebadcf54",
+      "audio_sha256": "3d883c89b492dd48a9850f76aff3967107520511aa477cbde1b11819afa44755",
+      "pass": true,
+      "result_of": "bundle:33e93876daf2ff944be8a3ee020ef3e4cb6a6df24fe24d47b65850b5ebadcf54"
+    },
+    {
+      "id": "bundle:80dfc2dbce25fac057c679081c21b5d2f0575aec8d7befea23763ff29a126f72",
+      "audio_sha256": "ae851b4cadd32394f7e9090228a0441ba11a47a57d8d1bd1ed0c62649f3337ea",
+      "pass": true,
+      "result_of": "bundle:80dfc2dbce25fac057c679081c21b5d2f0575aec8d7befea23763ff29a126f72"
+    },
+    {
+      "id": "bundle:6b5c932f35bd9b22b98105a681cd9c8725b949deb44f058564c6a4f17c21c685",
+      "audio_sha256": "feded3af33627da098031404bf82a6bc961c0d6683d21d1b55c132cc40d1f4c3",
+      "pass": true,
+      "result_of": "bundle:6b5c932f35bd9b22b98105a681cd9c8725b949deb44f058564c6a4f17c21c685"
+    },
+    {
+      "id": "bundle:0b7b70065a8db871af52374aa4e5701f25301d66bb2efa2c0ac2d3689a864e90",
+      "audio_sha256": "11497a251fbc92f616cfea0f544b29d3934c939b3f55898a7ebec3c62c98548e",
+      "pass": true,
+      "result_of": "bundle:0b7b70065a8db871af52374aa4e5701f25301d66bb2efa2c0ac2d3689a864e90"
+    },
+    {
+      "id": "bundle:6852843908b8f5aea9faa4f44bd80964b6d7988c0aa268813d29e9689671e380",
+      "audio_sha256": "46e76a3690e0c2c82dfb576a50ce6a059291b481a06da1275024ccc7d846228f",
+      "pass": true,
+      "result_of": "bundle:6852843908b8f5aea9faa4f44bd80964b6d7988c0aa268813d29e9689671e380"
+    },
+    {
+      "id": "bundle:4a040b46d49108abfd0c1cef4bf1ef0eebe7bf46f3ea89e62d74cb026b977946",
+      "audio_sha256": "2e952fdb3e1248cdef7ecc8ba66900c7df749c2221b1293d6a963587dd77e3c2",
+      "pass": true,
+      "result_of": "bundle:4a040b46d49108abfd0c1cef4bf1ef0eebe7bf46f3ea89e62d74cb026b977946"
+    },
+    {
+      "id": "bundle:4ac851c523731892868d2285cb22e97995f317894f72379e6261723f3013d5e2",
+      "audio_sha256": "653ff6a0d4e72b641fdf1ac5cb35797b3bcbe537d2e0e2f7921a580439dcfd1d",
+      "pass": true,
+      "result_of": "bundle:4ac851c523731892868d2285cb22e97995f317894f72379e6261723f3013d5e2"
+    },
+    {
+      "id": "bundle:1923fa97a2dce1f1ba082e0baefd00f16c8d2b60fb7a3f5356130a3b1a2833f9",
+      "audio_sha256": "7ca20353d30570eee0775b55ce92ad6c5ca6e64980573db39f072aa1553d2cd3",
+      "pass": true,
+      "result_of": "bundle:1923fa97a2dce1f1ba082e0baefd00f16c8d2b60fb7a3f5356130a3b1a2833f9"
+    },
+    {
+      "id": "bundle:a18b600d73a36e417f0bcd317972fc3dfe71ef933a90f7e6a0693ad0452603f1",
+      "audio_sha256": "a5ba347eddbc113ac3e6b094f83921731f5c7ac558caedaaacdeb16a735fb64d",
+      "pass": true,
+      "result_of": "bundle:a18b600d73a36e417f0bcd317972fc3dfe71ef933a90f7e6a0693ad0452603f1"
+    },
+    {
+      "id": "bundle:504aec259c2a1cfaa0cde19b67dd6ee61ea66145b0e838ef4bb35b1b94f4deb1",
+      "audio_sha256": "d18f3613c28d9fcc5497064e140a3852d0f1c6958b378378fb4a3d223c59e20d",
+      "pass": true,
+      "result_of": "bundle:504aec259c2a1cfaa0cde19b67dd6ee61ea66145b0e838ef4bb35b1b94f4deb1"
+    },
+    {
+      "id": "bundle:60fe156377b4782b07dbb04ad1f7904f52f6d0d705f302d7bb04df2cb30987da",
+      "audio_sha256": "176fa4e0831cb4a32df179413fd6fb599c7e005ae1332f1c132aa96890f1367f",
+      "pass": true,
+      "result_of": "bundle:60fe156377b4782b07dbb04ad1f7904f52f6d0d705f302d7bb04df2cb30987da"
+    },
+    {
+      "id": "bundle:5597fa94198e4ab409874b86c4c60bbb508478a948bcc031f468ededc7b2ba16",
+      "audio_sha256": "58a100d880297ffacee6cae6b6215484a3c3a18b4eac690bbd9b0863d72c9845",
+      "pass": true,
+      "result_of": "bundle:5597fa94198e4ab409874b86c4c60bbb508478a948bcc031f468ededc7b2ba16"
+    },
+    {
+      "id": "bundle:7c2c5e2f2b98745f84be957664c32ad08f7ee7ccdc4d68e65761f40e13456934",
+      "audio_sha256": "51829764e722c01c828be289e335bf8fcf7caae0deb1fdb8a001fc3dc8911835",
+      "pass": true,
+      "result_of": "bundle:7c2c5e2f2b98745f84be957664c32ad08f7ee7ccdc4d68e65761f40e13456934"
+    },
+    {
+      "id": "bundle:244fe248f1adcf9916e29a5ba97fbf3512d89bc615bb69355fec6b4c2e6d78a8",
+      "audio_sha256": "8f568c1c8414e100c4780b7717dd69cbfa70fae081e5a3c7288fade2c8835ff5",
+      "pass": true,
+      "result_of": "bundle:244fe248f1adcf9916e29a5ba97fbf3512d89bc615bb69355fec6b4c2e6d78a8"
+    },
+    {
+      "id": "bundle:f9f3d45393b17ebcb876fc715e2131f31b932bc663a8c6626408d75daf5021a3",
+      "audio_sha256": "bf5ad24225b438c4e70e00e6ac3ba1fa7484a7303b3d5731ebd0f2944ec1f14a",
+      "pass": true,
+      "result_of": "bundle:f9f3d45393b17ebcb876fc715e2131f31b932bc663a8c6626408d75daf5021a3"
+    },
+    {
+      "id": "bundle:0b00bdb2e6fe64c5cefa6c14af98040311ffead22fcb7e5c7d7a74d9d0c9157b",
+      "audio_sha256": "84aef5a3358e153ecfc631708f0f623c677ba179bca7ca983d68b5548eaecdc8",
+      "pass": true,
+      "result_of": "bundle:0b00bdb2e6fe64c5cefa6c14af98040311ffead22fcb7e5c7d7a74d9d0c9157b"
+    },
+    {
+      "id": "bundle:99dde23df2f3ac44985f475733d3fbe2340d3ed81768f016ebcdfcf46b37fc39",
+      "audio_sha256": "b5898fd1ebe855e54c2c85849652662ab20fa85a6a16c22fe4b3fdf44b3f63e0",
+      "pass": true,
+      "result_of": "bundle:99dde23df2f3ac44985f475733d3fbe2340d3ed81768f016ebcdfcf46b37fc39"
+    },
+    {
+      "id": "bundle:50ac5815d965f501ddfafe0c55fe2911a85bc57020ac5b1731c8f711c976069c",
+      "audio_sha256": "7feba46cc655d089facd3420be73bd8c01e059026d028a5e3d7569d6015352af",
+      "pass": true,
+      "result_of": "bundle:50ac5815d965f501ddfafe0c55fe2911a85bc57020ac5b1731c8f711c976069c"
+    },
+    {
+      "id": "bundle:d24ff50c4cb42da66ec5f252a0b85ab6aa94b2ee6b3602b298e75362ddd91795",
+      "audio_sha256": "2762cef735daa00a0c2b06b52bf3a8783859a5127d6d8a0a508dce4c1e14a911",
+      "pass": true,
+      "result_of": "bundle:d24ff50c4cb42da66ec5f252a0b85ab6aa94b2ee6b3602b298e75362ddd91795"
+    },
+    {
+      "id": "bundle:603d1c546ab82eff81d7f2d55cc46948095b7e71c2bed739e48b51f7e95eb90e",
+      "audio_sha256": "ee5611cf0e2411a9b2f4c14e6f9c096b7ad412f83749bcef45338951fb788eff",
+      "pass": true,
+      "result_of": "bundle:603d1c546ab82eff81d7f2d55cc46948095b7e71c2bed739e48b51f7e95eb90e"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:9be0dab7baea1aeeeca0b8e6106b3b56c213697c363e5ef50ec50a8336e5c8a5",
+      "text": "沙特六王赛，是怎么来的？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 10,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "沙特六王赛是怎么来的?"
+      },
+      "transcript": "沙特六王赛是怎么来的?",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 10,
+        "speech_s": 2.264,
+        "cps": 4.42,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "沙特 ｜ 六王 ｜ 赛 ｜ 是 ｜ 怎么 ｜ 来 ｜ 的"
+      }
+    },
+    {
+      "id": "bundle:6653620681a0cb75f87450cf9915e100e6e5bb376ea6a2057ad4288cdb19d306",
+      "text": "二零二三年，阿尔卡拉斯击败德约科维奇，拿下利雅得季网球杯。一年后，利雅得季推出了首届六王赛。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 41,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2023年,阿尔卡拉斯及百德约科维奇拿下利亚德纪网球杯。一年后,利亚德纪推出了首届六王赛。"
+      },
+      "transcript": "2023年,阿尔卡拉斯及百德约科维奇拿下利亚德纪网球杯。一年后,利亚德纪推出了首届六王赛。",
+      "polyphones": [
+        {
+          "index": 23,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "contextual_reading": "de2",
+          "heard": "de2",
+          "method": "AI listening of original speech and mix",
+          "notes": "两次利雅得，城市名末尾均为 dé",
+          "verdict": "correct"
+        },
+        {
+          "index": 35,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "contextual_reading": "de2",
+          "heard": "de2",
+          "method": "AI listening of original speech and mix",
+          "notes": "两次利雅得，城市名末尾均为 dé",
+          "verdict": "correct"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 41,
+        "speech_s": 8.264,
+        "cps": 4.96,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二零二三年 ｜ 阿尔卡拉 ｜ 斯 ｜ 击败 ｜ 德约科维奇 ｜ 拿下 ｜ 利雅得 ｜ 季 ｜ 网球杯 ｜ 一年 ｜ 后 ｜ 利雅得 ｜ 季 ｜ 推出 ｜ 了 ｜ 首届 ｜ 六王 ｜ 赛"
+      }
+    },
+    {
+      "id": "bundle:ab83259e933485351c0662223f1d7eff871465e82c641c5b7022342791edf4b2",
+      "text": "六位球星，三个比赛日。两人直接进四强，另外四人先打一轮。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 24,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "六位球星、三个比赛日,两人直接进四墙,令外四人先打一轮。"
+      },
+      "transcript": "六位球星、三个比赛日,两人直接进四墙,令外四人先打一轮。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 24,
+        "speech_s": 5.752,
+        "cps": 4.17,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "六 ｜ 位 ｜ 球星 ｜ 三个 ｜ 比赛 ｜ 日 ｜ 两 ｜ 人 ｜ 直接 ｜ 进 ｜ 四 ｜ 强 ｜ 另外 ｜ 四 ｜ 人 ｜ 先 ｜ 打 ｜ 一 ｜ 轮"
+      }
+    },
+    {
+      "id": "bundle:4cf35c6110da8d0cf000402cbb02df91e6c1c6ec1af4e5e4d9c7d288b13899b2",
+      "text": "这场表演赛没有排名积分。可第一届，冠军就能拿走六百万美元。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 26,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这场表演赛没有排名积分,可第一届,冠军就能拿走六百万美元。"
+      },
+      "transcript": "这场表演赛没有排名积分,可第一届,冠军就能拿走六百万美元。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 26,
+        "speech_s": 5.481,
+        "cps": 4.74,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 场 ｜ 表演赛 ｜ 没有 ｜ 排名 ｜ 积分 ｜ 可 ｜ 第一 ｜ 届 ｜ 冠军 ｜ 就 ｜ 能 ｜ 拿走 ｜ 六百万 ｜ 美元"
+      }
+    },
+    {
+      "id": "bundle:3e5ed710f6b206d6abe882ceb4fa3644e16e1febce2d6f79e7e2b48ce801d7b3",
+      "text": "那一年，纳达尔和德约科维奇，打的是季军争夺战。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "那一年,纳达尔和德约科维奇打的是继军争夺战。"
+      },
+      "transcript": "那一年,纳达尔和德约科维奇打的是继军争夺战。",
+      "polyphones": [
+        {
+          "index": 15,
+          "char": "的",
+          "word": "打的",
+          "intended": "di1",
+          "wrong": [
+            "di2",
+            "di4"
+          ],
+          "tier": "A",
+          "contextual_reading": "de5",
+          "heard": "de5",
+          "method": "AI listening of original speech and mix",
+          "notes": "打的是季军争夺战，结构助词轻声 de，词典将打的误切成乘出租车",
+          "verdict": "correct"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 3.986,
+        "cps": 5.02,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "那 ｜ 一 ｜ 年 ｜ 纳达尔 ｜ 和 ｜ 德约科维奇 ｜ 打 ｜ 的 ｜ 是 ｜ 季军 ｜ 争夺战"
+      }
+    },
+    {
+      "id": "bundle:ee07fa08db84944473463aa5956b830b208d52800bb59de573842c702ce60333",
+      "text": "真正把奖杯带走的，是辛纳。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 11,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.091,
+        "longest_deletion": 0,
+        "transcript": "真正把奖杯带走的,是心的。"
+      },
+      "transcript": "真正把奖杯带走的,是心的。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 11,
+        "speech_s": 2.488,
+        "cps": 4.42,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "真正 ｜ 把 ｜ 奖杯 ｜ 带 ｜ 走 ｜ 的 ｜ 是 ｜ 辛纳"
+      }
+    },
+    {
+      "id": "bundle:ff39ae01d54a841c18432ef7f8c62403fde29193ac714d22548b8b557d2df556",
+      "text": "第二年，还是辛纳。两次站在他对面，拿到亚军的，都是阿尔卡拉斯。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 26,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第二年,还是辛娜。两次站在她对面,拿到亚军的,都是阿尔卡拉斯。"
+      },
+      "transcript": "第二年,还是辛娜。两次站在她对面,拿到亚军的,都是阿尔卡拉斯。",
+      "polyphones": [
+        {
+          "index": 4,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "contextual_reading": "hai2",
+          "heard": "hai2",
+          "method": "AI listening of original speech and mix",
+          "notes": "还是辛纳，hái",
+          "verdict": "correct"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 26,
+        "speech_s": 6.2,
+        "cps": 4.19,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第二 ｜ 年 ｜ 还是 ｜ 辛纳 ｜ 两次 ｜ 站 ｜ 在 ｜ 他 ｜ 对面 ｜ 拿 ｜ 到 ｜ 亚军 ｜ 的 ｜ 都 ｜ 是 ｜ 阿尔卡拉 ｜ 斯"
+      }
+    },
+    {
+      "id": "bundle:5b19daec53ecbdcfeaca4fd2faabbc89332f10907ff39bd9ad1b14f074e1cc4e",
+      "text": "到了第三届，比赛一分没打，六个人，已经换了一半。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "到了第三届,比赛一分没打,六个人已经换了一半。"
+      },
+      "transcript": "到了第三届,比赛一分没打,六个人已经换了一半。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 4.021,
+        "cps": 4.97,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "到 ｜ 了 ｜ 第三 ｜ 届 ｜ 比赛 ｜ 一 ｜ 分 ｜ 没 ｜ 打 ｜ 六 ｜ 个 ｜ 人 ｜ 已经 ｜ 换 ｜ 了 ｜ 一半"
+      }
+    },
+    {
+      "id": "bundle:d9d1d2b691f6be4ce3d7b1feb889074f2ec19b2f150120e4a64e49050fad1025",
+      "text": "十月，卫冕冠军辛纳因膝伤退出。美国小将勒纳·钱，一度接到了邀请。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 27,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "10月,未免冠军新纳因西商退出。美国小将勒纳钱,一度接到了邀请。"
+      },
+      "transcript": "10月,未免冠军新纳因西商退出。美国小将勒纳钱,一度接到了邀请。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 27,
+        "speech_s": 6.247,
+        "cps": 4.32,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "十月 ｜ 卫冕 ｜ 冠军 ｜ 辛纳 ｜ 因 ｜ 膝 ｜ 伤 ｜ 退出 ｜ 美国 ｜ 小将 ｜ 勒纳 ｜ 钱 ｜ 一度 ｜ 接到 ｜ 了 ｜ 邀请"
+      }
+    },
+    {
+      "id": "bundle:02357ae7e64cc33e4bd83dad9b262dcc00e5dfd7681ae9ae8d2d6424886babd2",
+      "text": "可就在开赛前一周，主办方宣布改期。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "可就在开赛前一周,主办方宣布改期。"
+      },
+      "transcript": "可就在开赛前一周,主办方宣布改期。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 3.113,
+        "cps": 4.82,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "可 ｜ 就 ｜ 在 ｜ 开赛 ｜ 前 ｜ 一 ｜ 周 ｜ 主办 ｜ 方 ｜ 宣布 ｜ 改期"
+      }
+    },
+    {
+      "id": "bundle:16b43797bcff9a7d0bbd1f2a01ef636fb55a590f134a248333c333e8998ff360",
+      "text": "考虑到赛事组织和后勤安排，原定十月二十一号开打的比赛，推迟到了十二月二十七号。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 36,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.028,
+        "longest_deletion": 0,
+        "transcript": "考虑到赛事组织和后期安排,原定10月21号开打的比赛,推迟到了12月27号。"
+      },
+      "transcript": "考虑到赛事组织和后期安排,原定10月21号开打的比赛,推迟到了12月27号。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 36,
+        "speech_s": 6.203,
+        "cps": 5.8,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "考虑 ｜ 到 ｜ 赛事 ｜ 组织 ｜ 和后勤 ｜ 安排 ｜ 原定 ｜ 十月 ｜ 二十一号 ｜ 开打 ｜ 的 ｜ 比赛 ｜ 推迟 ｜ 到 ｜ 了 ｜ 十二月 ｜ 二十七号"
+      }
+    },
+    {
+      "id": "bundle:8a57635c343d3d1b666b4a4d7b8e3f00c355ce83142c97df5e6315ccd7d4cd76",
+      "text": "多出两个多月，辛纳又回到了名单上。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "多出两个多月,辛娜又回到了名单上。"
+      },
+      "transcript": "多出两个多月,辛娜又回到了名单上。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 2.972,
+        "cps": 5.05,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "多 ｜ 出 ｜ 两个多月 ｜ 辛纳 ｜ 又 ｜ 回到 ｜ 了 ｜ 名单 ｜ 上"
+      }
+    },
+    {
+      "id": "bundle:1eb962cdad60984f9bb095bf8ec5e2d96ebbbad206765ac689ed8646dbb1fc6c",
+      "text": "可到了十一月，他接受了膝盖手术，只能再次退赛。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "可到了11月,他接受了膝盖手术,只能再次退赛。"
+      },
+      "transcript": "可到了11月,他接受了膝盖手术,只能再次退赛。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 4.045,
+        "cps": 4.94,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "可到 ｜ 了 ｜ 十一月 ｜ 他 ｜ 接受 ｜ 了 ｜ 膝盖 ｜ 手术 ｜ 只能 ｜ 再次 ｜ 退赛"
+      }
+    },
+    {
+      "id": "bundle:61950492a1af6588c35c69d122cf333ad9b30f51d9c88f09fbfc48bdda32cd16",
+      "text": "最后，接过这个名额的，是梅德韦德夫。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "最后,接过这个名额的是梅德韦德夫。"
+      },
+      "transcript": "最后,接过这个名额的是梅德韦德夫。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 3.172,
+        "cps": 4.73,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "最后 ｜ 接 ｜ 过 ｜ 这个 ｜ 名额 ｜ 的 ｜ 是 ｜ 梅德韦德夫"
+      }
+    },
+    {
+      "id": "bundle:08fd2e196f2672b34c3362078986acf3cb21365143ce55c92e06aff7be925b18",
+      "text": "临近开赛，弗里茨训练受伤，鲁德补位。德米纳尔也退出了，换成了穆塞蒂。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 29,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.034,
+        "longest_deletion": 0,
+        "transcript": "林静开赛、弗里茨训练受伤、鲁德补位,德米纳尔也退出了,换成了穆塞蒂。"
+      },
+      "transcript": "林静开赛、弗里茨训练受伤、鲁德补位,德米纳尔也退出了,换成了穆塞蒂。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 29,
+        "speech_s": 6.495,
+        "cps": 4.47,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "临近 ｜ 开赛 ｜ 弗里茨 ｜ 训练 ｜ 受伤 ｜ 鲁德 ｜ 补位 ｜ 德米纳尔 ｜ 也 ｜ 退出 ｜ 了 ｜ 换成 ｜ 了 ｜ 穆塞蒂"
+      }
+    },
+    {
+      "id": "bundle:4c355535518cc7d077712823e5024ac280d60f7c097e00b11f3ddde1ff0eee1f",
+      "text": "所以，今年一定会有一位新冠军。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 13,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "所以,今年一定会有一位新冠军。"
+      },
+      "transcript": "所以,今年一定会有一位新冠军。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 13,
+        "speech_s": 2.512,
+        "cps": 5.18,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "所以 ｜ 今年 ｜ 一定 ｜ 会 ｜ 有 ｜ 一 ｜ 位 ｜ 新 ｜ 冠军"
+      }
+    },
+    {
+      "id": "bundle:33e93876daf2ff944be8a3ee020ef3e4cb6a6df24fe24d47b65850b5ebadcf54",
+      "text": "连续两年只差一步的阿尔卡拉斯，这次机会有多大？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 21,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "连续两年只差一步的阿尔卡拉斯, 这次机会有多大?"
+      },
+      "transcript": "连续两年只差一步的阿尔卡拉斯, 这次机会有多大?",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 21,
+        "speech_s": 3.962,
+        "cps": 5.3,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "连续 ｜ 两 ｜ 年 ｜ 只 ｜ 差 ｜ 一 ｜ 步 ｜ 的 ｜ 阿尔卡拉 ｜ 斯 ｜ 这次 ｜ 机会 ｜ 有 ｜ 多 ｜ 大"
+      }
+    },
+    {
+      "id": "bundle:80dfc2dbce25fac057c679081c21b5d2f0575aec8d7befea23763ff29a126f72",
+      "text": "先看他这一边。梅德韦德夫和穆塞蒂，谁能闯过第一关？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 22,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "先看他这一边。梅德韦德夫和穆塞蒂谁能闯过第一关。"
+      },
+      "transcript": "先看他这一边。梅德韦德夫和穆塞蒂谁能闯过第一关。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 4.75,
+        "cps": 4.63,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "先 ｜ 看 ｜ 他 ｜ 这 ｜ 一边 ｜ 梅德韦德夫 ｜ 和 ｜ 穆塞蒂 ｜ 谁 ｜ 能 ｜ 闯 ｜ 过 ｜ 第一 ｜ 关"
+      }
+    },
+    {
+      "id": "bundle:6b5c932f35bd9b22b98105a681cd9c8725b949deb44f058564c6a4f17c21c685",
+      "text": "两人此前三次交手，梅德韦德夫赢了两次，都是在硬地。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 22,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "两人此前三次交手,梅德韦德夫赢了两次,都是在应帝。"
+      },
+      "transcript": "两人此前三次交手,梅德韦德夫赢了两次,都是在应帝。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 4.269,
+        "cps": 5.15,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "两 ｜ 人 ｜ 此前 ｜ 三次 ｜ 交手 ｜ 梅德韦德夫 ｜ 赢 ｜ 了 ｜ 两 ｜ 次 ｜ 都 ｜ 是 ｜ 在 ｜ 硬地"
+      }
+    },
+    {
+      "id": "bundle:0b7b70065a8db871af52374aa4e5701f25301d66bb2efa2c0ac2d3689a864e90",
+      "text": "穆塞蒂赢的那一场，打的是罗马的红土。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 16,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "穆塞蒂营的那一场,打的是罗马的红土。"
+      },
+      "transcript": "穆塞蒂营的那一场,打的是罗马的红土。",
+      "polyphones": [
+        {
+          "index": 10,
+          "char": "的",
+          "word": "打的",
+          "intended": "di1",
+          "wrong": [
+            "di2",
+            "di4"
+          ],
+          "tier": "A",
+          "contextual_reading": "de5",
+          "heard": "de5",
+          "method": "AI listening of original speech and mix",
+          "notes": "打的是罗马的红土，助词 de，非乘出租车",
+          "verdict": "correct"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 3.255,
+        "cps": 4.92,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "穆塞 ｜ 蒂 ｜ 赢 ｜ 的 ｜ 那 ｜ 一 ｜ 场 ｜ 打 ｜ 的 ｜ 是 ｜ 罗马 ｜ 的 ｜ 红土"
+      }
+    },
+    {
+      "id": "bundle:6852843908b8f5aea9faa4f44bd80964b6d7988c0aa268813d29e9689671e380",
+      "text": "要是两个人一直在底线拼深度，我选梅德韦德夫。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 20,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "要是两个人一直在底线拼身度,我选梅德韦德夫。"
+      },
+      "transcript": "要是两个人一直在底线拼身度,我选梅德韦德夫。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 20,
+        "speech_s": 3.491,
+        "cps": 5.73,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "要是 ｜ 两 ｜ 个 ｜ 人 ｜ 一直 ｜ 在 ｜ 底线 ｜ 拼 ｜ 深度 ｜ 我 ｜ 选 ｜ 梅德韦德夫"
+      }
+    },
+    {
+      "id": "bundle:4a040b46d49108abfd0c1cef4bf1ef0eebe7bf46f3ea89e62d74cb026b977946",
+      "text": "穆塞蒂的机会，在于敢不敢放短球，把对手从底线后面，调到网前来。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 27,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "穆塞蒂的机会在于敢不敢放短球,把对手从底线后面调到往前来。"
+      },
+      "transcript": "穆塞蒂的机会在于敢不敢放短球,把对手从底线后面调到往前来。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 27,
+        "speech_s": 5.507,
+        "cps": 4.9,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "穆塞蒂 ｜ 的 ｜ 机会 ｜ 在于 ｜ 敢 ｜ 不敢 ｜ 放 ｜ 短球 ｜ 把 ｜ 对手 ｜ 从 ｜ 底线 ｜ 后面 ｜ 调 ｜ 到 ｜ 网 ｜ 前来"
+      }
+    },
+    {
+      "id": "bundle:4ac851c523731892868d2285cb22e97995f317894f72379e6261723f3013d5e2",
+      "text": "另一边，兹维列夫对鲁德，过去六次交手，兹维列夫四胜两负。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 24,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "另一边,自为列夫对鲁德,过去六次交手,自为列夫四圣两父。"
+      },
+      "transcript": "另一边,自为列夫对鲁德,过去六次交手,自为列夫四圣两父。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 24,
+        "speech_s": 4.917,
+        "cps": 4.88,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "另 ｜ 一边 ｜ 兹维列夫 ｜ 对 ｜ 鲁德 ｜ 过去 ｜ 六次 ｜ 交手 ｜ 兹维列夫 ｜ 四 ｜ 胜 ｜ 两 ｜ 负"
+      }
+    },
+    {
+      "id": "bundle:1923fa97a2dce1f1ba082e0baefd00f16c8d2b60fb7a3f5356130a3b1a2833f9",
+      "text": "上一次在都灵，鲁德首盘撑到了抢七，还是没能拿下一盘。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 23,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.043,
+        "longest_deletion": 0,
+        "transcript": "上一次在都灵,鲁德手盘撑到的抢七还是没能拿下一盘。"
+      },
+      "transcript": "上一次在都灵,鲁德手盘撑到的抢七还是没能拿下一盘。",
+      "polyphones": [
+        {
+          "index": 17,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "contextual_reading": "hai2",
+          "heard": "hai2",
+          "method": "AI listening of original speech and mix",
+          "notes": "还是没能，hái",
+          "verdict": "correct"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 23,
+        "speech_s": 4.752,
+        "cps": 4.84,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "上 ｜ 一次 ｜ 在 ｜ 都灵 ｜ 鲁德 ｜ 首盘 ｜ 撑 ｜ 到 ｜ 了 ｜ 抢 ｜ 七 ｜ 还是 ｜ 没 ｜ 能 ｜ 拿下 ｜ 一 ｜ 盘"
+      }
+    },
+    {
+      "id": "bundle:a18b600d73a36e417f0bcd317972fc3dfe71ef933a90f7e6a0693ad0452603f1",
+      "text": "这次我看好，兹维列夫晋级，去挑战德约科维奇。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这次我看好,自为列夫晋级去挑战德约科维奇。"
+      },
+      "transcript": "这次我看好,自为列夫晋级去挑战德约科维奇。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 19,
+        "speech_s": 4.045,
+        "cps": 4.7,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这次 ｜ 我 ｜ 看好 ｜ 兹维列夫 ｜ 晋级 ｜ 去 ｜ 挑战 ｜ 德 ｜ 约科维奇"
+      }
+    },
+    {
+      "id": "bundle:504aec259c2a1cfaa0cde19b67dd6ee61ea66145b0e838ef4bb35b1b94f4deb1",
+      "text": "但别忘了，今年中网，兹维列夫先赢一盘，最后被德约科维奇逆转。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 26,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.038,
+        "longest_deletion": 0,
+        "transcript": "但别忘了,今年中忙,自为列夫先赢一盘,最后被德约科维奇逆转。"
+      },
+      "transcript": "但别忘了,今年中忙,自为列夫先赢一盘,最后被德约科维奇逆转。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 26,
+        "speech_s": 5.425,
+        "cps": 4.79,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "但 ｜ 别 ｜ 忘 ｜ 了 ｜ 今年 ｜ 中网 ｜ 兹维列夫 ｜ 先 ｜ 赢 ｜ 一 ｜ 盘 ｜ 最后 ｜ 被 ｜ 德约科维奇 ｜ 逆转"
+      }
+    },
+    {
+      "id": "bundle:60fe156377b4782b07dbb04ad1f7904f52f6d0d705f302d7bb04df2cb30987da",
+      "text": "如果德约科维奇再赢一次，就有机会和阿尔卡拉斯，重演今年的澳网决赛。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 30,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "如果德约科维奇再赢一次,就有机会和阿尔卡拉斯重演今年的傲网决赛。"
+      },
+      "transcript": "如果德约科维奇再赢一次,就有机会和阿尔卡拉斯重演今年的傲网决赛。",
+      "polyphones": [
+        {
+          "index": 23,
+          "char": "重",
+          "word": "重演",
+          "intended": "chong2",
+          "wrong": [
+            "zhong4"
+          ],
+          "tier": "A",
+          "contextual_reading": "chong2",
+          "heard": "chong2",
+          "method": "AI listening of original speech and mix",
+          "notes": "重演澳网决赛，chóng",
+          "verdict": "correct"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 30,
+        "speech_s": 5.425,
+        "cps": 5.53,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "如果 ｜ 德约科维奇 ｜ 再 ｜ 赢 ｜ 一次 ｜ 就 ｜ 有 ｜ 机会 ｜ 和 ｜ 阿尔卡拉 ｜ 斯 ｜ 重演 ｜ 今年 ｜ 的 ｜ 澳网 ｜ 决赛"
+      }
+    },
+    {
+      "id": "bundle:5597fa94198e4ab409874b86c4c60bbb508478a948bcc031f468ededc7b2ba16",
+      "text": "我更看好的是，兹维列夫和阿尔卡拉斯，在利雅得再碰一次。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 24,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "我更看好的是,自为列夫和阿尔卡拉斯在利亚德再碰一次。"
+      },
+      "transcript": "我更看好的是,自为列夫和阿尔卡拉斯在利亚德再碰一次。",
+      "polyphones": [
+        {
+          "index": 21,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "contextual_reading": "de2",
+          "heard": "de2",
+          "method": "AI listening of original speech and mix",
+          "notes": "利雅得末字 dé",
+          "verdict": "correct"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 24,
+        "speech_s": 4.351,
+        "cps": 5.52,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "我 ｜ 更 ｜ 看好 ｜ 的 ｜ 是 ｜ 兹维列夫 ｜ 和 ｜ 阿尔卡拉 ｜ 斯 ｜ 在 ｜ 利雅得 ｜ 再 ｜ 碰 ｜ 一次"
+      }
+    },
+    {
+      "id": "bundle:7c2c5e2f2b98745f84be957664c32ad08f7ee7ccdc4d68e65761f40e13456934",
+      "text": "一个是今年的法网和美网冠军。另一个，刚在年终总决赛上，直落两盘击败了他。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 32,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "一个是今年的罚网和美网冠军,另一个刚在年中总决赛上直落两盘击败了他。"
+      },
+      "transcript": "一个是今年的罚网和美网冠军,另一个刚在年中总决赛上直落两盘击败了他。",
+      "polyphones": [
+        {
+          "index": 28,
+          "char": "落",
+          "word": "直落",
+          "intended": "luo4",
+          "wrong": [
+            "la4",
+            "lao4"
+          ],
+          "tier": "B",
+          "contextual_reading": "luo4",
+          "heard": "luo4",
+          "method": "AI listening of original speech and mix",
+          "notes": "直落两盘，luò",
+          "verdict": "correct"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 32,
+        "speech_s": 6.931,
+        "cps": 4.62,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "一个 ｜ 是 ｜ 今年 ｜ 的 ｜ 法网 ｜ 和 ｜ 美网 ｜ 冠军 ｜ 另一个 ｜ 刚 ｜ 在 ｜ 年终 ｜ 总决赛 ｜ 上 ｜ 直落 ｜ 两盘 ｜ 击败 ｜ 了 ｜ 他"
+      }
+    },
+    {
+      "id": "bundle:244fe248f1adcf9916e29a5ba97fbf3512d89bc615bb69355fec6b4c2e6d78a8",
+      "text": "所以这一票，我投给阿尔卡拉斯。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 13,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "所以这一票我投给阿尔卡拉斯。"
+      },
+      "transcript": "所以这一票我投给阿尔卡拉斯。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 13,
+        "speech_s": 2.394,
+        "cps": 5.43,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "所以 ｜ 这 ｜ 一 ｜ 票 ｜ 我 ｜ 投 ｜ 给 ｜ 阿尔卡拉 ｜ 斯"
+      }
+    },
+    {
+      "id": "bundle:f9f3d45393b17ebcb876fc715e2131f31b932bc663a8c6626408d75daf5021a3",
+      "text": "记好北京时间，十二月二十八号、二十九号，还有三十一号，都是凌晨零点半开打。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 32,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.031,
+        "longest_deletion": 0,
+        "transcript": "既好北京时间,12月28号、29号还有31号都是凌晨零点半开的。"
+      },
+      "transcript": "既好北京时间,12月28号、29号还有31号都是凌晨零点半开的。",
+      "polyphones": [
+        {
+          "index": 20,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "contextual_reading": "hai2",
+          "heard": "hai2",
+          "method": "AI listening of original speech and mix",
+          "notes": "还有三十一号，hái",
+          "verdict": "correct"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 32,
+        "speech_s": 6.297,
+        "cps": 5.08,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "记好 ｜ 北京时间 ｜ 十二月 ｜ 二十八号 ｜ 二十九号 ｜ 还有 ｜ 三十一号 ｜ 都是 ｜ 凌晨 ｜ 零点半 ｜ 开打"
+      }
+    },
+    {
+      "id": "bundle:0b00bdb2e6fe64c5cefa6c14af98040311ffead22fcb7e5c7d7a74d9d0c9157b",
+      "text": "决赛最早凌晨两点。你觉得，阿尔卡拉斯这次能把亚军换成冠军吗？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 27,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "决赛最早凌晨两点,你觉得阿尔卡拉斯这次能把亚军换成冠军吗?"
+      },
+      "transcript": "决赛最早凌晨两点,你觉得阿尔卡拉斯这次能把亚军换成冠军吗?",
+      "polyphones": [
+        {
+          "index": 11,
+          "char": "得",
+          "word": "觉得",
+          "intended": "de5",
+          "wrong": [
+            "de2",
+            "dei3"
+          ],
+          "tier": "B",
+          "contextual_reading": "de5",
+          "heard": "de5",
+          "method": "AI listening of original speech and mix",
+          "notes": "你觉得，末字为轻声 de",
+          "verdict": "correct"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 27,
+        "speech_s": 5.882,
+        "cps": 4.59,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "决赛 ｜ 最早 ｜ 凌晨 ｜ 两点 ｜ 你 ｜ 觉得 ｜ 阿尔卡拉 ｜ 斯 ｜ 这 ｜ 次 ｜ 能 ｜ 把 ｜ 亚军 ｜ 换成 ｜ 冠军 ｜ 吗"
+      }
+    },
+    {
+      "id": "bundle:99dde23df2f3ac44985f475733d3fbe2340d3ed81768f016ebcdfcf46b37fc39",
+      "text": "就算过了这一关，还有阿尔卡拉斯等着他。最近在维也纳和都灵，梅德韦德夫两次碰到他，都输了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 39,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "就算过了这一关,还有阿尔卡拉斯等着他。最近在维也纳和都领,梅德维德夫两次碰到他,都输了。"
+      },
+      "transcript": "就算过了这一关,还有阿尔卡拉斯等着他。最近在维也纳和都领,梅德维德夫两次碰到他,都输了。",
+      "polyphones": [
+        {
+          "index": 8,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "contextual_reading": "hai2",
+          "heard": "hai2",
+          "method": "AI listening of original speech and mix",
+          "notes": "还有阿尔卡拉斯，hái",
+          "verdict": "correct"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 39,
+        "speech_s": 7.992,
+        "cps": 4.88,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "就算 ｜ 过 ｜ 了 ｜ 这 ｜ 一 ｜ 关 ｜ 还有 ｜ 阿尔卡拉 ｜ 斯 ｜ 等 ｜ 着 ｜ 他 ｜ 最近 ｜ 在 ｜ 维也纳 ｜ 和 ｜ 都灵 ｜ 梅德韦 ｜ 德夫 ｜ 两次 ｜ 碰到 ｜ 他 ｜ 都 ｜ 输 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:50ac5815d965f501ddfafe0c55fe2911a85bc57020ac5b1731c8f711c976069c",
+      "text": "那冠军能拿多少钱？据赛前报道，六个人每人保底一百五十万美元，首轮出局也一样。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 34,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "那冠军能拿多少钱?据赛前报道,六个人每人保底150万美元,首轮出局也一样。"
+      },
+      "transcript": "那冠军能拿多少钱?据赛前报道,六个人每人保底150万美元,首轮出局也一样。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 34,
+        "speech_s": 7.25,
+        "cps": 4.69,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "那 ｜ 冠军 ｜ 能 ｜ 拿 ｜ 多少 ｜ 钱 ｜ 据 ｜ 赛前 ｜ 报道 ｜ 六个 ｜ 人 ｜ 每人 ｜ 保底 ｜ 一百五十万 ｜ 美元 ｜ 首轮 ｜ 出局 ｜ 也 ｜ 一样"
+      }
+    },
+    {
+      "id": "bundle:d24ff50c4cb42da66ec5f252a0b85ab6aa94b2ee6b3602b298e75362ddd91795",
+      "text": "冠军再拿四百五十万美元，加上出场费，一共六百万美元。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 23,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "冠军在拿 450 万美元,加上出厂费,一共 600 万美元。"
+      },
+      "transcript": "冠军在拿 450 万美元,加上出厂费,一共 600 万美元。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 23,
+        "speech_s": 4.693,
+        "cps": 4.9,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "冠军 ｜ 再 ｜ 拿 ｜ 四百五十万 ｜ 美元 ｜ 加上 ｜ 出场费 ｜ 一共 ｜ 六百万 ｜ 美元"
+      }
+    },
+    {
+      "id": "bundle:603d1c546ab82eff81d7f2d55cc46948095b7e71c2bed739e48b51f7e95eb90e",
+      "text": "也就是说，直接进四强的两位，只要赢两场，就能拿到这笔钱。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 24,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "也就是说,直接进四墙的两位,只要赢两场,就能拿到这笔钱。"
+      },
+      "transcript": "也就是说,直接进四墙的两位,只要赢两场,就能拿到这笔钱。",
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 24,
+        "speech_s": 5.153,
+        "cps": 4.66,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "也就是说 ｜ 直接 ｜ 进 ｜ 四 ｜ 强 ｜ 的 ｜ 两 ｜ 位 ｜ 只要 ｜ 赢 ｜ 两 ｜ 场 ｜ 就 ｜ 能 ｜ 拿到 ｜ 这 ｜ 笔 ｜ 钱"
+      }
+    }
+  ]
+}

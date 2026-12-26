@@ -1703,6 +1703,71 @@
    },
    "dir": "draper-next-round-2026-gold",
    "request": "data/approved_reel_imports/draper-next-round-2026-gold/request.json"
+  },
+  {
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "voice_auto_review.json",
+    "voice_quality_review.json",
+    "qc_attestation.json",
+    "copy.html"
+   ],
+   "copy_files": [
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "voice_auto_review.json",
+    "voice_quality_review.json",
+    "qc_attestation.json",
+    "copy.html"
+   ],
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "changed"
+    },
+    "dispatch": "match-reel"
+   },
+   "slug": "riyadh-six-kings-preview-2026-gold",
+   "identity": {
+    "bytes": 89419199,
+    "sha256": "0622158e92fc56c7b135605165b22973902c9def9a1b4db2a0caf6477f3c1c79"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 25,
+    "duration": 193.64
+   },
+   "pins": {
+    "spec": "670c83b79916036a9668964bfc1ccf79d83d7c903f09f085553405e4e7c5b86d",
+    "qc": "29edb63a35571c32d6addb295dd65402a0cbffee2df750ba1d4e22690586d900",
+    "manifest": "a6656d03eae9e08168af30d035d5a0b0570ed6c9dec5d8a0e031e16169bfc8ed"
+   },
+   "release": {
+    "title": "网球有故事 · 沙特六王赛，谁能接过辛纳的王冠？",
+    "notes": "沙特六王赛前瞻。赛事由来、阵容更替、改期、奖金与晋级预测。中文解说，1080×1440，25 fps，3分14秒。配乐选自曲库 PraskMusic《Elation》《Red Carpet》。",
+    "create": true,
+    "tag": "reel-riyadh-six-kings-preview-2026-gold",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "dir": "riyadh-six-kings-preview-2026-gold",
+   "request": "data/approved_reel_imports/riyadh-six-kings-preview-2026-gold/request.json"
   }
  ]
 }
