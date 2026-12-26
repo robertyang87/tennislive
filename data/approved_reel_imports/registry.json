@@ -1833,6 +1833,77 @@
    },
    "dir": "dimitrov-australian-open-2027-gold",
    "request": "data/approved_reel_imports/dimitrov-australian-open-2027-gold/request.json"
+  },
+  {
+   "slug": "sabalenka-rybakina-incheon-the-six-2026-sf",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 66550860,
+    "sha256": "507ba91026752126afb140c564de420028a14d5f7cf59af4f3c80a51f295d1c8"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 30,
+    "duration": 149.133
+   },
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "copy_files": [
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "pins": {
+    "spec": "c15b8e9a8c6c32eef5cba13e62e0b3a66c1ad207ab0be55078ce24b8de1525e2",
+    "qc": "3f9385e224f989646db707f6e3d73117e2ba32d96dc96bf195f644369b2709e6",
+    "manifest": "e750cc175a2e56d84c10a0e057d3e4aa4f7a62d006b975e868628047282088d6"
+   },
+   "release": {
+    "title": "赛场之上 · 韩国女子六王赛半决赛｜萨巴伦卡逆转莱巴金娜",
+    "notes": "2026年12月26日，韩国仁川。萨巴伦卡 5-7 6-3 6-4 莱巴金娜。1080×1440，30 fps。",
+    "create": true,
+    "tag": "reel-sabalenka-rybakina-incheon-the-six-2026-sf",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "forced"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "sabalenka-rybakina-incheon-the-six-2026-sf",
+   "request": "data/approved_reel_imports/sabalenka-rybakina-incheon-the-six-2026-sf/request.json"
   }
  ]
 }

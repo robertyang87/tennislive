@@ -1,0 +1,456 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "a652f1578bfcbed25b0dfe2133970dc840fbded6e34312771fd946a862ca47d2",
+    "render_inputs_sha256": "e750cc175a2e56d84c10a0e057d3e4aa4f7a62d006b975e868628047282088d6",
+    "spec_sha256": "c15b8e9a8c6c32eef5cba13e62e0b3a66c1ad207ab0be55078ce24b8de1525e2",
+    "film_sha256": "507ba91026752126afb140c564de420028a14d5f7cf59af4f3c80a51f295d1c8",
+    "inventory_sha256": "bee83911c578ed0aad0fdf4a9922c8ad1777e3ae3a66639596e1ddd75474c97d"
+  },
+  "asr_model": "faster-whisper ../qc/small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-12-26T12:04:03+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:45e0adeb555335809cd5ac4f406f5bec0f84b44619584cd21ee4ddc91e7149c0",
+      "audio_sha256": "d4503a196b3d02851248f415f17727e4500848e2d8fc32bd377a50530c35529a",
+      "pass": true,
+      "result_of": "bundle:45e0adeb555335809cd5ac4f406f5bec0f84b44619584cd21ee4ddc91e7149c0"
+    },
+    {
+      "id": "bundle:7d50a208f8b09fa44046d8688d770e74567592cba9cdb8f15d25475e9ac12d14",
+      "audio_sha256": "066bcc79394c1f67c0b36e8e41cd40f70f3f0d4269bf2e0861e835633a2dcff3",
+      "pass": true,
+      "result_of": "bundle:7d50a208f8b09fa44046d8688d770e74567592cba9cdb8f15d25475e9ac12d14"
+    },
+    {
+      "id": "bundle:822f8e67107bdf9283cebd6b6200ebdcfd25a3ef1463a82518b98d4e8f0742aa",
+      "audio_sha256": "fd3fdab691ad606aa713a98dfb146b14e9efdf12c6a0c4353c6c6cb4877944a0",
+      "pass": true,
+      "result_of": "bundle:822f8e67107bdf9283cebd6b6200ebdcfd25a3ef1463a82518b98d4e8f0742aa"
+    },
+    {
+      "id": "bundle:a42f0d6542858c0420231195d682f5867d3d1c3a898704fa7a58080f6c33cbbb",
+      "audio_sha256": "1d5bf48e01f3bb924cf614d33e9af6dd158e5a9230bc2d6764ad6a72340c0125",
+      "pass": true,
+      "result_of": "bundle:a42f0d6542858c0420231195d682f5867d3d1c3a898704fa7a58080f6c33cbbb"
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "audio_sha256": "1ec09ba712613d5ec610f3a09933a56d22875de4c2951ca933e6b0f2adc5d168",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    },
+    {
+      "id": "bundle:f58c6e7d3fbec4696b1de17ccc9dd789f695e0efed4ec552d83598aed66632f4",
+      "audio_sha256": "ea29277ea26746b74ce21e8c7b2636f13a97a64f135abfbabcdc19785674bc1c",
+      "pass": true,
+      "result_of": "bundle:f58c6e7d3fbec4696b1de17ccc9dd789f695e0efed4ec552d83598aed66632f4"
+    },
+    {
+      "id": "voice_01.mp3",
+      "audio_sha256": "d4503a196b3d02851248f415f17727e4500848e2d8fc32bd377a50530c35529a",
+      "pass": true,
+      "result_of": "bundle:45e0adeb555335809cd5ac4f406f5bec0f84b44619584cd21ee4ddc91e7149c0"
+    },
+    {
+      "id": "voice_02.mp3",
+      "audio_sha256": "ea29277ea26746b74ce21e8c7b2636f13a97a64f135abfbabcdc19785674bc1c",
+      "pass": true,
+      "result_of": "bundle:f58c6e7d3fbec4696b1de17ccc9dd789f695e0efed4ec552d83598aed66632f4"
+    },
+    {
+      "id": "voice_05.mp3",
+      "audio_sha256": "066bcc79394c1f67c0b36e8e41cd40f70f3f0d4269bf2e0861e835633a2dcff3",
+      "pass": true,
+      "result_of": "bundle:7d50a208f8b09fa44046d8688d770e74567592cba9cdb8f15d25475e9ac12d14"
+    },
+    {
+      "id": "voice_07.mp3",
+      "audio_sha256": "fd3fdab691ad606aa713a98dfb146b14e9efdf12c6a0c4353c6c6cb4877944a0",
+      "pass": true,
+      "result_of": "bundle:822f8e67107bdf9283cebd6b6200ebdcfd25a3ef1463a82518b98d4e8f0742aa"
+    },
+    {
+      "id": "voice_09.mp3",
+      "audio_sha256": "1d5bf48e01f3bb924cf614d33e9af6dd158e5a9230bc2d6764ad6a72340c0125",
+      "pass": true,
+      "result_of": "bundle:a42f0d6542858c0420231195d682f5867d3d1c3a898704fa7a58080f6c33cbbb"
+    },
+    {
+      "id": "voice_outro.mp3",
+      "audio_sha256": "1ec09ba712613d5ec610f3a09933a56d22875de4c2951ca933e6b0f2adc5d168",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:45e0adeb555335809cd5ac4f406f5bec0f84b44619584cd21ee4ddc91e7149c0",
+      "text": "北京时间十二月二十六日下午，韩国女子六王赛半决赛。萨巴伦卡首盘五比四，手握三个盘点。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 38,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "北京时间12月26日下午,韩国女子六王赛半决赛。萨巴伦卡手盘5比4,手握三个盘点。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 38,
+        "speech_s": 7.948,
+        "cps": 4.78,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "北京时间 ｜ 十二月二十六日 ｜ 下午 ｜ 韩国 ｜ 女子 ｜ 六 ｜ 王 ｜ 赛 ｜ 半决赛 ｜ 萨巴伦卡 ｜ 首盘 ｜ 五比四 ｜ 手 ｜ 握 ｜ 三个 ｜ 盘点"
+      }
+    },
+    {
+      "id": "bundle:7d50a208f8b09fa44046d8688d770e74567592cba9cdb8f15d25475e9ac12d14",
+      "text": "第二盘，萨巴伦卡接二发，直奔对手的正手位。她一路领先，五比三，又是三个盘点。这一记下手发球，把两个人都逗笑了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 47,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.021,
+        "longest_deletion": 0,
+        "transcript": "第二盘,萨巴伦卡及二发,直奔对手的正守卫。他一路领先,五比三,又是三个盘点。这一季下手发球,把两个人都逗笑了。"
+      },
+      "polyphones": [
+        {
+          "index": 10,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "uncertain",
+              "score": 0.17,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 43,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.344,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 47,
+        "speech_s": 10.566,
+        "cps": 4.45,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第二 ｜ 盘 ｜ 萨巴伦卡 ｜ 接 ｜ 二 ｜ 发 ｜ 直奔 ｜ 对手 ｜ 的 ｜ 正 ｜ 手位 ｜ 她 ｜ 一路 ｜ 领先 ｜ 五比三 ｜ 又是 ｜ 三 ｜ 个 ｜ 盘点 ｜ 这 ｜ 一 ｜ 记 ｜ 下手 ｜ 发球 ｜ 把 ｜ 两 ｜ 个 ｜ 人 ｜ 都 ｜ 逗笑 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:822f8e67107bdf9283cebd6b6200ebdcfd25a3ef1463a82518b98d4e8f0742aa",
+      "text": "六比三扳平。决胜盘第三局，萨巴伦卡再次破发。五比四，发球胜赛局。三十平之后，她拿到了赛点。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 38,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "6比3颁平, 决胜盘第三局,萨巴伦卡再次破发,5比4发球胜赛局,30平之后他拿到了赛点。"
+      },
+      "polyphones": [
+        {
+          "index": 20,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.988,
+              "confidence": "low",
+              "near": "intended"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 26,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.479,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 38,
+        "speech_s": 9.906,
+        "cps": 3.84,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "六比三 ｜ 扳 ｜ 平 ｜ 决胜 ｜ 盘 ｜ 第三局 ｜ 萨巴伦卡 ｜ 再次 ｜ 破发 ｜ 五比四 ｜ 发球 ｜ 胜赛 ｜ 局 ｜ 三十 ｜ 平 ｜ 之后 ｜ 她 ｜ 拿到 ｜ 了 ｜ 赛点"
+      }
+    },
+    {
+      "id": "bundle:a42f0d6542858c0420231195d682f5867d3d1c3a898704fa7a58080f6c33cbbb",
+      "text": "赛点上，萨巴伦卡抢到网前，截击得分。后两盘连保十局，她只给自己的发球打了六分。你给几分？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 38,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "赛点上,萨巴伦卡强到往前,接机得分。后两盘联保时局,他只给自己的发球打了6分。你给几分?"
+      },
+      "polyphones": [
+        {
+          "index": 15,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        },
+        {
+          "index": 32,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.71,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 38,
+        "speech_s": 8.88,
+        "cps": 4.28,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "赛点 ｜ 上 ｜ 萨巴伦卡 ｜ 抢 ｜ 到 ｜ 网 ｜ 前 ｜ 截击 ｜ 得分 ｜ 后 ｜ 两盘 ｜ 连 ｜ 保 ｜ 十局 ｜ 她 ｜ 只 ｜ 给 ｜ 自己 ｜ 的 ｜ 发球 ｜ 打 ｜ 了 ｜ 六分 ｜ 你 ｜ 给 ｜ 几分"
+      }
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "text": "关注网球时插，时插归我，好球归你。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "关注网球时差,时差归我,好球归你。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 3.231,
+        "cps": 4.33,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "关注 ｜ 网球 ｜ 时 ｜ 插 ｜ 时 ｜ 插 ｜ 归 ｜ 我 ｜ 好 ｜ 球 ｜ 归 ｜ 你"
+      }
+    },
+    {
+      "id": "bundle:f58c6e7d3fbec4696b1de17ccc9dd789f695e0efed4ec552d83598aed66632f4",
+      "text": "莱巴金娜连拿五分保发，又破了萨巴伦卡的发球局。现在，盘点到了她手里。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 30,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.033,
+        "longest_deletion": 0,
+        "transcript": "莱巴金娜连打五分宝发,又破了萨巴伦卡的发球局。现在,盘点到了她手里。"
+      },
+      "polyphones": [
+        {
+          "index": 9,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.312,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 19,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.522,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 30,
+        "speech_s": 6.167,
+        "cps": 4.86,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "莱巴金娜 ｜ 连拿 ｜ 五分 ｜ 保 ｜ 发 ｜ 又 ｜ 破 ｜ 了 ｜ 萨巴伦卡 ｜ 的 ｜ 发球 ｜ 局 ｜ 现在 ｜ 盘点 ｜ 到 ｜ 了 ｜ 她 ｜ 手 ｜ 里"
+      }
+    }
+  ]
+}
