@@ -1904,6 +1904,77 @@
    },
    "dir": "sabalenka-rybakina-incheon-the-six-2026-sf",
    "request": "data/approved_reel_imports/sabalenka-rybakina-incheon-the-six-2026-sf/request.json"
+  },
+  {
+   "slug": "andreeva-swiatek-incheon-the-six-2026-sf",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 50395419,
+    "sha256": "0d6c5ee132b96580c86914e391e4e34bac3e79b9078a5edd0d252af250fde504"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 30,
+    "duration": 145.167
+   },
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "copy_files": [
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "pins": {
+    "spec": "7919a530917a1129905f55e56ca320ddeedc6dd57193486e08c9fdc0f70123ce",
+    "qc": "21552a7b8ff824a963961d772690563da0685178ad6cb1a3515b5718101be620",
+    "manifest": "02792b14f44837e1ea265d1e87f2b049c2645e030a7a66b27a8efe97cfa0ca42"
+   },
+   "release": {
+    "title": "赛场之上 · 韩国女子六王赛半决赛｜安德烈耶娃连赢6局战胜斯瓦泰克",
+    "notes": "2026年12月26日，韩国仁川。米拉·安德烈耶娃 6-4 6-3 斯瓦泰克。1080×1440，30 fps。",
+    "create": true,
+    "tag": "reel-andreeva-swiatek-incheon-the-six-2026-sf",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "forced"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "andreeva-swiatek-incheon-the-six-2026-sf",
+   "request": "data/approved_reel_imports/andreeva-swiatek-incheon-the-six-2026-sf/request.json"
   }
  ]
 }

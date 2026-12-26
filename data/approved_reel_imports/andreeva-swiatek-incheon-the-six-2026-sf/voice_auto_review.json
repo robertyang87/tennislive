@@ -1,0 +1,500 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "7738267f9c8a5481a52f42063c7d2460d9ff0659881a169c56b77c9fa0497968",
+    "render_inputs_sha256": "02792b14f44837e1ea265d1e87f2b049c2645e030a7a66b27a8efe97cfa0ca42",
+    "spec_sha256": "7919a530917a1129905f55e56ca320ddeedc6dd57193486e08c9fdc0f70123ce",
+    "film_sha256": "0d6c5ee132b96580c86914e391e4e34bac3e79b9078a5edd0d252af250fde504",
+    "inventory_sha256": "a89365c041c5ae44ffc6a9992708136905ccfeda6e6b06624ffb5ada71c730a7"
+  },
+  "asr_model": "faster-whisper ../qc/small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-12-26T12:13:46+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:0a4e48dfb87ccee22eb54cddb106ebd0293bc0bceb522eb2bb6f3548c4989ebe",
+      "audio_sha256": "22e2b8ed632b070e3217ec25ef8e45f80f244ba3ce8bb33c7ed31345784602d0",
+      "pass": true,
+      "result_of": "bundle:0a4e48dfb87ccee22eb54cddb106ebd0293bc0bceb522eb2bb6f3548c4989ebe"
+    },
+    {
+      "id": "bundle:15f933daff78fb28f2b59d03929c902adf2854e4d86cbd6b76b0b74fd5a87737",
+      "audio_sha256": "c194e428c960a006f9ad4e4bfe14498c22d60ee1778cee8b966b09ea71f4f2e2",
+      "pass": true,
+      "result_of": "bundle:15f933daff78fb28f2b59d03929c902adf2854e4d86cbd6b76b0b74fd5a87737"
+    },
+    {
+      "id": "bundle:25b073dc93b4fe4eb185a366028c8186ed8f28d7a394ef39905ca5017e17a291",
+      "audio_sha256": "b62c24eba9884a8b6145b203ba01a5a096e2b5e3f991647a0b4a920352846471",
+      "pass": true,
+      "result_of": "bundle:25b073dc93b4fe4eb185a366028c8186ed8f28d7a394ef39905ca5017e17a291"
+    },
+    {
+      "id": "bundle:31689c3fa4ddec0f56c4ecdd24bb6e1f9f41f658511640c9e0e0cb777040df8c",
+      "audio_sha256": "41d09e9177af04f99940d69acb51e05ae21715b80c0509adbc438d0f1cbd9624",
+      "pass": true,
+      "result_of": "bundle:31689c3fa4ddec0f56c4ecdd24bb6e1f9f41f658511640c9e0e0cb777040df8c"
+    },
+    {
+      "id": "bundle:466e2024cf00439ffb2a73bb15d488a57cb5543d39dc7efb63af68fac3732965",
+      "audio_sha256": "13eda4ca494759adf17854ac9234950dee0574a20c21d396a735efcb477a8d97",
+      "pass": true,
+      "result_of": "bundle:466e2024cf00439ffb2a73bb15d488a57cb5543d39dc7efb63af68fac3732965"
+    },
+    {
+      "id": "bundle:b3d2597d1bebec7f65a1e27189eb4cca97fcfcc280668749ed6e3c80d39b1040",
+      "audio_sha256": "9478f9ab564b6ea361f1fc1d565e3697dc1773a506178e3c0b24d665450b470f",
+      "pass": true,
+      "result_of": "bundle:b3d2597d1bebec7f65a1e27189eb4cca97fcfcc280668749ed6e3c80d39b1040"
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "audio_sha256": "c35f1b7ae27df88728e1f2d2bd2bc691090baeb91ef14a517db3cd7cf351a2df",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    },
+    {
+      "id": "voice_01.mp3",
+      "audio_sha256": "41d09e9177af04f99940d69acb51e05ae21715b80c0509adbc438d0f1cbd9624",
+      "pass": true,
+      "result_of": "bundle:31689c3fa4ddec0f56c4ecdd24bb6e1f9f41f658511640c9e0e0cb777040df8c"
+    },
+    {
+      "id": "voice_02.mp3",
+      "audio_sha256": "22e2b8ed632b070e3217ec25ef8e45f80f244ba3ce8bb33c7ed31345784602d0",
+      "pass": true,
+      "result_of": "bundle:0a4e48dfb87ccee22eb54cddb106ebd0293bc0bceb522eb2bb6f3548c4989ebe"
+    },
+    {
+      "id": "voice_04.mp3",
+      "audio_sha256": "9478f9ab564b6ea361f1fc1d565e3697dc1773a506178e3c0b24d665450b470f",
+      "pass": true,
+      "result_of": "bundle:b3d2597d1bebec7f65a1e27189eb4cca97fcfcc280668749ed6e3c80d39b1040"
+    },
+    {
+      "id": "voice_05.mp3",
+      "audio_sha256": "c194e428c960a006f9ad4e4bfe14498c22d60ee1778cee8b966b09ea71f4f2e2",
+      "pass": true,
+      "result_of": "bundle:15f933daff78fb28f2b59d03929c902adf2854e4d86cbd6b76b0b74fd5a87737"
+    },
+    {
+      "id": "voice_07.mp3",
+      "audio_sha256": "b62c24eba9884a8b6145b203ba01a5a096e2b5e3f991647a0b4a920352846471",
+      "pass": true,
+      "result_of": "bundle:25b073dc93b4fe4eb185a366028c8186ed8f28d7a394ef39905ca5017e17a291"
+    },
+    {
+      "id": "voice_09.mp3",
+      "audio_sha256": "13eda4ca494759adf17854ac9234950dee0574a20c21d396a735efcb477a8d97",
+      "pass": true,
+      "result_of": "bundle:466e2024cf00439ffb2a73bb15d488a57cb5543d39dc7efb63af68fac3732965"
+    },
+    {
+      "id": "voice_outro.mp3",
+      "audio_sha256": "c35f1b7ae27df88728e1f2d2bd2bc691090baeb91ef14a517db3cd7cf351a2df",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:0a4e48dfb87ccee22eb54cddb106ebd0293bc0bceb522eb2bb6f3548c4989ebe",
+      "text": "开场第一局，安德烈耶娃就面临两个破发点。看这记发球，直奔反手。斯瓦泰克接发出界。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 35,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.029,
+        "longest_deletion": 0,
+        "transcript": "开场第一局,安德烈耶娃就面临两个破发点。看这些发球,直奔反手,斯瓦泰克揭发出界。"
+      },
+      "polyphones": [
+        {
+          "index": 17,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "misread",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "misread",
+              "score": -0.325,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 23,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.23,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 36,
+          "char": "发",
+          "word": "发出",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.42,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 35,
+        "speech_s": 8.09,
+        "cps": 4.33,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "开场 ｜ 第一局 ｜ 安德烈耶娃 ｜ 就 ｜ 面临 ｜ 两个 ｜ 破发 ｜ 点 ｜ 看 ｜ 这 ｜ 记 ｜ 发球 ｜ 直奔 ｜ 反手 ｜ 斯瓦泰克 ｜ 接 ｜ 发 ｜ 出界"
+      }
+    },
+    {
+      "id": "bundle:15f933daff78fb28f2b59d03929c902adf2854e4d86cbd6b76b0b74fd5a87737",
+      "text": "正手出界。六比四，首盘归安德烈耶娃。第二盘，斯瓦泰克三比零，四十比三十。安德烈耶娃追到平分，终于兑现第三个破发点。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 49,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "正手出界。6比4,手盘归安德烈耶娃。第二盘,斯瓦泰克3比0,40比30。安德烈耶娃追到平分,终于兑现第三个破发点。"
+      },
+      "polyphones": [
+        {
+          "index": 54,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "uncertain",
+              "score": -0.097,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 49,
+        "speech_s": 11.757,
+        "cps": 4.17,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "正手 ｜ 出界 ｜ 六比四 ｜ 首盘 ｜ 归 ｜ 安德烈耶娃 ｜ 第二 ｜ 盘 ｜ 斯瓦泰克 ｜ 三 ｜ 比 ｜ 零 ｜ 四十 ｜ 比 ｜ 三十 ｜ 安德 ｜ 烈耶娃 ｜ 追到 ｜ 平分 ｜ 终于 ｜ 兑现 ｜ 第三个 ｜ 破发点"
+      }
+    },
+    {
+      "id": "bundle:25b073dc93b4fe4eb185a366028c8186ed8f28d7a394ef39905ca5017e17a291",
+      "text": "从那一局起，斯瓦泰克的发球局全丢了。安德烈耶娃连赢五局，迎来了赛点。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 30,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "从那一局起,斯瓦泰克的发球局全丢了。安德烈耶娃连营5局应来了赛点。"
+      },
+      "polyphones": [
+        {
+          "index": 11,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.93,
+              "confidence": "low",
+              "near": "intended"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 30,
+        "speech_s": 6.451,
+        "cps": 4.65,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "从 ｜ 那 ｜ 一 ｜ 局 ｜ 起 ｜ 斯瓦泰克 ｜ 的 ｜ 发球 ｜ 局 ｜ 全 ｜ 丢 ｜ 了 ｜ 安德烈耶娃 ｜ 连 ｜ 赢 ｜ 五局 ｜ 迎来 ｜ 了 ｜ 赛点"
+      }
+    },
+    {
+      "id": "bundle:31689c3fa4ddec0f56c4ecdd24bb6e1f9f41f658511640c9e0e0cb777040df8c",
+      "text": "北京时间十二月二十六日，韩国女子六王赛半决赛。斯瓦泰克只差一分，就能在第二盘四比零领先。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 40,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "北京时间12月26日,韩国女子六王赛半决赛。斯瓦泰克只差一分,就能在第二盘4比0领先。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 40,
+        "speech_s": 7.96,
+        "cps": 5.03,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "北京时间 ｜ 十二月二十六日 ｜ 韩国 ｜ 女子 ｜ 六 ｜ 王 ｜ 赛 ｜ 半决赛 ｜ 斯瓦泰克 ｜ 只 ｜ 差 ｜ 一 ｜ 分 ｜ 就 ｜ 能 ｜ 在 ｜ 第二盘 ｜ 四比零 ｜ 领先"
+      }
+    },
+    {
+      "id": "bundle:466e2024cf00439ffb2a73bb15d488a57cb5543d39dc7efb63af68fac3732965",
+      "text": "从零比三到六比三，安德烈耶娃连赢六局。决赛，她将对阵萨巴伦卡。这场决赛，你更看好谁？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 36,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "从0比3到6比3,安德烈耶娃连营6局。绝赛,他将对阵萨巴伦卡。这场绝赛,你更看好谁。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 36,
+        "speech_s": 8.809,
+        "cps": 4.09,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "从 ｜ 零比三 ｜ 到 ｜ 六比三 ｜ 安德烈耶娃 ｜ 连 ｜ 赢 ｜ 六局 ｜ 决赛 ｜ 她 ｜ 将 ｜ 对阵 ｜ 萨巴伦卡 ｜ 这 ｜ 场 ｜ 决赛 ｜ 你 ｜ 更 ｜ 看好 ｜ 谁"
+      }
+    },
+    {
+      "id": "bundle:b3d2597d1bebec7f65a1e27189eb4cca97fcfcc280668749ed6e3c80d39b1040",
+      "text": "斯瓦泰克二比零开局，安德烈耶娃连追三局。打到五比四，轮到斯瓦泰克发球，安德烈耶娃拿到两个盘点。第一个没抓住。再看第二个，斯瓦泰克这次发球弹得很高，想靠底线正手连续进攻。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 75,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.013,
+        "longest_deletion": 0,
+        "transcript": "斯瓦泰克2比0开局,安德烈耶娃连追三局。打到5比4,轮到斯瓦泰克发球,安德烈耶娃拿到两个盘点。第一个没抓住。再看第二个,斯瓦泰克这次发球谈得很高,想靠底线正手连续进攻。"
+      },
+      "polyphones": [
+        {
+          "index": 32,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.999,
+              "confidence": "low",
+              "near": "intended"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 66,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.431,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 69,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 75,
+        "speech_s": 16.038,
+        "cps": 4.68,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "斯瓦泰克 ｜ 二比零 ｜ 开局 ｜ 安德烈耶娃 ｜ 连 ｜ 追 ｜ 三局 ｜ 打 ｜ 到 ｜ 五比四 ｜ 轮 ｜ 到 ｜ 斯瓦泰克 ｜ 发球 ｜ 安德烈耶娃 ｜ 拿 ｜ 到 ｜ 两个 ｜ 盘点 ｜ 第一个 ｜ 没 ｜ 抓住 ｜ 再 ｜ 看 ｜ 第二个 ｜ 斯瓦泰克 ｜ 这次 ｜ 发球 ｜ 弹 ｜ 得 ｜ 很 ｜ 高 ｜ 想 ｜ 靠 ｜ 底线 ｜ 正手 ｜ 连续 ｜ 进攻"
+      }
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "text": "关注网球时插，时插归我，好球归你。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "关注网球时差,时差归我,好球归你。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 3.219,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "关注 ｜ 网球 ｜ 时 ｜ 插 ｜ 时 ｜ 插 ｜ 归 ｜ 我 ｜ 好 ｜ 球 ｜ 归 ｜ 你"
+      }
+    }
+  ]
+}

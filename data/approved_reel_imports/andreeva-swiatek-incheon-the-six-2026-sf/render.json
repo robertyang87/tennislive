@@ -1,0 +1,57 @@
+{
+  "scoreboard_qc_sha256": "2c3a6fea4c8cf3a4ee3111f03fc3f7815420ed8682e7cd630326a0473927677f",
+  "source_audio_policy": "unity_no_loudness_v1",
+  "tts_bundle": {
+    "schema": "tennislive.frozen-tts-bundle.v1",
+    "bundle_sha256": "5c2b4d62c541b6b584248452f102f334688bc9ace3c22f1f2261209763a2076e",
+    "request_count": 7,
+    "mode": "strict_import",
+    "strict_reused": true,
+    "artifact_kind": "native_tts_inputs",
+    "quality_approval": false,
+    "audio_decoding_verified": true
+  },
+  "cover_seconds": 1.2,
+  "cover_narrated": false,
+  "outro_seconds": 4.554,
+  "layout": "full",
+  "segments_seconds": 139.37,
+  "topbar": {
+    "line1": "2026 韩国女子六王赛 仁川 半决赛",
+    "line2": "米拉·安德烈耶娃 6-4 6-3 斯瓦泰克",
+    "start": 1.2,
+    "end": 140.57
+  },
+  "film_seconds": 145.167,
+  "narration_voice": "zh-CN-YunjianNeural",
+  "narration_rate": "+6%",
+  "narration_backend": "edge-tts",
+  "narration_seconds": {
+    "1": 8.856,
+    "2": 8.976,
+    "4": 16.92,
+    "5": 12.648,
+    "7": 7.344,
+    "9": 9.672
+  },
+  "face_checks": {
+    "cover": {
+      "status": "not_applicable",
+      "why": "封面不是抽帧"
+    },
+    "segments": {
+      "status": "unavailable",
+      "error": "人脸模型不全：缺 det_500m.onnx, w600k_mbf.onnx, 2d106det.onnx（/home/agent/.cache/tennislive/face-models/buffalo_s-v0.7）",
+      "report_only": true,
+      "warnings": [
+        "人脸模型不可用，分段画面没查：人脸模型不全：缺 det_500m.onnx, w600k_mbf.onnx, 2d106det.onnx（/home/agent/.cache/tennislive/face-models/buffalo_s-v0.7）"
+      ]
+    }
+  },
+  "render_inputs_sha256": "02792b14f44837e1ea265d1e87f2b049c2645e030a7a66b27a8efe97cfa0ca42",
+  "film_sha256": "0d6c5ee132b96580c86914e391e4e34bac3e79b9078a5edd0d252af250fde504",
+  "film_bytes": 50395419,
+  "qc_attestation_sha256": "21552a7b8ff824a963961d772690563da0685178ad6cb1a3515b5718101be620",
+  "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-andreeva-swiatek-incheon-the-six-2026-sf/andreeva-swiatek-incheon-the-six-2026-sf.mp4",
+  "video_bytes": 50395419
+}
