@@ -83,6 +83,7 @@
 | 阿波罗的胜利 | [小何🌺](https://qishui.douyin.com/s/i4MHyhYJ/) | 按分享文案登记，未核实音质或版本 |
 | Breath And Life | [R先生 · 你好，十一月！](https://qishui.douyin.com/s/i4MHQD8S/) | 按分享文案登记，具体录音版本与时长待核 |
 | Echo Ascent | [汽水音乐](https://qishui.douyin.com/s/i4MHkN7F/) | 按分享标题登记，作者与版本待核 |
+| 曲名待确认（标签 POWER、冷战小曲） | [THE ISLE · 战列舰带来的压迫感](https://qishui.douyin.com/s/i4MHBF9c/) | 按文案暂归入压迫感、强敌登场。POWER 为分享标签，原作者与版本待核 |
 
 ## 使用规则
 - 应用 BGM 时，音量按 36% 混入视频（BGM 音轨音量设为 36%，解说/现场原声保持主导）。
