@@ -485,3 +485,10 @@ def tokens_css(*, default: str) -> str:
         parts.append(css_vars(default, _UNPINNED))
     parts.append(REDUCED_MOTION_CSS)
     return "\n".join(parts)
+
+# 01 §7A · 网球有故事，局部色板，不改变其他栏目或主题导出。
+STORY_GOLD: Mapping[str, str] = MappingProxyType({
+    "background": "#091832", "light": "#1C416B", "court": "#48698E",
+    "net": "#7192B6", "paper": "#F5F8FD", "muted": "#B7CDE6",
+    "key": "#FFE579", "label": "#DBF861", "shadow": "#0A1624",
+})
