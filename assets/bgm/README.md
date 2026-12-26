@@ -81,6 +81,8 @@
 | Mars | [花花是奶牛](https://qishui.douyin.com/s/i4MHrBXn/) | 按分享文案登记，原作者与版本待核 |
 | Wake | [启航2025](https://qishui.douyin.com/s/i4MHAuV6/) | 分享标签含纯音乐、治愈，版本待核 |
 | 阿波罗的胜利 | [小何🌺](https://qishui.douyin.com/s/i4MHyhYJ/) | 按分享文案登记，未核实音质或版本 |
+| Breath And Life | [R先生 · 你好，十一月！](https://qishui.douyin.com/s/i4MHQD8S/) | 按分享文案登记，具体录音版本与时长待核 |
+| Echo Ascent | [汽水音乐](https://qishui.douyin.com/s/i4MHkN7F/) | 按分享标题登记，作者与版本待核 |
 
 ## 使用规则
 - 应用 BGM 时，音量按 36% 混入视频（BGM 音轨音量设为 36%，解说/现场原声保持主导）。
