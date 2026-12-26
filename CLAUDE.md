@@ -67,6 +67,7 @@
 | `tennis-media-sources` | 找源片；查比分、统计、排名、交手记录 |
 | `tennis-pipeline-ops` | 改工作流、查 run 失败、调发布链路、动编码或体积 |
 | `tennis-video-craft` | 剪窗口、调字幕、配音、改取景混音；成片听感观感不对 |
+| `tennis-story-production` | **网球有故事**的专访人物片、TennisMag 萨巴伦卡式首尾呼应与逐镜台本，见[人物片入口](skills/tennis-story-production/SKILL.md) |
 | `tennis-editorial` | 写旁白和文案、定叙事结构、拿不准措辞口径 |
 | `tennis-dev-practices` | 写判据、做反向验证、排查测试或 CI 异常 |
 | `vibetennis-production` | 做 vibetennis（16:9 3D 科普）的选题、渲染、封面、质检、推送（正文在 `skills/`，`.claude/skills/` 里是软链接） |
