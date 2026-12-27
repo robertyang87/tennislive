@@ -15,26 +15,27 @@
     <header class="nav"><strong class="brand"><img class="ball" src="img/logo.png" alt="">网球时差</strong>
       <button class="text" id="rules">测试说明</button></header>
     <div class="intro">
-      <h1 tabindex="-1">你是哪种<br>网球人格<span>？</span></h1>
-      <p>8 道题，找出你的最佳双打搭档</p>
-      <button class="primary" id="go" disabled>开始测试<i class="arrow"></i></button>
+      <h1 tabindex="-1">你是哪种<br><span>网球人格？</span></h1>
+      <p>8 道题，看你像哪位球星，和谁最搭。</p>
+      <button class="primary" id="go" disabled>测测我的球风</button>
       <small id="hint">正在准备球场… 若未启动，请重新打开</small>
     </div>
   </section>
   <section id="info" class="screen pad" hidden>
     <button class="back" data-home>返回首页</button>
     <h2 tabindex="-1">测试说明</h2>
-    <h3>跟着第一反应选</h3><p>每题选一个答案，选好自动进入下一题。点「上一题」就能改。8 题答完，你会得到一张专属网球人格卡。</p>
-    <h3>契合度怎么算？</h3><p>每个选项给两种人格分别加 2 分和 1 分，得分最高的人格胜出。同分按预设顺序取第一种。契合度从 72% 起，每分加 2 个百分点，最高 98%。仅供娱乐，不代表真实概率或心理评估。</p>
-    <h3>找个搭档试试</h3><p>把邀请卡发给球友，再选对方测出的人格，看看你们适合并肩作战，还是隔网过招。</p>
-    <small>本工具不保存答案。AI 生成球星漫画，仅供娱乐，非球员代言。关闭后需重新作答。</small>
-    <button class="primary" id="play">开始测试<i class="arrow"></i></button>
+    <h3>想象你就在场上</h3><p>每题选一个答案，选好自动进入下一题。点「上一题」就能改。8 题答完，你会得到一张专属网球人格卡。</p>
+    <h3>为什么会测出这个结果？</h3><p>每个选项给两种人格分别加 2 分和 1 分，得分最高的人格胜出。并列时按固定顺序展示主卡，其他同分类型也会列出。点开「得分回放」，能看到哪些答案为你加了分。结果仅供娱乐。</p>
+    <h3>找个搭档试试</h3><p>球友就在旁边？轮流用这台手机答题，看看有几题选得一样。也可以直接选对方测出的人格，生成双人卡。</p>
+    <small>答案只在当前页面临时使用，关闭后清除。AI 生成球星漫画，仅供娱乐，非球员代言。</small>
+    <button class="primary" id="play">开始测试</button>
   </section>
   <section id="quiz" class="screen" hidden>
     <div class="scene photo"><img id="qimg" alt=""></div>
     <header class="nav"><button class="back" id="prev"></button><div class="number"><b id="count"></b> / 08</div></header>
     <div class="questions pad">
       <div id="bar" aria-hidden="true"></div>
+      <div class="phase" id="phase"></div>
       <h2 id="qtext" tabindex="-1"></h2>
       <div id="opts"></div>
     </div>
@@ -44,46 +45,76 @@
     <header class="nav"><button class="back" id="edit">改答案</button><button class="text" id="again">再测一次</button></header>
     <div class="identity pad">
       <div class="overline"><img class="ball" src="img/logo.png" alt="">我的网球人格</div>
-      <div class="score"><h2 id="rname" tabindex="-1"></h2><div><b id="rmatch"></b>契合度</div></div>
+      <div class="score"><h2 id="rname" tabindex="-1"></h2></div>
       <div id="rplayer"></div>
       <div class="portraits" id="skin" role="group" aria-label="选择我的卡面球员" hidden></div>
       <p id="rverdict"></p><div id="rtraits"></div>
-      <button class="primary" id="invite">生成双打邀请卡<i class="arrow"></i></button>
-      <button class="secondary" id="pair">和球友配对</button>
+      <p id="ties" hidden></p>
+      <section class="plays">
+        <h3>我的球场选择</h3>
+        <div id="choices"></div>
+      </section>
+      <button class="primary" id="pair">和球友配对</button>
+      <button class="secondary" id="invite">生成我的邀请卡</button>
+      <details id="analysis">
+        <summary>得分回放 <span id="rmatch"></span></summary>
+        <p id="why"></p><div id="evidence"></div>
+        <p id="scoreNote"></p>
+      </details>
       <dl>
         <dt>最佳双打搭档</dt><dd id="partner"></dd>
         <dt>球场天敌</dt><dd id="enemy"></dd>
         <dt>球场穿搭</dt><dd id="outfit"></dd>
       </dl>
-      <button class="secondary" id="draft">查看评论文案</button>
-      <small>仅供娱乐 · 契合度为游戏分数</small>
+      <button class="secondary" id="draft">看看怎么发给球友</button>
+      <small>仅供娱乐 · AI 球星漫画</small>
     </div>
   </section>
   <section id="compare" class="screen pad" hidden>
     <button class="back" data-result>我的结果</button>
-    <h2 tabindex="-1">你们适合打双打吗？</h2>
-    <p>选出球友测到的网球人格</p>
+    <div id="selectMode">
+      <h2 tabindex="-1">你和球搭子有多默契？</h2>
+      <button class="primary" id="handoff">把手机交给球友答题</button>
+      <p class="sub">两个人各答 8 题，看看哪几题想到了一起。</p>
+      <h3>球友测过了？直接选对方的人格</h3>
+    </div>
+    <div id="duoReport" hidden>
+      <h2 tabindex="-1" id="duoTitle"></h2>
+      <div id="duoPlayers">
+        <div><img id="firstImg" alt=""><strong id="firstType"></strong></div>
+        <div><img id="secondImg" alt=""><strong id="secondType"></strong></div>
+      </div>
+      <div id="shared"></div>
+      <details id="allAnswers"><summary>对照两个人的答案</summary><div id="sideBySide"></div></details>
+    </div>
     <div id="people"></div>
     <div class="portraits" id="guest" role="group" aria-label="选择球友的卡面球员" hidden></div>
     <div id="relation" aria-live="polite"></div>
-    <button class="primary" id="together">生成双打邀请卡<i class="arrow"></i></button>
+    <button class="primary" id="together">生成双人卡</button>
+    <button class="secondary" id="another" hidden>换一位球友</button>
+  </section>
+  <section id="pass" class="screen pad" hidden>
+    <button class="back" id="stopPass">返回配对</button>
+    <h2 tabindex="-1">换你发球了！</h2>
+    <p>放心选，搭档的答案先保密。答完这 8 题，你们会看到各自的球风，也能一起对照答案。</p>
+    <button id="serve" class="primary">开始我的 8 题</button>
   </section>
   <section id="card" class="screen pad" hidden>
-    <button class="back" data-result>我的结果</button>
-    <h2 tabindex="-1" class="sr">双打邀请卡</h2>
+    <button class="back" id="cardBack">我的结果</button>
+    <h2 id="cardHeading" tabindex="-1" class="sr">双打邀请卡</h2>
     <canvas width="1080" height="1440" id="poster" role="img"></canvas>
     <p id="fallback" hidden></p>
     <small id="status" role="status"></small>
-    <button class="primary" id="send" hidden>私信发图片<i class="arrow"></i></button>
+    <button class="primary" id="send" hidden>私信发图片</button>
     <button class="secondary" id="challenge" hidden>发测试卡，邀请球友来测</button>
-    <button class="secondary" id="words">查看评论文案</button>
+    <button class="secondary" id="words">看看怎么发给球友</button>
   </section>
   <section id="comment" class="screen pad" hidden>
     <button class="back" id="cancel">返回</button>
-    <h2 tabindex="-1">找个双打搭档</h2>
+    <h2 tabindex="-1">发给球友</h2>
     <p id="message"></p>
     <small id="tip" role="status"></small>
-    <button class="primary" hidden id="route">带文案去评论区<i class="arrow"></i></button>
+    <button class="primary" hidden id="route">带文案去评论区</button>
     <button class="secondary" data-result>回到我的结果</button>
   </section>
 </main>

@@ -26,6 +26,8 @@ for(let n=0;n<65536;n++){
   const r=outcome(a);
   assert.equal(r.key,k);
   assert.equal(r.match,Math.min(98,72+top*2));
+  assert.deepEqual({...r.score},score);
+  assert.equal(r.tied.join(),sorted.slice(1).filter(row=>row[1]===top).map(row=>row[0]).join());
   tally[keys.indexOf(k)]++;
   if(!examples[k])examples[k]=a;
 }
@@ -110,6 +112,34 @@ async function test(){
    el('together').click();await tick();assert.equal(el('poster').hidden,false);
   }
  }
+ // Play two independent rounds on one phone, including a cancelled pass.
+ const round=async choices=>{
+   for(const c of choices){el('opts').children[c].click();await tick()}
+ };
+ for(const k of keys){
+   el('go').click();await round(examples[k]);
+   const original=execute('answers.join()');
+   assert.equal(el('choices').children.length,3);
+   const points=el('evidence').children.reduce((n,row)=>n+Number(row.children[2].textContent),0);
+   assert.equal(points,execute('result.score[result.key]'));
+   el('pair').click();el('handoff').click();el('serve').click();el('prev').click();
+   assert.equal(execute('current'),'pass');assert.equal(execute('answers.join()'),original);
+   el('stopPass').click();
+   for(const f of keys){
+     el('handoff').click();el('serve').click();await round(examples[f]);
+     assert.equal(execute('current'),'compare');
+     assert.equal(execute('answers.join()'),original);
+     assert.equal(execute('friend'),f);
+     assert.equal(execute('sameCount()'),examples[k].filter((c,i)=>c===examples[f][i]).length);
+     assert.equal(el('sideBySide').children.length,8);
+     assert.equal(el('secondType').textContent,TYPES[f].name);
+     el('together').click();await tick();assert.equal(el('poster').hidden,false);
+     el('words').click();assert(el('message').textContent.includes(TYPES[f].name));
+     el('cancel').click();el('cardBack').click();assert.equal(execute('current'),'compare');
+     el('another').click();assert.equal(execute('secondAnswers'),null);
+   }
+ }
+ console.log('64 two-round paths, answer comparison, avatars and replay OK');
  window.xhs={miniTool:{getLaunchOptions:async()=>({miniToolEnv:{buildVersion:9533001}}),
    interactionOpenApi:async v=>{draft=v;return {routed:true}},share:async v=>{shared=v}}};
  await execute('connect()');
