@@ -1,0 +1,1049 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "e1d47cdb9c134be1cb7e7632bb317fb05ddfbf12b2964180769171e63d8f720e",
+    "render_inputs_sha256": "8127ad57ccf2c1f33aac6474878be4ef77c7800674ecfb353914c7eaf2d2e172",
+    "spec_sha256": "540c28137960aaab7dc2b65c44fedfdbd8374f940b36dce4adbaf9dd1c6500fd",
+    "film_sha256": "b4e0eb397d04886576b12b2819b1c4d2835db7328f8dab5b58ec44ad94ae7d4f",
+    "inventory_sha256": "41d404c12941693963b14a0bc2a3cdc7b5c4ac8bd955e000878e1a2a6f830759"
+  },
+  "asr_model": "faster-whisper small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-12-27T07:52:31+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:d205d354f297df5a6ae91ed2c6e4bcb1505504126bdfb14aa0951432faf6c819",
+      "audio_sha256": "0cccd59525a59a6036bc007b398ccc83e1de05feb2c02272b75e3ee1719e209f",
+      "pass": true,
+      "result_of": "bundle:d205d354f297df5a6ae91ed2c6e4bcb1505504126bdfb14aa0951432faf6c819"
+    },
+    {
+      "id": "bundle:b43de514bcd08418a7c198dd1e971d2e1539db8a527d72212c82821523f7ba0c",
+      "audio_sha256": "bf7990ab01a6021deb7dca20f01752a5316687f2298d0c0927203906cc448bad",
+      "pass": true,
+      "result_of": "bundle:b43de514bcd08418a7c198dd1e971d2e1539db8a527d72212c82821523f7ba0c"
+    },
+    {
+      "id": "bundle:403bacee2dc7a2893e7787ec189950e80c61951fa625e969b417293deeed8c6c",
+      "audio_sha256": "672af6a7ebf51812bffee82b588571b4a9779496179856d0280682579b9de898",
+      "pass": true,
+      "result_of": "bundle:403bacee2dc7a2893e7787ec189950e80c61951fa625e969b417293deeed8c6c"
+    },
+    {
+      "id": "bundle:ccb0d64637bb528b00715cad233264d2b4b00fe2770e93360b113a2ab3d8f33f",
+      "audio_sha256": "01b9b2eed771b1034a3428ea1e4728120eff412f1f0bf89cfe8c38e052f86683",
+      "pass": true,
+      "result_of": "bundle:ccb0d64637bb528b00715cad233264d2b4b00fe2770e93360b113a2ab3d8f33f"
+    },
+    {
+      "id": "bundle:c65bc3774adfec05edea5ae230d046f260d4d390d5d7ba7ecafddf18f3fcb592",
+      "audio_sha256": "d3abdf45725df9f6d1810aee54a5b00ba914e1767c94654023260e57bbe19eb6",
+      "pass": true,
+      "result_of": "bundle:c65bc3774adfec05edea5ae230d046f260d4d390d5d7ba7ecafddf18f3fcb592"
+    },
+    {
+      "id": "bundle:1f67712103e7cd4864a12fcf46598c1facb6bd8fde581b8d5273327ff9870d12",
+      "audio_sha256": "52caec73f4a1182318e473ba12956a82f11d46629f7c1228cb11e934bc633753",
+      "pass": true,
+      "result_of": "bundle:1f67712103e7cd4864a12fcf46598c1facb6bd8fde581b8d5273327ff9870d12"
+    },
+    {
+      "id": "bundle:16a08476bad90d13cad898e740bd9507b8256525f9eb7729b83cfdc9295a1dcc",
+      "audio_sha256": "68ac898f18636a35c96b64ecf8247867c33fad98c32f0ea5326057ba53adcc09",
+      "pass": true,
+      "result_of": "bundle:16a08476bad90d13cad898e740bd9507b8256525f9eb7729b83cfdc9295a1dcc"
+    },
+    {
+      "id": "bundle:c26347ccdc7f93c7d0e270f04c8800f2dd3616b13fc957fcedc8d2582747209b",
+      "audio_sha256": "44c255fa10bdf64bb2ba6a549c4bea450644044c681c3ca653493bf66024a821",
+      "pass": true,
+      "result_of": "bundle:c26347ccdc7f93c7d0e270f04c8800f2dd3616b13fc957fcedc8d2582747209b"
+    },
+    {
+      "id": "bundle:8be7e2c710e8ed6607a889fcd14b325a28dd7f7b27daed434fa6d541fd1c7318",
+      "audio_sha256": "9ea29d95a6df8bf71c7b528d1d003975d694a603fe20cf71eee441285d5ac311",
+      "pass": true,
+      "result_of": "bundle:8be7e2c710e8ed6607a889fcd14b325a28dd7f7b27daed434fa6d541fd1c7318"
+    },
+    {
+      "id": "bundle:44dfea01e4746f4718dc763651bed6e29cd673b1bf043c53ef383009a5c4da86",
+      "audio_sha256": "fb2fe98da6db4ce43ca1bec8a2946826ea3ee27cfafb81729c560a0d1b780953",
+      "pass": true,
+      "result_of": "bundle:44dfea01e4746f4718dc763651bed6e29cd673b1bf043c53ef383009a5c4da86"
+    },
+    {
+      "id": "bundle:d623e53a91e08f286cb0ea3935e674b2d7297b4df9b693bd0ab3009a9453870a",
+      "audio_sha256": "c393138295f945e872aef4e65e69282cab54cdfd050f536f403d59a3f405cd3a",
+      "pass": true,
+      "result_of": "bundle:d623e53a91e08f286cb0ea3935e674b2d7297b4df9b693bd0ab3009a9453870a"
+    },
+    {
+      "id": "bundle:069a7e5b73f4d389905911da552a82d81bb206c0c0bee43201bea1b3eb1176a7",
+      "audio_sha256": "e987ec242a705b3c4a6dc4b0467af24434095e6aa5624150fb4f5e9c384bd28e",
+      "pass": true,
+      "result_of": "bundle:069a7e5b73f4d389905911da552a82d81bb206c0c0bee43201bea1b3eb1176a7"
+    },
+    {
+      "id": "bundle:55cf0a975a3cbab8ec26aea14d261df8ffeed2e4e537e2978be3e1561a4867cd",
+      "audio_sha256": "4faf6487f454430ead1b6afff60f81dd4d188638b92145af9a30cc815a63b805",
+      "pass": true,
+      "result_of": "bundle:55cf0a975a3cbab8ec26aea14d261df8ffeed2e4e537e2978be3e1561a4867cd"
+    },
+    {
+      "id": "bundle:4bfe4a2c5ca2dd732590f569ba18e43c4edbd1256b2494bab3f11e53add368c6",
+      "audio_sha256": "544893827595d6110fa87e74d441a26dd4afc153cdc1651aa68d602fb49a76f9",
+      "pass": true,
+      "result_of": "bundle:4bfe4a2c5ca2dd732590f569ba18e43c4edbd1256b2494bab3f11e53add368c6"
+    },
+    {
+      "id": "bundle:555a528967d798238cfd37f5795669a134852e7d57830789357648f20eb7de8a",
+      "audio_sha256": "7c132112bbafcca7929560408e499179d5ef5262e9aebf34f817a14855e174a7",
+      "pass": true,
+      "result_of": "bundle:555a528967d798238cfd37f5795669a134852e7d57830789357648f20eb7de8a"
+    },
+    {
+      "id": "bundle:2bf906f96236c16cdb4ae9c1846eb9e19916effcd18445c4e915f2cabed8245e",
+      "audio_sha256": "2cb7ed0087af82aa7f409991837ea20a340dac0a66c250863244bcb734c220cb",
+      "pass": true,
+      "result_of": "bundle:2bf906f96236c16cdb4ae9c1846eb9e19916effcd18445c4e915f2cabed8245e"
+    },
+    {
+      "id": "bundle:6208727083f1338bd940f6d9720134cc446668bc4a3d88940894826303472abc",
+      "audio_sha256": "756429ffe26c052b7b4897341a38abdd70b5e363c251e9dda9fbaf9d34f962d5",
+      "pass": true,
+      "result_of": "bundle:6208727083f1338bd940f6d9720134cc446668bc4a3d88940894826303472abc"
+    },
+    {
+      "id": "bundle:bd1e4066029e923abfd8425d981d966ec1f9464c03b2690e5386387ac91f2b40",
+      "audio_sha256": "aed65c663f4c79c10fd29e032bb1d5b18c93b858fa47f62acb34a0bccb172f38",
+      "pass": true,
+      "result_of": "bundle:bd1e4066029e923abfd8425d981d966ec1f9464c03b2690e5386387ac91f2b40"
+    },
+    {
+      "id": "bundle:78337c175da13af95a463300516ec2a5ceb1cd4694d08615cec904e6767c0f05",
+      "audio_sha256": "d4d47c344246c1f874ba6f6f4fee6c68e41b4afd874452366ff5de360f3beff3",
+      "pass": true,
+      "result_of": "bundle:78337c175da13af95a463300516ec2a5ceb1cd4694d08615cec904e6767c0f05"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:d205d354f297df5a6ae91ed2c6e4bcb1505504126bdfb14aa0951432faf6c819",
+      "text": "决赛还没开打，两人先比谁能憋住笑。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "决赛还没开打,两人先比谁能憋住笑。"
+      },
+      "polyphones": [
+        {
+          "index": 2,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.339,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 2.866,
+        "cps": 5.23,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "决赛 ｜ 还 ｜ 没 ｜ 开打 ｜ 两 ｜ 人 ｜ 先 ｜ 比 ｜ 谁 ｜ 能 ｜ 憋 ｜ 住 ｜ 笑"
+      }
+    },
+    {
+      "id": "bundle:b43de514bcd08418a7c198dd1e971d2e1539db8a527d72212c82821523f7ba0c",
+      "text": "网前对视，安德烈耶娃先没忍住。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 13,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "往前对视,安德烈耶娃先没忍住。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 13,
+        "speech_s": 2.736,
+        "cps": 4.75,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "网前 ｜ 对视 ｜ 安德烈耶娃 ｜ 先 ｜ 没 ｜ 忍 ｜ 住"
+      }
+    },
+    {
+      "id": "bundle:403bacee2dc7a2893e7787ec189950e80c61951fa625e969b417293deeed8c6c",
+      "text": "首盘，萨巴一比二落后，手里攥着三个破发点。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "手盘：、萨巴1比2落后,手里钻着三个破发点。"
+      },
+      "polyphones": [
+        {
+          "index": 8,
+          "char": "落",
+          "word": "落后",
+          "intended": "luo4",
+          "wrong": [
+            "la4",
+            "lao4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "la4",
+              "verdict": "correct",
+              "score": 0.317,
+              "confidence": "low",
+              "near": null
+            },
+            {
+              "wrong": "lao4",
+              "verdict": "uncertain",
+              "score": 0.194,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "洛骆摞"
+        },
+        {
+          "index": 18,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "misread",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "misread",
+              "score": -0.406,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 3.856,
+        "cps": 4.67,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "首盘 ｜ 萨巴一 ｜ 比 ｜ 二 ｜ 落后 ｜ 手里 ｜ 攥 ｜ 着 ｜ 三个 ｜ 破发点"
+      }
+    },
+    {
+      "id": "bundle:ccb0d64637bb528b00715cad233264d2b4b00fe2770e93360b113a2ab3d8f33f",
+      "text": "从零比四十开始，安德烈耶娃连赢五分，保住了这一局。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 22,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "从零比四十开始,安德烈耶娃联营五分,保住了这一句。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 4.434,
+        "cps": 4.96,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "从 ｜ 零比四十 ｜ 开始 ｜ 安德烈耶娃 ｜ 连赢 ｜ 五 ｜ 分 ｜ 保住 ｜ 了 ｜ 这 ｜ 一 ｜ 局"
+      }
+    },
+    {
+      "id": "bundle:c65bc3774adfec05edea5ae230d046f260d4d390d5d7ba7ecafddf18f3fcb592",
+      "text": "首盘第五局，萨巴四十比零领先。看她怎么发。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 1,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 1,
+        "transcript": "手盘第5G、萨巴40比00线,看它怎么发。"
+      },
+      "polyphones": [
+        {
+          "index": 19,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.501,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 4.325,
+        "cps": 4.16,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "首盘 ｜ 第五局 ｜ 萨巴四 ｜ 十比零 ｜ 领先 ｜ 看 ｜ 她 ｜ 怎么 ｜ 发"
+      }
+    },
+    {
+      "id": "bundle:1f67712103e7cd4864a12fcf46598c1facb6bd8fde581b8d5273327ff9870d12",
+      "text": "这球下网了。好在还有二发。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 11,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这球下网了,好在还有二发。"
+      },
+      "polyphones": [
+        {
+          "index": 8,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.464,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        },
+        {
+          "index": 11,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "uncertain",
+              "score": 0.127,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 11,
+        "speech_s": 2.662,
+        "cps": 4.13,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 球 ｜ 下网 ｜ 了 ｜ 好在 ｜ 还有 ｜ 二 ｜ 发"
+      }
+    },
+    {
+      "id": "bundle:16a08476bad90d13cad898e740bd9507b8256525f9eb7729b83cfdc9295a1dcc",
+      "text": "萨巴这一次，保住了发球局。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 11,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "萨巴这一次保住了发球局。"
+      },
+      "polyphones": [
+        {
+          "index": 9,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.437,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 11,
+        "speech_s": 2.17,
+        "cps": 5.07,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "萨巴 ｜ 这 ｜ 一次 ｜ 保住 ｜ 了 ｜ 发球局"
+      }
+    },
+    {
+      "id": "bundle:c26347ccdc7f93c7d0e270f04c8800f2dd3616b13fc957fcedc8d2582747209b",
+      "text": "可到了三比五，萨巴的发球局，就没那么轻松了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "可到了3比5,萨巴的发球局就没那么轻松了。"
+      },
+      "polyphones": [
+        {
+          "index": 10,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.402,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 19,
+        "speech_s": 3.667,
+        "cps": 5.18,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "可到 ｜ 了 ｜ 三比五 ｜ 萨巴 ｜ 的 ｜ 发球局 ｜ 就 ｜ 没 ｜ 那么 ｜ 轻松 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:8be7e2c710e8ed6607a889fcd14b325a28dd7f7b27daed434fa6d541fd1c7318",
+      "text": "这球打完，萨巴的保发点没了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 12,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这球打完,萨巴的爆发点没了。"
+      },
+      "polyphones": [
+        {
+          "index": 9,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "uncertain",
+              "score": -0.094,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 12,
+        "speech_s": 2.465,
+        "cps": 4.87,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 球 ｜ 打完 ｜ 萨巴 ｜ 的 ｜ 保发点 ｜ 没 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:44dfea01e4746f4718dc763651bed6e29cd673b1bf043c53ef383009a5c4da86",
+      "text": "再丢一分，就变成了安德烈耶娃的盘点。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 16,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "再丢一分,就变成了安德烈耶娃的盘点。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 2.983,
+        "cps": 5.36,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "再 ｜ 丢 ｜ 一 ｜ 分 ｜ 就 ｜ 变成 ｜ 了 ｜ 安德烈 ｜ 耶娃 ｜ 的 ｜ 盘点"
+      }
+    },
+    {
+      "id": "bundle:d623e53a91e08f286cb0ea3935e674b2d7297b4df9b693bd0ab3009a9453870a",
+      "text": "从首盘四比三，到第二盘四比零，安德烈耶娃连赢六局。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 22,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "从手盘4比3,到第二盘4比0,安德烈耶娃联营6句。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 4.835,
+        "cps": 4.55,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "从 ｜ 首盘 ｜ 四比三 ｜ 到 ｜ 第二 ｜ 盘 ｜ 四 ｜ 比 ｜ 零 ｜ 安德烈耶娃 ｜ 连赢 ｜ 六局"
+      }
+    },
+    {
+      "id": "bundle:069a7e5b73f4d389905911da552a82d81bb206c0c0bee43201bea1b3eb1176a7",
+      "text": "零比四落后，萨巴又拿到了三个连续破发点。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "零比斯落后,萨巴又拿到了三个连续破发点。"
+      },
+      "polyphones": [
+        {
+          "index": 3,
+          "char": "落",
+          "word": "落后",
+          "intended": "luo4",
+          "wrong": [
+            "la4",
+            "lao4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "la4",
+              "verdict": "correct",
+              "score": 0.401,
+              "confidence": "low",
+              "near": null
+            },
+            {
+              "wrong": "lao4",
+              "verdict": "unreliable",
+              "score": 0.093,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "洛骆摞"
+        },
+        {
+          "index": 17,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "uncertain",
+              "score": -0.152,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 3.396,
+        "cps": 5.3,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "零比四 ｜ 落后 ｜ 萨巴 ｜ 又 ｜ 拿到 ｜ 了 ｜ 三 ｜ 个 ｜ 连续 ｜ 破发点"
+      }
+    },
+    {
+      "id": "bundle:55cf0a975a3cbab8ec26aea14d261df8ffeed2e4e537e2978be3e1561a4867cd",
+      "text": "直到第四次机会，萨巴才终于破发。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "直到第四次机会,萨巴才终于破发。"
+      },
+      "polyphones": [
+        {
+          "index": 14,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.822,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 2.783,
+        "cps": 5.03,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "直到 ｜ 第四次 ｜ 机会 ｜ 萨巴 ｜ 才 ｜ 终于 ｜ 破发"
+      }
+    },
+    {
+      "id": "bundle:4bfe4a2c5ca2dd732590f569ba18e43c4edbd1256b2494bab3f11e53add368c6",
+      "text": "全场七个破发点，萨巴只兑现了这一个。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 16,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "全场七个破发点,萨巴只兑现了这一个。"
+      },
+      "polyphones": [
+        {
+          "index": 5,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.361,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 3.101,
+        "cps": 5.16,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "全场 ｜ 七 ｜ 个 ｜ 破发点 ｜ 萨巴只 ｜ 兑现 ｜ 了 ｜ 这 ｜ 一个"
+      }
+    },
+    {
+      "id": "bundle:555a528967d798238cfd37f5795669a134852e7d57830789357648f20eb7de8a",
+      "text": "而安德烈耶娃，十次机会，破了五局。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "而安德烈耶娃十次机会破了五局。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 3.137,
+        "cps": 4.46,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "而 ｜ 安德烈 ｜ 耶娃 ｜ 十次 ｜ 机会 ｜ 破 ｜ 了 ｜ 五 ｜ 局"
+      }
+    },
+    {
+      "id": "bundle:2bf906f96236c16cdb4ae9c1846eb9e19916effcd18445c4e915f2cabed8245e",
+      "text": "萨巴追到二比四，可最后九分，安德烈耶娃拿走了八分。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 22,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "萨巴追到2比4,可最后9分,安德烈耶娃拿走了8分。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 4.481,
+        "cps": 4.91,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "萨巴 ｜ 追到 ｜ 二比四 ｜ 可 ｜ 最后 ｜ 九分 ｜ 安德烈耶娃 ｜ 拿走 ｜ 了 ｜ 八分"
+      }
+    },
+    {
+      "id": "bundle:6208727083f1338bd940f6d9720134cc446668bc4a3d88940894826303472abc",
+      "text": "十九岁的安德烈耶娃，六比三，六比二，拿下首届韩国女子六王赛冠军。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 28,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.036,
+        "longest_deletion": 0,
+        "transcript": "19岁的安德烈耶娃,6比3、6比2,拿下手机韩国女子六王赛冠军。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 28,
+        "speech_s": 5.743,
+        "cps": 4.88,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "十九 ｜ 岁 ｜ 的 ｜ 安德烈耶娃 ｜ 六比三 ｜ 六 ｜ 比 ｜ 二 ｜ 拿下 ｜ 首届 ｜ 韩国 ｜ 女子 ｜ 六王 ｜ 赛 ｜ 冠军"
+      }
+    },
+    {
+      "id": "bundle:bd1e4066029e923abfd8425d981d966ec1f9464c03b2690e5386387ac91f2b40",
+      "text": "网前先笑场的安德烈耶娃，笑到了最后。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 16,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "往前先笑场的安德烈耶娃笑到了最后。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 3.29,
+        "cps": 4.86,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "网前 ｜ 先 ｜ 笑场 ｜ 的 ｜ 安德烈 ｜ 耶娃 ｜ 笑 ｜ 到 ｜ 了 ｜ 最后"
+      }
+    },
+    {
+      "id": "bundle:78337c175da13af95a463300516ec2a5ceb1cd4694d08615cec904e6767c0f05",
+      "text": "两天，两场，一盘没丢。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 8,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "两天,两场,一盘没丢。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 8,
+        "speech_s": 2.264,
+        "cps": 3.53,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "两天 ｜ 两场 ｜ 一 ｜ 盘 ｜ 没 ｜ 丢"
+      }
+    }
+  ]
+}

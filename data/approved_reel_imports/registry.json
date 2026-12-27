@@ -1975,6 +1975,77 @@
    },
    "dir": "andreeva-swiatek-incheon-the-six-2026-sf",
    "request": "data/approved_reel_imports/andreeva-swiatek-incheon-the-six-2026-sf/request.json"
+  },
+  {
+   "slug": "andreeva-sabalenka-incheon-the-six-2026-final",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 55785596,
+    "sha256": "b4e0eb397d04886576b12b2819b1c4d2835db7328f8dab5b58ec44ad94ae7d4f"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 30,
+    "duration": 136.833
+   },
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "copy_files": [
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "pins": {
+    "spec": "540c28137960aaab7dc2b65c44fedfdbd8374f940b36dce4adbaf9dd1c6500fd",
+    "qc": "110e0fe077be75e6815e1e9a59ea3820c1542a48ffa85f17f861cd60d3a11cac",
+    "manifest": "8127ad57ccf2c1f33aac6474878be4ef77c7800674ecfb353914c7eaf2d2e172"
+   },
+   "release": {
+    "title": "赛场之上 · 韩国女子六王赛决赛｜安德烈耶娃两盘战胜萨巴伦卡",
+    "notes": "2026年12月27日，韩国仁川。米拉·安德烈耶娃 6-3 6-2 萨巴伦卡。含赛后采访与捧杯实拍。1080×1440，30 fps。",
+    "create": true,
+    "tag": "reel-andreeva-sabalenka-incheon-the-six-2026-final",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "forced"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "andreeva-sabalenka-incheon-the-six-2026-final",
+   "request": "data/approved_reel_imports/andreeva-sabalenka-incheon-the-six-2026-final/request.json"
   }
  ]
 }
