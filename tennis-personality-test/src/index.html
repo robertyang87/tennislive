@@ -1,44 +1,92 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="tokens.css">
 <title>你是哪种网球人格？</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="wrap">
-  <div class="kicker">网球时差 · 网球人格测试</div>
-  <section id="start">
-    <h1>你是哪种<br><em>网球人格</em>？</h1>
-    <img class="hero" src="img/hero.jpg" alt="">
-    <p class="sub">8 道题 · 测你的球场本性</p>
-    <button class="act primary big" id="go">开始测试</button>
-    
-  </section>
-  <section id="quiz" class="hidden">
-    <div class="bar" id="bar"></div>
-    <img class="qimg" id="qimg" alt="">
-    <div class="qnum" id="qnum"></div>
-    <h2 id="qtext"></h2>
-    <div class="opts" id="opts"></div>
-  </section>
-  <section id="result" class="hidden">
-    <div class="card">
-      <img class="rimg" id="rimg" src="img/queen.jpg" alt="">
-      <div class="type" style="margin-top:16px">你的网球人格</div>
-      <div class="name" id="rname"></div>
-      <div class="player" id="rplayer"></div>
-      <div class="match" id="rmatch"></div><div class="matchlab">人格契合度</div>
-      <p class="verdict" id="rverdict"></p>
-      <div class="traits" id="rtraits"></div>
-      <div class="grid" id="rgrid"></div>
-      <div class="row"><button class="act primary" id="copy">复制结果去评论区</button><button class="act ghost" id="again">再测一次</button></div>
-      <p class="sub" id="copied"></p>
+<main class="home">
+  <button id="sound" aria-label="开启音乐" aria-pressed="false" hidden><i></i><i></i><i></i><i></i><span>音乐</span></button>
+  <section id="start" class="screen">
+    <div class="cover photo"><img src="img/hero.jpg" alt="球场灯光下，四位网球选手跃起击球"></div>
+    <header class="nav"><strong class="brand"><i class="ball"></i>网球时差</strong>
+      <button class="text" id="rules">测试说明</button></header>
+    <div class="intro">
+      <h1 tabindex="-1">你是哪种<br>网球人格<span>？</span></h1>
+      <p>8 道题，找出你的最佳双打搭档</p>
+      <button class="primary" id="go" disabled>开始测试<i class="arrow"></i></button>
+      <small id="hint">正在准备球场… 若未启动，请重新打开</small>
     </div>
   </section>
-  <p class="note">娱乐测试：球员为文字提及，不使用照片及赛事标志；人格描述为游戏设定。</p>
+  <section id="info" class="screen pad" hidden>
+    <button class="back" data-home>返回首页</button>
+    <h2 tabindex="-1">测试说明</h2>
+    <h3>跟着第一反应选</h3><p>每题选一个答案，选好自动进入下一题。点「上一题」就能改。8 题答完，你会得到一张专属网球人格卡。</p>
+    <h3>契合度怎么算？</h3><p>每个选项给两种人格分别加 2 分和 1 分，得分最高的人格胜出。同分按预设顺序取第一种。契合度从 72% 起，每分加 2 个百分点，最高 98%。仅供娱乐，不代表真实概率或心理评估。</p>
+    <h3>找个搭档试试</h3><p>把邀请卡发给球友，再选对方测出的人格，看看你们适合并肩作战，还是隔网过招。</p>
+    <small>本工具不保存答案。球员仅为文字提及，插画不代表球员本人。关闭后需重新作答。</small>
+    <button class="primary" id="play">开始测试<i class="arrow"></i></button>
+  </section>
+  <section id="quiz" class="screen" hidden>
+    <div class="scene photo"><img id="qimg" alt=""></div>
+    <header class="nav"><button class="back" id="prev"></button><div class="number"><b id="count"></b> / 08</div></header>
+    <div class="questions pad">
+      <div id="bar" aria-hidden="true"></div>
+      <h2 id="qtext" tabindex="-1"></h2>
+      <div id="opts"></div>
+    </div>
+  </section>
+  <section id="result" class="screen" hidden>
+    <div class="portrait photo"><img id="rimg" alt=""></div>
+    <header class="nav"><button class="back" id="edit">改答案</button><button class="text" id="again">再测一次</button></header>
+    <div class="identity pad">
+      <div class="overline"><i class="ball"></i>我的网球人格</div>
+      <div class="score"><h2 id="rname" tabindex="-1"></h2><div><b id="rmatch"></b>契合度</div></div>
+      <div id="rplayer"></div>
+      <p id="rverdict"></p><div id="rtraits"></div>
+      <button class="primary" id="invite">生成双打邀请卡<i class="arrow"></i></button>
+      <button class="secondary" id="pair">和球友配对</button>
+      <dl>
+        <dt>最佳双打搭档</dt><dd id="partner"></dd>
+        <dt>球场天敌</dt><dd id="enemy"></dd>
+        <dt>球场穿搭</dt><dd id="outfit"></dd>
+      </dl>
+      <button class="secondary" id="draft">查看评论文案</button>
+      <small>仅供娱乐 · 契合度为游戏分数</small>
+    </div>
+  </section>
+  <section id="compare" class="screen pad" hidden>
+    <button class="back" data-result>我的结果</button>
+    <h2 tabindex="-1">你们适合打双打吗？</h2>
+    <p>选出球友测到的网球人格</p>
+    <div id="people"></div>
+    <div id="relation" aria-live="polite"></div>
+    <button class="primary" id="together">生成双打邀请卡<i class="arrow"></i></button>
+  </section>
+  <section id="card" class="screen pad" hidden>
+    <button class="back" data-result>我的结果</button>
+    <h2 tabindex="-1" class="sr">双打邀请卡</h2>
+    <canvas width="1080" height="1440" id="poster" role="img"></canvas>
+    <p id="fallback" hidden></p>
+    <small id="status" role="status"></small>
+    <button class="primary" id="send" hidden>私信发图片<i class="arrow"></i></button>
+    <button class="secondary" id="challenge" hidden>发测试卡，邀请球友来测</button>
+    <button class="secondary" id="words">查看评论文案</button>
+  </section>
+  <section id="comment" class="screen pad" hidden>
+    <button class="back" id="cancel">返回</button>
+    <h2 tabindex="-1">找个双打搭档</h2>
+    <p id="message"></p>
+    <small id="tip" role="status"></small>
+    <button class="primary" hidden id="route">带文案去评论区<i class="arrow"></i></button>
+    <button class="secondary" data-result>回到我的结果</button>
+  </section>
 </main>
 <script src="app.js"></script>
+<audio id="music" src="music.mp3" loop preload="none"></audio>
+<script src="sound.js"></script>
 </body>
 </html>

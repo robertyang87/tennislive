@@ -52,36 +52,308 @@ const Q=[
 ];
 const QIMG=["img/queen.jpg","img/hero.jpg","img/clutch.jpg","img/artist.jpg","img/defender.jpg","img/dive.jpg","img/calculator.jpg","img/elegant.jpg"];
 const RIMG={elegant:"img/elegant.jpg",calculator:"img/calculator.jpg",artist:"img/artist.jpg",fighter:"img/dive.jpg",defender:"img/defender.jpg",queen:"img/queen.jpg",clutch:"img/clutch.jpg",power:"img/hero.jpg"};
-let idx=0;const score={};Object.keys(TYPES).forEach(k=>score[k]=0);
+
+// Only the eight choices live in memory. Recompute on finish so edits never stack.
+const keys=Object.keys(TYPES);
+function outcome(answers){
+  const score={};
+  keys.forEach(k=>score[k]=0);
+  answers.forEach((choice,i)=>{
+    const pair=Q[i][1][choice][1];
+    score[pair[0]]+=2;
+    score[pair[1]]++;
+  });
+  const key=keys.reduce((a,b)=>score[b]>score[a]?b:a);
+  return {key,match:Math.min(98,72+score[key]*2)};
+}
 const $=id=>document.getElementById(id);
-$("go").onclick=()=>{$("start").classList.add("hidden");$("quiz").classList.remove("hidden");render()};
+const text=(id,value)=>{$(id).textContent=value};
+const on=(id,action)=>$(id).addEventListener('click',action);
+const short=s=>s.split('（')[0];
+const focusY={"img/queen.jpg":23,"img/clutch.jpg":25,"img/elegant.jpg":33,"img/hero.jpg":45,"img/calculator.jpg":28,"img/artist.jpg":56,"img/dive.jpg":58,"img/defender.jpg":58};
+let current='start',answers=[],idx=0,locked=false,result,fromCard=false,friend=null;
+let epoch=0;
+function show(id){
+  epoch++;
+  $(current).hidden=true;
+  current=id;
+  document.querySelector('main').classList.toggle('home',id==='start');
+  $(id).hidden=false;
+  const heading=$(id).querySelector('h1,h2');
+  if(heading)heading.focus();
+  window.scrollTo(0,0);
+}
+function picture(id,src){
+  const img=$(id);
+  img.style.objectPosition='50% '+focusY[src]+'%';
+  img.src=src;
+}
+function begin(){
+  idx=0;
+  answers=[];
+  render();
+}
+on('go',begin);
+on('play',begin);
+on('again',begin);
+on('rules',()=>show('info'));
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>show('start')));
+document.querySelectorAll('[data-result]').forEach(b=>b.addEventListener('click',()=>show('result')));
+on('prev',()=>{
+  if(locked)return;
+  if(idx===0){show('start');return}
+  idx--;render();
+});
+on('edit',()=>{idx=7;render()});
 function render(){
- $("bar").innerHTML=Q.map((_,i)=>`<i class="${i<idx?'on':''}"></i>`).join("");
- if(idx>=Q.length)return finish();
- $("qimg").src=QIMG[idx];
- $("qnum").textContent=`第 ${idx+1} / ${Q.length} 题`;
- $("qtext").textContent=Q[idx][0];
- $("opts").innerHTML=Q[idx][1].map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join("");
- document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
-   Q[idx][1][+b.dataset.i][1].forEach((k,j)=>score[k]+=j===0?2:1);
-   idx++;render();window.scrollTo(0,0);
- });
+  locked=false;
+  picture('qimg',QIMG[idx]);
+  text('prev',idx?'上一题':'首页');
+  text('count','0'+(idx+1));
+  $('bar').innerHTML=Q.map((_,j)=>'<i class="'+(j<idx?'past':j===idx?'now':'')+'"></i>').join('');
+  text('qtext',Q[idx][0]);
+  $('qtext').setAttribute('aria-label','第'+(idx+1)+'题，共8题。'+Q[idx][0]);
+  text('opts','');
+  Q[idx][1].forEach((opt,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.setAttribute('aria-pressed',String(answers[idx]===i));
+    const label=document.createElement('b');
+    label.textContent='ABCD'[i];
+    b.appendChild(label);
+    b.appendChild(document.createTextNode(opt[0]));
+    b.addEventListener('click',()=>{
+      if(locked||current!=='quiz')return;
+      locked=true;
+      document.querySelector("#bar .now").classList.add("picked");
+      answers[idx]=i;
+      document.querySelectorAll('.opt').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+      setTimeout(()=>{if(++idx===Q.length)finish();else render()},280);
+    });
+    $('opts').appendChild(b);
+  });
+  show('quiz');
+  $('qtext').classList.remove('step');
+  void $('qtext').offsetWidth;
+  $('qtext').classList.add('step');
 }
 function finish(){
- $("quiz").classList.add("hidden");
- const sorted=Object.entries(score).sort((a,b)=>b[1]-a[1]);
- const [key,top]=sorted[0];const t=TYPES[key];
- const match=Math.min(98,72+top*2);
- const share=`我是「${t.name}」，网球人格匹配 ${t.player}（契合度 ${match}%）\n${t.verdict}\n最佳双打搭档：${t.partner}\n你是哪种网球人格？`;
- $("result").classList.remove("hidden");
- $("rimg").src=RIMG[key];
- $("rname").textContent=t.name;
- $("rplayer").textContent="匹配球员 · "+t.player;
- $("rmatch").textContent=match+"%";
- $("rverdict").textContent=t.verdict;
- $("rtraits").innerHTML=t.traits.map(x=>`<span>${x}</span>`).join("");
- $("rgrid").innerHTML=`<div><b>球场穿搭</b>　${t.outfit}</div><div><b>最佳双打搭档</b>　${t.partner}</div><div><b>你的天敌</b>　${t.enemy}</div>`;
- $("copied").textContent="";
- $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(share);$("copied").textContent="已复制，去评论区找你的双打搭档吧。"}catch(e){$("copied").textContent=share}};
- $("again").onclick=()=>{idx=0;Object.keys(score).forEach(k=>score[k]=0);$("result").classList.add("hidden");$("quiz").classList.remove("hidden");render();window.scrollTo(0,0)};
+  result=outcome(answers);
+  const t=TYPES[result.key];
+  picture('rimg',RIMG[result.key]);
+  text('rname',t.name);
+  text('rplayer','匹配球员 · '+t.player);
+  text('rmatch',result.match+'%');
+  text('rverdict',t.verdict);
+  ['partner','enemy','outfit'].forEach(k=>text(k,t[k]));
+  text('rtraits','');
+  t.traits.forEach(trait=>{
+    const tag=document.createElement('span');
+    tag.textContent='#'+trait;
+    $('rtraits').appendChild(tag);
+  });
+  show('result');
 }
+
+// Test each direction independently: the original partner/enemy tables are asymmetric.
+function compare(a,b){
+  const one=TYPES[a],two=TYPES[b];
+  const likes=short(one.partner)===two.name,liked=short(two.partner)===one.name;
+  const fears=short(one.enemy)===two.name,feared=short(two.enemy)===one.name;
+  const headline=a===b?'同款球风':likes&&liked?'双向最佳搭档':
+    (likes||liked)&&(fears||feared)?'亦敌亦友':likes||liked?'最佳搭档':
+    fears||feared?'球场天敌':'混搭组合';
+  const reasons=[];
+  if(likes)reasons.push('你的最佳搭档是'+one.partner);
+  if(liked)reasons.push('对方的最佳搭档是'+two.partner);
+  if(fears)reasons.push('你的天敌是'+one.enemy);
+  if(feared)reasons.push('对方的天敌是'+two.enemy);
+  if(!reasons.length)reasons.push(a===b?'你们都是'+one.name+'，谁先上网，谁守底线？':
+    '你擅长的风格是「'+one.traits[0]+'」，对方是「'+two.traits[0]+'」。要不要换个站位试试？');
+  return {headline,reasons};
+}
+on('pair',()=>{
+  text('people','');text('relation','');
+  friend=null;
+  text('together','邀请球友来测');
+  keys.forEach(k=>{
+    const b=document.createElement('button'),img=document.createElement('img');
+    b.className='person';
+    b.setAttribute('aria-pressed','false');
+    img.src=RIMG[k];img.alt='';
+    b.appendChild(img);b.appendChild(document.createTextNode(TYPES[k].name));
+    b.addEventListener('click',()=>{
+      friend=k;
+      document.querySelectorAll('.person').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+      const pair=compare(result.key,k);
+      text('relation','');
+      [pair.headline].concat(pair.reasons).forEach((s,i)=>{
+        const el=document.createElement(i?'p':'h3');
+        el.textContent=s;
+        $('relation').appendChild(el);
+      });
+      text('together','生成双人卡');
+      if($('together').getBoundingClientRect().bottom>innerHeight)$('together').scrollIntoView(false);
+    });
+    $('people').appendChild(b);
+  });
+  show('compare');
+});
+function copyText(){
+  const t=TYPES[result.key];
+  return '我是「'+t.name+'」，匹配球员：'+t.player+'（契合度 '+result.match+'%）\n'+t.verdict+
+    '\n最佳双打搭档：'+t.partner+'\n你是哪种网球人格？咱俩是搭档，还是天敌？';
+}
+function comment(){
+  fromCard=current==='card';
+  text('message',copyText());
+  const ok=can('interactionOpenApi',9490);
+  $('route').hidden=!ok;
+  $('route').disabled=false;
+  text('tip',ok?'将离开测试并打开评论草稿，由你确认发送。':'可截图留存，或在笔记评论区写下你的人格。');
+  show('comment');
+}
+on('draft',comment);on('words',comment);
+on('cancel',()=>show(fromCard?'card':'result'));
+on('route',async()=>{
+  const stamp=epoch;
+  $('route').disabled=true;
+  try{
+    const res=await timed(api().interactionOpenApi({payload:{action:'post_comment',content:copyText()},saveToAlbum:false}));
+    if(!res||!res.routed)throw Error();
+    if(epoch===stamp)text('tip','请在评论区确认内容。');
+  }catch(_){if(epoch===stamp)text('tip','未能确认评论区已打开，可截图记录文案。')}
+  if(epoch===stamp)$('route').disabled=false;
+});
+
+function api(){return window.xhs&&window.xhs.miniTool}
+function version(options){
+  const code=options&&options.miniToolEnv&&options.miniToolEnv.buildVersion;
+  return /^[1-9]\d{6,}$/.test(String(code))&&Number.isSafeInteger(+code)?Math.floor(+code/1000):0;
+}
+function timed(p){
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(reject,4500);
+    Promise.resolve(p).then(v=>{clearTimeout(timer);resolve(v)},e=>{clearTimeout(timer);reject(e)});
+  });
+}
+let client=0;
+function can(method,min){return client>=min&&api()&&typeof api()[method]==='function'}
+async function inset(){
+  if(!can('getWindowInfo',9490))return;
+  try{
+    const w=await timed(api().getWindowInfo());
+    const buttons=w.menuButtons||{};
+    const y=Object.keys(buttons).reduce((y,k)=>{
+      const box=buttons[k];
+      return box&&box.height>0&&box.width>0?Math.max(y,box.bottom):y;
+    },w.safeArea&&w.safeArea.top||0);
+    if(y>0&&y<innerHeight/2)document.documentElement.style.setProperty('--tl-top',Math.ceil(y)+'px');
+    if(w.safeArea&&w.safeArea.bottom>0&&w.windowHeight>w.safeArea.bottom)
+      document.documentElement.style.setProperty('--tl-bottom',Math.ceil(w.windowHeight-w.safeArea.bottom)+'px');
+  }catch(_){}
+}
+async function connect(){
+  client=version(window.xhs&&window.xhs.launchOptions);
+  if(!client&&api()&&typeof api().getLaunchOptions==='function'){
+    try{client=version(await timed(api().getLaunchOptions()))}catch(_){}
+  }
+  inset();
+}
+connect();
+window.addEventListener('resize',inset);
+
+// Poster uses only the packaged illustrations and the current result.
+function loadImage(key){
+  return new Promise((resolve,reject)=>{
+    const img=new Image();
+    img.onload=()=>resolve(img);
+    img.onerror=reject;
+    img.src=RIMG[key];
+  });
+}
+function paint(canvas,images,other){
+  const ctx=canvas.getContext('2d');
+  const color=role=>getComputedStyle(document.documentElement).getPropertyValue('--tl-'+role).trim();
+  const lime=color('primary'),white=color('foreground'),navy=color('background');
+  const t=TYPES[result.key],duo=!!other;
+  const font='"PingFang SC","Microsoft YaHei",sans-serif';
+  function write(s,x,y,size,color,max=960,bold=700){
+    ctx.font=bold+' '+size+'px '+font;
+    ctx.fillStyle=color;
+    ctx.fillText(s,x,y,max);
+  }
+  ctx.fillStyle=navy;ctx.fillRect(0,0,1080,1440);
+  images.forEach((img,i)=>{
+    const w=1080/images.length,h=970,k=Math.max(w/img.width,h/img.height);
+    const y=(h-img.height*k)*focusY[RIMG[i?other:result.key]]/100;
+    ctx.save();ctx.beginPath();ctx.rect(i*w,0,w,h);ctx.clip();
+    const anchor={fighter:.68,defender:.67,artist:.65,power:.32};
+    const x=anchor[i?other:result.key]||.5;
+    ctx.drawImage(img,i*w+(w-img.width*k)*x,y,img.width*k,img.height*k);
+    ctx.restore();
+  });
+  if(duo){
+    ctx.fillStyle=lime;ctx.fillRect(537,0,6,820);
+    ctx.beginPath();ctx.arc(540,460,61,0,Math.PI*2);ctx.fill();
+    write('×',517,480,72,navy);
+  }
+  const g=ctx.createLinearGradient(0,0,0,970);
+  g.addColorStop(0,navy+'de');g.addColorStop(.21,navy+'00');
+  g.addColorStop(.52,navy+'00');g.addColorStop(1,navy);
+  ctx.fillStyle=g;ctx.fillRect(0,0,1080,970);
+  write('网球时差   /   网球人格测试',60,96,36,white);
+  write(duo?'双人球员卡':'双打邀请卡',814,96,36,lime);
+  write(duo?t.name+'  ×  '+TYPES[other].name:'我的网球人格',60,771,46,lime);
+  ctx.save();ctx.translate(60,922);ctx.transform(1,0,-.11,1,0,0);
+  write(duo?compare(result.key,other).headline:t.name,0,0,132,white,950,900);ctx.restore();
+  if(duo){
+    write(t.player+'  ×  '+TYPES[other].player,60,1014,42,lime);
+    write('下次约球，你守底线，还是我来？',60,1142,55,white);
+  }else{
+    write(t.player+'   ·   契合度 '+result.match+'%',60,1009,46,lime);
+    const lines=t.verdict.match(/.{1,21}(?:[，。！？、]|$)|.{1,21}/g)||[];
+    lines.forEach((line,i)=>write(line,60,1102+i*60,44,white,960,500));
+  }
+  ctx.fillStyle=lime;ctx.fillRect(0,1220,1080,220);
+  write(duo?'搭档还是对手？球场见！':'找一位「'+short(t.partner)+'」',60,1321,67,navy,950,900);
+  write(duo?'你是哪种网球人格？   ·   仅供娱乐':'你是哪种网球人格？测完来组队！   ·   仅供娱乐',62,1391,35,navy);
+}
+function makeCard(other){
+  const canvas=$('poster');
+  show('card');
+  const stamp=epoch;
+  canvas.hidden=$('send').hidden=$('fallback').hidden=$('challenge').hidden=true;
+  $('send').disabled=$('challenge').disabled=false;
+  text('status','正在生成球员卡…');
+  timed(Promise.all([result.key].concat(other?[other]:[]).map(loadImage))).then(imgs=>{
+    if(epoch!==stamp)return;
+    paint(canvas,imgs,other);
+    canvas.setAttribute('aria-label',other?TYPES[result.key].name+'和'+TYPES[other].name+'，'+compare(result.key,other).headline:copyText());
+    canvas.hidden=false;
+    $('challenge').hidden=$('send').hidden=!can('share',9530);
+    text('status',$('send').hidden?'截图留存，发给你的球友':'可截图留存，或在全屏模式下私信分享原图');
+  }).catch(()=>{
+    if(epoch!==stamp)return;
+    $('fallback').hidden=false;
+    text('fallback',other?TYPES[result.key].name+' × '+TYPES[other].name+' · '+compare(result.key,other).headline:copyText());
+    text('status','未能生成图片，可截图分享文字。');
+  });
+}
+on('invite',()=>makeCard(null));
+on('together',()=>makeCard(friend));
+on('send',()=>share('image'));
+on('challenge',()=>share('card'));
+async function share(type){
+  const stamp=epoch;
+  $('send').disabled=$('challenge').disabled=true;
+  try{
+    const options={type};
+    if(type==='image')options.image_resource=$('poster').toDataURL('image/jpeg',.92);
+    await timed(api().share(options));
+    if(epoch===stamp)text('status','你也可以截图留存这张卡片。');
+  }catch(_){if(epoch===stamp)text('status','若未打开分享面板，请截图发给球友。')}
+  if(epoch===stamp)$('send').disabled=$('challenge').disabled=false;
+}
+$('go').disabled=false;
+text('hint','仅供娱乐 · 答案不保存');
