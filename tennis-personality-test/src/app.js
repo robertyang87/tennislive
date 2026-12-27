@@ -347,8 +347,9 @@ function paint(canvas,images,other,logo){
   g.addColorStop(0,'transparent');g.addColorStop(.49,'transparent');
   g.addColorStop(.8,navy+'ce');g.addColorStop(1,navy);
   ctx.fillStyle=g;ctx.fillRect(0,top,1080,h);
-  ctx.drawImage(logo,41,19,88,88);
-  write('网球时差',136,81,46,white,300,900);
+  ctx.save();ctx.beginPath();ctx.arc(85,63,43,0,Math.PI*2);ctx.clip();
+  ctx.drawImage(logo,42,20,86,86);ctx.restore();
+  write('网球时差',144,81,46,white,300,900);
   ctx.textAlign='right';
   write(duo?'双人球员卡':'双打邀请卡',1020,77,36,lime);
   ctx.textAlign='left';

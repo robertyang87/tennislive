@@ -11,6 +11,9 @@ files = ["index.html", "style.css", "app.js", "sound.js", "tokens.css"]
 files += ["img/" + n + ".jpg" for n in "artist calculator clutch defender dive elegant hero queen cover murray monfils sabalenka".split()]
 files.append("img/logo.png")
 assert len(files) == len(set(files)) == 18
+brand = ROOT.parent / "assets/logo/brand/account/avatar-ballfill-1024.png"
+if brand.is_file():
+    assert (SRC / "img/logo.png").read_bytes() == brand.read_bytes(), "Check the Xiaohongshu account avatar"
 for name in files:
     p = SRC / name
     assert p.is_file() and not p.is_symlink() and p.resolve() == p and p.stat().st_size > 0
@@ -23,7 +26,7 @@ audio_path = SRC / "music.mp3"
 assert audio_path.is_file() and not audio_path.is_symlink() and audio_path.stat().st_size
 music = b64encode(audio_path.read_bytes()).decode()
 html = html.replace('src="music.mp3"', 'src="data:audio/mpeg;base64,'+music+'"')
-zip_path = DIST / "Tennis-Manga-1.0.1.zip"
+zip_path = DIST / "Tennis-Manga-1.0.2.zip"
 with ZipFile(zip_path,"w") as z:
     for name in files:
         z.writestr(ZipInfo(name), html.encode() if name == "index.html" else (SRC / name).read_bytes(),compress_type=ZIP_DEFLATED,compresslevel=9)
@@ -43,4 +46,4 @@ for name in files[5:]:
 js = js.replace('function asset(path){return path}', 'const assets='+repr(assets)+';\nfunction asset(path){return assets[path]}')
 for name,code in [('app.js',js),('sound.js',sound)]:
     preview = preview.replace('<script src="'+name+'"></script>','<script>'+code+'</script>')
-(DIST / "Tennis-Manga.html").write_text(preview, encoding="utf8")
+(DIST / "Tennis-Manga-1.0.2.html").write_text(preview, encoding="utf8")
