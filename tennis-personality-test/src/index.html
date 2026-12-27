@@ -11,8 +11,8 @@
 <main class="home">
   <button id="sound" aria-label="开启音乐" aria-pressed="false" hidden><i></i><i></i><i></i><i></i><span>音乐</span></button>
   <section id="start" class="screen">
-    <div class="cover photo"><img src="img/hero.jpg" alt="球场灯光下，四位网球选手跃起击球"></div>
-    <header class="nav"><strong class="brand"><i class="ball"></i>网球时差</strong>
+    <div class="cover photo"><img src="img/cover.jpg" alt="郑钦文与阿尔卡拉斯背靠背的网球漫画"></div>
+    <header class="nav"><strong class="brand"><img class="ball" src="img/logo.png" alt="">网球时差</strong>
       <button class="text" id="rules">测试说明</button></header>
     <div class="intro">
       <h1 tabindex="-1">你是哪种<br>网球人格<span>？</span></h1>
@@ -27,7 +27,7 @@
     <h3>跟着第一反应选</h3><p>每题选一个答案，选好自动进入下一题。点「上一题」就能改。8 题答完，你会得到一张专属网球人格卡。</p>
     <h3>契合度怎么算？</h3><p>每个选项给两种人格分别加 2 分和 1 分，得分最高的人格胜出。同分按预设顺序取第一种。契合度从 72% 起，每分加 2 个百分点，最高 98%。仅供娱乐，不代表真实概率或心理评估。</p>
     <h3>找个搭档试试</h3><p>把邀请卡发给球友，再选对方测出的人格，看看你们适合并肩作战，还是隔网过招。</p>
-    <small>本工具不保存答案。球员仅为文字提及，插画不代表球员本人。关闭后需重新作答。</small>
+    <small>本工具不保存答案。AI 生成球星漫画，仅供娱乐，非球员代言。关闭后需重新作答。</small>
     <button class="primary" id="play">开始测试<i class="arrow"></i></button>
   </section>
   <section id="quiz" class="screen" hidden>
@@ -43,9 +43,10 @@
     <div class="portrait photo"><img id="rimg" alt=""></div>
     <header class="nav"><button class="back" id="edit">改答案</button><button class="text" id="again">再测一次</button></header>
     <div class="identity pad">
-      <div class="overline"><i class="ball"></i>我的网球人格</div>
+      <div class="overline"><img class="ball" src="img/logo.png" alt="">我的网球人格</div>
       <div class="score"><h2 id="rname" tabindex="-1"></h2><div><b id="rmatch"></b>契合度</div></div>
       <div id="rplayer"></div>
+      <div class="portraits" id="skin" role="group" aria-label="选择我的卡面球员" hidden></div>
       <p id="rverdict"></p><div id="rtraits"></div>
       <button class="primary" id="invite">生成双打邀请卡<i class="arrow"></i></button>
       <button class="secondary" id="pair">和球友配对</button>
@@ -63,6 +64,7 @@
     <h2 tabindex="-1">你们适合打双打吗？</h2>
     <p>选出球友测到的网球人格</p>
     <div id="people"></div>
+    <div class="portraits" id="guest" role="group" aria-label="选择球友的卡面球员" hidden></div>
     <div id="relation" aria-live="polite"></div>
     <button class="primary" id="together">生成双打邀请卡<i class="arrow"></i></button>
   </section>

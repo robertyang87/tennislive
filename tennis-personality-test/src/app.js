@@ -70,7 +70,41 @@ const $=id=>document.getElementById(id);
 const text=(id,value)=>{$(id).textContent=value};
 const on=(id,action)=>$(id).addEventListener('click',action);
 const short=s=>s.split('（')[0];
-const focusY={"img/queen.jpg":23,"img/clutch.jpg":25,"img/elegant.jpg":33,"img/hero.jpg":45,"img/calculator.jpg":28,"img/artist.jpg":56,"img/dive.jpg":58,"img/defender.jpg":58};
+// Keep the original default per personality. Alternate artwork follows player order.
+const alternates={power:'img/sabalenka.jpg',defender:'img/murray.jpg',artist:'img/monfils.jpg'};
+const focusY={'img/queen.jpg':16,'img/clutch.jpg':16,'img/elegant.jpg':17,'img/hero.jpg':18,
+  'img/calculator.jpg':22,'img/artist.jpg':19,'img/dive.jpg':12,'img/defender.jpg':20,
+  'img/murray.jpg':16,'img/monfils.jpg':16,'img/sabalenka.jpg':16};
+function asset(path){return path}
+function portrait(key,n){return n&&alternates[key]?alternates[key]:RIMG[key]}
+function player(key,n){return TYPES[key].player.split(' / ')[n||0]}
+let mySkin=0,guestSkin=0;
+function selector(id,key,selected,apply){
+  const box=$(id);
+  box.hidden=!alternates[key];
+  text(id,'');
+  if(box.hidden)return;
+  TYPES[key].player.split(' / ').forEach((name,n)=>{
+    const button=document.createElement('button');
+    const photo=document.createElement('img');
+    photo.alt='';
+    photo.src=asset(portrait(key,n));
+    button.appendChild(photo);
+    button.appendChild(document.createTextNode(name));
+    button.setAttribute('aria-pressed',String(n===selected));
+    button.addEventListener('click',()=>{
+      Array.from(box.children).forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+      apply(n);
+    });
+    box.appendChild(button);
+  });
+}
+function choosePortrait(n){
+  mySkin=n;
+  picture('rimg',portrait(result.key,n));
+  $('rimg').alt=player(result.key,n)+' · 球星漫画';
+  if(alternates[result.key])text('rplayer','匹配球员 · 选一张你喜欢的卡面');
+}
 let current='start',answers=[],idx=0,locked=false,result,fromCard=false,friend=null;
 let epoch=0;
 function show(id){
@@ -85,8 +119,10 @@ function show(id){
 }
 function picture(id,src){
   const img=$(id);
-  img.style.objectPosition='50% '+focusY[src]+'%';
-  img.src=src;
+  // A narrow question strip needs the eyes nearer its centre.
+  const shift=id==='qimg'?7:0;
+  img.style.objectPosition='50% '+(focusY[src]+shift)+'%';
+  img.src=asset(src);
 }
 function begin(){
   idx=0;
@@ -140,9 +176,10 @@ function render(){
 function finish(){
   result=outcome(answers);
   const t=TYPES[result.key];
-  picture('rimg',RIMG[result.key]);
+  choosePortrait(0);
+  selector('skin',result.key,0,choosePortrait);
   text('rname',t.name);
-  text('rplayer','匹配球员 · '+t.player);
+  if(!alternates[result.key])text('rplayer','匹配球员 · '+t.player);
   text('rmatch',result.match+'%');
   text('rverdict',t.verdict);
   ['partner','enemy','outfit'].forEach(k=>text(k,t[k]));
@@ -175,15 +212,19 @@ function compare(a,b){
 on('pair',()=>{
   text('people','');text('relation','');
   friend=null;
+  $('guest').hidden=true;
+  guestSkin=0;
   text('together','邀请球友来测');
   keys.forEach(k=>{
     const b=document.createElement('button'),img=document.createElement('img');
     b.className='person';
     b.setAttribute('aria-pressed','false');
-    img.src=RIMG[k];img.alt='';
+    img.src=asset(RIMG[k]);img.alt='';
     b.appendChild(img);b.appendChild(document.createTextNode(TYPES[k].name));
     b.addEventListener('click',()=>{
       friend=k;
+      guestSkin=k===result.key&&alternates[k]?1-mySkin:0;
+      selector('guest',k,guestSkin,n=>{guestSkin=n});
       document.querySelectorAll('.person').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
       const pair=compare(result.key,k);
       text('relation','');
@@ -264,15 +305,15 @@ connect();
 window.addEventListener('resize',inset);
 
 // Poster uses only the packaged illustrations and the current result.
-function loadImage(key){
+function loadImage(path){
   return new Promise((resolve,reject)=>{
     const img=new Image();
     img.onload=()=>resolve(img);
     img.onerror=reject;
-    img.src=RIMG[key];
+    img.src=asset(path);
   });
 }
-function paint(canvas,images,other){
+function paint(canvas,images,other,logo){
   const ctx=canvas.getContext('2d');
   const color=role=>getComputedStyle(document.documentElement).getPropertyValue('--tl-'+role).trim();
   const lime=color('primary'),white=color('foreground'),navy=color('background');
@@ -284,40 +325,55 @@ function paint(canvas,images,other){
     ctx.fillText(s,x,y,max);
   }
   ctx.fillStyle=navy;ctx.fillRect(0,0,1080,1440);
+  const paired=images.length===2;
+  const top=126,h=830;
   images.forEach((img,i)=>{
-    const w=1080/images.length,h=970,k=Math.max(w/img.width,h/img.height);
-    const y=(h-img.height*k)*focusY[RIMG[i?other:result.key]]/100;
-    ctx.save();ctx.beginPath();ctx.rect(i*w,0,w,h);ctx.clip();
-    const anchor={fighter:.68,defender:.67,artist:.65,power:.32};
-    const x=anchor[i?other:result.key]||.5;
-    ctx.drawImage(img,i*w+(w-img.width*k)*x,y,img.width*k,img.height*k);
+    const w=1080/images.length,k=Math.max(w/img.width,h/img.height);
+    const key=i?other:result.key;
+    const focal=focusY[portrait(key,i?guestSkin:mySkin)];
+    const y=top+(h-img.height*k)*(focal+(key==='defender'||key==='calculator'?10:3))/100;
+    ctx.save();ctx.beginPath();ctx.rect(i*w,top,w,h);ctx.clip();
+    ctx.drawImage(img,i*w+(w-img.width*k)/2,y,img.width*k,img.height*k);
     ctx.restore();
   });
-  if(duo){
-    ctx.fillStyle=lime;ctx.fillRect(537,0,6,820);
-    ctx.beginPath();ctx.arc(540,460,61,0,Math.PI*2);ctx.fill();
-    write('×',517,480,72,navy);
+  if(paired){
+    ctx.fillStyle=lime;ctx.fillRect(537,top,6,h);
+    ctx.beginPath();ctx.arc(540,525,47,0,Math.PI*2);ctx.fill();
+    ctx.textAlign='center';
+    write('×',540,545,60,navy);
+    ctx.textAlign='left';
   }
-  const g=ctx.createLinearGradient(0,0,0,970);
-  g.addColorStop(0,navy+'de');g.addColorStop(.21,navy+'00');
-  g.addColorStop(.52,navy+'00');g.addColorStop(1,navy);
-  ctx.fillStyle=g;ctx.fillRect(0,0,1080,970);
-  write('网球时差   /   网球人格测试',60,96,36,white);
-  write(duo?'双人球员卡':'双打邀请卡',814,96,36,lime);
-  write(duo?t.name+'  ×  '+TYPES[other].name:'我的网球人格',60,771,46,lime);
+  const g=ctx.createLinearGradient(0,top,0,top+h);
+  g.addColorStop(0,'transparent');g.addColorStop(.49,'transparent');
+  g.addColorStop(.8,navy+'ce');g.addColorStop(1,navy);
+  ctx.fillStyle=g;ctx.fillRect(0,top,1080,h);
+  ctx.drawImage(logo,41,19,88,88);
+  write('网球时差',136,81,46,white,300,900);
+  ctx.textAlign='right';
+  write(duo?'双人球员卡':'双打邀请卡',1020,77,36,lime);
+  ctx.textAlign='left';
+  write(duo?t.name+'  ×  '+TYPES[other].name:'我的网球人格',60,778,44,lime);
   ctx.save();ctx.translate(60,922);ctx.transform(1,0,-.11,1,0,0);
   write(duo?compare(result.key,other).headline:t.name,0,0,132,white,950,900);ctx.restore();
   if(duo){
-    write(t.player+'  ×  '+TYPES[other].player,60,1014,42,lime);
+    const names=paired?player(result.key,mySkin)+'  ×  '+player(other,guestSkin):'共同匹配 · '+player(result.key,mySkin);
+    write(names,60,1014,42,lime);
     write('下次约球，你守底线，还是我来？',60,1142,55,white);
   }else{
-    write(t.player+'   ·   契合度 '+result.match+'%',60,1009,46,lime);
-    const lines=t.verdict.match(/.{1,21}(?:[，。！？、]|$)|.{1,21}/g)||[];
+    write(player(result.key,mySkin)+'   ·   契合度 '+result.match+'%',60,1009,46,lime);
+    // Prefer a sentence boundary and leave no isolated punctuation.
+    const ends=[];
+    for(let j=6;j<t.verdict.length-5;j++){
+      if(/[。，！？]/.test(t.verdict[j-1])&&j<=21&&t.verdict.length-j<=21)ends.push(j);
+    }
+    const rank=j=>Math.abs(t.verdict.length/2-j)+(t.verdict[j-1]==='，'?4:0);
+    const split=ends.sort((a,b)=>rank(a)-rank(b))[0]||Math.ceil(t.verdict.length/2);
+    const lines=[t.verdict.slice(0,split),t.verdict.slice(split)];
     lines.forEach((line,i)=>write(line,60,1102+i*60,44,white,960,500));
   }
   ctx.fillStyle=lime;ctx.fillRect(0,1220,1080,220);
   write(duo?'搭档还是对手？球场见！':'找一位「'+short(t.partner)+'」',60,1321,67,navy,950,900);
-  write(duo?'你是哪种网球人格？   ·   仅供娱乐':'你是哪种网球人格？测完来组队！   ·   仅供娱乐',62,1391,35,navy);
+  write(duo?'你是哪种网球人格？   ·   AI 漫画，仅供娱乐':'你是哪种网球人格？测完来组队！   ·   AI 漫画，仅供娱乐',62,1391,35,navy);
 }
 function makeCard(other){
   const canvas=$('poster');
@@ -326,9 +382,13 @@ function makeCard(other){
   canvas.hidden=$('send').hidden=$('fallback').hidden=$('challenge').hidden=true;
   $('send').disabled=$('challenge').disabled=false;
   text('status','正在生成球员卡…');
-  timed(Promise.all([result.key].concat(other?[other]:[]).map(loadImage))).then(imgs=>{
+  const paths=[portrait(result.key,mySkin)];
+  if(other&&portrait(other,guestSkin)!==paths[0])paths.push(portrait(other,guestSkin));
+  paths.push('img/logo.png');
+  timed(Promise.all(paths.map(loadImage))).then(imgs=>{
     if(epoch!==stamp)return;
-    paint(canvas,imgs,other);
+    const logo=imgs.pop();
+    paint(canvas,imgs,other,logo);
     canvas.setAttribute('aria-label',other?TYPES[result.key].name+'和'+TYPES[other].name+'，'+compare(result.key,other).headline:copyText());
     canvas.hidden=false;
     $('challenge').hidden=$('send').hidden=!can('share',9530);

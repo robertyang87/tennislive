@@ -59,6 +59,16 @@ const execute=s=>vm.runInContext(s,context);
 const tick=()=>new Promise(r=>setImmediate(r));
 async function test(){
  execute(script);
+ const portraits={'费德勒':'elegant','纳达尔':'dive','德约科维奇':'calculator','阿尔卡拉斯':'hero',
+   '郑钦文':'queen','萨巴伦卡':'sabalenka','高芙':'defender','穆雷':'murray','巴蒂':'artist',
+   '孟菲尔斯':'monfils','小威廉姆斯':'clutch'};
+ const actual=execute('keys.flatMap(k=>TYPES[k].player.split(" / ").map((name,i)=>[name,portrait(k,i)]))');
+ assert.equal(actual.length,11);
+ for(const [name,path] of actual){
+   assert.equal(path,'img/'+portraits[name]+'.jpg');
+   assert(fs.existsSync(__dirname+'/src/'+path));
+ }
+ console.log('11 player and image bindings OK');
  assert.equal(execute('version({miniToolEnv:{buildVersion:"9530007"}})'),9530);
  assert.equal(execute('version({miniToolEnv:{buildVersion:"9530"}})'),0);
  assert.equal(execute('compare("elegant","fighter").headline'),'双向最佳搭档');
@@ -70,7 +80,18 @@ async function test(){
     await tick();assert.equal(execute('idx'),i+1);
   }
   assert.equal(el('rname').textContent,TYPES[k].name);
-  assert.equal(el('rimg').src,RIMG[k]);
+  assert.equal(el('rimg').src,execute('asset(RIMG[result.key])'));
+  const choice=TYPES[k].player.split(' / ');
+  assert.equal(el('skin').hidden,choice.length===1);
+  if(choice.length>1){
+    el('skin').children[1].click();
+    assert.equal(el('rimg').src,execute('asset(alternates[result.key])'));
+    assert(el('rimg').alt.startsWith(choice[1]));
+    el('invite').click();await tick();
+    assert.equal(el('poster').hidden,false);
+    assert.equal(el('rname').textContent,TYPES[k].name);
+    assert.equal(execute('result.match'),outcome(examples[k]).match);
+  }
   el('edit').click();el('prev').click();
   for(const c of examples[k].slice(6)){el('opts').children[c].click();await tick()}
   assert.equal(execute('result.match'),outcome(examples[k]).match);
@@ -81,6 +102,11 @@ async function test(){
   el('pair').click();
   for(const p of el('people').children){
    p.click();assert(el('relation').children.length>=2);
+   if(!el('guest').hidden){
+     el('guest').children[1].click();assert.equal(execute('guestSkin'),1);
+     el('together').click();await tick();assert.equal(el('poster').hidden,false);
+     el('guest').children[0].click();assert.equal(execute('guestSkin'),0);
+   }
    el('together').click();await tick();assert.equal(el('poster').hidden,false);
   }
  }

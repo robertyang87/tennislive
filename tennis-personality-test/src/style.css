@@ -31,12 +31,11 @@ small{display:block;color:var(--tl-dim);font-size:var(--tl-text-xs);margin-top:1
 .back{display:flex;align-items:center}
 .back:before,.arrow:after{content:"";width:9px;height:9px;border-left:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:0 7px 0 3px}
 .brand,.overline{display:flex;align-items:center;font-weight:800;letter-spacing:1px}
-.ball{display:inline-block;width:23px;height:23px;border-radius:50%;background:var(--tl-lime);transform:rotate(36deg);position:relative;overflow:hidden;margin-right:9px}
-.ball:before,.ball:after{content:"";position:absolute;width:85%;height:115%;border-radius:50%;border:2px solid var(--tl-ink);top:-16%;left:-66%}
-.ball:after{left:63%}
+.ball{width:30px;height:30px;border-radius:50%;flex:none;margin-right:7px}
+.brand{font-weight:900;letter-spacing:.025em}
 #start{display:flex;flex-direction:column}
 .cover{height:62vh;height:62svh;min-height:250px;flex:auto}
-.cover img{object-position:50% 46%}
+.cover img{object-position:50% 34%;max-height:148vw;top:auto;bottom:0}
 .intro{position:relative;margin-top:-12vh;margin-top:-12svh}
 h1{font-size:56px;font-size:clamp(44px,14.8vw,72px);line-height:1.06;letter-spacing:-.045em;transform:skew(-7deg);font-weight:900;-webkit-text-stroke:1.2px;display:inline-block;text-shadow:0 3px 24px var(--tl-background)}
 h1 span{color:var(--tl-lime);letter-spacing:-.3em}
@@ -65,7 +64,7 @@ h1 span{color:var(--tl-lime);letter-spacing:-.3em}
 .portrait{height:43vh;height:43svh;min-height:240px;max-height:430px}
 .identity{position:relative;margin-top:-68px}
 .overline{color:var(--tl-lime);font-size:var(--tl-text-sm)}
-.overline .ball{width:18px;height:18px}
+.overline .ball{width:24px;height:24px}
 .score{display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px}
 .score h2{font-size:33px;font-size:clamp(28px,8.9vw,42px);letter-spacing:-.04em;line-height:1.2;font-weight:900;transform:skew(-6deg);margin:0}
 .score div{font-size:11px;color:var(--tl-dim);text-align:right}
@@ -143,3 +142,15 @@ main{position:relative}
 }
 
 .step{animation:arrive var(--tl-duration-fast) var(--tl-ease-out)}
+
+.portraits{display:flex;margin:12px 0;align-items:center;flex-wrap:wrap}
+.portraits button{display:flex;align-items:center;justify-content:center;flex:auto;padding:5px 9px;margin:3px 0;border-radius:var(--tl-radius-lg);border:1px solid var(--tl-input);font-size:var(--tl-text-sm);background:var(--tl-card)}
+.portraits button+button{margin-left:8px}
+.portraits img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 28%;margin-right:7px}
+.portraits [aria-pressed="true"]{border-color:var(--tl-primary);color:var(--tl-primary)}
+.portraits [aria-pressed="true"]:after{content:"✓";margin-left:6px}
+#guest:before{content:"球友卡面";display:block;width:100%;color:var(--tl-dim);font-size:var(--tl-text-sm)}
+#result .portrait img{top:var(--tl-top);height:calc(100% - var(--tl-top))}
+#result .portrait:after{top:var(--tl-top);height:calc(100% - var(--tl-top))}
+@media(max-width:359px){.portraits button{padding:4px;font-size:var(--tl-text-xs)}.portraits img{margin-right:4px;width:26px;height:26px}}
+@media(min-width:820px) and (min-height:530px){.cover img{max-height:none}}
