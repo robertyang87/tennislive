@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const read = file=>fs.readFileSync(__dirname+'/'+file,'utf8');
 const script = read('src/app.js');
-const data = vm.runInNewContext(script.split('const $=')[0]+';({Q,TYPES,QIMG,RIMG,keys,outcome})');
+const data = vm.runInNewContext(script.split('const $=')[0]+';({Q,TYPES,QIMG,RIMG,keys,outcome,profiles,difference,signature})');
 const {Q,TYPES,RIMG,keys,outcome}=data;
 const reference = ['elegant','dive','calculator','hero','queen','defender','artist','clutch'];
 const tally=keys.map(()=>0);
@@ -16,24 +16,31 @@ keys.forEach((key,i)=>{
   assert.equal(RIMG[key],'img/'+reference[i]+'.jpg');
   for(const field of ['partner','enemy'])assert(keys.some(k=>TYPES[k].name===TYPES[key][field].split('（')[0]));
 });
+const {profiles,signature,difference}=data;
+const ranges=Array.from({length:4},()=>new Set());
+for(const question of Q){
+ assert(question[2].includes('TA'));assert.equal(question[1].map(x=>x[1]).sort((a,b)=>a-b).join(),'-3,-1,1,3');
+}
+for(const k of keys)assert.equal(profiles[k].reduce((sum,v)=>sum+v*v,0),14);
 for(let n=0;n<65536;n++){
   const a=Q.map((_,i)=>(n>>(i*2))&3);
-  const score=Object.fromEntries(keys.map(k=>[k,0]));
-  a.forEach((v,i)=>Q[i][1][v][1].forEach((k,j)=>score[k]+=j===0?2:1));
-  const sorted=Object.entries(score).sort((a,b)=>b[1]-a[1]);
-  const [k,top]=sorted[0];
-  if(top===sorted[1][1])ties++;
+  const v=Array.from({length:4},(_,i)=>Q[i][1][a[i]][1]+Q[i+4][1][a[i+4]][1]);
   const r=outcome(a);
-  assert.equal(r.key,k);
-  assert.equal(r.match,Math.min(98,72+top*2));
-  assert.deepEqual({...r.score},score);
-  assert.equal(r.tied.join(),sorted.slice(1).filter(row=>row[1]===top).map(row=>row[0]).join());
-  tally[keys.indexOf(k)]++;
-  if(!examples[k])examples[k]=a;
+  assert.equal(v.join(),r.values.join());
+  v.forEach((m,i)=>ranges[i].add(m));
+  // Equal-norm profiles make the dot product an independent check of nearest-card selection.
+  const dot=k=>profiles[k].reduce((total,p,i)=>total+v[i]*p,0);
+  const top=Math.max(...keys.map(dot)),best=keys.filter(k=>dot(k)===top);
+  assert.equal([r.key,...r.tied].join(),best.join());
+  assert.equal(signature(r).split(' · ').length,4);
+  if(r.tied.length)ties++;
+  tally[keys.indexOf(r.key)]++;
+  if(!r.tied.length&&!examples[r.key])examples[r.key]=a;
 }
-assert.equal(ties,16948);
-assert.equal(tally.join(),'9285,12981,8926,8660,7804,8905,5178,3797');
+for(const range of ranges)assert.equal([...range].sort((a,b)=>a-b).join(),'-6,-4,-2,0,2,4,6');
+assert.equal(Object.keys(examples).length,8);
 console.log('65536 paths, ties:',ties,'counts:',tally.join(', '));
+console.log(Object.entries(examples).map(([k,a])=>k+' '+a.map(n=>'ABCD'[n]).join('')).join(' | '));
 class Element {
   constructor(){this.children=[];this.style={};this.attrs={};this.classList={toggle(){},add(){},remove(){}}}
   set textContent(s){this.value=s;this.children=[]}
@@ -75,7 +82,7 @@ async function test(){
  assert.equal(execute('version({miniToolEnv:{buildVersion:"9530"}})'),0);
  assert.equal(execute('compare("elegant","fighter").headline'),'双向最佳搭档');
  for(const k of keys){
-  el('go').click();
+  el('solo').click();
   for(const c of examples[k]){
     const i=execute('idx');
     el('opts').children[c].click();el('opts').children[(c+1)%4].click();
@@ -92,11 +99,11 @@ async function test(){
     el('invite').click();await tick();
     assert.equal(el('poster').hidden,false);
     assert.equal(el('rname').textContent,TYPES[k].name);
-    assert.equal(execute('result.match'),outcome(examples[k]).match);
+    assert.equal(execute('result.values.join()'),outcome(examples[k]).values.join());
   }
   el('edit').click();el('prev').click();
   for(const c of examples[k].slice(6)){el('opts').children[c].click();await tick()}
-  assert.equal(execute('result.match'),outcome(examples[k]).match);
+  assert.equal(execute('result.values.join()'),outcome(examples[k]).values.join());
   el('draft').click();assert.equal(el('route').hidden,true);
   assert(el('message').textContent.includes(TYPES[k].partner));
   el('invite').click();await tick();
@@ -117,11 +124,10 @@ async function test(){
    for(const c of choices){el('opts').children[c].click();await tick()}
  };
  for(const k of keys){
-   el('go').click();await round(examples[k]);
+   el('solo').click();await round(examples[k]);
    const original=execute('answers.join()');
-   assert.equal(el('choices').children.length,3);
-   const points=el('evidence').children.reduce((n,row)=>n+Number(row.children[2].textContent),0);
-   assert.equal(points,execute('result.score[result.key]'));
+   assert.equal(el('choices').children.length,4);
+   assert.equal(el('evidence').children.length,4);
    el('pair').click();el('handoff').click();el('serve').click();el('prev').click();
    assert.equal(execute('current'),'pass');assert.equal(execute('answers.join()'),original);
    el('stopPass').click();
@@ -140,6 +146,42 @@ async function test(){
    }
  }
  console.log('64 two-round paths, answer comparison, avatars and replay OK');
+ for(const k of keys){
+   el('go').click();await round(examples[k]);
+   assert.equal(execute('current'),'observerPass');
+   el('rate').click();assert(el('qtext').textContent.includes('TA'));
+   el('prev').click();assert.equal(execute('current'),'observerPass');
+   assert.equal(execute('answers.join()'),examples[k].join());
+   const evaluate=[examples[k],examples.artist,examples.defender];
+   for(let i=0;i<3;i++){
+     el('rate').click();
+     assert.equal(execute('answers.length'),0);
+     await round(evaluate[i]);
+     assert.equal(execute('current'),'sealed');
+     assert.equal(el('moreBefore').hidden,i===2);
+     if(i<2)el('moreBefore').click();
+   }
+   el('reveal').click();assert.equal(execute('current'),'mirror');
+   assert.equal(el('moreAfter').hidden,true);
+   for(let i=0;i<3;i++){
+     el('viewTabs').children[i].click();
+     assert.equal(execute('answers.join()'),examples[k].join());
+     assert.equal(el('mineType').textContent,TYPES[k].name);
+     assert.equal(el('seenType').textContent,TYPES[outcome(evaluate[i]).key].name);
+     assert.equal(el('mirrorAnswers').children.length,8);
+     assert.equal(el('mirrorMeter').children.length,4);
+     assert.equal(execute('mirrorData().count'),examples[k].filter((c,j)=>c===evaluate[i][j]).length);
+     if(!i)assert.equal(execute('mirrorData().delta.equal'),4);
+     el('mirrorCard').click();await tick();assert.equal(el('poster').hidden,false);
+     el('words').click();assert(el('message').textContent.includes('球友眼中的我'));
+     el('cancel').click();el('cardBack').click();assert.equal(execute('current'),'mirror');
+   }
+   el('pair').click();el('handoff').click();el('serve').click();await round(examples.fighter);
+   assert.equal(execute('reviews.length'),3);
+   el('mirrorBtn').click();assert.equal(execute('current'),'mirror');
+ }
+ el('solo').click();assert.equal(execute('reviews.length'),0);await round(examples.fighter);
+ console.log('Blind comparison, 1–3 reviewers, handoff, reset, mirrored posters and doubles isolation OK');
  window.xhs={miniTool:{getLaunchOptions:async()=>({miniToolEnv:{buildVersion:9533001}}),
    interactionOpenApi:async v=>{draft=v;return {routed:true}},share:async v=>{shared=v}}};
  await execute('connect()');

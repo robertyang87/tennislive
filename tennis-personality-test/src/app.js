@@ -8,64 +8,99 @@ const TYPES={
  artist:{name:"艺术家型",player:"巴蒂 / 孟菲尔斯",verdict:"你打球像即兴演出。切削、放小球、胯下击球——快乐比比分重要。",traits:["球商高","花活多","享受比赛"],outfit:"复古拼色+个性配饰，回头率拉满",partner:"冷静计算型（一个浪一个稳）",enemy:"不服输型（把你的花活全救回来）"},
  clutch:{name:"大心脏女王型",player:"小威廉姆斯",verdict:"越是关键分，你越敢下手。天生为大场面而生。",traits:["关键分不手软","统治力","气场两米八"],outfit:"全黑或亮片元素，决赛夜造型",partner:"冷静计算型（稳住局面等你收割）",enemy:"优雅全能型（用节奏化解你的力量）"}
 };
+// Each signed answer points to one end of a scale. Option order varies by question.
+const axes=[
+  ['进攻倾向','主动进攻','防守反击','攻','守','先把对手调动起来','先把球救回来，等反击机会'],
+  ['决策方式','直觉出手','理性计算','感','算','看准空当就出手','先看站位，再选落点'],
+  ['情绪表达','激情外放','冷静内敛','燃','静','打出好球一定要喊出来','赢了关键分也不露声色'],
+  ['比赛风格','自由创造','稳定执行','变','稳','愿意换个花样拿分','信任练得最熟的套路']
+];
+const situations=['赛点发球','接发站位','破发一刻','网前机会','底线相持','关键一拍','意外失误','双打配合'];
+// Answer text describes observable behaviour in either perspective.
 const Q=[
- ["抢十打到 8 比 9，轮到你发球，你怎么发？",[
-   ["拼一记大角度 ACE，输也要站着输",["clutch","power"]],
-   ["先发进区，跟对手打相持",["calculator","defender"]],
-   ["深呼吸，按平时的节奏发",["queen","elegant"]],
-   ["突然发个侧旋，把对手拉到场外",["artist","fighter"]]]],
- ["明天约了球，你怎么挑球衣？",[
-   ["好看第一，拍照要出片",["elegant","artist"]],
-   ["功能第一，口袋和透气最重要",["defender","calculator"]],
-   ["气场第一，上场就要压住对方",["queen","clutch"]],
-   ["亮色第一，跑起来要有风",["power","fighter"]]]],
- ["首轮就碰上头号种子，你怎么想？",[
-   ["越强越兴奋，就想正面刚",["fighter","power"]],
-   ["先研究对方弱点，再制定计划",["calculator","artist"]],
-   ["做好自己的事，节奏不乱",["defender","elegant"]],
-   ["目标不变，谁来都一样打",["queen","clutch"]]]],
- ["比赛结束，哪件事让你最不甘心？",[
-   ["明明能赢，却因为保守输掉",["power","clutch"]],
-   ["被对手磨到没脾气，活活耗死",["queen","artist"]],
-   ["关键分手软，赛后越想越气",["fighter","calculator"]],
-   ["打得难看，赢了也不开心",["artist","elegant"]]]],
- ["周末空出半天，你最想做什么？",[
-   ["约球拍照，仪式感要有",["elegant","queen"]],
-   ["挑战新项目，越刺激越好",["power","artist"]],
-   ["按计划训练，补上自己的短板",["calculator","fighter"]],
-   ["和朋友组队比赛，赢了请喝奶茶",["defender","clutch"]]]],
- ["看台上有人嘘你，你怎么回应？",[
-   ["对着看台怒吼，把气势吼回来",["clutch","power"]],
-   ["装听不见，专注下一分",["defender","calculator"]],
-   ["越嘘越来劲，专打给他们看",["fighter","queen"]],
-   ["笑一笑，用一个神仙球回应",["artist","defender"]]]],
- ["明天打双打，你最想和谁组队？",[
-   ["网前杀手，负责终结",["power","clutch"]],
-   ["底线铁闸，怎么打都不失误",["defender","calculator"]],
-   ["默契型，不用说话就懂你",["elegant","artist"]],
-   ["斗志型，落后时能把你喊醒",["fighter","queen"]]]],
- ["球拍包上只能印一句话，你选哪句？",[
-   ["优雅，永不过时",["elegant","artist"]],
-   ["还没结束，就不算输",["fighter","defender"]],
-   ["冷静的人，笑到最后",["calculator","queen"]],
-   ["大场面，就是为我准备的",["clutch","power"]]]]
+  ["抢十打到 8 比 9，轮到你发球，怎么发？", [
+    ["瞄着边线，拼一记 ACE",3],
+    ["发外角，争取下一拍抢攻",1],
+    ["多加点旋转，准备打相持",-1],
+    ["先稳稳发进，等对方露破绽",-3]
+  ], "抢十打到 8 比 9，TA 会怎么发球？"],
+  ["对手准备发二发，你怎么选接发站位？", [
+    ["回想前几次落点，提前站好",-3],
+    ["先看对手站哪，再微调半步",-1],
+    ["盯住抛球，临场挪一步",1],
+    ["凭第一感觉，直接选边",3]
+  ], "对手准备发二发，TA 怎么选接发站位？"],
+  ["拼了二十多拍，你终于破发了！下一秒呢？", [
+    ["举起双臂，大喊一声",3],
+    ["转身握拳，喊声好球",1],
+    ["轻轻点头，走回底线",-1],
+    ["面不改色，准备下一分",-3]
+  ], "拼了二十多拍才破发，TA 会怎么庆祝？"],
+  ["对手挑了个半高球，你在网前怎么处理？", [
+    ["用练得最熟的高压收尾",-3],
+    ["照常截击，落点稍微调一调",-1],
+    ["手腕一收，卸力放个短球",1],
+    ["假装大力扣杀，轻轻一磕",3]
+  ], "对手挑了个半高球，TA 在网前会怎么打？"],
+  ["底线来回打了十拍，你打算怎么破局？", [
+    ["直接变直线，跟着冲上网",3],
+    ["往前踩一步，提早抢上升点",1],
+    ["多磨两拍，等球变浅再进场",-1],
+    ["继续回深球，等对方先冒险",-3]
+  ], "底线来回打了十拍，TA 会怎么破局？"],
+  ["两个空当都能打，你怎么决定打哪边？", [
+    ["看一眼空当，凭直觉出手",1],
+    ["手感说了算，顺手就打",3],
+    ["连下一拍怎么衔接也算进去",-3],
+    ["看对手重心，选更难追的那边",-1]
+  ], "两个空当都能打，TA 怎么决定打哪边？"],
+  ["关键分打丢了，你的第一反应是？", [
+    ["拍拍大腿，说声可惜",1],
+    ["大喊一声，给自己打气",3],
+    ["转身理拍线，谁也看不出情绪",-3],
+    ["低头呼口气，慢慢走回去",-1]
+  ], "关键分打丢了，TA 的第一反应是？"],
+  ["双打连赢了两分，下一分怎么跟搭档打？", [
+    ["试个新站位，换换节奏",1],
+    ["照刚才的套路，再来一遍",-3],
+    ["来个假抢网，骗对手变线",3],
+    ["沿用刚才的配合，微调落点",-1]
+  ], "双打连赢了两分，TA 接下来会怎么打？"]
 ];
 const QIMG=["img/queen.jpg","img/hero.jpg","img/clutch.jpg","img/artist.jpg","img/defender.jpg","img/dive.jpg","img/calculator.jpg","img/elegant.jpg"];
 const RIMG={elegant:"img/elegant.jpg",calculator:"img/calculator.jpg",artist:"img/artist.jpg",fighter:"img/dive.jpg",defender:"img/defender.jpg",queen:"img/queen.jpg",clutch:"img/clutch.jpg",power:"img/hero.jpg"};
 
-// Only the eight choices live in memory. Recompute on finish so edits never stack.
 const keys=Object.keys(TYPES);
-function outcome(answers){
-  const score={};
-  keys.forEach(k=>score[k]=0);
-  answers.forEach((choice,i)=>{
-    const pair=Q[i][1][choice][1];
-    score[pair[0]]+=2;
-    score[pair[1]]++;
-  });
-  const key=keys.reduce((a,b)=>score[b]>score[a]?b:a);
-  return {key,match:Math.min(98,72+score[key]*2),score,
-    tied:keys.filter(k=>k!==key&&score[k]===score[key])};
+// Fictional card profiles, not player performance data. Equal lengths keep distances comparable.
+const profiles={
+  elegant:[1,0,-3,2],fighter:[-1,0,3,-2],calculator:[0,-3,-2,-1],power:[3,2,1,0],
+  queen:[2,-1,0,-3],defender:[-3,-1,0,-2],artist:[0,2,1,3],clutch:[3,-1,2,0]
+};
+function outcome(list){
+  const values=[0,0,0,0];
+  list.forEach((choice,i)=>{values[i%4]+=Q[i][1][choice][1]});
+  const distances={};
+  keys.forEach(k=>distances[k]=values.reduce((total,n,i)=>total+(n-profiles[k][i])**2,0));
+  const key=keys.reduce((a,b)=>distances[b]<distances[a]?b:a);
+  return {key,values,tied:keys.filter(k=>k!==key&&distances[k]===distances[key])};
+}
+function axisLabel(i,n){return n===0?'均衡':axes[i][n>0?1:2]}
+function signature(report){
+  return report.values.map((v,i)=>v?axes[i][v>0?3:4]:'衡').join(' · ');
+}
+function difference(me,view){
+  const gaps=me.values.map((v,i)=>Math.abs(v-view.values[i]));
+  const index=gaps.indexOf(Math.max(...gaps));
+  const a=me.values[index],b=view.values[index];
+  const equal=gaps.filter(n=>!n).length;
+  const title=equal===4?'四项球风，完全一致':gaps.filter(g=>g===gaps[index]).length>1?
+    axes[index][0]+'，反差并列最大':'反差最大的是'+axes[index][0];
+  const say=(i,n)=>n===0?'两边都能切换':axes[i][n>0?5:6];
+  let line='四项刻度都对上了。';
+  if(equal<4)line=Math.sign(a)===Math.sign(b)?
+    '同样偏向'+axisLabel(index,a)+'。自测偏了 '+Math.abs(a)/2+' 格，球友评了 '+Math.abs(b)/2+' 格。':
+    '我以为自己「'+say(index,a)+'」，球友却觉得我「'+say(index,b)+'」。';
+  return {index,equal,title,line};
 }
 const $=id=>document.getElementById(id);
 const text=(id,value)=>{$(id).textContent=value};
@@ -109,38 +144,123 @@ function choosePortrait(n){
 let current='start',answers=[],idx=0,locked=false,result,fromCard=false,friend=null;
 let epoch=0;
 let passing=false,firstAnswers=[],secondAnswers=null,cardFriend=null;
-const situations=['赛点发球','赛前穿搭','遇上强敌','赛后复盘','周末安排','看台压力','双打搭档','球场信条'];
-const plays=[
-  ['赛点发球','拼一记 ACE','先稳稳发进','按自己的节奏','侧旋拉开角度'],
-  ['看台起哄','吼回去','专注下一分','越嘘越来劲','笑着秀一拍'],
-  ['理想搭档','网前杀手','底线铁闸','默契搭档','场上打气王']
-];
-const serveLines=['抢十 8 比 9，我照样拼 ACE。','抢十 8 比 9，我先稳稳发进。','抢十 8 比 9，我先深呼吸。','抢十 8 比 9，我发侧旋拉开角度。'];
-const serveShort=['拼 ACE','先发进区','按平时节奏发','发侧旋'];
+let blindStart=false,observing=false,showingMirror=false;
+let reviews=[],selectedReview=0,mirrorSkin=0;
+const serveLines=['抢十 8 比 9，我照样拼 ACE。','抢十 8 比 9，我发外角抢攻。','抢十 8 比 9，我加旋转打相持。','抢十 8 比 9，我先稳稳发进。'];
+const serveShort=['拼 ACE','发外角抢攻','加旋转打相持','先稳稳发进'];
 function item(box,tag,s){
   const el=document.createElement(tag);
   el.textContent=s;box.appendChild(el);return el;
 }
+function meter(id,me,view){
+  text(id,'');
+  axes.forEach(([name,left,right],i)=>{
+    const v=me.values[i],row=item($(id),'div','');
+    row.className='scale';
+    const head=item(row,'div','');
+    item(head,'span',left);item(head,'em',name);item(head,'span',right);
+    const track=item(row,'div','');track.className='track';
+    for(let tick=0;tick<7;tick++)item(track,'i','');
+    const marker=(n,cls)=>{
+      const dot=item(track,'b','');
+      dot.className=cls;dot.style.left=(6-n)/12*100+'%';
+    };
+    marker(v,'meDot');
+    if(view)marker(view.values[i],'theirDot');
+    const desc=n=>n?axisLabel(i,n)+' '+Math.abs(n)/2+' 格':'均衡';
+    const summary='我选'+desc(v)+(view?'，球友选'+desc(view.values[i]):'');
+    row.setAttribute('role','img');row.setAttribute('aria-label',name+'，'+summary);
+    if(!view)head.children[v<0?2:v>0?0:1].className='lit';
+  });
+}
 function showEvidence(){
-  const k=result.key,points=result.score[k];
-  text('ties',result.tied.length?'并列第一的还有「'+result.tied.map(id=>TYPES[id].name).join('」「')+'」':'');
-  $('ties').hidden=!result.tied.length;
-  text('choices','');
-  [0,5,6].forEach((q,i)=>{
-    const row=item($('choices'),'div','');
-    item(row,'span',plays[i][0]);item(row,'b',plays[i][answers[q]+1]);
-  });
+  const tied=result.tied;
+  text('ties',tied.length===7?'四项都在中线，八张卡同分。先展示第一张卡。':
+    tied.length?'同样接近的还有「'+tied.map(id=>TYPES[id].name).join('」「')+'」':'');
+  $('ties').hidden=!tied.length;
+  text('signature',signature(result));
+  meter('choices',result);
   $('analysis').open=false;
-  text('rmatch',points+' 分'+(result.tied.length?' · 并列第一':' · 最高分'));
-  text('why','每题给两种球风分别加 2 分和 1 分。以下选择给「'+TYPES[k].name+'」加了分。');
   text('evidence','');
-  answers.forEach((c,i)=>{
-    const [label,pair]=Q[i][1][c],index=pair.indexOf(k);
-    if(index<0)return;
-    const row=item($('evidence'),'div','');
-    item(row,'span','0'+(i+1));item(row,'span',label);item(row,'b','+'+(2-index));
+  axes.forEach((axis,i)=>{
+    const block=item($('evidence'),'section','');
+    item(block,'h3',axis[0]+'  /  '+axisLabel(i,result.values[i]));
+    [i,i+4].forEach(j=>{
+      const [label,n]=Q[j][1][answers[j]];
+      const row=item(block,'div','');
+      item(row,'span','0'+(j+1));item(row,'span',label);
+      item(row,'b',axis[n>0?3:4]+' '+Math.abs(n));
+    });
   });
-  text('scoreNote',(result.tied.length?'同分时按固定顺序展示第一张卡。':'')+'分数只来自这 8 道题，不能衡量你的真实球技。');
+  text('mirrorBtn',reviews.length?'查看球友眼中的我':'让球友评评我');
+}
+function reviewPrompt(){
+  text('stopReview',reviews.length?'结束盲评':'退出盲评');
+  text('observerNumber','球友 '+(reviews.length+1)+'  /  最多 3 人');
+  show('observerPass');
+}
+function startReview(){
+  observing=true;firstAnswers=answers;answers=[];idx=0;render();
+}
+function endReview(){
+  reviews.push({list:answers,report:outcome(answers)});
+  selectedReview=reviews.length-1;
+  answers=firstAnswers;firstAnswers=[];observing=false;
+  text('mirrorBtn','查看球友眼中的我');
+  text('readyCount','已收到 '+reviews.length+' 份评价');
+  text('sealedGuide',reviews.length===3?'三份评价都已收好。揭晓后可以切换球友，逐题看大家的选择。':'评价已收好。现在可以揭晓，也可以再请一位球友独立作答。');
+  $('moreBefore').hidden=reviews.length>=3;
+  show('sealed');
+}
+function mirrorData(){
+  const {list,report}=reviews[selectedReview];
+  const delta=difference(result,report);
+  const count=list.filter((choice,i)=>choice===answers[i]).length;
+  if(delta.equal===4)delta.line+=count===8?'连 8 道题的答案也完全一样。':'但有 '+(8-count)+' 道题选了不同的打法。';
+  return {list,report,delta,count};
+}
+function showMirror(){
+  const {list,report,delta,count}=mirrorData();
+  mirrorSkin=result.key===report.key?mySkin:0;
+  text('viewTabs','');
+  $('viewTabs').hidden=reviews.length<2;
+  reviews.forEach((v,n)=>{
+    const tab=item($('viewTabs'),'button','球友 '+(n+1));
+    tab.setAttribute('aria-pressed',String(n===selectedReview));
+    tab.addEventListener('click',()=>{selectedReview=n;showMirror()});
+  });
+  text('mineType',TYPES[result.key].name);
+  text('seenType',TYPES[report.key].name);
+  picture('minePhoto',portrait(result.key,mySkin));
+  picture('seenPhoto',portrait(report.key,mirrorSkin));
+  text('minePlayer',player(result.key,mySkin));text('seenPlayer',player(report.key,mirrorSkin));
+  text('mirrorTitle',delta.title);
+  text('mirrorStory',delta.line);
+  text('mirrorTies',(result.tied.length?'你的主卡按并列顺序展示。':'')+(report.tied.length===7?'球友的评价四项均衡，八张卡同分。':report.tied.length?'球友的评价也接近'+report.tied.map(k=>TYPES[k].name).join('、')+'。':''));
+  text('mirrorCount',count+' / 8 题相同');
+  meter('mirrorMeter',result,report);
+  text('mirrorAnswers','');$('mirrorDetails').open=false;
+  answers.forEach((choice,i)=>{
+    const line=item($('mirrorAnswers'),'section','');
+    item(line,'h3','0'+(i+1)+'  '+situations[i]+(choice===list[i]?'  ·  同选':''));
+    item(line,'p','我选　'+Q[i][1][choice][0]);
+    item(line,'p','球友　'+Q[i][1][list[i]][0]);
+  });
+  $('moreAfter').hidden=reviews.length>=3;
+  $('groupNotes').hidden=reviews.length<2;
+  text('groupNotes','');
+  if(reviews.length>1){
+    const differences=reviews.map(entry=>entry.report.values);
+    const matches=reviews.filter(entry=>entry.report.key===result.key).length;
+    const agreement=axes.map(([label],i)=>{
+      const v=differences[0][i];
+      if(!differences.every(row=>Math.sign(row[i])===Math.sign(v)))return '';
+      return label+(v?'偏'+axisLabel(i,v):'均衡');
+    }).filter(Boolean);
+    text('groupNotes',reviews.length+' 位球友中，'+matches+' 位评出的主卡和你相同。'+
+      (agreement.length?'大家的共同印象是'+agreement.join('、')+'。':'四项球风，大家各有看法。'));
+  }
+  show('mirror');
 }
 function sameCount(){return answers.filter((v,i)=>v===secondAnswers[i]).length}
 function duoLine(){
@@ -166,22 +286,32 @@ function picture(id,src){
   img.style.objectPosition='50% '+(focusY[src]+shift)+'%';
   img.src=asset(src);
 }
-function begin(){
+function begin(blind=false){
+  blindStart=blind===true;reviews=[];selectedReview=0;observing=false;showingMirror=false;cardFriend=null;
   idx=0;
   passing=false;firstAnswers=[];secondAnswers=null;friend=null;
   answers=[];
   render();
 }
-on('go',begin);
+on('go',()=>begin(true));
+on('solo',()=>begin());
+on('mirrorBtn',()=>reviews.length?showMirror():reviewPrompt());
+on('rate',startReview);
+on('stopReview',()=>reviews.length?show('sealed'):show('result'));
+on('reveal',showMirror);
+on('moreBefore',reviewPrompt);
+on('moreAfter',reviewPrompt);
+on('mirrorCard',()=>makeCard(reviews[selectedReview].report.key,true));
 on('play',begin);
-on('again',begin);
+on('again',()=>{reviews=[];answers=[];secondAnswers=null;show('start')});
 on('rules',()=>show('info'));
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>show('start')));
 document.querySelectorAll('[data-result]').forEach(b=>b.addEventListener('click',()=>show('result')));
 on('prev',()=>{
   if(locked)return;
   if(idx===0){
-    if(passing){answers=firstAnswers;firstAnswers=[];passing=false;show('pass')}
+    if(observing){observing=false;answers=firstAnswers;firstAnswers=[];reviewPrompt()}
+    else if(passing){answers=firstAnswers;firstAnswers=[];passing=false;show('pass')}
     else show('start');
     return;
   }
@@ -191,13 +321,14 @@ on('edit',()=>{idx=7;render()});
 function render(){
   locked=false;
   picture('qimg',QIMG[idx]);
-  text('prev',idx?'上一题':passing?'返回':'首页');
-  text('phase',(passing?'球友回合  /  ':'')+situations[idx]);
+  text('prev',idx?'上一题':passing||observing?'返回':'首页');
+  text('phase',(observing?'球友 '+(reviews.length+1)+' 评 TA  /  ':passing?'球友自测  /  ':'我的自测  /  ')+situations[idx]);
   text('count','0'+(idx+1));
   $('bar').innerHTML=Q.map((_,j)=>'<i class="'+(j<idx?'past':j===idx?'now':'')+'"></i>').join('');
   // Keep clauses together at phone widths.
-  text('qtext',Q[idx][0].replace('，','，\n'));
-  $('qtext').setAttribute('aria-label','第'+(idx+1)+'题，共8题。'+Q[idx][0]);
+  const prompt=Q[idx][observing?2:0];
+  text('qtext',prompt.replace('，','，\n'));
+  $('qtext').setAttribute('aria-label','第'+(idx+1)+'题，共8题。'+prompt);
   text('opts','');
   Q[idx][1].forEach((opt,i)=>{
     const b=document.createElement('button');
@@ -223,6 +354,7 @@ function render(){
   $('qtext').classList.add('step');
 }
 function finish(){
+  if(observing){endReview();return}
   if(passing){
     passing=false;
     secondAnswers=answers;answers=firstAnswers;firstAnswers=[];
@@ -245,7 +377,8 @@ function finish(){
     tag.textContent='#'+trait;
     $('rtraits').appendChild(tag);
   });
-  show('result');
+  if(blindStart){blindStart=false;reviewPrompt()}
+  else show('result');
 }
 
 // Test each direction independently: the original partner/enemy tables are asymmetric.
@@ -339,9 +472,14 @@ on('stopPass',openPair);
 on('serve',()=>{
   firstAnswers=answers;answers=[];idx=0;passing=true;render();
 });
-on('cardBack',()=>show(cardFriend?'compare':'result'));
+on('cardBack',()=>show(showingMirror?'mirror':cardFriend?'compare':'result'));
 function copyText(){
   const t=TYPES[result.key];
+  if(showingMirror&&cardFriend){
+    const {delta,count}=mirrorData();
+    return '我以为自己是「'+t.name+'」，球友眼中的我是「'+TYPES[cardFriend].name+'」。\n'+
+      '8 道题有 '+count+' 道选得一样。'+delta.line+'\n换你来看，我像哪位球星？';
+  }
   if(cardFriend){
     const line=secondAnswers?'我们有 '+sameCount()+' 道题选得一样。':'';
     return '我们是「'+t.name+' × '+TYPES[cardFriend].name+'」，测出了「'+compare(result.key,cardFriend).headline+'」！\n'+line+duoLine()+(secondAnswers?'\n下次双打，谁先上网？':'');
@@ -351,7 +489,7 @@ function copyText(){
 }
 function comment(){
   fromCard=current==='card';
-  if(!fromCard)cardFriend=null;
+  if(!fromCard){cardFriend=null;showingMirror=false}
   text('message',copyText());
   const ok=can('interactionOpenApi',9490);
   $('route').hidden=!ok;
@@ -439,7 +577,7 @@ function paint(canvas,images,other,logo){
   images.forEach((img,i)=>{
     const w=1080/images.length,k=Math.max(w/img.width,h/img.height);
     const key=i?other:result.key;
-    const focal=focusY[portrait(key,i?guestSkin:mySkin)];
+    const focal=focusY[portrait(key,i?(showingMirror?mirrorSkin:guestSkin):mySkin)];
     const y=top+(h-img.height*k)*(focal+(key==='defender'||key==='calculator'?10:3))/100;
     ctx.save();ctx.beginPath();ctx.rect(i*w,top,w,h);ctx.clip();
     ctx.drawImage(img,i*w+(w-img.width*k)/2,y,img.width*k,img.height*k);
@@ -449,7 +587,7 @@ function paint(canvas,images,other,logo){
     ctx.fillStyle=lime;ctx.fillRect(537,top,6,h);
     ctx.beginPath();ctx.arc(540,525,47,0,Math.PI*2);ctx.fill();
     ctx.textAlign='center';
-    write('×',540,545,60,navy);
+    write(showingMirror?'VS':'×',540,542,showingMirror?42:60,navy);
     ctx.textAlign='left';
   }
   const g=ctx.createLinearGradient(0,top,0,top+h);
@@ -460,6 +598,36 @@ function paint(canvas,images,other,logo){
   ctx.drawImage(logo,42,20,86,86);ctx.restore();
   write('网球时差',144,81,46,white,300,900);
   ctx.textAlign='right';
+  if(showingMirror){
+    const {report,delta,count}=mirrorData();
+    write('四维球风  /  球友盲评',1020,78,38,lime);
+    ctx.textAlign='center';
+    const accent=color('info');
+    [t.name,TYPES[report.key].name].forEach((name,i)=>{
+      const x=i?806:274;
+      write(i?'球友眼中的我':'我以为的自己',x,748,36,i?accent:lime);
+      write(name,x,838,67,white,478,900);
+      write(i?player(report.key,mirrorSkin):player(result.key,mySkin),x,905,39,white);
+    });
+    ctx.textAlign='left';
+    axes.forEach((axis,i)=>{
+      const y=967+i*64;
+      write(axis[1],60,y+12,32,white,170);
+      write(axis[2],888,y+12,32,white,170);
+      ctx.fillStyle=color('muted');ctx.fillRect(250,y-3,580,6);
+      const dot=(x,y,r,c)=>{
+        ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+      };
+      for(let j=0;j<7;j++)dot(250+j*580/6,y,6,color('subtle-foreground'));
+      dot(540-result.values[i]*580/12,y-8,13,lime);
+      ctx.save();ctx.translate(540-report.values[i]*580/12,y+10);ctx.rotate(Math.PI/4);
+      ctx.fillStyle=accent;ctx.fillRect(-10,-10,20,20);ctx.restore();
+    });
+    ctx.fillStyle=lime;ctx.fillRect(0,1220,1080,220);
+    write(delta.title+'   /   '+count+' 题同选',60,1307,57,navy,960,900);
+    write('你和球友的答案差几题？   ·   AI 漫画，仅供娱乐',61,1390,36,navy);
+    return;
+  }
   write(duo?'双人球员卡':'双打邀请卡',1020,77,36,lime);
   ctx.textAlign='left';
   write(duo?t.name+'  ×  '+TYPES[other].name:'我的网球人格',60,778,44,lime);
@@ -470,7 +638,7 @@ function paint(canvas,images,other,logo){
     write(names,60,1014,42,lime);
     write(duoLine(),60,1142,51,white);
   }else{
-    write('同款球风  /  '+player(result.key,mySkin),60,1009,44,lime);
+    write(player(result.key,mySkin)+'   /   '+signature(result),60,1009,44,lime);
     // Prefer a sentence boundary and leave no isolated punctuation.
     const ends=[];
     for(let j=6;j<t.verdict.length-5;j++){
@@ -486,10 +654,11 @@ function paint(canvas,images,other,logo){
   write(duo?invite:serveLines[answers[0]],60,1320,63,navy,955,900);
   write(duo?'你和球搭子呢？   ·   AI 漫画，仅供娱乐':'换你怎么发？找「'+short(t.partner)+'」组队   ·   AI 漫画，仅供娱乐',62,1390,35,navy);
 }
-function makeCard(other){
+function makeCard(other,mirror=false){
+  showingMirror=mirror;
   cardFriend=other;
-  text('cardBack',other?'返回配对':'我的结果');
-  text('cardHeading',other?'双人球员卡':'双打邀请卡');
+  text('cardBack',mirror?'返回对照':other?'返回配对':'我的结果');
+  text('cardHeading',mirror?'球友反差卡':other?'双人球员卡':'双打邀请卡');
   const canvas=$('poster');
   show('card');
   const stamp=epoch;
@@ -497,20 +666,20 @@ function makeCard(other){
   $('send').disabled=$('challenge').disabled=false;
   text('status','正在生成球员卡…');
   const paths=[portrait(result.key,mySkin)];
-  if(other&&portrait(other,guestSkin)!==paths[0])paths.push(portrait(other,guestSkin));
+  if(other&&portrait(other,mirror?mirrorSkin:guestSkin)!==paths[0])paths.push(portrait(other,mirror?mirrorSkin:guestSkin));
   paths.push('img/logo.png');
   timed(Promise.all(paths.map(loadImage))).then(imgs=>{
     if(epoch!==stamp)return;
     const logo=imgs.pop();
     paint(canvas,imgs,other,logo);
-    canvas.setAttribute('aria-label',other?TYPES[result.key].name+'和'+TYPES[other].name+'，'+compare(result.key,other).headline:copyText());
+    canvas.setAttribute('aria-label',mirror?copyText():other?TYPES[result.key].name+'和'+TYPES[other].name+'，'+compare(result.key,other).headline:copyText());
     canvas.hidden=false;
     $('challenge').hidden=$('send').hidden=!can('share',9530);
     text('status',$('send').hidden?'截图留存，发给你的球友':'可截图留存，或在全屏模式下私信分享原图');
   }).catch(()=>{
     if(epoch!==stamp)return;
     $('fallback').hidden=false;
-    text('fallback',other?TYPES[result.key].name+' × '+TYPES[other].name+' · '+compare(result.key,other).headline:copyText());
+    text('fallback',mirror?copyText():other?TYPES[result.key].name+' × '+TYPES[other].name+' · '+compare(result.key,other).headline:copyText());
     text('status','未能生成图片，可截图分享文字。');
   });
 }
@@ -530,4 +699,4 @@ async function share(type){
   if(epoch===stamp)$('send').disabled=$('challenge').disabled=false;
 }
 $('go').disabled=false;
-text('hint','可以和球友轮流测  ·  仅供娱乐');
+text('hint','8 道题  ·  同一部手机  ·  最多 3 位球友');

@@ -16,17 +16,19 @@
       <button class="text" id="rules">测试说明</button></header>
     <div class="intro">
       <h1 tabindex="-1">你是哪种<br><span>网球人格？</span></h1>
-      <p>8 道题，看你像哪位球星，和谁最搭。</p>
-      <button class="primary" id="go" disabled>测测我的球风</button>
+      <p>你以为的自己，和球友眼中的你有多像？</p>
+      <button class="primary" id="go" disabled>自测 + 球友盲评</button>
+      <button class="secondary" id="solo">我先测测自己的球风</button>
       <small id="hint">正在准备球场… 若未启动，请重新打开</small>
     </div>
   </section>
   <section id="info" class="screen pad" hidden>
     <button class="back" data-home>返回首页</button>
     <h2 tabindex="-1">测试说明</h2>
-    <h3>想象你就在场上</h3><p>每题选一个答案，选好自动进入下一题。点「上一题」就能改。8 题答完，你会得到一张专属网球人格卡。</p>
-    <h3>为什么会测出这个结果？</h3><p>每个选项给两种人格分别加 2 分和 1 分，得分最高的人格胜出。并列时按固定顺序展示主卡，其他同分类型也会列出。点开「得分回放」，能看到哪些答案为你加了分。结果仅供娱乐。</p>
-    <h3>找个搭档试试</h3><p>球友就在旁边？轮流用这台手机答题，看看有几题选得一样。也可以直接选对方测出的人格，生成双人卡。</p>
+    <h3>先测自己，再让球友评你</h3><p>选「自测 + 球友盲评」，自己先答 8 题，再把手机交给球友。球友凭印象回答你会怎么打。每位球友独立作答，最后一起看反差。本人可以查看每份评价的逐题选择。</p>
+    <h3>四维球风怎么看？</h3><p>进攻倾向、决策方式、情绪表达、比赛风格各有两题。每题向一侧加 1 或 3 分，反向抵消。每 2 分移动一格，中点表示均衡。四字签名按这四项的顺序读，「衡」表示两边持平。</p>
+    <h3>球星卡怎么选？</h3><p>把四项得分与八种预设球风对照，四项差值的平方和最小的那张就是主卡。同分按固定顺序展示，同时列出其他并列卡。这是娱乐设定，不能用来判断心理特质或真实球技。</p>
+    <h3>和球友配对</h3><p>从我的球风页进入，两个人各答自己会怎么打。也可以直接选球友的人格，生成双打卡。</p>
     <small>答案只在当前页面临时使用，关闭后清除。AI 生成球星漫画，仅供娱乐，非球员代言。</small>
     <button class="primary" id="play">开始测试</button>
   </section>
@@ -51,15 +53,17 @@
       <p id="rverdict"></p><div id="rtraits"></div>
       <p id="ties" hidden></p>
       <section class="plays">
-        <h3>我的球场选择</h3>
+        <div class="signatureLine"><h3>我的四维球风</h3><strong id="signature"></strong></div>
         <div id="choices"></div>
       </section>
-      <button class="primary" id="pair">和球友配对</button>
-      <button class="secondary" id="invite">生成我的邀请卡</button>
+      <button class="primary" id="mirrorBtn">让球友评评我</button>
+      <div class="twoActions"><button class="secondary" id="invite">生成球风卡</button>
+      <button class="secondary" id="pair">和球友配对</button></div>
       <details id="analysis">
-        <summary>得分回放 <span id="rmatch"></span></summary>
-        <p id="why"></p><div id="evidence"></div>
-        <p id="scoreNote"></p>
+        <summary>四维得分回放</summary>
+        <p id="why">每题向一侧加 1 或 3 分，反向相抵，每 2 分一格。中线表示均衡。</p>
+        <div id="evidence"></div>
+        <p id="scoreNote">四项得分最接近的预设球风决定卡面。同分按固定顺序展示，换卡面不影响结果。</p>
       </details>
       <dl>
         <dt>最佳双打搭档</dt><dd id="partner"></dd>
@@ -69,6 +73,45 @@
       <button class="secondary" id="draft">看看怎么发给球友</button>
       <small>仅供娱乐 · AI 球星漫画</small>
     </div>
+  </section>
+  <section id="observerPass" class="screen pad hand" hidden>
+    <button class="back" id="stopReview">返回</button>
+    <div class="handover">
+      <strong id="observerNumber"></strong>
+      <h2 tabindex="-1">把手机交给球友</h2>
+      <p>接下来，请评价刚才自测的那位球友。想想你们最近打的那场球，TA 遇到这些情况会怎么打？</p>
+      <button class="primary" id="rate">开始评价 TA</button>
+      <small>答完后，本人能看到你的逐题选择。</small>
+    </div>
+  </section>
+  <section id="sealed" class="screen pad hand" hidden>
+    <div class="handover">
+      <strong id="readyCount"></strong>
+      <h2 tabindex="-1">请把手机还给本人</h2>
+      <p id="sealedGuide">评价已收好。现在可以揭晓，也可以再请一位球友独立作答。</p>
+      <button class="primary" id="reveal">揭晓球友眼中的我</button>
+      <button class="secondary" id="moreBefore">再请一位球友</button>
+    </div>
+  </section>
+  <section id="mirror" class="screen pad" hidden>
+    <button class="back" data-result>我的球风</button>
+    <h2 tabindex="-1">我以为的自己 <em>VS</em> 球友眼中的我</h2>
+    <div id="viewTabs" role="group" aria-label="切换球友评价"></div>
+    <div class="versus">
+      <div><img id="minePhoto" alt=""><div><small id="minePlayer"></small><b id="mineType"></b></div></div>
+      <div><img id="seenPhoto" alt=""><div><small id="seenPlayer"></small><b id="seenType"></b></div></div>
+    </div>
+    <h3 id="mirrorTitle"></h3>
+    <p id="mirrorStory"></p>
+    <p id="mirrorTies"></p>
+    <div class="keyLine"><span>我的自测</span><span>球友评价</span><b id="mirrorCount"></b></div>
+    <div id="mirrorMeter"></div>
+    <button class="primary" id="mirrorCard">生成反差卡</button>
+    <p id="groupNotes" hidden></p>
+    <details id="mirrorDetails"><summary>逐题看分歧</summary><div id="mirrorAnswers"></div></details>
+    <button class="secondary" id="moreAfter">再请一位球友</button>
+    <button class="secondary" data-result>回到我的球风</button>
+    <small>AI 球星漫画 · 娱乐测试 · 关闭页面后清除答案</small>
   </section>
   <section id="compare" class="screen pad" hidden>
     <button class="back" data-result>我的结果</button>
@@ -95,8 +138,8 @@
   </section>
   <section id="pass" class="screen pad" hidden>
     <button class="back" id="stopPass">返回配对</button>
-    <h2 tabindex="-1">换你发球了！</h2>
-    <p>放心选，搭档的答案先保密。答完这 8 题，你们会看到各自的球风，也能一起对照答案。</p>
+    <h2 tabindex="-1">这次测你自己</h2>
+    <p>按你自己的打法选。答完这 8 题，你们会看到各自的球风，也能一起对照答案。</p>
     <button id="serve" class="primary">开始我的 8 题</button>
   </section>
   <section id="card" class="screen pad" hidden>
