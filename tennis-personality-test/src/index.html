@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>你是哪种网球人格？</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">网球时差 · 网球人格测试</div>
+  <section id="start">
+    <h1>你是哪种<br><em>网球人格</em>？</h1>
+    <img class="hero" src="img/hero.jpg" alt="">
+    <p class="sub">8 道题 · 测你的球场本性</p>
+    <button class="act primary big" id="go">开始测试</button>
+    
+  </section>
+  <section id="quiz" class="hidden">
+    <div class="bar" id="bar"></div>
+    <img class="qimg" id="qimg" alt="">
+    <div class="qnum" id="qnum"></div>
+    <h2 id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+  </section>
+  <section id="result" class="hidden">
+    <div class="card">
+      <img class="rimg" id="rimg" src="img/queen.jpg" alt="">
+      <div class="type" style="margin-top:16px">你的网球人格</div>
+      <div class="name" id="rname"></div>
+      <div class="player" id="rplayer"></div>
+      <div class="match" id="rmatch"></div><div class="matchlab">人格契合度</div>
+      <p class="verdict" id="rverdict"></p>
+      <div class="traits" id="rtraits"></div>
+      <div class="grid" id="rgrid"></div>
+      <div class="row"><button class="act primary" id="copy">复制结果去评论区</button><button class="act ghost" id="again">再测一次</button></div>
+      <p class="sub" id="copied"></p>
+    </div>
+  </section>
+  <p class="note">娱乐测试：球员为文字提及，不使用照片及赛事标志；人格描述为游戏设定。</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
