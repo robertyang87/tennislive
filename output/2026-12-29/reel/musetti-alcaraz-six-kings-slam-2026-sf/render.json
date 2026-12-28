@@ -1,0 +1,56 @@
+{
+  "scoreboard_qc_sha256": "faeef28614420548b73aa3e2daeb23cc243236177ea7da68c279cfe88430d4c9",
+  "source_audio_policy": "unity_no_loudness_v1",
+  "tts_bundle": {
+    "schema": "tennislive.frozen-tts-bundle.v1",
+    "bundle_sha256": "37039e2498013eced99690851a9e49cba3a0e251f5e288bf109584a1f3a947ac",
+    "request_count": 6,
+    "mode": "strict_import",
+    "strict_reused": true,
+    "artifact_kind": "native_tts_inputs",
+    "quality_approval": false,
+    "audio_decoding_verified": true
+  },
+  "cover_seconds": 1.2,
+  "cover_narrated": false,
+  "outro_seconds": 4.554,
+  "layout": "full",
+  "segments_seconds": 113.52,
+  "topbar": {
+    "line1": "2026 沙特六王赛 利雅得 半决赛",
+    "line2": "穆塞蒂 6-4 7-5 阿尔卡拉斯",
+    "start": 1.2,
+    "end": 114.72
+  },
+  "film_seconds": 119.28,
+  "narration_voice": "zh-CN-YunjianNeural",
+  "narration_rate": "+6%",
+  "narration_backend": "edge-tts",
+  "narration_seconds": {
+    "1": 9.528,
+    "2": 6.384,
+    "4": 15.192,
+    "6": 9.264,
+    "8": 8.28
+  },
+  "face_checks": {
+    "cover": {
+      "status": "not_applicable",
+      "why": "封面不是抽帧"
+    },
+    "segments": {
+      "status": "unavailable",
+      "error": "人脸模型不全：缺 det_500m.onnx, w600k_mbf.onnx, 2d106det.onnx（/home/agent/.cache/tennislive/face-models/buffalo_s-v0.7）",
+      "report_only": true,
+      "warnings": [
+        "人脸模型不可用，分段画面没查：人脸模型不全：缺 det_500m.onnx, w600k_mbf.onnx, 2d106det.onnx（/home/agent/.cache/tennislive/face-models/buffalo_s-v0.7）"
+      ]
+    }
+  },
+  "render_inputs_sha256": "320aa9fc8454e42592f19bf4bb4bec07ab559693f7d921cb9335ce2f86206077",
+  "film_sha256": "006ab93fdf28380894b71f7f916f04719068be000ca42b0d71291f1880d4767d",
+  "film_bytes": 49702016,
+  "qc_attestation_sha256": "e3194073fac0cdde902cc8cb75e478e1c08499358c754abf343974e2e2185602",
+  "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-musetti-alcaraz-six-kings-slam-2026-sf/musetti-alcaraz-six-kings-slam-2026-sf.mp4",
+  "video_bytes": 49702016
+}
