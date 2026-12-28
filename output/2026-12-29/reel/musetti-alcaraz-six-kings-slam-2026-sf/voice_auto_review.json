@@ -1,0 +1,507 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "6f3cbd7bf1c65c28379d706e2147d84ef4d1651417217f6edb019d41d25eca42",
+    "render_inputs_sha256": "320aa9fc8454e42592f19bf4bb4bec07ab559693f7d921cb9335ce2f86206077",
+    "spec_sha256": "53adbae0cf93562122236580c628c6ad4d0dc6fd6a67dd61c0ce2ac835201f88",
+    "film_sha256": "006ab93fdf28380894b71f7f916f04719068be000ca42b0d71291f1880d4767d",
+    "inventory_sha256": "d51f3951e6bf8af1e3533fa6f4cab6e8857fb9d993d9d47b53ba335279acffb8"
+  },
+  "asr_model": "faster-whisper ../smallzh",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-12-28T23:32:41+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:032c90a03af381e5e361302c072ca3a8e4e9300c68a3053591e60e0678ad6c45",
+      "audio_sha256": "eb26bbb8957bf24d16d9d606c39589e080fc5e2e2632bfe8531ffe030be00c01",
+      "pass": true,
+      "result_of": "bundle:032c90a03af381e5e361302c072ca3a8e4e9300c68a3053591e60e0678ad6c45"
+    },
+    {
+      "id": "bundle:05c632c4c1072c4049df55b065999aa47ffec5f0db958e323a301aca251002ed",
+      "audio_sha256": "475a986a262be3083e915cd91a017f7805e22fd3e5fdd88aee9c0dd06236dbea",
+      "pass": true,
+      "result_of": "bundle:05c632c4c1072c4049df55b065999aa47ffec5f0db958e323a301aca251002ed"
+    },
+    {
+      "id": "bundle:1d1988f9a8e5b32f640b763d87adad520c3360a383758f6374a0987fe037403e",
+      "audio_sha256": "1de98e50c52e1d4b18673cfd3bd62156237acb262473fcc12fa1c7aadb9494d3",
+      "pass": true,
+      "result_of": "bundle:1d1988f9a8e5b32f640b763d87adad520c3360a383758f6374a0987fe037403e"
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "audio_sha256": "5b7fad30aefed5e1b5c92b3ea46f2a17e3a6b93fc0db9369233cdef43c6be3d0",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    },
+    {
+      "id": "bundle:bb7f423a5349b720000b4b0d5c14811b5262077da603ebebda53c185002718f3",
+      "audio_sha256": "8603ddd142d7df76e4e3a0f0c93ed836f3294562e569cef6a97c98966d4dc912",
+      "pass": true,
+      "result_of": "bundle:bb7f423a5349b720000b4b0d5c14811b5262077da603ebebda53c185002718f3"
+    },
+    {
+      "id": "bundle:f893970b35383e29aba484516a2bebbb6241e6040564c5ba48ff6acf84ccf64b",
+      "audio_sha256": "fa33c9e58cea9f3f337581e578eda807d0237bbc648f534e896e124b3d3d9724",
+      "pass": true,
+      "result_of": "bundle:f893970b35383e29aba484516a2bebbb6241e6040564c5ba48ff6acf84ccf64b"
+    },
+    {
+      "id": "voice_01.mp3",
+      "audio_sha256": "475a986a262be3083e915cd91a017f7805e22fd3e5fdd88aee9c0dd06236dbea",
+      "pass": true,
+      "result_of": "bundle:05c632c4c1072c4049df55b065999aa47ffec5f0db958e323a301aca251002ed"
+    },
+    {
+      "id": "voice_02.mp3",
+      "audio_sha256": "eb26bbb8957bf24d16d9d606c39589e080fc5e2e2632bfe8531ffe030be00c01",
+      "pass": true,
+      "result_of": "bundle:032c90a03af381e5e361302c072ca3a8e4e9300c68a3053591e60e0678ad6c45"
+    },
+    {
+      "id": "voice_04.mp3",
+      "audio_sha256": "1de98e50c52e1d4b18673cfd3bd62156237acb262473fcc12fa1c7aadb9494d3",
+      "pass": true,
+      "result_of": "bundle:1d1988f9a8e5b32f640b763d87adad520c3360a383758f6374a0987fe037403e"
+    },
+    {
+      "id": "voice_06.mp3",
+      "audio_sha256": "8603ddd142d7df76e4e3a0f0c93ed836f3294562e569cef6a97c98966d4dc912",
+      "pass": true,
+      "result_of": "bundle:bb7f423a5349b720000b4b0d5c14811b5262077da603ebebda53c185002718f3"
+    },
+    {
+      "id": "voice_08.mp3",
+      "audio_sha256": "fa33c9e58cea9f3f337581e578eda807d0237bbc648f534e896e124b3d3d9724",
+      "pass": true,
+      "result_of": "bundle:f893970b35383e29aba484516a2bebbb6241e6040564c5ba48ff6acf84ccf64b"
+    },
+    {
+      "id": "voice_outro.mp3",
+      "audio_sha256": "5b7fad30aefed5e1b5c92b3ea46f2a17e3a6b93fc0db9369233cdef43c6be3d0",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:032c90a03af381e5e361302c072ca3a8e4e9300c68a3053591e60e0678ad6c45",
+      "text": "首盘第三局，穆塞蒂率先破发。五比三，轮到阿尔卡拉斯发球。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 24,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "手盘第三局,穆塞蒂率先颇发。5比3,轮到阿尔卡拉斯发球。"
+      },
+      "polyphones": [
+        {
+          "index": 12,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.98,
+              "confidence": "low",
+              "near": "intended"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 25,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.33,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 24,
+        "speech_s": 5.507,
+        "cps": 4.36,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "首盘 ｜ 第三局 ｜ 穆塞蒂 ｜ 率先 ｜ 破发 ｜ 五比三 ｜ 轮 ｜ 到 ｜ 阿尔卡拉 ｜ 斯 ｜ 发球"
+      }
+    },
+    {
+      "id": "bundle:05c632c4c1072c4049df55b065999aa47ffec5f0db958e323a301aca251002ed",
+      "text": "北京时间十二月二十九日凌晨，沙特六王赛半决赛。阿尔卡拉斯接了十一局发球，竟然连一个破发点都没拿到。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 45,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "北京时间12月29日凌晨,沙特六王赛半决赛。阿尔卡拉斯借了11局发球,竟然连一个破发点都没拿到。"
+      },
+      "polyphones": [
+        {
+          "index": 33,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "uncertain",
+              "score": 0.147,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 42,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.999,
+              "confidence": "low",
+              "near": "intended"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 45,
+        "speech_s": 8.667,
+        "cps": 5.19,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "北京时间 ｜ 十二月二十九日 ｜ 凌晨 ｜ 沙特 ｜ 六 ｜ 王 ｜ 赛 ｜ 半决赛 ｜ 阿尔卡拉 ｜ 斯 ｜ 接 ｜ 了 ｜ 十一局 ｜ 发球 ｜ 竟然 ｜ 连 ｜ 一个 ｜ 破发 ｜ 点 ｜ 都 ｜ 没 ｜ 拿 ｜ 到"
+      }
+    },
+    {
+      "id": "bundle:1d1988f9a8e5b32f640b763d87adad520c3360a383758f6374a0987fe037403e",
+      "text": "一个小球，穆塞蒂六比四拿下首盘。第二盘，双方一路保发到五比五。阿尔卡拉斯这个发球局，已经连丢两分。看穆塞蒂的防守，几次被拉到场地一侧，他都把球救了回来。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 67,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.015,
+        "longest_deletion": 0,
+        "transcript": "一个小球,穆塞蒂6比4拿下手盘。第二盘,双方一路宝发到5比5。阿尔卡拉斯这个发球局已经连丢两分。看穆塞蒂的防守,几次被拉到场地一次,他都把球救了回来。"
+      },
+      "polyphones": [
+        {
+          "index": 25,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.319,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 38,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.989,
+              "confidence": "low",
+              "near": "intended"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 67,
+        "speech_s": 14.304,
+        "cps": 4.68,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "一个 ｜ 小球 ｜ 穆塞蒂 ｜ 六比四 ｜ 拿下 ｜ 首盘 ｜ 第二盘 ｜ 双方 ｜ 一路 ｜ 保 ｜ 发 ｜ 到 ｜ 五比五 ｜ 阿尔卡拉 ｜ 斯 ｜ 这个 ｜ 发球 ｜ 局 ｜ 已经 ｜ 连 ｜ 丢 ｜ 两分 ｜ 看 ｜ 穆塞蒂 ｜ 的 ｜ 防守 ｜ 几次 ｜ 被 ｜ 拉 ｜ 到 ｜ 场地 ｜ 一侧 ｜ 他 ｜ 都 ｜ 把 ｜ 球 ｜ 救 ｜ 了 ｜ 回来"
+      }
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "text": "关注网球时插，时插归我，好球归你。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "关注网球时差,时差归我,好球归你。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 3.219,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "关注 ｜ 网球 ｜ 时 ｜ 插 ｜ 时 ｜ 插 ｜ 归 ｜ 我 ｜ 好 ｜ 球 ｜ 归 ｜ 你"
+      }
+    },
+    {
+      "id": "bundle:bb7f423a5349b720000b4b0d5c14811b5262077da603ebebda53c185002718f3",
+      "text": "前两个破发点，阿尔卡拉斯都救了回来。第三个，正手出界。现在，穆塞蒂离决赛只差两分。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 35,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "前两个破发点,阿尔卡拉斯都救了回来。第三个,正手出界。现在,穆塞蒂里决赛只差两分。"
+      },
+      "polyphones": [
+        {
+          "index": 4,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.887,
+              "confidence": "low",
+              "near": "intended"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 35,
+        "speech_s": 8.396,
+        "cps": 4.17,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "前 ｜ 两个 ｜ 破发 ｜ 点 ｜ 阿尔卡拉 ｜ 斯 ｜ 都 ｜ 救 ｜ 了 ｜ 回来 ｜ 第三个 ｜ 正手 ｜ 出界 ｜ 现在 ｜ 穆塞蒂 ｜ 离 ｜ 决赛 ｜ 只 ｜ 差 ｜ 两分"
+      }
+    },
+    {
+      "id": "bundle:f893970b35383e29aba484516a2bebbb6241e6040564c5ba48ff6acf84ccf64b",
+      "text": "穆塞蒂的十五个二发，他拿下十三分。决赛对上德约科维奇，他的二发还能这么稳吗？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 34,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.029,
+        "longest_deletion": 0,
+        "transcript": "穆塞蒂的十五个二发,他拿下十三分。绝在对上德约科维奇,他的二发还能这么稳吗?"
+      },
+      "polyphones": [
+        {
+          "index": 8,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "uncertain",
+              "score": 0.172,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 30,
+          "char": "发",
+          "word": "发还",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.944,
+              "confidence": "low",
+              "near": "intended"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 31,
+          "char": "还",
+          "word": "发还",
+          "intended": "huan2",
+          "wrong": [
+            "hai2"
+          ],
+          "tier": "B",
+          "verdict": "misread",
+          "runs": [
+            {
+              "wrong": "hai2",
+              "verdict": "misread",
+              "score": -0.5,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "桓环洹"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 34,
+        "speech_s": 7.406,
+        "cps": 4.59,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "穆塞蒂 ｜ 的 ｜ 十五个 ｜ 二发 ｜ 他 ｜ 拿下 ｜ 十三分 ｜ 决赛 ｜ 对 ｜ 上 ｜ 德约科维奇 ｜ 他 ｜ 的 ｜ 二发 ｜ 还 ｜ 能 ｜ 这么 ｜ 稳 ｜ 吗"
+      }
+    }
+  ]
+}
