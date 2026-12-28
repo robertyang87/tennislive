@@ -1,0 +1,187 @@
+{
+  "source_url": "https://x.com/netflixsports/status/2137615211569840227",
+  "source_sha256": "943194a9c3b4acdbb5cfd0174e7f69cc6c7b9d3a5306042cfd09d35e5c407357",
+  "reviewed_at": "2026-12-28T23:21:39.218532+00:00",
+  "reviewed_from": 0.03,
+  "reviewed_to": 20.82,
+  "method": "asr_cross_checked",
+  "reviewer": "Codex / Whisper base.en + small.en / visual point and scoreboard cross-check",
+  "status": "complete",
+  "foreground_english": [
+    {
+      "start": 14.35,
+      "end": 16.57,
+      "en": "Alcaraz can't this time.",
+      "zh": "这次阿尔卡拉斯没能救回破发点"
+    },
+    {
+      "start": 16.98,
+      "end": 18.78,
+      "en": "Wayward forehand",
+      "zh": "正手打偏了"
+    },
+    {
+      "start": 18.78,
+      "end": 20.76,
+      "en": "leaves Musetti serving for it.",
+      "zh": "穆塞蒂将发球胜赛"
+    }
+  ],
+  "recognition": {
+    "basr": [
+      [
+        14.35,
+        14.73,
+        " How",
+        0.07
+      ],
+      [
+        14.73,
+        14.93,
+        " press",
+        0.43
+      ],
+      [
+        14.93,
+        15.31,
+        " come?",
+        0.69
+      ],
+      [
+        15.75,
+        16.03,
+        " This",
+        0.89
+      ],
+      [
+        16.03,
+        16.33,
+        " time,",
+        0.99
+      ],
+      [
+        16.93,
+        17.33,
+        " wayward",
+        0.61
+      ],
+      [
+        17.33,
+        18.01,
+        " forehands.",
+        0.59
+      ],
+      [
+        18.67,
+        19.11,
+        " Least",
+        0.46
+      ],
+      [
+        19.11,
+        19.31,
+        " Mercedes",
+        0.12
+      ],
+      [
+        19.31,
+        19.91,
+        " serving",
+        0.48
+      ],
+      [
+        19.91,
+        20.39,
+        " for",
+        1.0
+      ],
+      [
+        20.39,
+        20.57,
+        " it.",
+        1.0
+      ]
+    ],
+    "wasr": [
+      [
+        14.35,
+        15.13,
+        " Alcaraz",
+        0.34
+      ],
+      [
+        15.13,
+        15.63,
+        " can't",
+        0.51
+      ],
+      [
+        15.63,
+        16.05,
+        " this",
+        0.3
+      ],
+      [
+        16.05,
+        16.51,
+        " time.",
+        0.97
+      ],
+      [
+        17.09,
+        17.11,
+        " Went",
+        0.69
+      ],
+      [
+        17.11,
+        17.35,
+        " with",
+        0.56
+      ],
+      [
+        17.35,
+        17.69,
+        " four",
+        0.67
+      ],
+      [
+        17.69,
+        18.15,
+        " hands,",
+        0.95
+      ],
+      [
+        18.97,
+        19.11,
+        " leaves",
+        0.76
+      ],
+      [
+        19.11,
+        19.59,
+        " Musetti",
+        0.45
+      ],
+      [
+        19.59,
+        19.99,
+        " serving",
+        0.89
+      ],
+      [
+        19.99,
+        20.43,
+        " for",
+        1.0
+      ],
+      [
+        20.43,
+        20.67,
+        " it.",
+        1.0
+      ]
+    ]
+  },
+  "visual_context": "阿尔卡拉斯挽救两个破发点后，第三个破发点正手失误。"
+}

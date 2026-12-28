@@ -2046,6 +2046,148 @@
    },
    "dir": "andreeva-sabalenka-incheon-the-six-2026-final",
    "request": "data/approved_reel_imports/andreeva-sabalenka-incheon-the-six-2026-final/request.json"
+  },
+  {
+   "slug": "musetti-alcaraz-six-kings-slam-2026-sf",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 49702016,
+    "sha256": "006ab93fdf28380894b71f7f916f04719068be000ca42b0d71291f1880d4767d"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 25,
+    "duration": 119.28
+   },
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "copy_files": [
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "pins": {
+    "spec": "53adbae0cf93562122236580c628c6ad4d0dc6fd6a67dd61c0ce2ac835201f88",
+    "qc": "e3194073fac0cdde902cc8cb75e478e1c08499358c754abf343974e2e2185602",
+    "manifest": "320aa9fc8454e42592f19bf4bb4bec07ab559693f7d921cb9335ce2f86206077"
+   },
+   "release": {
+    "title": "赛场之上 · 沙特六王赛半决赛｜穆塞蒂淘汰阿尔卡拉斯",
+    "notes": "2026年12月28日，沙特利雅得（北京时间12月29日）。穆塞蒂 6-4 7-5 阿尔卡拉斯。1080×1440，25 fps。",
+    "create": true,
+    "tag": "reel-musetti-alcaraz-six-kings-slam-2026-sf",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "forced"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "musetti-alcaraz-six-kings-slam-2026-sf",
+   "request": "data/approved_reel_imports/musetti-alcaraz-six-kings-slam-2026-sf/request.json"
+  },
+  {
+   "slug": "djokovic-zverev-six-kings-slam-2026-sf",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 55400240,
+    "sha256": "7c898860f9bba3a0f67f84ff5b3aa39c0479fc6dde1543d27225da73e80955fa"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 25,
+    "duration": 117.4
+   },
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "copy_files": [
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "pins": {
+    "spec": "620891b4fdf173fcacd1d43fddc5072c09cd6d7810397e3aeb7e6497ab3abf2b",
+    "qc": "d1211b5450b78bec2d15badb2d8699c2479526b53f79e287ee8f611a3428e734",
+    "manifest": "db2a42fffe2b9284d65d16dd841eef716d5c598b493bd01907fb0cf9281f2109"
+   },
+   "release": {
+    "title": "赛场之上 · 沙特六王赛半决赛｜德约科维奇击败兹维列夫",
+    "notes": "2026年12月28日，沙特利雅得（北京时间12月29日）。德约科维奇 6-3 6-4 兹维列夫。1080×1440，25 fps。",
+    "create": true,
+    "tag": "reel-djokovic-zverev-six-kings-slam-2026-sf",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "forced"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "djokovic-zverev-six-kings-slam-2026-sf",
+   "request": "data/approved_reel_imports/djokovic-zverev-six-kings-slam-2026-sf/request.json"
   }
  ]
 }

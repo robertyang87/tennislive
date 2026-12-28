@@ -1,0 +1,79 @@
+{
+  "source_url": "https://x.com/netflixsports/status/2137614600996573593",
+  "source_sha256": "2d476945b97f1907ff9a211aa30bf176802996b843fe5404b6b272c2d0dd0f0e",
+  "reviewed_at": "2026-12-28T23:21:39.215224+00:00",
+  "reviewed_from": 0.02,
+  "reviewed_to": 23.72,
+  "method": "asr_cross_checked",
+  "reviewer": "Codex / Whisper base.en + small.en / visual point and scoreboard cross-check",
+  "status": "complete",
+  "foreground_english": [],
+  "recognition": {
+    "basr": [
+      [
+        23.92,
+        24.94,
+        " Sensational",
+        0.89
+      ],
+      [
+        24.94,
+        25.36,
+        " defense",
+        0.48
+      ],
+      [
+        25.36,
+        25.76,
+        " from",
+        0.99
+      ],
+      [
+        25.76,
+        25.92,
+        " the",
+        0.98
+      ],
+      [
+        25.92,
+        26.24,
+        " Italian.",
+        0.98
+      ]
+    ],
+    "wasr": [
+      [
+        23.92,
+        25.04,
+        " Sensational",
+        0.79
+      ],
+      [
+        25.04,
+        25.48,
+        " defence",
+        0.85
+      ],
+      [
+        25.48,
+        25.84,
+        " from",
+        0.99
+      ],
+      [
+        25.84,
+        25.96,
+        " the",
+        0.98
+      ],
+      [
+        25.96,
+        26.36,
+        " Italian.",
+        0.97
+      ]
+    ]
+  },
+  "visual_context": "次盘第十一局零比三十，长回合完成后切到场边。",
+  "no_foreground_english_reason": "两次转写与分段核对，保留区间内未发现清晰的前景英文解说。"
+}
