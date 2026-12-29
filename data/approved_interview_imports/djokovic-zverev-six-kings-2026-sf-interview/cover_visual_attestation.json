@@ -1,0 +1,68 @@
+{
+  "status": "pass",
+  "checked_at": "2026-12-29T04:11:24Z",
+  "auditor": "opencv-haar-v1",
+  "expected_subject": "德约科维奇",
+  "identity_evidence": "L0-bound spec subject + same-source frame_at",
+  "spec_sha256": "54b97d04bad78ca76c6cb449f255fbc10aa088ed3364df8f9eea1a840f34990c",
+  "poster_sha256": "2eeee0d4411ebbaa0f33593bc232db81015fb0f55bb7f905a5c6ab39fb614527",
+  "thresholds": {
+    "close_up_zoom": 1.5,
+    "face_height_ratio": 0.08,
+    "close_up_face_height_ratio": 0.14,
+    "face_area_ratio": 0.01,
+    "face_sharpness": 45.0,
+    "face_contrast": 32.0,
+    "eyes": 2
+  },
+  "result": {
+    "poster": {
+      "decodable": true,
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1440,
+      "photo_region": [
+        0,
+        150,
+        1080,
+        810
+      ]
+    },
+    "face": {
+      "detector": "frontal-default",
+      "box": [
+        202,
+        296,
+        246,
+        246
+      ],
+      "detected_faces": 2,
+      "eyes": 2,
+      "face_height_ratio": 0.3037,
+      "face_area_ratio": 0.06918,
+      "center_x_ratio": 0.30093,
+      "center_y_ratio": 0.3321,
+      "sharpness": 619.937,
+      "contrast": 141.0
+    },
+    "contract": {
+      "shot_type": "",
+      "frame_at": 2.14,
+      "zoom": 1.0,
+      "focus_y": 0.5
+    },
+    "face_model": {
+      "status": "unavailable",
+      "model": "buffalo_s-v0.7",
+      "error": "人脸模型不全：缺 det_500m.onnx, w600k_mbf.onnx, 2d106det.onnx（/home/agent/.cache/tennislive/face-models/buffalo_s-v0.7）",
+      "problems": [],
+      "warnings": [
+        "人脸模型不可用，认人和睁眼都没查：人脸模型不全：缺 det_500m.onnx, w600k_mbf.onnx, 2d106det.onnx（/home/agent/.cache/tennislive/face-models/buffalo_s-v0.7）"
+      ]
+    }
+  },
+  "issues": [],
+  "warnings": [
+    "人脸模型不可用，认人和睁眼都没查：人脸模型不全：缺 det_500m.onnx, w600k_mbf.onnx, 2d106det.onnx（/home/agent/.cache/tennislive/face-models/buffalo_s-v0.7）"
+  ]
+}

@@ -1,0 +1,90 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1440
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: EN,Inter 24pt SemiBold,44,&H00ECF3E7,&H00000000,&H00000000,0,0,0,0,100,100,0.6,0,1,0,0,8,64,64,1141,1
+Style: ZH,Noto Sans CJK SC,68,&H00ECF3E7,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,0,0,8,64,64,1194,1
+Style: HEADA,得意黑,48,&H00F7FBF4,&H00000000,&H00000000,0,0,0,0,100,100,1,0,1,2.2,1.2,8,48,48,8,1
+Style: HEADB,Noto Sans CJK SC,46,&H00DBE2D5,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2.2,1.2,8,48,48,42,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:01:05.72,HEADA,,0,0,0,,{\1a&HFF&\3a&H90&\4a&H70&\bord3\blur2\xshad0\yshad2}{\r\1a&HFF&\3a&H90&\4a&H70&\bord3\blur2\xshad0\yshad2\c&H8CDC4A&\an8\pos(540,8)\bord0\shad0\p1\pbo1.4}m 5.5 5.1 l 5.7 3.5 6.4 2.1 7.6 1.0 9.0 0.2 10.5 0.0 12.1 0.2 13.5 1.0 14.6 2.1 15.4 3.5 15.6 5.1 15.6 15.3 15.4 16.9 14.6 18.3 13.5 19.4 12.1 20.2 10.5 20.4 9.0 20.2 7.6 19.4 6.4 18.3 5.7 16.9 5.5 15.3 m 19.8 13.6 l 19.6 16.3 18.9 18.9 17.8 21.2 16.3 23.2 14.6 24.6 12.6 25.5 10.5 25.8 8.5 25.5 6.5 24.6 4.8 23.2 3.3 21.2 2.2 18.9 1.5 16.3 1.3 13.6 4.2 13.6 4.3 15.7 4.8 17.7 5.5 19.4 6.6 20.9 7.8 22.0 9.1 22.7 10.5 23.0 12.0 22.7 13.3 22.0 14.5 20.9 15.5 19.4 16.3 17.7 16.8 15.7 16.9 13.6 m 9.1 25.8 l 12.0 25.8 12.0 31.6 9.1 31.6 m 5.1 30.9 l 16.0 30.9 16.0 34.0 5.1 34.0 m 7.8 7.3 l 13.3 7.3 13.3 5.7 7.8 5.7 m 7.8 11.0 l 13.3 11.0 13.3 9.4 7.8 9.4 m 7.8 14.7 l 13.3 14.7 13.3 13.1 7.8 13.1 m 33.3 0{\r\1a&HFF&\3a&H90&\4a&H70&\bord3\blur2\xshad0\yshad2\p0}{\r\1a&HFF&\3a&H90&\4a&H70&\bord3\blur2\xshad0\yshad2\fn得意黑\fs48}2026 沙特六王赛 半决赛
+Dialogue: 2,0:00:00.00,0:01:05.72,HEADA,,0,0,0,,{\r\c&H8CDC4A&\an8\pos(540,8)\bord0.8\shad1\p1\pbo1.4}m 5.5 5.1 l 5.7 3.5 6.4 2.1 7.6 1.0 9.0 0.2 10.5 0.0 12.1 0.2 13.5 1.0 14.6 2.1 15.4 3.5 15.6 5.1 15.6 15.3 15.4 16.9 14.6 18.3 13.5 19.4 12.1 20.2 10.5 20.4 9.0 20.2 7.6 19.4 6.4 18.3 5.7 16.9 5.5 15.3 m 19.8 13.6 l 19.6 16.3 18.9 18.9 17.8 21.2 16.3 23.2 14.6 24.6 12.6 25.5 10.5 25.8 8.5 25.5 6.5 24.6 4.8 23.2 3.3 21.2 2.2 18.9 1.5 16.3 1.3 13.6 4.2 13.6 4.3 15.7 4.8 17.7 5.5 19.4 6.6 20.9 7.8 22.0 9.1 22.7 10.5 23.0 12.0 22.7 13.3 22.0 14.5 20.9 15.5 19.4 16.3 17.7 16.8 15.7 16.9 13.6 m 9.1 25.8 l 12.0 25.8 12.0 31.6 9.1 31.6 m 5.1 30.9 l 16.0 30.9 16.0 34.0 5.1 34.0 m 7.8 7.3 l 13.3 7.3 13.3 5.7 7.8 5.7 m 7.8 11.0 l 13.3 11.0 13.3 9.4 7.8 9.4 m 7.8 14.7 l 13.3 14.7 13.3 13.1 7.8 13.1 m 33.3 0{\r\p0}{\r\fn得意黑\fs48}2026 沙特六王赛 半决赛
+Dialogue: 0,0:00:00.00,0:01:05.72,HEADB,,0,0,0,,{\1a&HFF&\3a&H90&\4a&H70&\bord3\blur2\xshad0\yshad2}{\r\1a&HFF&\3a&H90&\4a&H70&\bord3\blur2\xshad0\yshad2\fnNoto Sans CJK SC\fs46\c&H8CDC4A&\an8\pos(540,42)}德约科维奇 {\r\1a&HFF&\3a&H90&\4a&H70&\bord3\blur2\xshad0\yshad2\fnTL Score\c&H8CDC4A&\b1\fs48}6{\r\1a&HFF&\3a&H90&\4a&H70&\bord3\blur2\xshad0\yshad2\fnTL Score\fs48\c&H9CA793&\b0}-{\r\1a&HFF&\3a&H90&\4a&H70&\bord3\blur2\xshad0\yshad2\fnTL Score\b300\fs48}3 {\r\1a&HFF&\3a&H90&\4a&H70&\bord3\blur2\xshad0\yshad2\fnTL Score\c&H8CDC4A&\b1\fs48}6{\r\1a&HFF&\3a&H90&\4a&H70&\bord3\blur2\xshad0\yshad2\fnTL Score\fs48\c&H9CA793&\b0}-{\r\1a&HFF&\3a&H90&\4a&H70&\bord3\blur2\xshad0\yshad2\fnTL Score\b300\fs48}4{\r\1a&HFF&\3a&H90&\4a&H70&\bord3\blur2\xshad0\yshad2\fnNoto Sans CJK SC\fs46} 兹维列夫 · 赛后场上采访
+Dialogue: 1,0:00:00.00,0:01:05.72,HEADB,,0,0,0,,{\r\fnNoto Sans CJK SC\fs46\c&H8CDC4A&\an8\pos(540,42)}德约科维奇 {\r\fnTL Score\c&H8CDC4A&\b1\fs48}6{\r\fnTL Score\fs48\c&H9CA793&\b0}-{\r\fnTL Score\b300\fs48}3 {\r\fnTL Score\c&H8CDC4A&\b1\fs48}6{\r\fnTL Score\fs48\c&H9CA793&\b0}-{\r\fnTL Score\b300\fs48}4{\r\fnNoto Sans CJK SC\fs46} 兹维列夫 · 赛后场上采访
+Dialogue: 0,0:00:00.25,0:00:03.30,EN,,0,0,0,,Well, you know, it's great to be back
+Dialogue: 0,0:00:00.25,0:00:03.30,ZH,,0,0,0,,能回来真好
+Dialogue: 0,0:00:03.30,0:00:04.57,EN,,0,0,0,,on the tennis court competing
+Dialogue: 0,0:00:03.30,0:00:04.57,ZH,,0,0,0,,重新站上球场比赛
+Dialogue: 0,0:00:04.57,0:00:05.60,EN,,0,0,0,,and playing this way.
+Dialogue: 0,0:00:04.57,0:00:05.60,ZH,,0,0,0,,还能打出这样的表现
+Dialogue: 0,0:00:05.60,0:00:09.16,EN,,0,0,0,,That's all I can say. You know, this is…
+Dialogue: 0,0:00:05.60,0:00:09.16,ZH,,0,0,0,,我只能这么说 这就是
+Dialogue: 0,0:00:09.16,0:00:10.35,EN,,0,0,0,,These kind of performances
+Dialogue: 0,0:00:09.16,0:00:10.35,ZH,,0,0,0,,像今天这样的表现
+Dialogue: 0,0:00:10.35,0:00:11.81,EN,,0,0,0,,against the number one in the world
+Dialogue: 0,0:00:10.35,0:00:11.81,ZH,,0,0,0,,面对世界第一
+Dialogue: 0,0:00:11.81,0:00:12.86,EN,,0,0,0,,and best players in the world
+Dialogue: 0,0:00:11.81,0:00:12.86,ZH,,0,0,0,,面对世界上最好的球员
+Dialogue: 0,0:00:12.86,0:00:14.92,EN,,0,0,0,,are some of the greatest reasons
+Dialogue: 0,0:00:12.86,0:00:14.92,ZH,,0,0,0,,依然能打到这个水平
+Dialogue: 0,0:00:14.92,0:00:16.39,EN,,0,0,0,,why I still keep on competing.
+Dialogue: 0,0:00:14.92,0:00:16.39,ZH,,0,0,0,,是我坚持参赛的重要原因
+Dialogue: 0,0:00:16.39,0:00:18.53,EN,,0,0,0,,I know I can pull up
+Dialogue: 0,0:00:16.39,0:00:18.53,ZH,,0,0,0,,我知道我能做到
+Dialogue: 0,0:00:18.53,0:00:19.84,EN,,0,0,0,,with this kind of performance
+Dialogue: 0,0:00:18.53,0:00:19.84,ZH,,0,0,0,,打出这样的表现
+Dialogue: 0,0:00:19.84,0:00:21.38,EN,,0,0,0,,on a big stage.
+Dialogue: 0,0:00:19.84,0:00:21.38,ZH,,0,0,0,,在这样的大舞台上
+Dialogue: 0,0:00:21.38,0:00:24.04,EN,,0,0,0,,And obviously it's, you know,
+Dialogue: 0,0:00:21.38,0:00:24.04,ZH,,0,0,0,,当然 你也知道
+Dialogue: 0,0:00:24.04,0:00:25.28,EN,,0,0,0,,we're just beginning the season.
+Dialogue: 0,0:00:24.04,0:00:25.28,ZH,,0,0,0,,新赛季才刚要开始
+Dialogue: 0,0:00:25.28,0:00:26.32,EN,,0,0,0,,Obviously this is preseason,
+Dialogue: 0,0:00:25.28,0:00:26.32,ZH,,0,0,0,,现在还在季前备战
+Dialogue: 0,0:00:26.32,0:00:29.33,EN,,0,0,0,,but, you know, there's always
+Dialogue: 0,0:00:26.32,0:00:29.33,ZH,,0,0,0,,不过 这里的比赛
+Dialogue: 0,0:00:29.33,0:00:30.90,EN,,0,0,0,,a big stake, big prize here,
+Dialogue: 0,0:00:29.33,0:00:30.90,ZH,,0,0,0,,一向分量很重 奖金也很高
+Dialogue: 0,0:00:30.90,0:00:32.96,EN,,0,0,0,,and everyone wants to get it, you know.
+Dialogue: 0,0:00:30.90,0:00:32.96,ZH,,0,0,0,,大家都想拿到这笔奖金
+Dialogue: 0,0:00:32.96,0:00:34.22,EN,,0,0,0,,So Sascha has been playing
+Dialogue: 0,0:00:32.96,0:00:34.22,ZH,,0,0,1186,,过去{\fs78}12{\fs68}个月里
+Dialogue: 0,0:00:34.22,0:00:36.61,EN,,0,0,0,,exceptional tennis in the last 12 months.
+Dialogue: 0,0:00:34.22,0:00:36.61,ZH,,0,0,0,,萨沙的表现一直非常出色
+Dialogue: 0,0:00:36.61,0:00:38.28,EN,,0,0,0,,Deservedly number one in the world.
+Dialogue: 0,0:00:36.61,0:00:38.28,ZH,,0,0,0,,这个世界第一 他当之无愧
+Dialogue: 0,0:00:38.28,0:00:40.90,EN,,0,0,0,,I see that there's a debate whether
+Dialogue: 0,0:00:38.28,0:00:40.90,ZH,,0,0,0,,我看到大家在争论
+Dialogue: 0,0:00:40.90,0:00:42.36,EN,,0,0,0,,he's the deserving number one or not.
+Dialogue: 0,0:00:40.90,0:00:42.36,ZH,,0,0,0,,他到底配不配当世界第一
+Dialogue: 0,0:00:42.36,0:00:43.78,EN,,0,0,0,,Guys, please end this debate.
+Dialogue: 0,0:00:42.36,0:00:43.78,ZH,,0,0,0,,各位 请别再争了
+Dialogue: 0,0:00:43.78,0:00:45.78,EN,,0,0,0,,He is number one for a reason.
+Dialogue: 0,0:00:43.78,0:00:45.78,ZH,,0,0,0,,他能排第一是有原因的
+Dialogue: 0,0:00:45.78,0:00:48.04,EN,,0,0,0,,He won two Grand Slams and he's there.
+Dialogue: 0,0:00:45.78,0:00:48.04,ZH,,0,0,0,,他赢了两座大满贯 登上了榜首
+Dialogue: 0,0:00:48.04,0:00:50.21,EN,,0,0,0,,And he deserves to be there.
+Dialogue: 0,0:00:48.04,0:00:50.21,ZH,,0,0,0,,那个位置 他当之无愧
+Dialogue: 0,0:00:50.21,0:00:52.31,EN,,0,0,0,,So it's a big win for me, honestly.
+Dialogue: 0,0:00:50.21,0:00:52.31,ZH,,0,0,0,,所以这场胜利对我意义重大
+Dialogue: 0,0:00:52.31,0:00:54.24,EN,,0,0,0,,You know, I don't care where it is
+Dialogue: 0,0:00:52.31,0:00:54.24,ZH,,0,0,0,,我不在乎比赛在哪儿打
+Dialogue: 0,0:00:54.24,0:00:55.61,EN,,0,0,0,,or what kind of format it is.
+Dialogue: 0,0:00:54.24,0:00:55.61,ZH,,0,0,0,,也不在乎是什么赛制
+Dialogue: 0,0:00:55.61,0:00:57.45,EN,,0,0,0,,I just, you know, I'll take this win
+Dialogue: 0,0:00:55.61,0:00:57.45,ZH,,0,0,0,,能赢下这场比赛
+Dialogue: 0,0:00:57.45,0:00:59.44,EN,,0,0,0,,with, with a great smile.
+Dialogue: 0,0:00:57.45,0:00:59.44,ZH,,0,0,0,,我真的特别开心
+Dialogue: 0,0:00:59.44,0:01:01.49,EN,,0,0,0,,And then, excuse me,
+Dialogue: 0,0:00:59.44,0:01:01.49,ZH,,0,0,0,,然后 不好意思
+Dialogue: 0,0:01:01.49,0:01:03.50,EN,,0,0,0,,hopefully, again, I can build from this
+Dialogue: 0,0:01:01.49,0:01:03.50,ZH,,0,0,0,,希望我能延续这样的状态
+Dialogue: 0,0:01:03.50,0:01:05.46,EN,,0,0,0,,in two days' time and the rest of the season.
+Dialogue: 0,0:01:03.50,0:01:05.46,ZH,,0,0,0,,从两天后一直到赛季结束

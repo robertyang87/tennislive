@@ -750,6 +750,13 @@ def do_release(row, request_path):
         before.write_bytes(render_path.read_bytes())
     render = json_read(render_path)
     render.update(video_url=master['url'], video_bytes=master['bytes'])
+    if row['column'] == 'interview':
+        # Interview delivery binds the verified download to the exact QC record.
+        qc_path = outdir / 'qc_attestation.json'
+        require(json_read(qc_path)['film_sha256'] == master['sha256'],
+                'Verified interview asset does not match native QC')
+        render.update(release_asset_digest='sha256:' + master['sha256'],
+                      qc_attestation_sha256=sha256_file(qc_path))
     json_write(render_path, render)
     run(sys.executable, 'tools/push_reel.py', '--stage', 'page',
         '--outdir', str(outdir), '--copy', str(spec.with_suffix('.xhs.txt')),
@@ -759,7 +766,7 @@ def do_release(row, request_path):
     module_spec.loader.exec_module(native)
     copy_path = spec.with_suffix('.xhs.txt')
     if hasattr(native, 'prepare_copy'):
-        column, title, body = native.prepare_copy(copy_path, outdir)
+        column, title, body = native.prepare_copy(copy_path, outdir, date=date)
     else:
         meta0 = native.push_meta(copy_path)
         column = native.column_of(copy_path)
@@ -769,7 +776,7 @@ def do_release(row, request_path):
     meta = native.push_meta(copy_path)
     page = native.build_html(master['url'], native.copy_page_url(outdir),
                              meta.get('lead', ''), f'{title}\n\n{body}',
-                             'poster.jpg', column, stat_card='stat_card.jpg')
+                             'poster.jpg', column, stat_card='stat_card.jpg' if row['column'] != 'interview' else '')
     (outdir / 'push.html').write_text(page, encoding='utf-8')
     print(f"Release verified and native pages ready: {master['url']}; no message sent.",
           flush=True)

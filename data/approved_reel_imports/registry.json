@@ -2188,6 +2188,35 @@
    },
    "dir": "djokovic-zverev-six-kings-slam-2026-sf",
    "request": "data/approved_reel_imports/djokovic-zverev-six-kings-slam-2026-sf/request.json"
+  },
+  {
+   "slug": "djokovic-zverev-six-kings-2026-sf-interview",
+   "profile": "interview-evidence",
+   "column": "interview",
+   "qc": "preserve-original",
+   "identity": {
+    "bytes": 26423793,
+    "sha256": "d4c7b277b4b14e535a5bd34f1eae297fee96979a022687fe6eb4cada7d5ddd86"
+   },
+   "pins": {
+    "evidence_manifest": "e664a3dc3b2b555e20f6dd5f39758f1938a1899e2d7b20ec703eb2038ffb8fb3"
+   },
+   "release": {
+    "title": "赛后开麦 · 赢了世界第一，德约却替他发声",
+    "notes": "沙特六王赛半决赛，德约科维奇 6-3、6-4 兹维列夫。赛点与赛后场上采访节选。来源为 Netflix Sports。",
+    "create": true,
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_interview_gate",
+     "mode": "changed"
+    },
+    "dispatch": "none-manual"
+   },
+   "dir": "djokovic-zverev-six-kings-2026-sf-interview",
+   "request": "data/approved_interview_imports/djokovic-zverev-six-kings-2026-sf-interview/request.json"
   }
  ]
 }
