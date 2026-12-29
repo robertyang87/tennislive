@@ -7,13 +7,28 @@
     {
       "key": "pushplus:djokovic-zverev-six-kings-2026-sf-interview:d4c7b277b4b14e535a5bd34f1eae297fee96979a022687fe6eb4cada7d5ddd86",
       "film_sha256": "d4c7b277b4b14e535a5bd34f1eae297fee96979a022687fe6eb4cada7d5ddd86",
+      "status": "failed_before_post",
+      "provider": "pushplus",
+      "requested_channel": "wechat",
+      "platform_status": "not_submitted",
+      "delivery_status": "not_sent",
+      "at": "2026-12-29T04:25:46Z",
+      "run": "https://github.com/robertyang87/tennislive/actions/runs/52448498692"
+    }
+  ],
+  "preflight_failures": [
+    {
+      "key": "pushplus:djokovic-zverev-six-kings-2026-sf-interview:d4c7b277b4b14e535a5bd34f1eae297fee96979a022687fe6eb4cada7d5ddd86",
+      "film_sha256": "d4c7b277b4b14e535a5bd34f1eae297fee96979a022687fe6eb4cada7d5ddd86",
       "status": "uncertain",
       "provider": "pushplus",
       "requested_channel": "wechat",
       "platform_status": "unknown",
       "delivery_status": "unknown",
       "at": "2026-12-29T04:25:46Z",
-      "run": "https://github.com/robertyang87/tennislive/actions/runs/52448498692"
+      "run": "https://github.com/robertyang87/tennislive/actions/runs/52448498692",
+      "resolution": "Confirmed before POST. Job 162248637470 exited at require_publish: missing render_inputs.json, before Release link resolution or any PushPlus request.",
+      "job_url": "https://github.com/robertyang87/tennislive/actions/runs/52448498692/job/162248637470"
     }
   ]
 }

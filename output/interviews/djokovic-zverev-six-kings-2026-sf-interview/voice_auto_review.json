@@ -1,0 +1,72 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "cbb3a43491ff9fe88b44ddce17a14273c74729f655fd0fa0476d4192429695fa",
+    "render_inputs_sha256": "20c0a89da5ab51a5bd4c2aefd801ad8b122003672d10a8aae4015d7cc41c56f3",
+    "spec_sha256": "54b97d04bad78ca76c6cb449f255fbc10aa088ed3364df8f9eea1a840f34990c",
+    "film_sha256": "d4c7b277b4b14e535a5bd34f1eae297fee96979a022687fe6eb4cada7d5ddd86",
+    "inventory_sha256": "e7b59e4e07e92a1643ccef32b9cbc09411a706fe202c878798fbb07cafae02d3"
+  },
+  "asr_model": "faster-whisper ../smallzh",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-12-29T04:27:05+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:e0ddabe5180d65a4dcb02f5c9534e075eeb415507358855e59e99c9201a33260",
+      "audio_sha256": "631eaf11959814fdb28891ac1501267fcd437d933b553066008e0b5ac3110d98",
+      "pass": true,
+      "result_of": "bundle:e0ddabe5180d65a4dcb02f5c9534e075eeb415507358855e59e99c9201a33260"
+    },
+    {
+      "id": "_tkvoice_close/voice_00.mp3",
+      "audio_sha256": "631eaf11959814fdb28891ac1501267fcd437d933b553066008e0b5ac3110d98",
+      "pass": true,
+      "result_of": "bundle:e0ddabe5180d65a4dcb02f5c9534e075eeb415507358855e59e99c9201a33260"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:e0ddabe5180d65a4dcb02f5c9534e075eeb415507358855e59e99c9201a33260",
+      "text": "赢了世界第一 也替对手说话。决赛你期待德约打出怎样的表现？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 26,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "赢了世界第一也替对手说话,决赛你期待德约打出怎样的表现。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 26,
+        "speech_s": 4.764,
+        "cps": 5.46,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "赢 ｜ 了 ｜ 世界 ｜ 第一 ｜ 也 ｜ 替 ｜ 对手 ｜ 说话 ｜ 决赛 ｜ 你 ｜ 期待 ｜ 德 ｜ 约 ｜ 打 ｜ 出 ｜ 怎样 ｜ 的 ｜ 表现"
+      }
+    }
+  ]
+}
