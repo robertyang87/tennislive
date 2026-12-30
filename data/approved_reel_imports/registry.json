@@ -2288,6 +2288,77 @@
    },
    "dir": "alcaraz-zverev-six-kings-slam-2026-third-place",
    "request": "data/approved_reel_imports/alcaraz-zverev-six-kings-slam-2026-third-place/request.json"
+  },
+  {
+   "slug": "djokovic-musetti-six-kings-slam-2026-final",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 67856347,
+    "sha256": "9604ef27bb1417e36a00d6e6e9c83cd1b8e31d229feb32a0f0433f987a49ee6b"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 25,
+    "duration": 133
+   },
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "copy_files": [
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "pins": {
+    "spec": "5e0c0707332bb96050f0b3f3e500cd9889183e5ba4d38ad6d3db83914e62c4fc",
+    "qc": "efa9898e42e50a817df372723abeed0fd9a138726ada9c78fde0d6e09aa2376c",
+    "manifest": "7380e677bc29f6a8493676ec2d8ee64c418c8e81e9dfa46550499a485af8af57"
+   },
+   "release": {
+    "title": "赛场之上 · 沙特六王赛决赛｜穆塞蒂抢七击败德约科维奇夺冠",
+    "notes": "2026年12月30日，沙特利雅得（北京时间12月31日）。穆塞蒂 6-2 5-7 7-6(4) 德约科维奇，决胜盘抢七 7-4。1080×1440，25 fps。比赛及颁奖片段来自 Netflix 和 Netflix Sports。封面照片来自 Eurosport。技术统计按 OA Sport 逐分报道重计，详见本期规格文件。",
+    "create": true,
+    "tag": "reel-djokovic-musetti-six-kings-slam-2026-final",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "forced"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "djokovic-musetti-six-kings-slam-2026-final",
+   "request": "data/approved_reel_imports/djokovic-musetti-six-kings-slam-2026-final/request.json"
   }
  ]
 }

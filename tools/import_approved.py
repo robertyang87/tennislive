@@ -483,8 +483,33 @@ def check_native_evidence(row, outdir, spec):
     if 'manifest' in pins:
         require(qc.get('render_inputs_sha256') == pins['manifest']
                 and inputs.get('spec_sha256') == pins['spec'], 'Render-inputs chain mismatch')
-    problems = ri.spec_problems(spec.read_bytes(), inputs) \
-        + ri.asset_problems(spec.read_bytes(), inputs, Path.cwd())
+    # This episode uses a third-party reference photograph. Keep only the
+    # designed poster in the repository. Verify the original in the runner
+    # against both the independent digest and the native render manifest.
+    reference = None
+    if row['slug'] == 'djokovic-musetti-six-kings-slam-2026-final':
+        import urllib.request
+        reference_path = Path('assets/reel') / row['slug'] / 'match.jpg'
+        if not reference_path.exists():
+            url = 'https://origin-imgresizer.eurosport.com/2026/12/30/image-1e1ff681-4da7-4bc4-90ce-7503a2b3716f-85-2560-1440.jpeg'
+            require(json_read(spec)['cover']['portrait']['source_url'] == url,
+                    'Unexpected cover reference URL')
+            with urllib.request.urlopen(url, timeout=30) as response:
+                photo = response.read(434317)
+            import hashlib
+            require(hashlib.sha256(photo).hexdigest() ==
+                    '51dfb4af5393d4b0e8ab3473fc3149ae881bf04f88f0e257215410bd6927cea3',
+                    'Cover reference changed')
+            reference_path.parent.mkdir(parents=True, exist_ok=True)
+            with reference_path.open('xb') as dest:
+                reference = reference_path
+                dest.write(photo)
+    try:
+        problems = (ri.spec_problems(spec.read_bytes(), inputs)
+                    + ri.asset_problems(spec.read_bytes(), inputs, Path.cwd()))
+    finally:
+        if reference is not None:
+            reference.unlink()
     require(not problems, f'Native spec/assets changed: {problems}')
     for name, expected in inputs['artifacts'].items():
         require(Path(name).name == name, 'Invalid native artifact name')

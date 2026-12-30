@@ -1,0 +1,576 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "5568227e0ca1bc498b45baba71e5a0bbd7df0c9474c2f765aabb6f9439a3ea0a",
+    "render_inputs_sha256": "7380e677bc29f6a8493676ec2d8ee64c418c8e81e9dfa46550499a485af8af57",
+    "spec_sha256": "5e0c0707332bb96050f0b3f3e500cd9889183e5ba4d38ad6d3db83914e62c4fc",
+    "film_sha256": "9604ef27bb1417e36a00d6e6e9c83cd1b8e31d229feb32a0f0433f987a49ee6b",
+    "inventory_sha256": "8e7c387fb0777c784a6ef4ac96136280b224332cd84039f18006e75bb6e143b5"
+  },
+  "asr_model": "faster-whisper ../small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-12-30T22:03:51+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:12bac62cfa1ea29a4039b8fb4a41b679021b4ed0887cdec287ceaf754bf57322",
+      "audio_sha256": "53a93d079ab49f84921ac2b4872d00fc42ba64077a6e4ee0501c10deb3810110",
+      "pass": true,
+      "result_of": "bundle:12bac62cfa1ea29a4039b8fb4a41b679021b4ed0887cdec287ceaf754bf57322"
+    },
+    {
+      "id": "bundle:9bfb2c8d8e6d387bcbc07de82f8e2121615dad6a9078feef216e7b6bae538957",
+      "audio_sha256": "9d8e19bd400df888a48e85c189c5b80c0c21d7360a4bf331167366d51d359ecb",
+      "pass": true,
+      "result_of": "bundle:9bfb2c8d8e6d387bcbc07de82f8e2121615dad6a9078feef216e7b6bae538957"
+    },
+    {
+      "id": "bundle:ae4596d920c73d556ca2ceff7ef6c9d24292d28a4c3d16abd4bc98d53d82c276",
+      "audio_sha256": "a68af5c5f4fea41e1d49e9281a62c756de210059bfbeaa7a1b5f0577e0570732",
+      "pass": true,
+      "result_of": "bundle:ae4596d920c73d556ca2ceff7ef6c9d24292d28a4c3d16abd4bc98d53d82c276"
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "audio_sha256": "04675cbcaa25c5239dd8b3330169029ab6cf545712bb75f3b3e543672319f33a",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    },
+    {
+      "id": "bundle:c88ad503d206ca0d74bf1e8f4b3700f2b33c93f93433586af4bcd3a86fcbd2e6",
+      "audio_sha256": "a50ba2a21e68ba08c149d6c3d003252048a645afdb65092d1e045b6f826d78bb",
+      "pass": true,
+      "result_of": "bundle:c88ad503d206ca0d74bf1e8f4b3700f2b33c93f93433586af4bcd3a86fcbd2e6"
+    },
+    {
+      "id": "bundle:c8a6b694be9f0ce936124f0c6efabfab389526ac19e0af3874a71d000a65df5a",
+      "audio_sha256": "52c0fbe4bd356424acd16e13a0a465d9d6938779833791a19be8d60a75dfb963",
+      "pass": true,
+      "result_of": "bundle:c8a6b694be9f0ce936124f0c6efabfab389526ac19e0af3874a71d000a65df5a"
+    },
+    {
+      "id": "bundle:f256c3b365273e1296fafe246d6961f78ec4178893ee9262df485606882d5e10",
+      "audio_sha256": "2787c6b91b785a99bc62e827566cc89bdbd2ddea474756626d84676496c3b576",
+      "pass": true,
+      "result_of": "bundle:f256c3b365273e1296fafe246d6961f78ec4178893ee9262df485606882d5e10"
+    },
+    {
+      "id": "bundle:f705884d03856ccb47a6e3ba037c9fd373e73d2f9e8a5ee3ec08e1be3d7fbf41",
+      "audio_sha256": "ef3c0f14902733040e98e28ab5810dcedccac315c786b8ae73e51624af78b2d4",
+      "pass": true,
+      "result_of": "bundle:f705884d03856ccb47a6e3ba037c9fd373e73d2f9e8a5ee3ec08e1be3d7fbf41"
+    },
+    {
+      "id": "voice_01.mp3",
+      "audio_sha256": "a68af5c5f4fea41e1d49e9281a62c756de210059bfbeaa7a1b5f0577e0570732",
+      "pass": true,
+      "result_of": "bundle:ae4596d920c73d556ca2ceff7ef6c9d24292d28a4c3d16abd4bc98d53d82c276"
+    },
+    {
+      "id": "voice_02.mp3",
+      "audio_sha256": "52c0fbe4bd356424acd16e13a0a465d9d6938779833791a19be8d60a75dfb963",
+      "pass": true,
+      "result_of": "bundle:c8a6b694be9f0ce936124f0c6efabfab389526ac19e0af3874a71d000a65df5a"
+    },
+    {
+      "id": "voice_04.mp3",
+      "audio_sha256": "2787c6b91b785a99bc62e827566cc89bdbd2ddea474756626d84676496c3b576",
+      "pass": true,
+      "result_of": "bundle:f256c3b365273e1296fafe246d6961f78ec4178893ee9262df485606882d5e10"
+    },
+    {
+      "id": "voice_06.mp3",
+      "audio_sha256": "ef3c0f14902733040e98e28ab5810dcedccac315c786b8ae73e51624af78b2d4",
+      "pass": true,
+      "result_of": "bundle:f705884d03856ccb47a6e3ba037c9fd373e73d2f9e8a5ee3ec08e1be3d7fbf41"
+    },
+    {
+      "id": "voice_08.mp3",
+      "audio_sha256": "9d8e19bd400df888a48e85c189c5b80c0c21d7360a4bf331167366d51d359ecb",
+      "pass": true,
+      "result_of": "bundle:9bfb2c8d8e6d387bcbc07de82f8e2121615dad6a9078feef216e7b6bae538957"
+    },
+    {
+      "id": "voice_09.mp3",
+      "audio_sha256": "a50ba2a21e68ba08c149d6c3d003252048a645afdb65092d1e045b6f826d78bb",
+      "pass": true,
+      "result_of": "bundle:c88ad503d206ca0d74bf1e8f4b3700f2b33c93f93433586af4bcd3a86fcbd2e6"
+    },
+    {
+      "id": "voice_12.mp3",
+      "audio_sha256": "53a93d079ab49f84921ac2b4872d00fc42ba64077a6e4ee0501c10deb3810110",
+      "pass": true,
+      "result_of": "bundle:12bac62cfa1ea29a4039b8fb4a41b679021b4ed0887cdec287ceaf754bf57322"
+    },
+    {
+      "id": "voice_outro.mp3",
+      "audio_sha256": "04675cbcaa25c5239dd8b3330169029ab6cf545712bb75f3b3e543672319f33a",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:12bac62cfa1ea29a4039b8fb4a41b679021b4ed0887cdec287ceaf754bf57322",
+      "text": "按意大利媒体的逐分记录，穆塞蒂五个破发点兑现四个。你印象最深的是哪一分？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 33,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "按意大利媒体的逐分记录,穆塞蒂五个破发点兑现四个。你印象最深的是哪一分?"
+      },
+      "polyphones": [
+        {
+          "index": 18,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.415,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 33,
+        "speech_s": 6.946,
+        "cps": 4.75,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "按 ｜ 意大利 ｜ 媒体 ｜ 的 ｜ 逐 ｜ 分 ｜ 记录 ｜ 穆塞蒂 ｜ 五个 ｜ 破发 ｜ 点 ｜ 兑现 ｜ 四个 ｜ 你 ｜ 印象 ｜ 最 ｜ 深 ｜ 的 ｜ 是 ｜ 哪 ｜ 一 ｜ 分"
+      }
+    },
+    {
+      "id": "bundle:9bfb2c8d8e6d387bcbc07de82f8e2121615dad6a9078feef216e7b6bae538957",
+      "text": "德约连赢六局。穆塞蒂马上回破，又救了两个破发点，追到三比三。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 26,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "德约联营六局。穆塞蒂马上回破,又救了两个破发点,追倒三比三。"
+      },
+      "polyphones": [
+        {
+          "index": 21,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.617,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 26,
+        "speech_s": 5.554,
+        "cps": 4.68,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "德 ｜ 约 ｜ 连 ｜ 赢 ｜ 六局 ｜ 穆塞蒂 ｜ 马上 ｜ 回 ｜ 破 ｜ 又 ｜ 救 ｜ 了 ｜ 两个 ｜ 破发 ｜ 点 ｜ 追 ｜ 到 ｜ 三比三"
+      }
+    },
+    {
+      "id": "bundle:ae4596d920c73d556ca2ceff7ef6c9d24292d28a4c3d16abd4bc98d53d82c276",
+      "text": "北京时间十二月三十一日，沙特六王赛决赛。穆塞蒂六比二拿下首盘。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 28,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "北京时间12月31日沙特六王赛决赛。穆塞地6比2拿下手盘。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 28,
+        "speech_s": 5.896,
+        "cps": 4.75,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "北京时间 ｜ 十 ｜ 二月三十一 ｜ 日 ｜ 沙特 ｜ 六 ｜ 王 ｜ 赛 ｜ 决赛 ｜ 穆塞蒂 ｜ 六比二 ｜ 拿下 ｜ 首盘"
+      }
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "text": "关注网球时插，时插归我，好球归你。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "关注网球时差,时差归我,好球归你。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 3.219,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "关注 ｜ 网球 ｜ 时 ｜ 插 ｜ 时 ｜ 插 ｜ 归 ｜ 我 ｜ 好 ｜ 球 ｜ 归 ｜ 你"
+      }
+    },
+    {
+      "id": "bundle:c88ad503d206ca0d74bf1e8f4b3700f2b33c93f93433586af4bcd3a86fcbd2e6",
+      "text": "四比五，穆塞蒂连拿四分保发。抢七第一分，德约拿下。打到四比四，穆塞蒂正手穿越，抢下德约的发球分。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 41,
+        "deleted": 1,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 1,
+        "transcript": "4比5,穆塞蒂连拿4分爆发, 抢7低分,德约拿下。达到4比4,穆塞蒂正手穿越, 抢下德约的发球分。"
+      },
+      "polyphones": [
+        {
+          "index": 12,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.29,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 44,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.51,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 41,
+        "speech_s": 9.328,
+        "cps": 4.4,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "四比五 ｜ 穆塞蒂 ｜ 连 ｜ 拿 ｜ 四分 ｜ 保 ｜ 发 ｜ 抢 ｜ 七 ｜ 第一分 ｜ 德约 ｜ 拿下 ｜ 打 ｜ 到 ｜ 四比四 ｜ 穆塞蒂 ｜ 正手 ｜ 穿越 ｜ 抢 ｜ 下 ｜ 德约 ｜ 的 ｜ 发球 ｜ 分"
+      }
+    },
+    {
+      "id": "bundle:c8a6b694be9f0ce936124f0c6efabfab389526ac19e0af3874a71d000a65df5a",
+      "text": "第二盘第一局。穆塞蒂还在底线，德约放小球，他追得上吗？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 23,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第二盘第一局。穆塞蒂还在底线,德约放小球,他追得上吗?"
+      },
+      "polyphones": [
+        {
+          "index": 10,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.396,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        },
+        {
+          "index": 23,
+          "char": "得",
+          "word": "得",
+          "intended": "de5",
+          "wrong": [
+            "de2",
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "de2",
+              "verdict": "uncertain",
+              "score": 0.097,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "的"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 23,
+        "speech_s": 4.941,
+        "cps": 4.65,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第二盘 ｜ 第一局 ｜ 穆塞蒂 ｜ 还 ｜ 在 ｜ 底线 ｜ 德 ｜ 约 ｜ 放 ｜ 小球 ｜ 他 ｜ 追 ｜ 得 ｜ 上 ｜ 吗"
+      }
+    },
+    {
+      "id": "bundle:f256c3b365273e1296fafe246d6961f78ec4178893ee9262df485606882d5e10",
+      "text": "五比四，穆塞蒂为冠军发球。一发又没进。他已经送出了一次双误。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 26,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.038,
+        "longest_deletion": 0,
+        "transcript": "5比4 穆塞地位冠军发球,一发又没劲,他已经送出了一尺双物。"
+      },
+      "polyphones": [
+        {
+          "index": 10,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.684,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 14,
+          "char": "发",
+          "word": "一发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.643,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 26,
+        "speech_s": 5.613,
+        "cps": 4.63,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "五比四 ｜ 穆塞蒂 ｜ 为 ｜ 冠军 ｜ 发球 ｜ 一发 ｜ 又 ｜ 没 ｜ 进 ｜ 他 ｜ 已经 ｜ 送 ｜ 出 ｜ 了 ｜ 一次 ｜ 双 ｜ 误"
+      }
+    },
+    {
+      "id": "bundle:f705884d03856ccb47a6e3ba037c9fd373e73d2f9e8a5ee3ec08e1be3d7fbf41",
+      "text": "第二次双误，这一局一分没拿。德约从三比五追到七比五，决胜盘又破发了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 30,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第二次双误,这一局一分没拿。德约从3比5追到7比5,决胜盘又破发了。"
+      },
+      "polyphones": [
+        {
+          "index": 31,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "uncertain",
+              "score": 0.013,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 30,
+        "speech_s": 6.403,
+        "cps": 4.69,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第二次 ｜ 双 ｜ 误 ｜ 这 ｜ 一 ｜ 局 ｜ 一 ｜ 分 ｜ 没 ｜ 拿 ｜ 德约 ｜ 从 ｜ 三比五 ｜ 追 ｜ 到 ｜ 七比五 ｜ 决胜 ｜ 盘 ｜ 又 ｜ 破发 ｜ 了"
+      }
+    }
+  ]
+}
