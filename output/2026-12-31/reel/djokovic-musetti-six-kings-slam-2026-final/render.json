@@ -1,0 +1,94 @@
+{
+  "scoreboard_qc_sha256": "82925d5d9a361ab066d1c300eee0752509314922ec7000ae2ac20b2303bdddb1",
+  "source_audio_policy": "unity_no_loudness_v1",
+  "tts_bundle": {
+    "schema": "tennislive.frozen-tts-bundle.v1",
+    "bundle_sha256": "18c966e8ed2e5e7b3416a4f9f4b7601076f2376335ceed37e468e5ac6f6aa1f0",
+    "request_count": 8,
+    "mode": "strict_import",
+    "strict_reused": true,
+    "artifact_kind": "native_tts_inputs",
+    "quality_approval": false,
+    "audio_decoding_verified": true
+  },
+  "cover_seconds": 1.2,
+  "cover_narrated": false,
+  "outro_seconds": 4.554,
+  "layout": "full",
+  "segments_seconds": 127.24,
+  "topbar": {
+    "line1": "2026 沙特六王赛 利雅得 决赛",
+    "line2": "穆塞蒂 6-2 5-7 7-6(4) 德约科维奇",
+    "start": 1.2,
+    "end": 128.44
+  },
+  "film_seconds": 133.0,
+  "narration_voice": "zh-CN-YunjianNeural",
+  "narration_rate": "+6%",
+  "narration_backend": "edge-tts",
+  "narration_seconds": {
+    "1": 6.792,
+    "2": 5.808,
+    "4": 6.48,
+    "6": 7.272,
+    "8": 6.432,
+    "9": 10.2,
+    "12": 7.8
+  },
+  "face_checks": {
+    "cover": {
+      "status": "not_applicable",
+      "why": "封面不是抽帧"
+    },
+    "segments": {
+      "status": "ok",
+      "model": "buffalo_s-v0.7",
+      "report_only": true,
+      "segments": [
+        {
+          "segment": 3,
+          "named": "穆塞蒂",
+          "frames": 2,
+          "faces": 0,
+          "named_seen": 0,
+          "other_seen": 0
+        },
+        {
+          "segment": 5,
+          "named": "穆塞蒂",
+          "frames": 2,
+          "faces": 1,
+          "named_seen": 0,
+          "other_seen": 1
+        },
+        {
+          "segment": 9,
+          "named": "穆塞蒂",
+          "frames": 2,
+          "faces": 0,
+          "named_seen": 0,
+          "other_seen": 0
+        },
+        {
+          "segment": 10,
+          "named": "穆塞蒂",
+          "frames": 2,
+          "faces": 0,
+          "named_seen": 0,
+          "other_seen": 0
+        }
+      ],
+      "findings": [
+        "第 5 段 6.4s：旁白讲穆塞蒂，3:4 画面里最大的那张脸是德约科维奇（德约科维奇 0.61 ／ 穆塞蒂 -0.04）"
+      ],
+      "frames": 8,
+      "faces": 1
+    }
+  },
+  "render_inputs_sha256": "7380e677bc29f6a8493676ec2d8ee64c418c8e81e9dfa46550499a485af8af57",
+  "film_sha256": "9604ef27bb1417e36a00d6e6e9c83cd1b8e31d229feb32a0f0433f987a49ee6b",
+  "film_bytes": 67856347,
+  "qc_attestation_sha256": "efa9898e42e50a817df372723abeed0fd9a138726ada9c78fde0d6e09aa2376c",
+  "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-djokovic-musetti-six-kings-slam-2026-final/djokovic-musetti-six-kings-slam-2026-final.mp4",
+  "video_bytes": 67856347
+}
