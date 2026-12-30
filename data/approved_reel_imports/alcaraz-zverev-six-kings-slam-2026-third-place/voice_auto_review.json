@@ -1,0 +1,489 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "accfd9a72d225ff705d8c0efa3bf092383142c20d5268b5c65d82ccc9143bce3",
+    "render_inputs_sha256": "bfee7e74920b31bb3a76a3f36bbf11346d7d17c59c4bc0f4d850778b62035396",
+    "spec_sha256": "231b49880caaec6f4e31afae0c72d4ca115e4562efe626f2b71e826090de497f",
+    "film_sha256": "bb9baec112f1e223c5b6f1b95e04223a7131aebeb490876fbff5d656561bde5d",
+    "inventory_sha256": "9ef1d9e43afb166ce05ac164f6c3105a23c1e709e84f7a48d8652b5b040d14a3"
+  },
+  "asr_model": "faster-whisper ../small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2026-12-30T18:47:37+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:0ece8617db4ea7a64685f193eb8ca710c1474cbe3dfca6f021c034004203a82d",
+      "audio_sha256": "67f521af544cfc22a359c424e810d7cbef43d728144abf31b8f2ce4426fb9630",
+      "pass": true,
+      "result_of": "bundle:0ece8617db4ea7a64685f193eb8ca710c1474cbe3dfca6f021c034004203a82d"
+    },
+    {
+      "id": "bundle:1e830f70193a15fffc1b7f0b25b0ae42f6c86927c78c109aab4a116ac6160043",
+      "audio_sha256": "0f0a91041ac45b3c48ebe777dd940b24a7ef714a9052eba51e3f894feb4c397c",
+      "pass": true,
+      "result_of": "bundle:1e830f70193a15fffc1b7f0b25b0ae42f6c86927c78c109aab4a116ac6160043"
+    },
+    {
+      "id": "bundle:8d09790b000cf14eb90409ae246d63f18b4274d20c3dcf17bbe401e7aab45c34",
+      "audio_sha256": "504eb416a82704f74b4b8e16446ff2f5b7bd74f96c7f79fdd4272a9be0e97d46",
+      "pass": true,
+      "result_of": "bundle:8d09790b000cf14eb90409ae246d63f18b4274d20c3dcf17bbe401e7aab45c34"
+    },
+    {
+      "id": "bundle:994c6d735333a6061f04521c922158c9c0313b298165354fe98d553bf09435a9",
+      "audio_sha256": "09c77c7181253e9818915bceb80057527f02baad8219bbd9e5dcc4246c9d3813",
+      "pass": true,
+      "result_of": "bundle:994c6d735333a6061f04521c922158c9c0313b298165354fe98d553bf09435a9"
+    },
+    {
+      "id": "bundle:a78bc7bf68561538e69739ac04c6e7a4ba6d05d254c7b047ce3d6f9efa629fb5",
+      "audio_sha256": "e983d4c15d52499ad1b3563bdc1e1a39c7d03f26aee4e6871b795fcf71495eb7",
+      "pass": true,
+      "result_of": "bundle:a78bc7bf68561538e69739ac04c6e7a4ba6d05d254c7b047ce3d6f9efa629fb5"
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "audio_sha256": "04675cbcaa25c5239dd8b3330169029ab6cf545712bb75f3b3e543672319f33a",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    },
+    {
+      "id": "bundle:fa44a993392c997e6455a9db2a459d46c88f11052f37c312d328cdee142c7c7f",
+      "audio_sha256": "4a98efbe66a95ccd6ed9bd894e739526413f3667d1a27a8d7770d0d6843ab371",
+      "pass": true,
+      "result_of": "bundle:fa44a993392c997e6455a9db2a459d46c88f11052f37c312d328cdee142c7c7f"
+    },
+    {
+      "id": "voice_01.mp3",
+      "audio_sha256": "0f0a91041ac45b3c48ebe777dd940b24a7ef714a9052eba51e3f894feb4c397c",
+      "pass": true,
+      "result_of": "bundle:1e830f70193a15fffc1b7f0b25b0ae42f6c86927c78c109aab4a116ac6160043"
+    },
+    {
+      "id": "voice_02.mp3",
+      "audio_sha256": "e983d4c15d52499ad1b3563bdc1e1a39c7d03f26aee4e6871b795fcf71495eb7",
+      "pass": true,
+      "result_of": "bundle:a78bc7bf68561538e69739ac04c6e7a4ba6d05d254c7b047ce3d6f9efa629fb5"
+    },
+    {
+      "id": "voice_04.mp3",
+      "audio_sha256": "09c77c7181253e9818915bceb80057527f02baad8219bbd9e5dcc4246c9d3813",
+      "pass": true,
+      "result_of": "bundle:994c6d735333a6061f04521c922158c9c0313b298165354fe98d553bf09435a9"
+    },
+    {
+      "id": "voice_05.mp3",
+      "audio_sha256": "67f521af544cfc22a359c424e810d7cbef43d728144abf31b8f2ce4426fb9630",
+      "pass": true,
+      "result_of": "bundle:0ece8617db4ea7a64685f193eb8ca710c1474cbe3dfca6f021c034004203a82d"
+    },
+    {
+      "id": "voice_08.mp3",
+      "audio_sha256": "4a98efbe66a95ccd6ed9bd894e739526413f3667d1a27a8d7770d0d6843ab371",
+      "pass": true,
+      "result_of": "bundle:fa44a993392c997e6455a9db2a459d46c88f11052f37c312d328cdee142c7c7f"
+    },
+    {
+      "id": "voice_10.mp3",
+      "audio_sha256": "504eb416a82704f74b4b8e16446ff2f5b7bd74f96c7f79fdd4272a9be0e97d46",
+      "pass": true,
+      "result_of": "bundle:8d09790b000cf14eb90409ae246d63f18b4274d20c3dcf17bbe401e7aab45c34"
+    },
+    {
+      "id": "voice_outro.mp3",
+      "audio_sha256": "04675cbcaa25c5239dd8b3330169029ab6cf545712bb75f3b3e543672319f33a",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:0ece8617db4ea7a64685f193eb8ca710c1474cbe3dfca6f021c034004203a82d",
+      "text": "接着又拿一分，阿尔卡拉斯破发了。六比三拿下首盘，第二盘，他又从零比一追到二比一。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 35,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "接着又拿一分,阿尔卡拉斯破发了。6比3拿下手盘,第二盘,他又从0比1追到2比1。"
+      },
+      "polyphones": [
+        {
+          "index": 13,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.994,
+              "confidence": "low",
+              "near": "intended"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 35,
+        "speech_s": 7.7,
+        "cps": 4.55,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "接着 ｜ 又 ｜ 拿 ｜ 一 ｜ 分 ｜ 阿尔卡拉 ｜ 斯 ｜ 破发 ｜ 了 ｜ 六比三 ｜ 拿下 ｜ 首盘 ｜ 第二盘 ｜ 他 ｜ 又 ｜ 从 ｜ 零比一 ｜ 追 ｜ 到 ｜ 二比一"
+      }
+    },
+    {
+      "id": "bundle:1e830f70193a15fffc1b7f0b25b0ae42f6c86927c78c109aab4a116ac6160043",
+      "text": "北京时间十二月三十一日凌晨，沙特六王赛季军战。兹维列夫前三个发球局，十二分全拿。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 36,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "北京时间12月31日凌晨,沙特六王赛继军战。自为列夫前三个发球局,十二分全拿。"
+      },
+      "polyphones": [
+        {
+          "index": 30,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.871,
+              "confidence": "low",
+              "near": "intended"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 36,
+        "speech_s": 7.712,
+        "cps": 4.67,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "北京时间 ｜ 十 ｜ 二月三十一 ｜ 日 ｜ 凌晨 ｜ 沙特 ｜ 六 ｜ 王 ｜ 赛 ｜ 季军战 ｜ 兹维列夫 ｜ 前 ｜ 三个 ｜ 发球 ｜ 局 ｜ 十二分 ｜ 全 ｜ 拿"
+      }
+    },
+    {
+      "id": "bundle:8d09790b000cf14eb90409ae246d63f18b4274d20c3dcf17bbe401e7aab45c34",
+      "text": "四个破发点，阿尔卡拉斯全部兑现，拿下季军。那记单反穿越，你会给几分？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 29,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "四个破发点,阿尔卡拉斯全部兑现,拿下继军。那既单反穿越,你会给几分。"
+      },
+      "polyphones": [
+        {
+          "index": 3,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "uncertain",
+              "score": 0.122,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 29,
+        "speech_s": 6.828,
+        "cps": 4.25,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "四个 ｜ 破发 ｜ 点 ｜ 阿尔卡拉 ｜ 斯 ｜ 全部 ｜ 兑现 ｜ 拿下 ｜ 季军 ｜ 那 ｜ 记 ｜ 单反 ｜ 穿越 ｜ 你 ｜ 会 ｜ 给 ｜ 几分"
+      }
+    },
+    {
+      "id": "bundle:994c6d735333a6061f04521c922158c9c0313b298165354fe98d553bf09435a9",
+      "text": "单手反拍穿越，三个破发点。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 11,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "单手反拍穿越,三个破发点。"
+      },
+      "polyphones": [
+        {
+          "index": 10,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "uncertain",
+              "score": 0.198,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 11,
+        "speech_s": 2.524,
+        "cps": 4.36,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "单手 ｜ 反 ｜ 拍 ｜ 穿越 ｜ 三个 ｜ 破发 ｜ 点"
+      }
+    },
+    {
+      "id": "bundle:a78bc7bf68561538e69739ac04c6e7a4ba6d05d254c7b047ce3d6f9efa629fb5",
+      "text": "先看阿尔卡拉斯怎么调动兹维列夫。等到四比三，轮到兹维列夫发球，开局就丢了两分。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 35,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.029,
+        "longest_deletion": 0,
+        "transcript": "先看阿尔卡拉斯怎么调动滋维列夫。等到4比3,轮到滋维列夫发球,开局就丢了2分。"
+      },
+      "polyphones": [
+        {
+          "index": 28,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.78,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 35,
+        "speech_s": 6.934,
+        "cps": 5.05,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "先 ｜ 看 ｜ 阿尔卡拉 ｜ 斯 ｜ 怎么 ｜ 调动 ｜ 兹维列夫 ｜ 等到 ｜ 四比三 ｜ 轮 ｜ 到 ｜ 兹维列夫 ｜ 发球 ｜ 开局 ｜ 就 ｜ 丢 ｜ 了 ｜ 两分"
+      }
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "text": "关注网球时插，时插归我，好球归你。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "关注网球时差,时差归我,好球归你。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 3.219,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "关注 ｜ 网球 ｜ 时 ｜ 插 ｜ 时 ｜ 插 ｜ 归 ｜ 我 ｜ 好 ｜ 球 ｜ 归 ｜ 你"
+      }
+    },
+    {
+      "id": "bundle:fa44a993392c997e6455a9db2a459d46c88f11052f37c312d328cdee142c7c7f",
+      "text": "这一局，阿卡还救了一个破发点。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 13,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这一局,阿卡还救了一个破发点。"
+      },
+      "polyphones": [
+        {
+          "index": 6,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "uncertain",
+              "score": 0.124,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        },
+        {
+          "index": 12,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.322,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 13,
+        "speech_s": 2.476,
+        "cps": 5.25,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 一 ｜ 局 ｜ 阿卡 ｜ 还 ｜ 救 ｜ 了 ｜ 一个 ｜ 破发 ｜ 点"
+      }
+    }
+  ]
+}

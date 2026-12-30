@@ -2217,6 +2217,77 @@
    },
    "dir": "djokovic-zverev-six-kings-2026-sf-interview",
    "request": "data/approved_interview_imports/djokovic-zverev-six-kings-2026-sf-interview/request.json"
+  },
+  {
+   "slug": "alcaraz-zverev-six-kings-slam-2026-third-place",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 66216727,
+    "sha256": "bb9baec112f1e223c5b6f1b95e04223a7131aebeb490876fbff5d656561bde5d"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 25,
+    "duration": 115.96
+   },
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "copy_files": [
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "pins": {
+    "spec": "231b49880caaec6f4e31afae0c72d4ca115e4562efe626f2b71e826090de497f",
+    "qc": "b456e6f32c10cbd189a7d83e5a35366b6d41601d5027b21566e51f461ff53d3c",
+    "manifest": "bfee7e74920b31bb3a76a3f36bbf11346d7d17c59c4bc0f4d850778b62035396"
+   },
+   "release": {
+    "title": "赛场之上 · 沙特六王赛季军战｜阿尔卡拉斯击败兹维列夫",
+    "notes": "2026年12月30日，沙特利雅得（北京时间12月31日）。阿尔卡拉斯 6-3 6-1 兹维列夫。1080×1440，25 fps。比赛片段来自 Netflix Sports。",
+    "create": true,
+    "tag": "reel-alcaraz-zverev-six-kings-slam-2026-third-place",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "forced"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "alcaraz-zverev-six-kings-slam-2026-third-place",
+   "request": "data/approved_reel_imports/alcaraz-zverev-six-kings-slam-2026-third-place/request.json"
   }
  ]
 }
