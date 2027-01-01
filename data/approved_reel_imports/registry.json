@@ -2426,6 +2426,77 @@
    },
    "dir": "brisbane-wta-draw-preview-2027",
    "request": "data/approved_reel_imports/brisbane-wta-draw-preview-2027/request.json"
+  },
+  {
+   "slug": "chwalinska-bencic-united-cup-2027-group-e",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 42887467,
+    "sha256": "1b3dbf8f1d6baddf5e8de694de4b1f0887b1f43c650e2154989fa9a3a6d5b969"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 25,
+    "duration": 105.2
+   },
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "copy_files": [
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "voice_auto_review.json",
+    "copy.html"
+   ],
+   "pins": {
+    "spec": "f0707675957553bf356c1920487944f9ede58e370f01568ee9762904335710f1",
+    "qc": "c6a7f43ed5405be0aeaa6c0fd3e44b4596382d64946cb18d156089a0f93c8246",
+    "manifest": "ec12cac1f8dc82af6ebb069a4e5fb7c99ad6e5f0a8d57ffbcd79a15e10858bf3"
+   },
+   "release": {
+    "title": "赛场之上 · 联合杯｜赫瓦林斯卡3比5后连赢9局",
+    "notes": "2027 年 1 月 1 日，联合杯珀斯 E 组女单。赫瓦林斯卡 7-5 6-1 本西奇。比赛画面及封面照片来自 WTA 官方集锦，原片 1280×720，成片 1080×1440、25 fps。赛后数据来自 Flashscore 和 TNNS。",
+    "create": true,
+    "tag": "reel-chwalinska-bencic-united-cup-2027-group-e",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "forced"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "chwalinska-bencic-united-cup-2027-group-e",
+   "request": "data/approved_reel_imports/chwalinska-bencic-united-cup-2027-group-e/request.json"
   }
  ]
 }

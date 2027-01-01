@@ -1,0 +1,538 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "9f0f2a89f9ffa32c1e6da2c4e39343639965d11c9f2839d373e5793e8d856fff",
+    "render_inputs_sha256": "ec12cac1f8dc82af6ebb069a4e5fb7c99ad6e5f0a8d57ffbcd79a15e10858bf3",
+    "spec_sha256": "f0707675957553bf356c1920487944f9ede58e370f01568ee9762904335710f1",
+    "film_sha256": "1b3dbf8f1d6baddf5e8de694de4b1f0887b1f43c650e2154989fa9a3a6d5b969",
+    "inventory_sha256": "8040c38516a03c87d050573f4a93ba41cce6e651a738c6b2bbd7a78327ec7ef5"
+  },
+  "asr_model": "faster-whisper ../small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2027-01-01T15:48:20+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:11e24eff69bc3d883f87b65509222f6f45dd61fbf4fca44af514643e3bdfbcd7",
+      "audio_sha256": "03606cc22966f94a95942af2ee5b1575b4ef6d63dd6143600bfd4d0302e5b7aa",
+      "pass": true,
+      "result_of": "bundle:11e24eff69bc3d883f87b65509222f6f45dd61fbf4fca44af514643e3bdfbcd7"
+    },
+    {
+      "id": "bundle:6379fd645468c812338fb4bb53e635fdcbc60fd290c8d30e372819d18b4a732e",
+      "audio_sha256": "bd9c578a5982f8fcfd079481baf300d0d2d44513cd816fcf2d07d3d9e46fb2e4",
+      "pass": true,
+      "result_of": "bundle:6379fd645468c812338fb4bb53e635fdcbc60fd290c8d30e372819d18b4a732e"
+    },
+    {
+      "id": "bundle:8884260b919d67561495ee2e852bc8d9eef2e6a3510e524d1c458540fef33d75",
+      "audio_sha256": "93f06b17a9f130369e6105c8798742680785b1f3306bce29a5d5763842c07b80",
+      "pass": true,
+      "result_of": "bundle:8884260b919d67561495ee2e852bc8d9eef2e6a3510e524d1c458540fef33d75"
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "audio_sha256": "4edbc8784cf1ad9089b87d0851a9079b900a0d3d33c66cea170f8f97a617a3b8",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    },
+    {
+      "id": "bundle:cb36db09ed67c70eb1e6fc5c3cd911d22df409339c5f3f650016fcc8e3cd505c",
+      "audio_sha256": "c30ea0c3ff1bb4d7155b77d2d6aea547a0aad093759590c8a2d1163f609cf903",
+      "pass": true,
+      "result_of": "bundle:cb36db09ed67c70eb1e6fc5c3cd911d22df409339c5f3f650016fcc8e3cd505c"
+    },
+    {
+      "id": "bundle:cea05498e4ddd31656b302425b4f9a7d551de7caca4177db20974ad3ff414f3b",
+      "audio_sha256": "b8e0d9319065fae29ef2376e3d3ac4bde6e806acd4ae0eb6aed3212d078fc200",
+      "pass": true,
+      "result_of": "bundle:cea05498e4ddd31656b302425b4f9a7d551de7caca4177db20974ad3ff414f3b"
+    },
+    {
+      "id": "bundle:e38926ba817ed1a9da92b304463714bad163f0eadb2311859ff352132abc8146",
+      "audio_sha256": "9e1ba000e380eb0c03e0810378e836ffa06c58baa6996e7757c880d170f0e132",
+      "pass": true,
+      "result_of": "bundle:e38926ba817ed1a9da92b304463714bad163f0eadb2311859ff352132abc8146"
+    },
+    {
+      "id": "bundle:f3a5041734c92efca0b458716572d45dbc90fc52ee7f7b31f5e9ee5f1e26feef",
+      "audio_sha256": "d0a0b22edceeca8d96e0c816ee97e7e6daaaac8e57eced5634caa3f06b5c56ae",
+      "pass": true,
+      "result_of": "bundle:f3a5041734c92efca0b458716572d45dbc90fc52ee7f7b31f5e9ee5f1e26feef"
+    },
+    {
+      "id": "voice_01.mp3",
+      "audio_sha256": "03606cc22966f94a95942af2ee5b1575b4ef6d63dd6143600bfd4d0302e5b7aa",
+      "pass": true,
+      "result_of": "bundle:11e24eff69bc3d883f87b65509222f6f45dd61fbf4fca44af514643e3bdfbcd7"
+    },
+    {
+      "id": "voice_02.mp3",
+      "audio_sha256": "b8e0d9319065fae29ef2376e3d3ac4bde6e806acd4ae0eb6aed3212d078fc200",
+      "pass": true,
+      "result_of": "bundle:cea05498e4ddd31656b302425b4f9a7d551de7caca4177db20974ad3ff414f3b"
+    },
+    {
+      "id": "voice_03.mp3",
+      "audio_sha256": "9e1ba000e380eb0c03e0810378e836ffa06c58baa6996e7757c880d170f0e132",
+      "pass": true,
+      "result_of": "bundle:e38926ba817ed1a9da92b304463714bad163f0eadb2311859ff352132abc8146"
+    },
+    {
+      "id": "voice_04.mp3",
+      "audio_sha256": "bd9c578a5982f8fcfd079481baf300d0d2d44513cd816fcf2d07d3d9e46fb2e4",
+      "pass": true,
+      "result_of": "bundle:6379fd645468c812338fb4bb53e635fdcbc60fd290c8d30e372819d18b4a732e"
+    },
+    {
+      "id": "voice_05.mp3",
+      "audio_sha256": "d0a0b22edceeca8d96e0c816ee97e7e6daaaac8e57eced5634caa3f06b5c56ae",
+      "pass": true,
+      "result_of": "bundle:f3a5041734c92efca0b458716572d45dbc90fc52ee7f7b31f5e9ee5f1e26feef"
+    },
+    {
+      "id": "voice_06.mp3",
+      "audio_sha256": "c30ea0c3ff1bb4d7155b77d2d6aea547a0aad093759590c8a2d1163f609cf903",
+      "pass": true,
+      "result_of": "bundle:cb36db09ed67c70eb1e6fc5c3cd911d22df409339c5f3f650016fcc8e3cd505c"
+    },
+    {
+      "id": "voice_08.mp3",
+      "audio_sha256": "93f06b17a9f130369e6105c8798742680785b1f3306bce29a5d5763842c07b80",
+      "pass": true,
+      "result_of": "bundle:8884260b919d67561495ee2e852bc8d9eef2e6a3510e524d1c458540fef33d75"
+    },
+    {
+      "id": "voice_outro.mp3",
+      "audio_sha256": "4edbc8784cf1ad9089b87d0851a9079b900a0d3d33c66cea170f8f97a617a3b8",
+      "pass": true,
+      "result_of": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:11e24eff69bc3d883f87b65509222f6f45dd61fbf4fca44af514643e3bdfbcd7",
+      "text": "首盘五比三领先，本西奇怎么会连丢九局？我们从第一个发球局看起。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 28,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "手盘5比3领先,本西奇怎么会连丢9局。我们从第一个发球局看起。"
+      },
+      "polyphones": [
+        {
+          "index": 25,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "error",
+              "why": "ModuleNotFoundError: No module named 'librosa'"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 28,
+        "speech_s": 5.66,
+        "cps": 4.95,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "首盘 ｜ 五比三 ｜ 领先 ｜ 本西奇 ｜ 怎么 ｜ 会 ｜ 连 ｜ 丢 ｜ 九局 ｜ 我们 ｜ 从 ｜ 第一个 ｜ 发球 ｜ 局 ｜ 看 ｜ 起"
+      }
+    },
+    {
+      "id": "bundle:6379fd645468c812338fb4bb53e635fdcbc60fd290c8d30e372819d18b4a732e",
+      "text": "转折就在本西奇的发球胜盘局。三十比十五领先，却连丢三分。这一盘，她再没拿到一分。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 35,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "转折就在本西奇的发球胜盘局,30比15领先,却连丢三分。这一盘,他再没拿到一分。"
+      },
+      "polyphones": [
+        {
+          "index": 8,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "error",
+              "why": "ModuleNotFoundError: No module named 'librosa'"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 35,
+        "speech_s": 8.196,
+        "cps": 4.27,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "转折 ｜ 就 ｜ 在 ｜ 本西奇 ｜ 的 ｜ 发球 ｜ 胜 ｜ 盘 ｜ 局 ｜ 三十比十五 ｜ 领先 ｜ 却 ｜ 连 ｜ 丢 ｜ 三分 ｜ 这 ｜ 一 ｜ 盘 ｜ 她 ｜ 再 ｜ 没 ｜ 拿 ｜ 到 ｜ 一 ｜ 分"
+      }
+    },
+    {
+      "id": "bundle:8884260b919d67561495ee2e852bc8d9eef2e6a3510e524d1c458540fef33d75",
+      "text": "十三个破发点，赫瓦林斯卡救了十二个。要说这场最关键的一局，你选首局连救三分，还是四比五那次回破？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 43,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.023,
+        "longest_deletion": 0,
+        "transcript": "13个破发点,赫瓦林斯卡救了12个。要说这场最关键的一局,你寻手局连就三分,还是4比5那次回破。"
+      },
+      "polyphones": [
+        {
+          "index": 4,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "error",
+              "why": "ModuleNotFoundError: No module named 'librosa'"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 38,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "error",
+              "why": "ModuleNotFoundError: No module named 'librosa'"
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 43,
+        "speech_s": 9.151,
+        "cps": 4.7,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "十三个 ｜ 破发 ｜ 点 ｜ 赫瓦林斯卡 ｜ 救 ｜ 了 ｜ 十二个 ｜ 要 ｜ 说 ｜ 这 ｜ 场 ｜ 最 ｜ 关键 ｜ 的 ｜ 一 ｜ 局 ｜ 你 ｜ 选 ｜ 首局 ｜ 连 ｜ 救 ｜ 三分 ｜ 还是 ｜ 四比五 ｜ 那次 ｜ 回 ｜ 破"
+      }
+    },
+    {
+      "id": "bundle:b80ad40cf03e2a1bf0849f74b5dd89f9591e3dfac6354816bf5cd093c739d31d",
+      "text": "关注网球时插，时插归我，好球归你。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "关注网球时差,时差归我,好球归你。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 3.219,
+        "cps": 4.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "关注 ｜ 网球 ｜ 时 ｜ 插 ｜ 时 ｜ 插 ｜ 归 ｜ 我 ｜ 好 ｜ 球 ｜ 归 ｜ 你"
+      }
+    },
+    {
+      "id": "bundle:cb36db09ed67c70eb1e6fc5c3cd911d22df409339c5f3f650016fcc8e3cd505c",
+      "text": "第二盘，赫瓦林斯卡在前两个发球局，又救了六个破发点。五比零，跨盘连赢九局。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 32,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第二盘,赫瓦林斯卡在前两个发球局又就了6个破发点。5比0,跨盘连赢9局。"
+      },
+      "polyphones": [
+        {
+          "index": 13,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "error",
+              "why": "ModuleNotFoundError: No module named 'librosa'"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 23,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "error",
+              "why": "ModuleNotFoundError: No module named 'librosa'"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 32,
+        "speech_s": 7.347,
+        "cps": 4.36,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第二盘 ｜ 赫瓦林斯卡 ｜ 在 ｜ 前 ｜ 两个 ｜ 发球 ｜ 局 ｜ 又 ｜ 救 ｜ 了 ｜ 六个 ｜ 破发 ｜ 点 ｜ 五比零 ｜ 跨 ｜ 盘 ｜ 连 ｜ 赢 ｜ 九局"
+      }
+    },
+    {
+      "id": "bundle:cea05498e4ddd31656b302425b4f9a7d551de7caca4177db20974ad3ff414f3b",
+      "text": "北京时间一月一日傍晚，联合杯小组赛，波兰对阵瑞士。白衣服的赫瓦林斯卡，一上来就遇到了麻烦。零比四十，三个破发点，她全救了回来。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 55,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "北京时间1月1日傍晚,联合杯小组赛,波兰对阵瑞士。白衣服的赫瓦林斯卡,一上来就遇到了麻烦。0比40,三个破发点,它全救了回来。"
+      },
+      "polyphones": [
+        {
+          "index": 53,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "error",
+              "why": "ModuleNotFoundError: No module named 'librosa'"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 55,
+        "speech_s": 11.969,
+        "cps": 4.6,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "北京时间 ｜ 一月一日 ｜ 傍晚 ｜ 联合 ｜ 杯 ｜ 小组 ｜ 赛 ｜ 波兰 ｜ 对阵 ｜ 瑞士 ｜ 白 ｜ 衣服 ｜ 的 ｜ 赫瓦林斯卡 ｜ 一 ｜ 上来 ｜ 就 ｜ 遇到 ｜ 了 ｜ 麻烦 ｜ 零比四十 ｜ 三个 ｜ 破发 ｜ 点 ｜ 她 ｜ 全 ｜ 救 ｜ 了 ｜ 回来"
+      }
+    },
+    {
+      "id": "bundle:e38926ba817ed1a9da92b304463714bad163f0eadb2311859ff352132abc8146",
+      "text": "第三局，本西奇破发。接下来，底线相持，压住底角，三比一。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 22,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第三局：本西奇破发。接下来,底线相持,压住底角,三比一。"
+      },
+      "polyphones": [
+        {
+          "index": 8,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "error",
+              "why": "ModuleNotFoundError: No module named 'librosa'"
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 5.967,
+        "cps": 3.69,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第三局 ｜ 本西奇 ｜ 破发 ｜ 接下来 ｜ 底线 ｜ 相持 ｜ 压 ｜ 住 ｜ 底角 ｜ 三比一"
+      }
+    },
+    {
+      "id": "bundle:f3a5041734c92efca0b458716572d45dbc90fc52ee7f7b31f5e9ee5f1e26feef",
+      "text": "盘点上，她正手又救了回来。连赢八分，七比五拿下首盘。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 22,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 2,
+        "sub_ratio": 0.091,
+        "longest_deletion": 0,
+        "transcript": "谈点上,他正手又救了回来,连赢8分,7-5拿下手盘。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 5.212,
+        "cps": 4.22,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "盘点 ｜ 上 ｜ 她 ｜ 正手 ｜ 又 ｜ 救 ｜ 了 ｜ 回来 ｜ 连 ｜ 赢 ｜ 八分 ｜ 七比五 ｜ 拿下 ｜ 首盘"
+      }
+    }
+  ]
+}
