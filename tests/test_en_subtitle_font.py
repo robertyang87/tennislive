@@ -31,8 +31,8 @@ def test_全栏目字幕不加粗且英文切回中文不恢复粗体(tmp_path):
     import build_interview_clip as clip
     from tennislive import design_tokens as tokens
 
-    assert tokens.SUBTITLE_WEIGHT == 340
-    assert tokens.SUBTITLE_EMPHASIS_WEIGHT == 380
+    assert tokens.SUBTITLE_WEIGHT == 330
+    assert tokens.SUBTITLE_EMPHASIS_WEIGHT == 382
     ass = E.write_subtitles([(0, 1, "拿下第一盘"), (1, 2, "Game.\n好球")],
                             tmp_path / "subs.ass").read_text("utf-8")
 
@@ -49,9 +49,9 @@ def test_全栏目字幕不加粗且英文切回中文不恢复粗体(tmp_path):
 
 def test_字体名是文件自己声明的那个():
     ttlib = pytest.importorskip("fontTools.ttLib")
-    from tennislive.design_tokens import SUBTITLE_WEIGHT
+    from tennislive.design_tokens import SUBTITLE_EN_WEIGHT
     font = ttlib.TTFont(E._ASS_EN_FONT_FILE)
-    assert font["OS/2"].usWeightClass == SUBTITLE_WEIGHT
+    assert font["OS/2"].usWeightClass == SUBTITLE_EN_WEIGHT
     names = {r.toUnicode() for r in font["name"].names
              if r.nameID in (1, 4, 16)}
     assert E._ASS_EN_FONT in names, f"ASS 里写的名字 libass 认不出，会静静回退：{names}"
@@ -125,3 +125,39 @@ def test_render把下锚接上了():
     src = (ROOT / "tools" / "build_match_reel.py").read_text(encoding="utf-8")
     assert "bottom_margin=bottom" in src
     assert "subtitle_bottom_for_boards(segments, column=column)" in src
+
+
+def test_中文正体与品牌主标题分开排版(tmp_path):
+    import build_interview_clip as clip
+    import build_match_reel as reel
+
+    def font_and_scale(body, name):
+        fields = body.split("[V4+ Styles]", 1)[1].split("Format: ", 1)[1].splitlines()[0]
+        row = next(line for line in body.splitlines() if line.startswith(f"Style: {name},"))
+        values = dict(zip(map(str.strip, fields.split(",")), row[7:].split(",")))
+        return values["Fontname"], values["ScaleX"], values["ScaleY"]
+
+    tags = reel.write_topbar_ass(("布里斯班", "女单预测"), 0, 3, tmp_path / "bar.ass",
+                                 pulse_at=[1]).read_text("utf-8")
+    captions = E.write_subtitles([(0, 2, "Game.\n好球")], tmp_path / "sub.ass").read_text("utf-8")
+    for body, head, sub in ((tags, "HEAD", "BODY"), (clip._ASS_HEAD, "HEADA", "HEADB")):
+        assert font_and_scale(body, head) == ("得意黑", "100", "100")
+        assert font_and_scale(body, sub) == ("TL Oppo Label", "92", "100")
+    for body, name in ((captions, "TL"), (clip._ASS_HEAD, "ZH")):
+        assert font_and_scale(body, name) == ("TL Oppo Caption", "92", "100")
+    assert font_and_scale(clip._ASS_HEAD, "EN") == ("TL Subtitle", "100", "100")
+    assert r"\fscx100" in captions.split("Game.")[0]
+    assert r"\fscx92" in captions.split("Game.")[1]
+    assert r"\fscx92\fscy100" in tags
+    assert r"\fscx100" in reel.TOPBAR_SCORE_FONT_ASS
+    assert r"\fscx92" in reel.TOPBAR_SCORE_FONT_RESET_ASS
+
+
+def test_不接受回退字体作为副标题():
+    import build_interview_clip as clip
+
+    main = "fontselect: (得意黑, 400, 0) -> SmileySans-Oblique, 0, SmileySans-Oblique"
+    sub = "fontselect: (TL Oppo Label, 400, 0) -> TLOppoLabel, 0, TLOppoLabel"
+    clip.assert_topbar_font_log(main + "\n" + sub, {})
+    with pytest.raises(SystemExit):
+        clip.assert_topbar_font_log(main + "\n" + sub.replace("TLOppoLabel", "DejaVu"), {})

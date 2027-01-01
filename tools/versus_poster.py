@@ -64,7 +64,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from tennislive.design_tokens import (  # noqa: E402
-    BRAND_BAR_CSS,
+    BRAND_BAR_CSS, UPRIGHT_LABEL_FAMILY, UPRIGHT_WIDTH,
     DARK,
     SCORE,
     TEXT_SHADOW_CHROME,
@@ -1887,7 +1887,8 @@ __SCRIM__
  filter:drop-shadow(0 2px 8px rgba(0,0,0,.55))} /* token-exempt: 纯黑投影只压暗、不带色相，不是品牌色 */
 .brand{font-family:'TL Display SC','TL Sans SC',sans-serif;font-size:38px;
  font-weight:400;letter-spacing:1px;color:__FOREGROUND__}
-.topic{font-family:'TL Sans SC',sans-serif;font-size:27px;font-weight:700;
+.topic{font-family:'__UPRIGHT__','TL Sans SC',sans-serif;font-size:27px;font-weight:400;
+ font-synthesis:none;transform-origin:left center;transform:scaleX(__SCALE__);
  color:__TOPIC_FG__;letter-spacing:1px;
  text-shadow:__SHADOW_CHROME__}
 /* **按台头药丸锚定，不再整块居中。** 居中的时候药丸的位置跟着内容浮动：
@@ -2108,6 +2109,8 @@ __SCRIM__
         .replace("__HOOK_ACCENT__", _hook_accent_color(cover))
         .replace("__FOREGROUND__", TEXT)
         .replace("__TOPIC_FG__", TOPIC_FG)
+        .replace("__UPRIGHT__", UPRIGHT_LABEL_FAMILY)
+        .replace("__SCALE__", str(UPRIGHT_WIDTH / 100))
         .replace("__SCORE_DASH__", SCORE_DASH)
         .replace("__SHADOW_HOOK__", HOOK_SHADOW)
         .replace("__SHADOW_CHROME__", TEXT_SHADOW_CHROME)

@@ -29,7 +29,7 @@ from __future__ import annotations
 # design-tokens: enforced
 from pathlib import Path
 
-from tennislive.design_tokens import DARK, rgb
+from tennislive.design_tokens import DARK, UPRIGHT_DIR, UPRIGHT_WIDTH, rgb
 
 #: ⚠️ **封面台头用的是球标（`icon.png`），不是横版 lockup。** 两个都在
 #: `assets/logo/brand/` 里，长得都像「网球时差的 logo」——拿错的样子是角标比
@@ -65,13 +65,13 @@ WATERMARK_TOP = 44
 #: 副标题那一行，就是封面 `.topic`：
 #:
 #:     .brandlines{gap:2px}
-#:     .topic{font-family:'TL Sans SC'; font-size:27px; font-weight:700;
+#:     .topic{font-family:'TL Oppo Label'; font-size:27px;
 #:            letter-spacing:1px; color:muted-foreground}
 #:
 #: ⚠️ **账号所有者 2026-09-01：「副标题不要消失啊」。** 第一版角标只搬了台头的
 #: 第一行，封面第二行那句（这条片子是「她把过去穿在身上」）在正片里整个没了
 #: ——而「用封面上的 logo 和位置」要的是**那一块**，不是那一行。
-TOPIC_FONT = "NotoSansSC-Bold-sub.ttf"
+TOPIC_FONT = str(UPRIGHT_DIR / "TLOppoLabel.ttf")
 TOPIC_TEXT_PX = 27
 #: 封面副标题色：2026-12-01 灰绿家族定版，原 #dcefe4 并入 token `muted-foreground`
 #: （值变化，副标题暗一档；对比图量过：差异仅 topic 行、对比 14.63:1）。
@@ -169,6 +169,7 @@ def brand_watermark(dest: Path, column: str, topic: str = "") -> Path:
     sw = 0
     if sub:
         sf, sadv, sbox, sw = lay(sub, TOPIC_FONT, TOPIC_TEXT_PX)
+        sw = round(sw * UPRIGHT_WIDTH / 100)
 
     # **纵向按封面量到的那三个数摆**，坐标都相对 `.head` 的顶边（也就是这张
     # PNG 的内容框顶边）。没有副标题时封面只有一行，球标改成和它居中。
@@ -185,8 +186,9 @@ def brand_watermark(dest: Path, column: str, topic: str = "") -> Path:
     pad = WATERMARK_SHADOW_PAD
     big = Image.new("RGBA", (block_w + pad * 2, block_h + pad * 2), (0, 0, 0, 0))
     big.paste(icon, (pad, pad + icon_top), icon)
-    draw = ImageDraw.Draw(big)
     left = pad + icon.width + BRAND_GAP_PX
+    # 只缩放副标题的透明文字层。图标、主标题、阴影与布局坐标保持原比例。
+    topic_layer = Image.new("RGBA", (round((big.width - left) * 100 / UPRIGHT_WIDTH), big.height))
     lines = [(text, font, advances, pad + ink_top - box[1], colour)
              for text, font, advances, box, ink_top, colour in (
                  (head, hf, hadv, hbox, BRAND_INK_TOP_PX, BRAND_COLOUR),
@@ -196,7 +198,8 @@ def brand_watermark(dest: Path, column: str, topic: str = "") -> Path:
     stroke = STROKE_COLOUR + (255,)
     for pass_ in ("stroke", "fill"):
         for text, font, advances, y, colour in lines:
-            x = left
+            draw = ImageDraw.Draw(topic_layer if font is sf else big)
+            x = 0 if font is sf else left
             for ch, adv in zip(text, advances):
                 if pass_ == "stroke":
                     draw.text((x, y), ch, font=font, fill=stroke,
@@ -205,6 +208,10 @@ def brand_watermark(dest: Path, column: str, topic: str = "") -> Path:
                 else:
                     draw.text((x, y), ch, font=font, fill=colour + (255,))
                 x += adv
+
+    if sub:
+        big.alpha_composite(topic_layer.resize((big.width - left, big.height),
+                                               Image.Resampling.LANCZOS), (left, 0))
 
     # 阴影 ＝ 整块自己的 alpha 模糊之后压成黑。乘 1.7 再截顶，是为了让笔画
     # **内部**的影子够实——纯高斯出来的中心太淡，白底上仍然吃掉那几个字。

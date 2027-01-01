@@ -80,13 +80,25 @@
 
 from __future__ import annotations
 
+import os
 import re
 from collections.abc import Mapping
+from pathlib import Path
 from types import MappingProxyType
 
-# 只用于底部对白和旁白。ASS 中文用系统 Regular，英文用静态实例，均关闭模拟粗体。
-SUBTITLE_WEIGHT = 340
-SUBTITLE_EMPHASIS_WEIGHT = 380
+# 02B 中文正体。上方品牌主标题例外，仍用仓内得意黑斜体。
+BRAND_HEAD_FAMILY = "得意黑"
+UPRIGHT_WIDTH = 92
+UPRIGHT_VARIABLE_FACE = "OPPO Sans 4.0"
+UPRIGHT_DIR = Path(os.getenv("XDG_DATA_HOME") or Path.home() / ".local/share") / "fonts/tennislive"
+SUBTITLE_WEIGHT = 330
+SUBTITLE_EMPHASIS_WEIGHT = 382
+UPRIGHT_LABEL_WEIGHT = 450
+SUBTITLE_ZH_FAMILY = "TL Oppo Caption"
+UPRIGHT_LABEL_FAMILY = "TL Oppo Label"
+UPRIGHT_FACES = ((SUBTITLE_ZH_FAMILY, SUBTITLE_WEIGHT),
+                 (UPRIGHT_LABEL_FAMILY, UPRIGHT_LABEL_WEIGHT))
+SUBTITLE_EN_WEIGHT = 340
 SUBTITLE_ASS_BOLD = 0
 SUBTITLE_EN_FAMILY = "TL Subtitle"
 SUBTITLE_EN_FILE = "TLSubtitle.ttf"  # @fontsource-variable/inter 6.0.2, latin, opsz=24

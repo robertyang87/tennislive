@@ -114,6 +114,7 @@ import resolve_assets  # noqa: E402
 
 from tennislive import localca  # noqa: E402
 from tennislive import topbar_style  # noqa: E402
+from tennislive.design_tokens import BRAND_HEAD_FAMILY, UPRIGHT_LABEL_FAMILY, UPRIGHT_WIDTH  # noqa: E402
 from tennislive.video import outro_page  # noqa: E402
 from tennislive.video import azure_tts  # noqa: E402
 from tennislive.video.watermark import (  # noqa: E402
@@ -248,8 +249,8 @@ BAND_FOOT_COLOUR = (148, 163, 156)  # 压暗的灰绿——脚注是注脚，不
 # 2026-10-25 账号所有者确认：首行40，次行38/比分40不缩；两行紧贴、透明底。
 # 统一字形描边和柔影由 topbar_style 提供，80px 内收住顶栏。
 TOPBAR_H = topbar_style.HEIGHT
-TOPBAR_HEAD_FONT = "得意黑"          # 和封面 storytitle 同一支标题字体
-TOPBAR_BODY_FONT = "Noto Sans CJK SC"  # 第二行只负责清楚读信息
+TOPBAR_HEAD_FONT = BRAND_HEAD_FAMILY          # 和封面 storytitle 同一支标题字体
+TOPBAR_BODY_FONT = UPRIGHT_LABEL_FAMILY  # 第二行只负责清楚读信息
 TOPBAR_HEAD_SIZE = topbar_style.HEAD_SIZE
 TOPBAR_BODY_SIZE = topbar_style.BODY_SIZE
 TOPBAR_HEAD_TOP = topbar_style.HEAD_TOP
@@ -12145,11 +12146,11 @@ TOPBAR_WINNER_ASS = TOPBAR_SETWIN_ASS
 #: 不在 `sys.path` 上，模块级 import 会挑食），改用判据钉住两边相等，
 #: 和 `TOPBAR_SCORE_FONT` 跟赛后开麦那条线的做法一样。
 TOPBAR_SCORE_LOSE_WEIGHT = 300
-TOPBAR_SCORE_FONT_ASS = rf"{{\fn{TOPBAR_SCORE_FONT}\fs{TOPBAR_SCORE_SIZE}}}"
+TOPBAR_SCORE_FONT_ASS = rf"{{\fn{TOPBAR_SCORE_FONT}\fs{TOPBAR_SCORE_SIZE}\fscx100}}"
 #: ⚠️ 复位要**连粗体一起复位**（`\b0` 排在最前）：赢下那一盘的数字挂了 `\b1`，
 #: 不关掉的话它后面的输家名字会跟着变粗，而那看起来像"输家也被高亮了"。
 TOPBAR_SCORE_FONT_RESET_ASS = (
-    rf"{{\b0\fn{TOPBAR_BODY_FONT}\fs{TOPBAR_BODY_SIZE}}}")
+    rf"{{\b0\fn{TOPBAR_BODY_FONT}\fs{TOPBAR_BODY_SIZE}\fscx{UPRIGHT_WIDTH}}}")
 #: 赢下那一盘的数字加粗——账号所有者 2026-08-29「赢的一盘的加粗」。
 #:
 #: ⚠️ **这是真渲量过的，不是照着 `TOPBAR_WINNER_ASS` 那段注释推的。** 那段写着
@@ -12280,8 +12281,8 @@ def _topbar_pulse_tags(pulse_at: list[float], start: float, end: float) -> str:
         if rel_ms < TOPBAR_PULSE_MS or rel_ms > round((end - start) * 1000) - TOPBAR_PULSE_MS:
             dropped += 1
             continue
-        up = f"\\t({rel_ms - TOPBAR_PULSE_MS},{rel_ms},\\fscx{TOPBAR_PULSE_SCALE}\\fscy{TOPBAR_PULSE_SCALE})"
-        down = f"\\t({rel_ms},{rel_ms + TOPBAR_PULSE_MS},\\fscx100\\fscy100)"
+        up = f"\\t({rel_ms - TOPBAR_PULSE_MS},{rel_ms},\\fscx{TOPBAR_PULSE_SCALE * UPRIGHT_WIDTH / 100:g}\\fscy{TOPBAR_PULSE_SCALE})"
+        down = f"\\t({rel_ms},{rel_ms + TOPBAR_PULSE_MS},\\fscx{UPRIGHT_WIDTH}\\fscy100)"
         tags.append(up + down)
     if pulse_at and dropped == len(pulse_at):
         print(f"[顶栏] ⚠️ topbar.pulse_at 给了 {len(pulse_at)} 个时刻，"
@@ -12466,7 +12467,7 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: HEAD,{TOPBAR_HEAD_FONT},{TOPBAR_HEAD_SIZE},{TOPBAR_HEAD_COLOUR},&H00000000,&H00000000,0,0,0,0,100,100,1,0,1,{TOPBAR_OUTLINE_PX},{topbar_style.SHADOW},8,{TOPBAR_MARGIN_H},{TOPBAR_MARGIN_H},{TOPBAR_HEAD_TOP},1
-Style: BODY,{TOPBAR_BODY_FONT},{TOPBAR_BODY_SIZE},{TOPBAR_BODY_COLOUR},&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,{TOPBAR_OUTLINE_PX},{topbar_style.SHADOW},8,{TOPBAR_MARGIN_H},{TOPBAR_MARGIN_H},{TOPBAR_BODY_TOP},1
+Style: BODY,{TOPBAR_BODY_FONT},{TOPBAR_BODY_SIZE},{TOPBAR_BODY_COLOUR},&H00000000,&H00000000,0,0,0,0,{UPRIGHT_WIDTH},100,0,0,1,{TOPBAR_OUTLINE_PX},{topbar_style.SHADOW},8,{TOPBAR_MARGIN_H},{TOPBAR_MARGIN_H},{TOPBAR_BODY_TOP},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

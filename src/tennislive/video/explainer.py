@@ -44,7 +44,7 @@ from pathlib import Path
 from typing import Callable, Sequence
 from collections.abc import MutableMapping
 from ..cdn import jsdelivr_base
-from ..design_tokens import MOTION as _MOTION
+from ..design_tokens import MOTION as _MOTION, SUBTITLE_ZH_FAMILY, UPRIGHT_LABEL_FAMILY, UPRIGHT_WIDTH
 from ..design_tokens import SUBTITLE_ASS_BOLD, SUBTITLE_EN_FAMILY, SUBTITLE_EN_FILE
 from ..design_tokens import BRAND_BAR as _BRAND_BAR, DARK as _DARK
 
@@ -4440,7 +4440,9 @@ body{{font-family:'TL Sans SC','Noto Sans CJK SC','Noto Sans SC',sans-serif;}}
    photo showing through it disappeared into a bright sky or a stand full
    of green seats, so lift it and give it its own shadow — still quieter
    than the brand line above, but legible on any frame. */
-.topic{{font-family:'TL Sans SC',sans-serif;font-size:27px;font-weight:700;
+.topic,.point span,.tail,.gloss,.chip{{font-family:'{UPRIGHT_LABEL_FAMILY}','TL Sans SC',sans-serif;
+ font-synthesis:none;transform-origin:left center;transform:scaleX({UPRIGHT_WIDTH / 100});}}
+.topic{{font-size:27px;font-weight:400;
  color:{P.TOPIC};letter-spacing:1px;
  text-shadow:{P.SHADOW_CHROME};}}
 .brand-icon{{width:52px;height:52px;object-fit:contain;
@@ -4771,7 +4773,9 @@ body{{font-family:'TL Sans SC','Noto Sans CJK SC','Noto Sans SC',sans-serif;colo
  text-shadow:0 2px 12px rgba(0,0,0,.6);}}
 .brandwrap{{display:flex;align-items:center;gap:14px;}}
 .brandlines{{display:flex;flex-direction:column;gap:2px;}}
-.topic{{font-family:'TL Sans SC',sans-serif;font-size:27px;font-weight:700;
+.topic,.point span,.tail,.gloss,.chip{{font-family:'{UPRIGHT_LABEL_FAMILY}','TL Sans SC',sans-serif;
+ font-synthesis:none;transform-origin:left center;transform:scaleX({UPRIGHT_WIDTH / 100});}}
+.topic{{font-size:27px;font-weight:400;
  color:{P.TOPIC};letter-spacing:1px;
  text-shadow:{P.SHADOW_CHROME};}}
 .brand-icon{{width:52px;height:52px;object-fit:contain;
@@ -5904,7 +5908,7 @@ def _ass_stamp(seconds: float) -> str:
 # WrapStyle 用 0（自动折行）而不是 2（不折行）。切行那一步已经把每行卡在 18 格
 # 以内，正常不会超宽；但万一漏过一条，不折行就是**左右直接切掉**，折行只是往下
 # 长一行——而字幕是上锚的，多长一行仍然离底边 240px。坏的方式要选能兜住的那种。
-_ASS_FONT = "Noto Sans CJK SC"
+_ASS_FONT = SUBTITLE_ZH_FAMILY
 # 字号不等于一个汉字占的宽度。libass 按字体的 ascent+descent 把字缩到「行高＝
 # FontSize」，思源黑体这两项加起来是 1.46 em，所以一个汉字实际只占 FontSize/1.46。
 # 量出来的：FontSize 46 时 16 个字横跨 505px（31.6px/字），字高 30px——在手机上
@@ -5979,7 +5983,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, \
 BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: TL,{_ASS_FONT},{_ASS_SIZE},&H00ECF3E7,&H000000FF,&H00181E14,&H00000000,\
-{SUBTITLE_ASS_BOLD},0,0,0,100,100,0,0,1,{outline:g},{shadow:g},{_ASS_ALIGN},{_ASS_MARGIN_H},{_ASS_MARGIN_H},{margin_v},1
+{SUBTITLE_ASS_BOLD},0,0,0,{UPRIGHT_WIDTH},100,0,0,1,{outline:g},{shadow:g},{_ASS_ALIGN},{_ASS_MARGIN_H},{_ASS_MARGIN_H},{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -6042,9 +6046,9 @@ def bilingual_bottom_margin(height: int, margin_v: int) -> int:
 def ass_en_row(text: str, *, outline: float) -> str:
     """双语字幕里那一行英文：换成 `_ASS_EN_FONT`、细描边、拉开字距，行尾把字体、
     字重、字号、描边、字距全部还给中文那一行，避免后续中文行恢复粗体。"""
-    return (f"{{\\fn{_ASS_EN_FONT}\\b0\\fs{_ASS_BILINGUAL_EN_SIZE}"
+    return (f"{{\\fn{_ASS_EN_FONT}\\fscx100\\b0\\fs{_ASS_BILINGUAL_EN_SIZE}"
             f"\\bord{_ASS_EN_OUTLINE:g}\\fsp{_ASS_EN_SPACING:g}}}{text}"
-            f"{{\\fn{_ASS_FONT}\\b{SUBTITLE_ASS_BOLD}\\fs{_ASS_SIZE}\\bord{outline:g}\\fsp0}}")
+            f"{{\\fn{_ASS_FONT}\\b{SUBTITLE_ASS_BOLD}\\fs{_ASS_SIZE}\\fscx{UPRIGHT_WIDTH}\\bord{outline:g}\\fsp0}}")
 
 
 def write_subtitles(cues: Sequence[tuple[float, float, str]], path: Path,
