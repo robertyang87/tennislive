@@ -95,6 +95,8 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 from tennislive.design_tokens import (  # noqa: E402
     BRAND_BAR_CSS, DARK, MOTION, SCORE, TEXT_SHADOW_CHROME, TEXT_SHADOW_HOOK,
+    SUBTITLE_ASS_BOLD, SUBTITLE_EN_FAMILY, SUBTITLE_EN_FILE,
+    BRAND_HEAD_FAMILY, SUBTITLE_ZH_FAMILY, UPRIGHT_DIR, UPRIGHT_LABEL_FAMILY, UPRIGHT_WIDTH,
     ass, ass_inline, rgb,
 )
 from tennislive import topbar_style  # noqa: E402
@@ -188,11 +190,9 @@ _HEAD_PX = 1080 - 48 - 48
 # 现在工作流里加了 `fonts-noto-core`，缺了就**报错**而不是回退——
 # 回退不吭声，是这条线上栽过三次的那个毛病。
 _FONT_FILES = {
-    # 英文走 Inter SemiBold（2026-09-26 账号所有者选的，三条线统一，见
-    # `explainer._ASS_EN_FONT` 那段）。**在仓库里**，不是 apt 装的。
-    "en": (str(ROOT / "assets/fonts/Inter-SemiBold.ttf"), None),
-    "zh": ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-           "fonts-noto-cjk"),
+    "en": (str(ROOT / "assets/fonts" / SUBTITLE_EN_FILE), None),
+    "zh": (str(UPRIGHT_DIR / "TLOppoCaption.ttf"), None),
+    "context": (str(UPRIGHT_DIR / "TLOppoLabel.ttf"), None),
     # 顶栏走品牌显示体（得意黑）。**它在仓库里，不是 apt 装的**——`web_assets`
     # 用的是同一支字体的 woff2，而 **libass 读不了 woff2**，所以另存了一份 ttf。
     "head": (str(ROOT / "assets/fonts/SmileySans-Oblique.ttf"), None),
@@ -223,9 +223,10 @@ _RULER_FONT_FILES = {
 #
 # **回退不报错**，画面照样出得来，只是不是那支字体。判据见 `test_ASS 里的字体名…`。
 _ASS_NAME = {
-    "en": "Inter 24pt SemiBold",      # 必须和 explainer._ASS_EN_FONT 一字不差
-    "zh": "Noto Sans CJK SC",
-    "head": "得意黑",
+    "en": SUBTITLE_EN_FAMILY,      # 必须和 explainer._ASS_EN_FONT 一字不差
+    "zh": SUBTITLE_ZH_FAMILY,
+    "context": UPRIGHT_LABEL_FAMILY,
+    "head": BRAND_HEAD_FAMILY,
     # ⚠️ 2026-08-29 换了两次：Barlow Condensed SemiBold → Noto Sans CJK SC →
     # `TL Score`（同一套设计的仓库内三档字重，见 `_FONT_FILES` 那段）。
     # 账号所有者要求所有比分数字照美网那张官方图的字体来，而这条线和
@@ -338,6 +339,8 @@ def _measure_at(kind: str, size: int, text: str) -> float:
         from PIL import ImageFont  # noqa: PLC0415
 
         path, pkg = _FONT_FILES[kind] if kind in _FONT_FILES else _RULER_FONT_FILES[kind]
+        if kind in ("zh", "context") and not Path(path).exists():
+            raise SystemExit("请先运行 python tools/prepare_upright.py")
         if not Path(path).exists():
             raise SystemExit(
                 f"量宽度要 {path}，没有。\n"
@@ -403,6 +406,8 @@ def _topbar_width(kind: str, size: int, text: str) -> float:
     行号整套失准（`_FONT_SIZE` 那段注释记的账）。顶栏不参与切行，量准它只影响
     「要不要缩字号」和「超没超宽」这两件事（评审 I9，2026-09-27）。
     """
+    if kind == "zh":
+        return _measure_at("context", size, text) * UPRIGHT_WIDTH / 100 / _libass_em_ratio("context")
     return _measure_at(kind, size, text) / _libass_em_ratio(kind)
 
 
@@ -1568,9 +1573,9 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: EN,{_EN_FONT},{_EN_RENDER_PX},{ass(_SUB_FG)},{_ASS_BLACK},{_ASS_BLACK},0,0,0,0,100,100,0.6,0,1,0,0,8,64,64,{_EN_TOP},1
-Style: ZH,{_ZH_FONT},{_ZH_RENDER_PX},{ass(_SUB_FG)},{_ASS_BLACK},{_ASS_BLACK},1,0,0,0,100,100,0,0,1,0,0,8,64,64,{_ZH_TOP},1
+Style: ZH,{_ZH_FONT},{_ZH_RENDER_PX},{ass(_SUB_FG)},{_ASS_BLACK},{_ASS_BLACK},{SUBTITLE_ASS_BOLD},0,0,0,{UPRIGHT_WIDTH},100,0,0,1,0,0,8,64,64,{_ZH_TOP},1
 Style: HEADA,{_HEAD_FONT},{_HEAD_SIZE['a']},{ass(DARK['foreground'])},{_ASS_BLACK},{_ASS_BLACK},0,0,0,0,100,100,1,0,1,{topbar_style.OUTLINE},{topbar_style.SHADOW},8,48,48,{_HEAD_A_TOP},1
-Style: HEADB,{_ZH_FONT},{_HEAD_SIZE['b']},{ass(_TOPBAR_BODY)},{_ASS_BLACK},{_ASS_BLACK},0,0,0,0,100,100,0,0,1,{topbar_style.OUTLINE},{topbar_style.SHADOW},8,48,48,{_HEAD_B_TOP},1
+Style: HEADB,{UPRIGHT_LABEL_FAMILY},{_HEAD_SIZE['b']},{ass(_TOPBAR_BODY)},{_ASS_BLACK},{_ASS_BLACK},0,0,0,0,{UPRIGHT_WIDTH},100,0,0,1,{topbar_style.OUTLINE},{topbar_style.SHADOW},8,48,48,{_HEAD_B_TOP},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -1790,13 +1795,7 @@ def header_runs(spec: dict) -> tuple[list[tuple[str, str, str]], ...]:
                 f"{slug} 要用人物主标题却缺 `subject.name`——主标题"
                 "不知道该写谁，不能退回只有典礼小标题的版式。")
         return (
-            [# 两次正式 runner artifact 都证明：“竖条 run + 中途 \r + 粗体 run”
-             # 这一组合在生产里是 0 像素，而同一份 ASS 的 Noto Regular 小标题
-             # 稳定可见。artifact 不能唯一隔离是哪个变量触发 runner 差异，所以
-             # 人物主标题一次移除三个变量，收敛为**一个可见 run**：
-             # 同一 Noto Regular、白色、54px；主次由 54/38 的确定字号建立，
-             # 不再用装饰竖条或切换字重触发版本敏感路径。
-             (f"{name} · {kind}", "zh", _HEADA_COLOUR, _HEAD_SIZE["a"])],
+            [(f"{name} · {kind}", "head", _HEADA_COLOUR, _HEAD_SIZE["a"])],
             [(ev, "zh", "", _HEAD_SIZE["b"])],
         )
 
@@ -1927,7 +1926,9 @@ def header_ass(spec: dict) -> tuple[str, str]:
             size_tag = ""
         else:
             size_tag = rf"\fs{size}"
-        return rf"{{\r\fn{_ASS_NAME[kind]}{size_tag}{tags}}}{text}"
+        face = _ASS_NAME["context" if kind == "zh" else kind]
+        width_tag = r"\fscx100" if kind == "num" else ""
+        return rf"{{\r\fn{face}{size_tag}{width_tag}{tags}}}{text}"
 
     # `MarginV` 继续作为 Style 的可读合同，但生产事件再钉一份绝对锚点。ASS 的
     # 行级定位标签必须出现在**任何可见文本之前**，所以始终写入第一个 override
@@ -2050,30 +2051,21 @@ _SUBJECT_FONT_CACHE: dict[int, object] = {}
 
 
 def _subject_head_font(size: int):
-    """人物主标题顶栏那张 PNG **画字用的那一支字体**：NotoSansCJK-Regular.ttc 的
-    index 2（简体中文）。量宽（`header_lines` 的闸）和画（`_subject_topbar_png`）
-    共用这一份——⚠️ 别拿 `_measure_at("zh", …)` 顶：它读的是同一个 TTC 的
-    **index 0（日文）**，「·」在两个 face 里步进不同，那条 1266px 的顶栏它只量出
-    1219px，贴着 984 的时候会差出一个误判。
-    """
+    """用与 ASS 相同的两支字体测量、栅格化。"""
     if size not in _SUBJECT_FONT_CACHE:
-        from PIL import ImageFont  # noqa: PLC0415
-
-        font_path = Path(_FONT_FILES["zh"][0])
+        from PIL import ImageFont
+        kind = "head" if size == _HEAD_SIZE["a"] else "context"
+        font_path = Path(_FONT_FILES[kind][0])
         if not font_path.exists():
-            raise SystemExit(
-                f"人物顶栏预栅格需要 {font_path}；不能拿回退字体生成正式标题。")
-        try:
-            # Ubuntu 的 NotoSansCJK-Regular.ttc：index 2 是 Simplified Chinese。
-            _SUBJECT_FONT_CACHE[size] = ImageFont.truetype(str(font_path), size, index=2)
-        except OSError as exc:
-            raise SystemExit(f"无法从 {font_path} 加载简体中文 Noto 字体：{exc}") from exc
+            raise SystemExit(f"人物顶栏缺少 {font_path}，不能用回退字体")
+        _SUBJECT_FONT_CACHE[size] = ImageFont.truetype(str(font_path), size)
     return _SUBJECT_FONT_CACHE[size]
 
 
 def _subject_head_width(size: int, text: str) -> float:
     """人物主标题顶栏这一段**画在 PNG 上**有多宽：PIL 按字号＝em，不除 libass 的比值。"""
-    return _subject_head_font(size).getlength(text)
+    width = _subject_head_font(size).getlength(text)
+    return width if size == _HEAD_SIZE["a"] else width * UPRIGHT_WIDTH / 100
 
 
 def _subject_topbar_geometry(spec: dict) -> tuple[int, int, int]:
@@ -2093,13 +2085,13 @@ def _subject_topbar_png(spec: dict, outdir: Path) -> Path | None:
 
     三份正式 runner artifact 已依次排除字体、字重、Style 名、layer 和 ``pos``
     顺序，却都只丢失 24px 顶锚的 54px 首行；同一 ASS 在本地旧版 libass 正常。
-    人物主标题因此不再交给 libass 排版，而是用明确的 Noto CJK TTC 文件一次
+    人物主标题使用得意黑，次行使用 OPPO，直接用字体文件一次
     画成像素。正文字幕仍由 ASS 负责，普通赛后采访的既有顶栏也完全不变。
     """
     if not wants_topbar(spec) or topbar_layout(spec) != "subject_primary":
         return None
 
-    from PIL import Image, ImageDraw  # noqa: PLC0415
+    from PIL import Image  # noqa: PLC0415
 
     main, context = header_lines(spec)
     main_font = _subject_head_font(_HEAD_SIZE["a"])
@@ -2111,8 +2103,10 @@ def _subject_topbar_png(spec: dict, outdir: Path) -> Path | None:
     # 不再各写一份 RGB 元组——原来这儿写的是纯白，ASS 那头是 BGR 的 &H00DBE2D5。
     topbar_style.draw_text(image, (CANVAS_W // 2, main_top), main, font=main_font,
                            fill=(*rgb(DARK["foreground"]), 255))
-    topbar_style.draw_text(image, (CANVAS_W // 2, context_top), context, font=context_font,
-                           fill=(*rgb(_TOPBAR_BODY), 255))
+    context_layer = Image.new("RGBA", (round(CANVAS_W * 100 / UPRIGHT_WIDTH), VIDEO_TOP))
+    topbar_style.draw_text(context_layer, (context_layer.width // 2, context_top), context,
+                           font=context_font, fill=(*rgb(_TOPBAR_BODY), 255))
+    image.alpha_composite(context_layer.resize(image.size, Image.Resampling.LANCZOS))
 
     # 在保存和交给 ffmpeg 前先用与成片相同的双带区判据查真实像素。
     proof = Image.new("RGB", image.size, (0, 18, 11))
@@ -2194,7 +2188,7 @@ def assert_rendered_topbar(film: Path, spec: dict) -> None:
 
 
 def assert_topbar_font_log(stderr: str, spec: dict) -> None:
-    """证明预检用 Noto CJK 真字形画了顶栏，不接受 tofu 像素假绿。"""
+    """检查真实的得意黑主标题和 OPPO 副标题。"""
     lowered = stderr.lower()
     if ("failed to find any fallback with glyph" in lowered
             or re.search(r"glyph.*not found", stderr, re.I)):
@@ -2202,23 +2196,11 @@ def assert_topbar_font_log(stderr: str, spec: dict) -> None:
             "顶栏字体预检发现缺失中文字形；像素可能只是 tofu 方框，不能发布。")
 
     font_lines = [line for line in stderr.splitlines() if "fontselect:" in line]
-    # 人物主标题和语境小标题都固定走 Noto Regular；主次由字号而非字体切换
-    # 建立。libass 会合并相同 family/weight 的选择日志，所以一条可信 400
-    # 记录 + 两个带区的真实像素才是可复现的完整证据。
-    required = [(400, "顶栏常规体")]
-    for weight, label in required:
-        requested = re.compile(
-            rf"fontselect:\s*\(Noto Sans CJK SC,\s*{weight},\s*0\)", re.I)
-        matches = [line for line in font_lines if requested.search(line)]
-        if not matches:
-            raise SystemExit(
-                f"顶栏字体预检没有记录 {label} Noto Sans CJK SC/{weight} 的"
-                " fontselect，无法证明真实中文字形已加载。")
-        mapped = "\n".join(matches).split("->", 1)[-1]
-        if "dejavu" in mapped.lower() or "noto" not in mapped.lower():
-            raise SystemExit(
-                f"顶栏字体预检中 {label} 没有落到 Noto：{matches[-1].strip()}")
-
+    for family, expected in ((_HEAD_FONT, "smiley"), (UPRIGHT_LABEL_FAMILY, "tloppolabel")):
+        matches = [line.partition("->")[2] for line in font_lines
+                   if f"({family}," in line]
+        if not matches or not all(expected in line.lower().replace(" ", "") for line in matches):
+            raise SystemExit(f"顶栏未命中指定字体 {family}，请检查 fontselect：{matches}")
 
 
 def en_problems(lines: list[dict], ruler: str | None = None) -> list[str]:
@@ -4086,7 +4068,9 @@ _LOCKUP_CSS = f""".bar{{position:absolute;top:0;left:0;right:0;height:12px;
  text-shadow:0 2px 12px rgba(0,0,0,.6)}} /* token-exempt: 纯黑投影只压暗、不带色相，不是品牌色 */
 .brandwrap{{display:flex;align-items:center;gap:14px}}
 .brandlines{{display:flex;flex-direction:column;gap:2px}}
-.topic{{font-family:'TL Sans SC',sans-serif;font-size:27px;font-weight:700;
+.topic,.lead,.facts li{{font-family:'{UPRIGHT_LABEL_FAMILY}','TL Sans SC',sans-serif;
+ font-synthesis:none;transform-origin:left center;transform:scaleX({UPRIGHT_WIDTH / 100});}}
+.topic{{font-size:27px;font-weight:400;
  color:{_TOPIC_FG};letter-spacing:1px;
  text-shadow:{TEXT_SHADOW_CHROME}}}
 .brand-icon{{width:52px;height:52px;object-fit:contain;
@@ -6313,10 +6297,10 @@ def render(spec: dict, ass: Path, outdir: Path) -> Path:
         font_evidence = "\n".join(
             line for line in proc.stderr.splitlines() if "fontselect:" in line)
         print("[顶栏字体预检]\n" + (font_evidence or "（没有 fontselect 记录）"))
-        # 先报用户肉眼对应的“哪一行没像素”，再检查这些像素是不是 Noto 真字形。
+        # 先报用户肉眼对应的“哪一行没像素”，再检查实际字体。
         # 两道闸都必须通过；只调整诊断顺序，不降低发布条件。
         assert_rendered_topbar(topbar_probe, spec)
-        # 人物标题已经由 Pillow 从明确 TTC 文件预栅格，字体证据由加载成功和
+        # 人物标题已经由 Pillow 从指定字体文件预栅格，字体证据由加载成功和
         # PNG 双带区像素闸给出；普通 ASS 顶栏仍必须核对 libass fontselect。
         if topbar_layout(spec) != "subject_primary":
             assert_topbar_font_log(proc.stderr, spec)

@@ -1,4 +1,4 @@
-"""英文字幕统一走 Inter SemiBold；回贴了比分板的全出血片子，字幕底边钉在板正上方。
+"""英文字幕统一走 Inter 细体；回贴了比分板的全出血片子，字幕底边钉在板正上方。
 
 账号所有者 2026-09-26：「我们的英文字幕字体感觉不够美观精致」「要把所有英文字幕
 样式都改掉，保证以后统一」——看过五款并排对比选了 Inter；同一轮「建议字幕可以
@@ -27,9 +27,36 @@ def test_三条线的英文字体是同一支():
     assert Path(clip._FONT_FILES["en"][0]) == E._ASS_EN_FONT_FILE
 
 
+def test_全栏目字幕按实测字重且英文切回中文不模拟加粗(tmp_path):
+    import build_interview_clip as clip
+    from tennislive import design_tokens as tokens
+
+    assert tokens.SUBTITLE_WEIGHT == 440
+    assert tokens.SUBTITLE_EMPHASIS_WEIGHT == 492
+    assert tokens.UPRIGHT_WIDTH == 100
+    assert dict(tokens.UPRIGHT_FACES) == {
+        "TL Oppo Caption": 440, "TL Oppo Emphasis": 492, "TL Oppo Label": 450,
+    }
+    ass = E.write_subtitles([(0, 1, "拿下第一盘"), (1, 2, "Game.\n好球")],
+                            tmp_path / "subs.ass").read_text("utf-8")
+
+    def bold(body, style):
+        fields = body.split("[V4+ Styles]", 1)[1].split("Format: ", 1)[1].splitlines()[0]
+        index = [key.strip() for key in fields.split(",")].index("Bold")
+        row = next(line for line in body.splitlines() if line.startswith(f"Style: {style},"))
+        return int(row.split(",")[index])
+
+    assert bold(ass, "TL") == 0
+    assert bold(clip._ASS_HEAD, "ZH") == bold(clip._ASS_HEAD, "EN") == 0
+    assert rf"Game.{{\fn{E._ASS_FONT}\b0\fs" in ass
+
+
 def test_字体名是文件自己声明的那个():
     ttlib = pytest.importorskip("fontTools.ttLib")
-    names = {r.toUnicode() for r in ttlib.TTFont(E._ASS_EN_FONT_FILE)["name"].names
+    from tennislive.design_tokens import SUBTITLE_EN_WEIGHT
+    font = ttlib.TTFont(E._ASS_EN_FONT_FILE)
+    assert font["OS/2"].usWeightClass == SUBTITLE_EN_WEIGHT
+    names = {r.toUnicode() for r in font["name"].names
              if r.nameID in (1, 4, 16)}
     assert E._ASS_EN_FONT in names, f"ASS 里写的名字 libass 认不出，会静静回退：{names}"
 
@@ -102,3 +129,39 @@ def test_render把下锚接上了():
     src = (ROOT / "tools" / "build_match_reel.py").read_text(encoding="utf-8")
     assert "bottom_margin=bottom" in src
     assert "subtitle_bottom_for_boards(segments, column=column)" in src
+
+
+def test_中文正体与品牌主标题分开排版(tmp_path):
+    import build_interview_clip as clip
+    import build_match_reel as reel
+
+    def font_and_scale(body, name):
+        fields = body.split("[V4+ Styles]", 1)[1].split("Format: ", 1)[1].splitlines()[0]
+        row = next(line for line in body.splitlines() if line.startswith(f"Style: {name},"))
+        values = dict(zip(map(str.strip, fields.split(",")), row[7:].split(",")))
+        return values["Fontname"], values["ScaleX"], values["ScaleY"]
+
+    tags = reel.write_topbar_ass(("布里斯班", "女单预测"), 0, 3, tmp_path / "bar.ass",
+                                 pulse_at=[1]).read_text("utf-8")
+    captions = E.write_subtitles([(0, 2, "Game.\n好球")], tmp_path / "sub.ass").read_text("utf-8")
+    for body, head, sub in ((tags, "HEAD", "BODY"), (clip._ASS_HEAD, "HEADA", "HEADB")):
+        assert font_and_scale(body, head) == ("得意黑", "100", "100")
+        assert font_and_scale(body, sub) == ("TL Oppo Label", "100", "100")
+    for body, name in ((captions, "TL"), (clip._ASS_HEAD, "ZH")):
+        assert font_and_scale(body, name) == ("TL Oppo Caption", "100", "100")
+    assert font_and_scale(clip._ASS_HEAD, "EN") == ("TL Subtitle", "100", "100")
+    assert r"\fscx100" in captions.split("Game.")[0]
+    assert r"\fscx100" in captions.split("Game.")[1]
+    assert r"\fscx100\fscy100" in tags
+    assert r"\fscx100" in reel.TOPBAR_SCORE_FONT_ASS
+    assert r"\fscx100" in reel.TOPBAR_SCORE_FONT_RESET_ASS
+
+
+def test_不接受回退字体作为副标题():
+    import build_interview_clip as clip
+
+    main = "fontselect: (得意黑, 400, 0) -> SmileySans-Oblique, 0, SmileySans-Oblique"
+    sub = "fontselect: (TL Oppo Label, 400, 0) -> TLOppoLabel, 0, TLOppoLabel"
+    clip.assert_topbar_font_log(main + "\n" + sub, {})
+    with pytest.raises(SystemExit):
+        clip.assert_topbar_font_log(main + "\n" + sub.replace("TLOppoLabel", "DejaVu"), {})

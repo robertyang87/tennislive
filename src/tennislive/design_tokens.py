@@ -51,7 +51,7 @@
 - 顶部四色彩条 #c6f65a → #37e29a → #ff5a6a → #4bb8ff → `BRAND_BAR`
 - 次级灰别再往暗调（SOFT #cfe6d8 = `muted-foreground`）；一屏只留一个强调色
 - 钩子的三层阴影（封面禁用遮罩，这层阴影是唯一的可读性保护）→ `TEXT_SHADOW_HOOK`
-- 英文字幕 Inter 24pt SemiBold 44px / 描边 2.5 / 字距 0.6、比分 TL Score、
+- 英文字幕 Inter 24pt 细体 44px / 描边 2.5 / 字距 0.6、比分 TL Score、
   转场 0.5 秒溶解且中间不许有黑帧 → 字体参数留在各自模块，溶解时长 →
   `MOTION["video_dissolve_s"]`
 - **微信推送那颗红按钮 #ff2442 不进 token**：两个调用处保持字面不动。
@@ -80,9 +80,30 @@
 
 from __future__ import annotations
 
+import os
 import re
 from collections.abc import Mapping
+from pathlib import Path
 from types import MappingProxyType
+
+# 02B 中文正体。上方品牌主标题例外，仍用仓内得意黑斜体。
+BRAND_HEAD_FAMILY = "得意黑"
+UPRIGHT_WIDTH = 100
+UPRIGHT_VARIABLE_FACE = "OPPO Sans 4.0"
+UPRIGHT_DIR = Path(os.getenv("XDG_DATA_HOME") or Path.home() / ".local/share") / "fonts/tennislive"
+SUBTITLE_WEIGHT = 440
+SUBTITLE_EMPHASIS_WEIGHT = 492
+UPRIGHT_LABEL_WEIGHT = 450
+SUBTITLE_ZH_FAMILY = "TL Oppo Caption"
+SUBTITLE_EMPHASIS_FAMILY = "TL Oppo Emphasis"
+UPRIGHT_LABEL_FAMILY = "TL Oppo Label"
+UPRIGHT_FACES = ((SUBTITLE_ZH_FAMILY, SUBTITLE_WEIGHT),
+                 (SUBTITLE_EMPHASIS_FAMILY, SUBTITLE_EMPHASIS_WEIGHT),
+                 (UPRIGHT_LABEL_FAMILY, UPRIGHT_LABEL_WEIGHT))
+SUBTITLE_EN_WEIGHT = 340
+SUBTITLE_ASS_BOLD = 0
+SUBTITLE_EN_FAMILY = "TL Subtitle"
+SUBTITLE_EN_FILE = "TLSubtitle.ttf"  # @fontsource-variable/inter 6.0.2, latin, opsz=24
 
 # 所有表都是只读的（`MappingProxyType`）：模块级的 dict 谁都能顺手改一个值，
 # 改了之后整个进程里的面一起变，而且不报错。要派生新值就 `dict(DARK)` 拷一份。
