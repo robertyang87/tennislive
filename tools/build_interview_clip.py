@@ -95,6 +95,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 from tennislive.design_tokens import (  # noqa: E402
     BRAND_BAR_CSS, DARK, MOTION, SCORE, TEXT_SHADOW_CHROME, TEXT_SHADOW_HOOK,
+    SUBTITLE_ASS_BOLD, SUBTITLE_EN_FAMILY, SUBTITLE_EN_FILE,
     ass, ass_inline, rgb,
 )
 from tennislive import topbar_style  # noqa: E402
@@ -188,9 +189,7 @@ _HEAD_PX = 1080 - 48 - 48
 # 现在工作流里加了 `fonts-noto-core`，缺了就**报错**而不是回退——
 # 回退不吭声，是这条线上栽过三次的那个毛病。
 _FONT_FILES = {
-    # 英文走 Inter SemiBold（2026-09-26 账号所有者选的，三条线统一，见
-    # `explainer._ASS_EN_FONT` 那段）。**在仓库里**，不是 apt 装的。
-    "en": (str(ROOT / "assets/fonts/Inter-SemiBold.ttf"), None),
+    "en": (str(ROOT / "assets/fonts" / SUBTITLE_EN_FILE), None),
     "zh": ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
            "fonts-noto-cjk"),
     # 顶栏走品牌显示体（得意黑）。**它在仓库里，不是 apt 装的**——`web_assets`
@@ -223,7 +222,7 @@ _RULER_FONT_FILES = {
 #
 # **回退不报错**，画面照样出得来，只是不是那支字体。判据见 `test_ASS 里的字体名…`。
 _ASS_NAME = {
-    "en": "Inter 24pt SemiBold",      # 必须和 explainer._ASS_EN_FONT 一字不差
+    "en": SUBTITLE_EN_FAMILY,      # 必须和 explainer._ASS_EN_FONT 一字不差
     "zh": "Noto Sans CJK SC",
     "head": "得意黑",
     # ⚠️ 2026-08-29 换了两次：Barlow Condensed SemiBold → Noto Sans CJK SC →
@@ -1568,7 +1567,7 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: EN,{_EN_FONT},{_EN_RENDER_PX},{ass(_SUB_FG)},{_ASS_BLACK},{_ASS_BLACK},0,0,0,0,100,100,0.6,0,1,0,0,8,64,64,{_EN_TOP},1
-Style: ZH,{_ZH_FONT},{_ZH_RENDER_PX},{ass(_SUB_FG)},{_ASS_BLACK},{_ASS_BLACK},1,0,0,0,100,100,0,0,1,0,0,8,64,64,{_ZH_TOP},1
+Style: ZH,{_ZH_FONT},{_ZH_RENDER_PX},{ass(_SUB_FG)},{_ASS_BLACK},{_ASS_BLACK},{SUBTITLE_ASS_BOLD},0,0,0,100,100,0,0,1,0,0,8,64,64,{_ZH_TOP},1
 Style: HEADA,{_HEAD_FONT},{_HEAD_SIZE['a']},{ass(DARK['foreground'])},{_ASS_BLACK},{_ASS_BLACK},0,0,0,0,100,100,1,0,1,{topbar_style.OUTLINE},{topbar_style.SHADOW},8,48,48,{_HEAD_A_TOP},1
 Style: HEADB,{_ZH_FONT},{_HEAD_SIZE['b']},{ass(_TOPBAR_BODY)},{_ASS_BLACK},{_ASS_BLACK},0,0,0,0,100,100,0,0,1,{topbar_style.OUTLINE},{topbar_style.SHADOW},8,48,48,{_HEAD_B_TOP},1
 

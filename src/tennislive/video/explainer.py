@@ -45,6 +45,7 @@ from typing import Callable, Sequence
 from collections.abc import MutableMapping
 from ..cdn import jsdelivr_base
 from ..design_tokens import MOTION as _MOTION
+from ..design_tokens import SUBTITLE_ASS_BOLD, SUBTITLE_EN_FAMILY, SUBTITLE_EN_FILE
 from ..design_tokens import BRAND_BAR as _BRAND_BAR, DARK as _DARK
 
 # 示意图/字卡的颜色出处（P4 WP4）：值一律来自 design_tokens，不在本文件写字面色。
@@ -5921,19 +5922,9 @@ _ASS_NUM_SIZE = 78
 # 数字/西文用的 78px：一句正常长度的英文会自动折成两三行，把显式写在下一行的
 # 中文顶出画布。
 #
-# ⭐ 2026-09-26 账号所有者：「**我们的英文字幕字体感觉不够美观精致**」「要把所有
-# 英文字幕样式都改掉，保证以后统一」。原来英文行用的是思源黑体**自带的拉丁字母**
-# （为汉字配套画的，宽、重），又套着和中文一样 4px 的深色描边——46px 的小字被
-# 描边糊成一团，「What a way」几个字母粘在一起。他看过五款并排渲的对比图，选了
-# **Inter SemiBold**；描边减到 2.5px、字距拉开 0.6。三条线（赛场之上 / 网球有故事 /
-# 赛后开麦）英文一律走这一套，名字和文件只在这儿定一次。
-#
-# ⚠️ 字体文件在仓库里（`assets/fonts/Inter-SemiBold.ttf`，从 Google Fonts 的
-# `Inter[opsz,wght]` 按 wght=600 / opsz=24 实例化、只留拉丁子集），不是 apt 装的；
-# 所以每一个 `subtitles=` 滤镜都要带 `fontsdir=assets/fonts`，否则 libass
-# **不报错、静静回退**到别的字体。名字要写字体自己声明的 family（fc-scan 读的）。
-_ASS_EN_FONT = "Inter 24pt SemiBold"
-_ASS_EN_FONT_FILE = Path(__file__).resolve().parents[3] / "assets" / "fonts" / "Inter-SemiBold.ttf"
+# 旁白、原声和采访共用同一支 Inter 细体。libass 必须带仓内 fontsdir。
+_ASS_EN_FONT = SUBTITLE_EN_FAMILY
+_ASS_EN_FONT_FILE = Path(__file__).resolve().parents[3] / "assets" / "fonts" / SUBTITLE_EN_FILE
 _ASS_BILINGUAL_EN_SIZE = 44
 _ASS_EN_OUTLINE = 2.5
 _ASS_EN_SPACING = 0.6
@@ -5988,7 +5979,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, \
 BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: TL,{_ASS_FONT},{_ASS_SIZE},&H00ECF3E7,&H000000FF,&H00181E14,&H00000000,\
-1,0,0,0,100,100,0,0,1,{outline:g},{shadow:g},{_ASS_ALIGN},{_ASS_MARGIN_H},{_ASS_MARGIN_H},{margin_v},1
+{SUBTITLE_ASS_BOLD},0,0,0,100,100,0,0,1,{outline:g},{shadow:g},{_ASS_ALIGN},{_ASS_MARGIN_H},{_ASS_MARGIN_H},{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -6050,10 +6041,10 @@ def bilingual_bottom_margin(height: int, margin_v: int) -> int:
 
 def ass_en_row(text: str, *, outline: float) -> str:
     """双语字幕里那一行英文：换成 `_ASS_EN_FONT`、细描边、拉开字距，行尾把字体、
-    字重、字号、描边、字距全部还给中文那一行（样式泄到下一行就是中文也变细）。"""
+    字重、字号、描边、字距全部还给中文那一行，避免后续中文行恢复粗体。"""
     return (f"{{\\fn{_ASS_EN_FONT}\\b0\\fs{_ASS_BILINGUAL_EN_SIZE}"
             f"\\bord{_ASS_EN_OUTLINE:g}\\fsp{_ASS_EN_SPACING:g}}}{text}"
-            f"{{\\fn{_ASS_FONT}\\b1\\fs{_ASS_SIZE}\\bord{outline:g}\\fsp0}}")
+            f"{{\\fn{_ASS_FONT}\\b{SUBTITLE_ASS_BOLD}\\fs{_ASS_SIZE}\\bord{outline:g}\\fsp0}}")
 
 
 def write_subtitles(cues: Sequence[tuple[float, float, str]], path: Path,

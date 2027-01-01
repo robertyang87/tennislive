@@ -58,7 +58,7 @@ def test_一行英文加多行中文仍按双语小字号排版(tmp_path: Path):
         margin_v=1284,
     )
     body = path.read_text("utf-8")
-    # 英文行换成 Inter SemiBold、细描边（2026-09-26 账号所有者选的），行尾把样式还给中文
+    # 英文行换成 Inter 细体、细描边，行尾把样式还给中文
     assert E.ass_en_row("English reference line", outline=3) in body
     assert r"\N中文翻译第一行\N中文翻译第二行" in body
     assert "MarginV" in body

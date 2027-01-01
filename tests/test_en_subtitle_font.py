@@ -1,4 +1,4 @@
-"""英文字幕统一走 Inter SemiBold；回贴了比分板的全出血片子，字幕底边钉在板正上方。
+"""英文字幕统一走 Inter 细体；回贴了比分板的全出血片子，字幕底边钉在板正上方。
 
 账号所有者 2026-09-26：「我们的英文字幕字体感觉不够美观精致」「要把所有英文字幕
 样式都改掉，保证以后统一」——看过五款并排对比选了 Inter；同一轮「建议字幕可以
@@ -27,9 +27,32 @@ def test_三条线的英文字体是同一支():
     assert Path(clip._FONT_FILES["en"][0]) == E._ASS_EN_FONT_FILE
 
 
+def test_全栏目字幕不加粗且英文切回中文不恢复粗体(tmp_path):
+    import build_interview_clip as clip
+    from tennislive import design_tokens as tokens
+
+    assert tokens.SUBTITLE_WEIGHT == 340
+    assert tokens.SUBTITLE_EMPHASIS_WEIGHT == 380
+    ass = E.write_subtitles([(0, 1, "拿下第一盘"), (1, 2, "Game.\n好球")],
+                            tmp_path / "subs.ass").read_text("utf-8")
+
+    def bold(body, style):
+        fields = body.split("[V4+ Styles]", 1)[1].split("Format: ", 1)[1].splitlines()[0]
+        index = [key.strip() for key in fields.split(",")].index("Bold")
+        row = next(line for line in body.splitlines() if line.startswith(f"Style: {style},"))
+        return int(row.split(",")[index])
+
+    assert bold(ass, "TL") == 0
+    assert bold(clip._ASS_HEAD, "ZH") == bold(clip._ASS_HEAD, "EN") == 0
+    assert rf"Game.{{\fn{E._ASS_FONT}\b0\fs" in ass
+
+
 def test_字体名是文件自己声明的那个():
     ttlib = pytest.importorskip("fontTools.ttLib")
-    names = {r.toUnicode() for r in ttlib.TTFont(E._ASS_EN_FONT_FILE)["name"].names
+    from tennislive.design_tokens import SUBTITLE_WEIGHT
+    font = ttlib.TTFont(E._ASS_EN_FONT_FILE)
+    assert font["OS/2"].usWeightClass == SUBTITLE_WEIGHT
+    names = {r.toUnicode() for r in font["name"].names
              if r.nameID in (1, 4, 16)}
     assert E._ASS_EN_FONT in names, f"ASS 里写的名字 libass 认不出，会静静回退：{names}"
 
