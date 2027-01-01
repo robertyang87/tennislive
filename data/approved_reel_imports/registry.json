@@ -2359,6 +2359,73 @@
    },
    "dir": "djokovic-musetti-six-kings-slam-2026-final",
    "request": "data/approved_reel_imports/djokovic-musetti-six-kings-slam-2026-final/request.json"
+  },
+  {
+   "slug": "brisbane-wta-draw-preview-2027",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 77317580,
+    "sha256": "56408cf5cf8844061f075ad5490bbfdff8f4708285f75893c81002e49aafc512"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 25,
+    "duration": 183.44
+   },
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "voice_auto_review.json",
+    "voice_quality_review.json",
+    "qc_attestation.json",
+    "copy.html",
+    "stat_card.jpg"
+   ],
+   "copy_files": [
+    "render.json",
+    "subtitles.ass",
+    "poster.jpg",
+    "render_inputs.json",
+    "audio_review_binding.json",
+    "voice_quality_inventory.json",
+    "voice_auto_review.json",
+    "voice_quality_review.json",
+    "qc_attestation.json",
+    "copy.html",
+    "stat_card.jpg"
+   ],
+   "pins": {
+    "spec": "4f1b41779b8a807d2d52824d6da34e4d14815e278e41e7942c021abf4fdecbdc",
+    "qc": "1b49e7dfaccb6d07c699e3a7d0e80cdf08837a5d64ed3e06a874e9ffe32717b4",
+    "manifest": "db05850192335e8766e13e5cffc9b5592f06dc9cf245ca061981fbbdeb26aca6"
+   },
+   "release": {
+    "title": "网球有故事 · 布里斯班女单冠军预测｜郑钦文能走多远？",
+    "notes": "2027 年 1 月 1 日女单签表前瞻。八强对阵、四个分区和冠军均为赛前预测。3:4，1080×1440，25 fps，03:03.44。",
+    "create": true,
+    "tag": "reel-brisbane-wta-draw-preview-2027",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "changed"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "brisbane-wta-draw-preview-2027",
+   "request": "data/approved_reel_imports/brisbane-wta-draw-preview-2027/request.json"
   }
  ]
 }

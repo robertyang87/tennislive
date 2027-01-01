@@ -1,0 +1,1914 @@
+{
+  "schema": "tennislive.voice-auto-review.v1",
+  "suite_version": 2,
+  "method": "automated_voice_suite",
+  "identity": {
+    "render_sha256": "546fc7c9d5f811ee5f0a29b8a8c8fb91ce20d843ca6e0a8041b1727a51540c30",
+    "render_inputs_sha256": "db05850192335e8766e13e5cffc9b5592f06dc9cf245ca061981fbbdeb26aca6",
+    "spec_sha256": "4f1b41779b8a807d2d52824d6da34e4d14815e278e41e7942c021abf4fdecbdc",
+    "film_sha256": "56408cf5cf8844061f075ad5490bbfdff8f4708285f75893c81002e49aafc512",
+    "inventory_sha256": "72c3ff60c83ad6ecdf6e1f01d377472791a445f518ca39874c701701729b1ceb"
+  },
+  "asr_model": "faster-whisper small",
+  "thresholds": {
+    "MAX_INNER_GAP": 0.18,
+    "MAX_CPS": 6.3,
+    "MAX_INDEL": 1,
+    "MAX_RUN_DELETE": 1,
+    "MAX_SUB_RATIO": 0.15
+  },
+  "seams": "由出片确定性闸覆盖：旁白超长编码前红（narration_overruns）、原声段与旁白段互斥（validate_spec）；本工具未另行检查成片接缝",
+  "reviewed_at": "2027-01-01T05:53:20+00:00",
+  "pass": true,
+  "sentence_splits": [],
+  "entries": [
+    {
+      "id": "bundle:9b8c5324f8157c19c24b6c632502104fe9bf1803afb98dab0aaea6af42581e5a",
+      "audio_sha256": "288bfb11b2a17906e2158e619f9d5d91de267cd53a7f98df08a21df47333952e",
+      "pass": true,
+      "result_of": "bundle:9b8c5324f8157c19c24b6c632502104fe9bf1803afb98dab0aaea6af42581e5a"
+    },
+    {
+      "id": "bundle:40e39b0af8a3e95732c5aed89beea7750597451719132b8465cf846511133b61",
+      "audio_sha256": "4e8fa1c6387ac96bc1fc724b1f35026e5b61a7247721bf4b469d25780e7d4992",
+      "pass": true,
+      "result_of": "bundle:40e39b0af8a3e95732c5aed89beea7750597451719132b8465cf846511133b61"
+    },
+    {
+      "id": "bundle:1fcfd2c415dd56830034116b645eb26b33b4bf71d0e237c95ab7436e4e2dc1d9",
+      "audio_sha256": "fc19143a4df292d091cee10a15c28dd7c3aeb7587ff699676cfeb982905ad1a7",
+      "pass": true,
+      "result_of": "bundle:1fcfd2c415dd56830034116b645eb26b33b4bf71d0e237c95ab7436e4e2dc1d9"
+    },
+    {
+      "id": "bundle:1b99bf1d35d68e66b67222b89c5c630fa9091ca47df36895502f58f9a4b71fa1",
+      "audio_sha256": "53ffd6942c3ee36f283ddcbc395aa4ea90ca6d471cd92a28db423a5f1da00a41",
+      "pass": true,
+      "result_of": "bundle:1b99bf1d35d68e66b67222b89c5c630fa9091ca47df36895502f58f9a4b71fa1"
+    },
+    {
+      "id": "bundle:3afcc7d0fb9875571bef1c95c394b71806bee7db1c5f0195dd80393c473b2cc6",
+      "audio_sha256": "af1ce8d20422ae5d346bf1535c7f61627dfe25f0288a3d3353379e6689d13965",
+      "pass": true,
+      "result_of": "bundle:3afcc7d0fb9875571bef1c95c394b71806bee7db1c5f0195dd80393c473b2cc6"
+    },
+    {
+      "id": "bundle:ad228cea62044c412b421f87a58c3ab340e7cdc320856ee639a599b457fad4da",
+      "audio_sha256": "1cb172cea42a7d80c8c06271547160b533576a97c9ad86f4a42e3c7dc1167faf",
+      "pass": true,
+      "result_of": "bundle:ad228cea62044c412b421f87a58c3ab340e7cdc320856ee639a599b457fad4da"
+    },
+    {
+      "id": "bundle:2455a2067ea518dd00fe7f36477b91fd0df2cc8b59a5d8a652e1bb29ae035ab9",
+      "audio_sha256": "f79124943e60a11fec76bdd94eef856762267ab77ea85e278297b4544a7f0cdc",
+      "pass": true,
+      "result_of": "bundle:2455a2067ea518dd00fe7f36477b91fd0df2cc8b59a5d8a652e1bb29ae035ab9"
+    },
+    {
+      "id": "bundle:4a09bb60829071e43318b6432efd292e232aaf265089426dbd220a77474facbd",
+      "audio_sha256": "cb8cad5113d92ffcbf7a0e0e7721ce7baee0beb96210204337e6e2796bf38d87",
+      "pass": true,
+      "result_of": "bundle:4a09bb60829071e43318b6432efd292e232aaf265089426dbd220a77474facbd"
+    },
+    {
+      "id": "bundle:df4ce05a859edc30cc5295d456400d87c2ac68366b4f0901a150af858e074ec0",
+      "audio_sha256": "780ec17cc6233b6ca8c127d47d85e193d4cfa7d8b6af8cf552406772b921366e",
+      "pass": true,
+      "result_of": "bundle:df4ce05a859edc30cc5295d456400d87c2ac68366b4f0901a150af858e074ec0"
+    },
+    {
+      "id": "bundle:76766e71e028806f9ad7b968246c4a0e3302ec096032bb7782a3a066b95ee5f6",
+      "audio_sha256": "bf727361f6ff17cf5f690305e1bc76645506b61b0f1f013308fa190147750ce7",
+      "pass": true,
+      "result_of": "bundle:76766e71e028806f9ad7b968246c4a0e3302ec096032bb7782a3a066b95ee5f6"
+    },
+    {
+      "id": "bundle:af96f26c7e0d30ee83ef8baf2d824ffad883042464cb4703fc34d311c3f39bed",
+      "audio_sha256": "0b46e798410b8a4bbaa59949393f4b3a11597e3bd5e9bcdd246e65d1d0b1d385",
+      "pass": true,
+      "result_of": "bundle:af96f26c7e0d30ee83ef8baf2d824ffad883042464cb4703fc34d311c3f39bed"
+    },
+    {
+      "id": "bundle:4b9ff10405cf401e3a5337136c13bfdfa2021dfde1cd96c87afcc11e1129feda",
+      "audio_sha256": "182f505dfb7da2cc66eea88aef71aa99954ede68f50d1e0d8148e1eff261d5ca",
+      "pass": true,
+      "result_of": "bundle:4b9ff10405cf401e3a5337136c13bfdfa2021dfde1cd96c87afcc11e1129feda"
+    },
+    {
+      "id": "bundle:943f6c2e54c98bfec0b0ba9e1c0c72cb57063eb2b6423cccdb7ea8acaeddfdc7",
+      "audio_sha256": "08604c9fd74ba6a6811844487781e09ebc2426aa57f383cbcb703576eca92c7c",
+      "pass": true,
+      "result_of": "bundle:943f6c2e54c98bfec0b0ba9e1c0c72cb57063eb2b6423cccdb7ea8acaeddfdc7"
+    },
+    {
+      "id": "bundle:6029c327ddaa05a85e0e1fba5a97b5e19919f20988bd8637561ec5313990d2fe",
+      "audio_sha256": "bd67fdd5466f12b7d998f3a118ea1644544a1ee76ee9e96c70f7a09f5f68d1d3",
+      "pass": true,
+      "result_of": "bundle:6029c327ddaa05a85e0e1fba5a97b5e19919f20988bd8637561ec5313990d2fe"
+    },
+    {
+      "id": "bundle:aca4b5538f19538ab64e1eb4a4bbc4b01bd1b82bf892232ac660faf32505ebd4",
+      "audio_sha256": "9dce591e95dd78d1f8b9532d4084164ac8f04c7033b1cf1b1a12bb1aea13c556",
+      "pass": true,
+      "result_of": "bundle:aca4b5538f19538ab64e1eb4a4bbc4b01bd1b82bf892232ac660faf32505ebd4"
+    },
+    {
+      "id": "bundle:faccf53bde7653b19ffb8bdc5f460f604b4c5f95514349339ab348e6faab41b3",
+      "audio_sha256": "d2f8ebe2da99d7758334c6d2b7c5b988d061babf54a5a8384d7f8e3fc4ad79d2",
+      "pass": true,
+      "result_of": "bundle:faccf53bde7653b19ffb8bdc5f460f604b4c5f95514349339ab348e6faab41b3"
+    },
+    {
+      "id": "bundle:fd4b17ce982dcad98e8996ff9a8699d5a3879423787b2feb62943f18d840ae1e",
+      "audio_sha256": "5dde0090081b47e971fce5f414268e56fa4f676786414447377b213dd997b9ee",
+      "pass": true,
+      "result_of": "bundle:fd4b17ce982dcad98e8996ff9a8699d5a3879423787b2feb62943f18d840ae1e"
+    },
+    {
+      "id": "bundle:18d9d3f4f57011e283f3bb9ccb8fdcd7a13e672d3756f3cbd49fea2a9253d0a9",
+      "audio_sha256": "f56d96d6cf71a11c797155a37248824e1f12f6f9a586770d1c801c1a1e25ec37",
+      "pass": true,
+      "result_of": "bundle:18d9d3f4f57011e283f3bb9ccb8fdcd7a13e672d3756f3cbd49fea2a9253d0a9"
+    },
+    {
+      "id": "bundle:1d748566a744892da17ada8078d35933ab07088a5c208815ab749cbd840aae49",
+      "audio_sha256": "05bda857f16273b30331b7df6c91310a06e216be4ce7c023e37a5720958bef84",
+      "pass": true,
+      "result_of": "bundle:1d748566a744892da17ada8078d35933ab07088a5c208815ab749cbd840aae49"
+    },
+    {
+      "id": "bundle:b5c36cec10eee43eaf4fd05103b53debbdc1815163ef4d3f3fe50acc85d37a69",
+      "audio_sha256": "f464bfdad1ce4044d05454257c763832d92584db05f612986badfade32a644a4",
+      "pass": true,
+      "result_of": "bundle:b5c36cec10eee43eaf4fd05103b53debbdc1815163ef4d3f3fe50acc85d37a69"
+    },
+    {
+      "id": "bundle:b6863f35fdf53ff1a0b440b7fbca4bfb4582c12075bac435d36ac178789622e5",
+      "audio_sha256": "a55d231240f05a37cefb78ce540f63741fc5843483790460223f05a38fca80db",
+      "pass": true,
+      "result_of": "bundle:b6863f35fdf53ff1a0b440b7fbca4bfb4582c12075bac435d36ac178789622e5"
+    },
+    {
+      "id": "bundle:f47f3bd8eb7f3b5d77a543562b900e0ae95e9ee475c77fe439954d4ef5133e3e",
+      "audio_sha256": "74f726af2197b08115d8d54b6211b689f7e61fb4505594ef80fb76740b4e4480",
+      "pass": true,
+      "result_of": "bundle:f47f3bd8eb7f3b5d77a543562b900e0ae95e9ee475c77fe439954d4ef5133e3e"
+    },
+    {
+      "id": "bundle:620afb4d98bf124542e2fe02c966bdcb006302810b54a7eff6879a24fa573376",
+      "audio_sha256": "4c6e002ee25939871aa80bd174a43240572e39977fbb7c511f6084e20015082f",
+      "pass": true,
+      "result_of": "bundle:620afb4d98bf124542e2fe02c966bdcb006302810b54a7eff6879a24fa573376"
+    },
+    {
+      "id": "bundle:da8d40f91cf93f6dc0b1e7da4237d55d45c62f4501f8de0193105b3a4245adfd",
+      "audio_sha256": "e30ad3d5397124e9db87111591af95ea77a7e8fa9f716a3fc6f1960a331da26d",
+      "pass": true,
+      "result_of": "bundle:da8d40f91cf93f6dc0b1e7da4237d55d45c62f4501f8de0193105b3a4245adfd"
+    },
+    {
+      "id": "bundle:a56d1c19c86a84ecd1f059202450ccd6124efd0613f0b98b4004bfc529c295e4",
+      "audio_sha256": "deafe0f3a7d0f3ff34613ed453393a42e13d12075cc65f08b1e0113dd04a6f67",
+      "pass": true,
+      "result_of": "bundle:a56d1c19c86a84ecd1f059202450ccd6124efd0613f0b98b4004bfc529c295e4"
+    },
+    {
+      "id": "bundle:a0653481b0d5e8571d8dd42965d67a83bef42e5a1d0a5a52c2d4c9106c5e1db0",
+      "audio_sha256": "770eb45eeed465b6d75e6e9a57d45d962e6c735dec0abb3186dd0eb4e1ec6202",
+      "pass": true,
+      "result_of": "bundle:a0653481b0d5e8571d8dd42965d67a83bef42e5a1d0a5a52c2d4c9106c5e1db0"
+    },
+    {
+      "id": "bundle:b9c5970a745a125c6ec231e8feba1cce7206f784901e9d76b25f2ad79f6617fd",
+      "audio_sha256": "10ef3994f0e3ee3e90034eef5341907624a4fbd3e0fe46c9dc7533dc15ac34c8",
+      "pass": true,
+      "result_of": "bundle:b9c5970a745a125c6ec231e8feba1cce7206f784901e9d76b25f2ad79f6617fd"
+    },
+    {
+      "id": "bundle:1b5804834b3f5f68463724424959533b0726380b0fe9e4c27a827c50e4252613",
+      "audio_sha256": "5a11188b62ced0581a790e5a2e3df13b114c243e0fca9657859bce668f8593f6",
+      "pass": true,
+      "result_of": "bundle:1b5804834b3f5f68463724424959533b0726380b0fe9e4c27a827c50e4252613"
+    },
+    {
+      "id": "bundle:5e538fc1de254bbd07c75d103bbd4b81b3e867c1442d82ef86f6b75f39bbd2a0",
+      "audio_sha256": "e17e1a83917acd796b6a74cf50d36ac56bca7dd3c54be7d851ffa2b41e4b1f59",
+      "pass": true,
+      "result_of": "bundle:5e538fc1de254bbd07c75d103bbd4b81b3e867c1442d82ef86f6b75f39bbd2a0"
+    },
+    {
+      "id": "bundle:92d522054e94e6f5f7cd4eef3987768d30be05723934ce8387851b0f227584a8",
+      "audio_sha256": "2af49f1892cfe3c49e456ccd84cc9d1fbd9036f5749c91574723c27c3a0afbb1",
+      "pass": true,
+      "result_of": "bundle:92d522054e94e6f5f7cd4eef3987768d30be05723934ce8387851b0f227584a8"
+    },
+    {
+      "id": "bundle:67a12d149b3700cd123aaf5361adb22265b333ee58963f449cf5b45e08c97450",
+      "audio_sha256": "9092281e5f712af9955aee12c0da0cc2a0b207542042d9b5a4e22fae63cb0ce0",
+      "pass": true,
+      "result_of": "bundle:67a12d149b3700cd123aaf5361adb22265b333ee58963f449cf5b45e08c97450"
+    },
+    {
+      "id": "bundle:12f9c3d7c3f858971a84c1ca76cc17b86edf5c10b2bd0147486ad55252c08864",
+      "audio_sha256": "2550aa1eb193f3c7b49dc7e852938ccbee7aed91f877dc6a11c3da441679a88c",
+      "pass": true,
+      "result_of": "bundle:12f9c3d7c3f858971a84c1ca76cc17b86edf5c10b2bd0147486ad55252c08864"
+    },
+    {
+      "id": "bundle:0feec3eb9279d5b8a4db434ec691eee7b57ecdb265a54b8d8e744250b249c607",
+      "audio_sha256": "5dab3d881acaceb1b601fc64eed26644dbd534dfff41953aa876f410862cae53",
+      "pass": true,
+      "result_of": "bundle:0feec3eb9279d5b8a4db434ec691eee7b57ecdb265a54b8d8e744250b249c607"
+    },
+    {
+      "id": "bundle:64039c67c4978776bae315a37d57a52a158ed766f99c9b23f412d9d5a93d295c",
+      "audio_sha256": "3c77561a60b759c3344f05bcef81599c8d0dbadf8f8dc05b6602afe8db95ea61",
+      "pass": true,
+      "result_of": "bundle:64039c67c4978776bae315a37d57a52a158ed766f99c9b23f412d9d5a93d295c"
+    },
+    {
+      "id": "bundle:cb237f8b08b45b45471c3e4f8462e52cc49aeb3acce528e2a89172767b646ec2",
+      "audio_sha256": "24130fd7242b260b606d598f9673965c927a7ebca72b2bc222b3b954e3db7573",
+      "pass": true,
+      "result_of": "bundle:cb237f8b08b45b45471c3e4f8462e52cc49aeb3acce528e2a89172767b646ec2"
+    },
+    {
+      "id": "bundle:9e3485c57e0c07053de734196a13f6fb4dd4579a122346ce6dde7b1125e5eca7",
+      "audio_sha256": "603d8ee46c9cc51cb4bfbf0682a5be2082db6ea06b598c25bdf631f3cee1bcf4",
+      "pass": true,
+      "result_of": "bundle:9e3485c57e0c07053de734196a13f6fb4dd4579a122346ce6dde7b1125e5eca7"
+    },
+    {
+      "id": "bundle:6dc2b65132cb0f7421ae749cef0578fecf320800d14941d673d12b19188caaad",
+      "audio_sha256": "5382c8dadb33ef9902846ada763b189df6e7f163fc637dfafb003b46048064da",
+      "pass": true,
+      "result_of": "bundle:6dc2b65132cb0f7421ae749cef0578fecf320800d14941d673d12b19188caaad"
+    },
+    {
+      "id": "bundle:9950fedcdb0c61c9723a4c3503b1933aff4873e6726ceb5f1e9c37c7d1e007be",
+      "audio_sha256": "dd673f979353d7a5a45c3914998ad6f1a4cb849b80a60a241bcd934b48c0e4ec",
+      "pass": true,
+      "result_of": "bundle:9950fedcdb0c61c9723a4c3503b1933aff4873e6726ceb5f1e9c37c7d1e007be"
+    },
+    {
+      "id": "bundle:1e9a203f2d88afdc6fb44c7ad15d0ae0c3af83e9cec712575819c56c8484e50e",
+      "audio_sha256": "c9358f3f9ef87649e5b1c26377bf6b9e45343a596eb2b985f544cb8f1e337656",
+      "pass": true,
+      "result_of": "bundle:1e9a203f2d88afdc6fb44c7ad15d0ae0c3af83e9cec712575819c56c8484e50e"
+    },
+    {
+      "id": "bundle:a651fd32a5ae85ca44e2eeed40d440405475d112c77f47a675bda70f868e9612",
+      "audio_sha256": "e12068e9e072e542fd8374ff6645bac6572ff35c3c84dbbea5a10344853a4732",
+      "pass": true,
+      "result_of": "bundle:a651fd32a5ae85ca44e2eeed40d440405475d112c77f47a675bda70f868e9612"
+    },
+    {
+      "id": "bundle:4ff7a6c12297111b30d76380bea05ee61638e27efd5503c8caa77af4cdf3beda",
+      "audio_sha256": "3d54503ca954d2fc0aaf076acb9188190869e2af241b53c77ba23499aabce140",
+      "pass": true,
+      "result_of": "bundle:4ff7a6c12297111b30d76380bea05ee61638e27efd5503c8caa77af4cdf3beda"
+    },
+    {
+      "id": "bundle:f8590daf7b5200ae9ef48a8c4c06bacbb5a1aa7d72a5a54913956363aa8ee104",
+      "audio_sha256": "37929ed48d29627c42b697cfc659d185e4f12b99c5e3eca75a951b8955741e2e",
+      "pass": true,
+      "result_of": "bundle:f8590daf7b5200ae9ef48a8c4c06bacbb5a1aa7d72a5a54913956363aa8ee104"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bundle:9b8c5324f8157c19c24b6c632502104fe9bf1803afb98dab0aaea6af42581e5a",
+      "text": "新年第一站，终于有球看了！",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 11,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "新年第一站,终于有球看了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 11,
+        "speech_s": 2.37,
+        "cps": 4.64,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "新年 ｜ 第一 ｜ 站 ｜ 终于 ｜ 有 ｜ 球 ｜ 看 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:40e39b0af8a3e95732c5aed89beea7750597451719132b8465cf846511133b61",
+      "text": "布里斯班的签表一出来，我先找了找郑钦文。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "布里斯班的签表意出来,我先找了找证钦文。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 3.101,
+        "cps": 5.8,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "布里斯班 ｜ 的 ｜ 签表 ｜ 一 ｜ 出来 ｜ 我 ｜ 先 ｜ 找 ｜ 了 ｜ 找 ｜ 郑钦文"
+      }
+    },
+    {
+      "id": "bundle:1fcfd2c415dd56830034116b645eb26b33b4bf71d0e237c95ab7436e4e2dc1d9",
+      "text": "布里斯班，郑钦文要先赢几场，才有机会碰上萨巴伦卡？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 22,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "布里斯班,郑钦文要先赢集场,才有机会碰上萨巴伦卡。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 4.575,
+        "cps": 4.81,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "布里斯班 ｜ 郑钦文 ｜ 要 ｜ 先 ｜ 赢 ｜ 几场 ｜ 才有 ｜ 机会 ｜ 碰上 ｜ 萨巴伦卡"
+      }
+    },
+    {
+      "id": "bundle:1b99bf1d35d68e66b67222b89c5c630fa9091ca47df36895502f58f9a4b71fa1",
+      "text": "两场。但要想捧杯，她得连赢五场。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 13,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.077,
+        "longest_deletion": 0,
+        "transcript": "梁长,但要想捧碑,他得联营无常。"
+      },
+      "polyphones": [
+        {
+          "index": 10,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 13,
+        "speech_s": 3.264,
+        "cps": 3.98,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "两 ｜ 场 ｜ 但 ｜ 要 ｜ 想 ｜ 捧杯 ｜ 她 ｜ 得 ｜ 连赢 ｜ 五场"
+      }
+    },
+    {
+      "id": "bundle:3afcc7d0fb9875571bef1c95c394b71806bee7db1c5f0195dd80393c473b2cc6",
+      "text": "先说我的判断。我看好郑钦文进八强。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "先说我的判断。我看好郑钦文进八强。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 3.806,
+        "cps": 3.94,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "先 ｜ 说 ｜ 我 ｜ 的 ｜ 判断 ｜ 我 ｜ 看好 ｜ 郑钦文 ｜ 进 ｜ 八 ｜ 强"
+      }
+    },
+    {
+      "id": "bundle:ad228cea62044c412b421f87a58c3ab340e7cdc320856ee639a599b457fad4da",
+      "text": "至于冠军，我选的那个人，去年在北京输给了郑钦文。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 21,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "至于冠军,我选的那个人,去年在北京输给了郑钦文。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 21,
+        "speech_s": 4.575,
+        "cps": 4.59,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "至于 ｜ 冠军 ｜ 我 ｜ 选 ｜ 的 ｜ 那个 ｜ 人 ｜ 去年 ｜ 在 ｜ 北京 ｜ 输 ｜ 给 ｜ 了 ｜ 郑钦文"
+      }
+    },
+    {
+      "id": "bundle:2455a2067ea518dd00fe7f36477b91fd0df2cc8b59a5d8a652e1bb29ae035ab9",
+      "text": "一月三号，布里斯班女单正赛开打。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 14,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "1月3号,布里斯班女单正赛开打。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 14,
+        "speech_s": 2.488,
+        "cps": 5.63,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "一月 ｜ 三号 ｜ 布里斯 ｜ 班女 ｜ 单正 ｜ 赛 ｜ 开打"
+      }
+    },
+    {
+      "id": "bundle:4a09bb60829071e43318b6432efd292e232aaf265089426dbd220a77474facbd",
+      "text": "第一区，我猜莱巴金娜会碰上科斯秋克。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 16,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第一区,我才来巴金娜会碰上科斯秋克。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 16,
+        "speech_s": 2.983,
+        "cps": 5.36,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第一 ｜ 区 ｜ 我 ｜ 猜莱 ｜ 巴 ｜ 金娜 ｜ 会 ｜ 碰上 ｜ 科斯秋克"
+      }
+    },
+    {
+      "id": "bundle:df4ce05a859edc30cc5295d456400d87c2ac68366b4f0901a150af858e074ec0",
+      "text": "科斯秋克去年在这儿打进决赛。这次，她那边还有个大阪直美。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 25,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "科斯秋克去年在这儿打进决赛。这次,他那边还有个大阪直美。"
+      },
+      "polyphones": [
+        {
+          "index": 20,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "unreliable",
+              "score": 0.327,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 25,
+        "speech_s": 5.375,
+        "cps": 4.65,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "科斯秋 ｜ 克 ｜ 去年 ｜ 在 ｜ 这儿 ｜ 打进 ｜ 决赛 ｜ 这次 ｜ 她 ｜ 那边 ｜ 还有 ｜ 个 ｜ 大阪 ｜ 直 ｜ 美"
+      }
+    },
+    {
+      "id": "bundle:76766e71e028806f9ad7b968246c4a0e3302ec096032bb7782a3a066b95ee5f6",
+      "text": "去年在印第安维尔斯，科斯秋克两盘都先破发，却连丢两个四比六。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 27,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "去年在印第安威尔斯、科斯秋克两盘都先破发,却连丢两个4比6。"
+      },
+      "polyphones": [
+        {
+          "index": 19,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.516,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 27,
+        "speech_s": 5.165,
+        "cps": 5.23,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "去年 ｜ 在 ｜ 印 ｜ 第 ｜ 安维尔斯 ｜ 科斯秋克 ｜ 两盘 ｜ 都 ｜ 先 ｜ 破发 ｜ 却 ｜ 连 ｜ 丢 ｜ 两 ｜ 个 ｜ 四比六"
+      }
+    },
+    {
+      "id": "bundle:af96f26c7e0d30ee83ef8baf2d824ffad883042464cb4703fc34d311c3f39bed",
+      "text": "两人交手，莱巴金娜五胜一负。我选她进四强。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "两人交手,来巴金娜五胜一副。我选她尽四强。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 4.254,
+        "cps": 4.23,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "两 ｜ 人 ｜ 交手 ｜ 莱巴金娜 ｜ 五 ｜ 胜 ｜ 一 ｜ 负 ｜ 我 ｜ 选 ｜ 她 ｜ 进 ｜ 四 ｜ 强"
+      }
+    },
+    {
+      "id": "bundle:4b9ff10405cf401e3a5337136c13bfdfa2021dfde1cd96c87afcc11e1129feda",
+      "text": "第二区，回到郑钦文。十一号种子，首轮轮空。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 17,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第二区,回到郑钦文,十一号种子,手轮轮空。"
+      },
+      "polyphones": [
+        {
+          "index": 13,
+          "char": "种",
+          "word": "种子",
+          "intended": "zhong3",
+          "wrong": [
+            "zhong4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "zhong4",
+              "verdict": "unreliable",
+              "score": 0.514,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "肿冢"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 17,
+        "speech_s": 4.667,
+        "cps": 3.64,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第二 ｜ 区 ｜ 回到 ｜ 郑钦文 ｜ 十一号 ｜ 种子 ｜ 首轮 ｜ 轮空"
+      }
+    },
+    {
+      "id": "bundle:943f6c2e54c98bfec0b0ba9e1c0c72cb57063eb2b6423cccdb7ea8acaeddfdc7",
+      "text": "首战，她要等塔格尔和一位资格赛球员之间的胜者。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 21,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "首战﹑他要等塔格尔和一位资格赛球员之间的胜者。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 21,
+        "speech_s": 4.045,
+        "cps": 5.19,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "首战 ｜ 她 ｜ 要 ｜ 等 ｜ 塔格尔 ｜ 和 ｜ 一 ｜ 位 ｜ 资格 ｜ 赛 ｜ 球员 ｜ 之间 ｜ 的 ｜ 胜者"
+      }
+    },
+    {
+      "id": "bundle:6029c327ddaa05a85e0e1fba5a97b5e19919f20988bd8637561ec5313990d2fe",
+      "text": "如果顺利过关，第三轮可能就得碰上八号种子施奈德。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 22,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "如果顺利过关,第3轮可能就得碰上8号种子施奈德。"
+      },
+      "polyphones": [
+        {
+          "index": 13,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        },
+        {
+          "index": 18,
+          "char": "种",
+          "word": "种子",
+          "intended": "zhong3",
+          "wrong": [
+            "zhong4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "zhong4",
+              "verdict": "correct",
+              "score": 0.244,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "肿冢"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 22,
+        "speech_s": 4.151,
+        "cps": 5.3,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "如果 ｜ 顺利 ｜ 过关 ｜ 第三轮 ｜ 可能 ｜ 就 ｜ 得 ｜ 碰 ｜ 上八号 ｜ 种子 ｜ 施奈德"
+      }
+    },
+    {
+      "id": "bundle:aca4b5538f19538ab64e1eb4a4bbc4b01bd1b82bf892232ac660faf32505ebd4",
+      "text": "我最担心的，恰恰是这一轮。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 11,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "我最担心的恰恰是这一轮。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 11,
+        "speech_s": 2.3,
+        "cps": 4.78,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "我 ｜ 最 ｜ 担心 ｜ 的 ｜ 恰恰 ｜ 是 ｜ 这 ｜ 一 ｜ 轮"
+      }
+    },
+    {
+      "id": "bundle:faccf53bde7653b19ffb8bdc5f460f604b4c5f95514349339ab348e6faab41b3",
+      "text": "二〇二四年东京半决赛，两个人第一盘就打到了抢七。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 21,
+        "deleted": 0,
+        "inserted": 1,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "2024年东京半决赛,两个人第一盘就达到了抢戚。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 21,
+        "speech_s": 3.927,
+        "cps": 5.35,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二 ｜ 〇 ｜ 二四年 ｜ 东京 ｜ 半决赛 ｜ 两 ｜ 个 ｜ 人 ｜ 第一盘 ｜ 就 ｜ 打 ｜ 到 ｜ 了 ｜ 抢 ｜ 七"
+      }
+    },
+    {
+      "id": "bundle:fd4b17ce982dcad98e8996ff9a8699d5a3879423787b2feb62943f18d840ae1e",
+      "text": "郑钦文七比五拿下抢七，第二盘六比三，赢了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "郑钦文7比5拿下抢7,第二盘6比3,赢了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 3.785,
+        "cps": 4.76,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "郑钦文 ｜ 七比五 ｜ 拿下 ｜ 抢 ｜ 七 ｜ 第二 ｜ 盘 ｜ 六比三 ｜ 赢 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:18d9d3f4f57011e283f3bb9ccb8fdcd7a13e672d3756f3cbd49fea2a9253d0a9",
+      "text": "那我为什么还选郑钦文？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 10,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "那我为什么还选郑钦文?"
+      },
+      "polyphones": [
+        {
+          "index": 5,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.446,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 10,
+        "speech_s": 2.04,
+        "cps": 4.9,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "那 ｜ 我 ｜ 为什么 ｜ 还 ｜ 选 ｜ 郑钦 ｜ 文"
+      }
+    },
+    {
+      "id": "bundle:1d748566a744892da17ada8078d35933ab07088a5c208815ab749cbd840aae49",
+      "text": "去年美网，她从资格赛打起，连赢七场，闯进八强。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "去年美网,他从资格赛打起,连营七场闯进八墙。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 19,
+        "speech_s": 4.139,
+        "cps": 4.59,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "去年 ｜ 美网 ｜ 她 ｜ 从 ｜ 资格 ｜ 赛 ｜ 打起 ｜ 连赢 ｜ 七场 ｜ 闯进 ｜ 八强"
+      }
+    },
+    {
+      "id": "bundle:b5c36cec10eee43eaf4fd05103b53debbdc1815163ef4d3f3fe50acc85d37a69",
+      "text": "中网决赛，第一盘四比五，她在自己的发球局，救了三个盘点。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 24,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "中网决赛,第一盘4比5,他在自己的发球局救了三个盘点。"
+      },
+      "polyphones": [
+        {
+          "index": 17,
+          "char": "发",
+          "word": "发球",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.44,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 24,
+        "speech_s": 4.693,
+        "cps": 5.11,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "中网 ｜ 决赛 ｜ 第一盘 ｜ 四比五 ｜ 她 ｜ 在 ｜ 自己 ｜ 的 ｜ 发球局 ｜ 救 ｜ 了 ｜ 三个 ｜ 盘点"
+      }
+    },
+    {
+      "id": "bundle:b6863f35fdf53ff1a0b440b7fbca4bfb4582c12075bac435d36ac178789622e5",
+      "text": "这一盘最后十一分，郑钦文一个人全拿了。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 17,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这一盘最后十一分,郑钦文一个人全拿了。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 17,
+        "speech_s": 3.337,
+        "cps": 5.09,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 一 ｜ 盘 ｜ 最后 ｜ 十一 ｜ 分 ｜ 郑钦文 ｜ 一个 ｜ 人 ｜ 全 ｜ 拿 ｜ 了"
+      }
+    },
+    {
+      "id": "bundle:f47f3bd8eb7f3b5d77a543562b900e0ae95e9ee475c77fe439954d4ef5133e3e",
+      "text": "从差一分丢掉首盘，到捧起生涯第一座一千赛冠军。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 21,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "从差一分丢掉手盘,到捧起生涯第一座一千赛冠军。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 21,
+        "speech_s": 4.222,
+        "cps": 4.97,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "从差 ｜ 一 ｜ 分 ｜ 丢掉 ｜ 首盘 ｜ 到 ｜ 捧 ｜ 起 ｜ 生涯 ｜ 第一 ｜ 座 ｜ 一千 ｜ 赛 ｜ 冠军"
+      }
+    },
+    {
+      "id": "bundle:620afb4d98bf124542e2fe02c966bdcb006302810b54a7eff6879a24fa573376",
+      "text": "所以，真打到抢七，我愿意把这一票投给她。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 17,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "所以,真达到抢期,我愿意把这一票投给他。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 17,
+        "speech_s": 3.762,
+        "cps": 4.52,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "所以 ｜ 真 ｜ 打 ｜ 到 ｜ 抢 ｜ 七 ｜ 我 ｜ 愿意 ｜ 把 ｜ 这 ｜ 一 ｜ 票 ｜ 投给 ｜ 她"
+      }
+    },
+    {
+      "id": "bundle:da8d40f91cf93f6dc0b1e7da4237d55d45c62f4501f8de0193105b3a4245adfd",
+      "text": "可再往前走一步，四分之一决赛，可能就是萨巴伦卡。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 21,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "可再往前走一步,四分之一决赛,可能就是萨巴伦卡。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 21,
+        "speech_s": 4.116,
+        "cps": 5.1,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "可 ｜ 再 ｜ 往前 ｜ 走 ｜ 一 ｜ 步 ｜ 四分之一 ｜ 决赛 ｜ 可能 ｜ 就是 ｜ 萨巴伦卡"
+      }
+    },
+    {
+      "id": "bundle:a56d1c19c86a84ecd1f059202450ccd6124efd0613f0b98b4004bfc529c295e4",
+      "text": "两个人交手九次，郑钦文只赢过一次。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "两个人交手九次,郑钦文只赢过一次。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 3.066,
+        "cps": 4.89,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "两 ｜ 个 ｜ 人 ｜ 交手 ｜ 九次 ｜ 郑钦文 ｜ 只 ｜ 赢 ｜ 过 ｜ 一次"
+      }
+    },
+    {
+      "id": "bundle:a0653481b0d5e8571d8dd42965d67a83bef42e5a1d0a5a52c2d4c9106c5e1db0",
+      "text": "这次回到硬地，我最想看的是，一到破发点，郑钦文的接发能有多深。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 27,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这次回到硬帝,我最想看的是一道破发点,郑钦文的揭法能有多深。"
+      },
+      "polyphones": [
+        {
+          "index": 17,
+          "char": "发",
+          "word": "发点",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "correct",
+              "score": 0.37,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        },
+        {
+          "index": 25,
+          "char": "发",
+          "word": "发",
+          "intended": "fa1",
+          "wrong": [
+            "fa4"
+          ],
+          "tier": "B",
+          "verdict": "uncertain",
+          "runs": [
+            {
+              "wrong": "fa4",
+              "verdict": "uncertain",
+              "score": 0.021,
+              "confidence": null,
+              "near": null
+            }
+          ],
+          "ok_refs": "彂沷発"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 27,
+        "speech_s": 5.413,
+        "cps": 4.99,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这次 ｜ 回到 ｜ 硬地 ｜ 我 ｜ 最 ｜ 想 ｜ 看 ｜ 的 ｜ 是 ｜ 一到 ｜ 破发点 ｜ 郑钦文 ｜ 的 ｜ 接发 ｜ 能 ｜ 有 ｜ 多 ｜ 深"
+      }
+    },
+    {
+      "id": "bundle:b9c5970a745a125c6ec231e8feba1cce7206f784901e9d76b25f2ad79f6617fd",
+      "text": "接得浅，萨巴伦卡就能站进底线，用第一拍把她调出场外。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 23,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "借的钱,萨巴伦卡就能占进底线,用第一拍把它调出场外。"
+      },
+      "polyphones": [
+        {
+          "index": 1,
+          "char": "得",
+          "word": "得",
+          "intended": "de2",
+          "wrong": [
+            "dei3"
+          ],
+          "tier": "B",
+          "verdict": "unmeasurable",
+          "runs": [],
+          "ok_refs": "德锝"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 23,
+        "speech_s": 4.611,
+        "cps": 4.99,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "接 ｜ 得 ｜ 浅 ｜ 萨巴伦卡 ｜ 就 ｜ 能 ｜ 站 ｜ 进 ｜ 底线 ｜ 用 ｜ 第一 ｜ 拍 ｜ 把 ｜ 她 ｜ 调 ｜ 出场 ｜ 外"
+      }
+    },
+    {
+      "id": "bundle:1b5804834b3f5f68463724424959533b0726380b0fe9e4c27a827c50e4252613",
+      "text": "所以这一关，我还是更看好卫冕冠军。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "所以这一关,我还是更看好未免冠军。"
+      },
+      "polyphones": [
+        {
+          "index": 7,
+          "char": "还",
+          "word": "还是",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.328,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 2.877,
+        "cps": 5.21,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "所以 ｜ 这 ｜ 一 ｜ 关 ｜ 我 ｜ 还是 ｜ 更 ｜ 看好 ｜ 卫冕 ｜ 冠军"
+      }
+    },
+    {
+      "id": "bundle:5e538fc1de254bbd07c75d103bbd4b81b3e867c1442d82ef86f6b75f39bbd2a0",
+      "text": "第三区，斯瓦泰克和佩古拉，这组我犹豫了最久。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "第三区,斯瓦泰克和佩古拉,这组我犹豫了最久。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 19,
+        "speech_s": 3.927,
+        "cps": 4.84,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第三 ｜ 区 ｜ 斯瓦泰克 ｜ 和 ｜ 佩古拉 ｜ 这 ｜ 组 ｜ 我 ｜ 犹豫 ｜ 了 ｜ 最 ｜ 久"
+      }
+    },
+    {
+      "id": "bundle:92d522054e94e6f5f7cd4eef3987768d30be05723934ce8387851b0f227584a8",
+      "text": "十三次交手，斯瓦泰克只多赢了一场。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "13次交手,斯瓦泰克只多赢了一场。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 3.101,
+        "cps": 4.84,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "十三 ｜ 次 ｜ 交手 ｜ 斯瓦泰克 ｜ 只 ｜ 多赢 ｜ 了 ｜ 一 ｜ 场"
+      }
+    },
+    {
+      "id": "bundle:67a12d149b3700cd123aaf5361adb22265b333ee58963f449cf5b45e08c97450",
+      "text": "可去年在辛辛那提，佩古拉决胜盘一比三落后，最后六比四翻盘。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 26,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.038,
+        "longest_deletion": 0,
+        "transcript": "可去年在新西那提,佩古拉决胜盘1比3落后,最后6比4翻盘。"
+      },
+      "polyphones": [
+        {
+          "index": 18,
+          "char": "落",
+          "word": "落后",
+          "intended": "luo4",
+          "wrong": [
+            "la4",
+            "lao4"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "la4",
+              "verdict": "correct",
+              "score": 0.216,
+              "confidence": "low",
+              "near": null
+            },
+            {
+              "wrong": "lao4",
+              "verdict": "correct",
+              "score": 0.254,
+              "confidence": "low",
+              "near": null
+            }
+          ],
+          "ok_refs": "洛骆摞"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 26,
+        "speech_s": 5.224,
+        "cps": 4.98,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "可 ｜ 去年 ｜ 在 ｜ 辛辛那提 ｜ 佩古拉 ｜ 决胜 ｜ 盘 ｜ 一 ｜ 比 ｜ 三落后 ｜ 最后 ｜ 六 ｜ 比 ｜ 四 ｜ 翻盘"
+      }
+    },
+    {
+      "id": "bundle:12f9c3d7c3f858971a84c1ca76cc17b86edf5c10b2bd0147486ad55252c08864",
+      "text": "再打到决胜盘，我押佩古拉。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 11,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "再打到决胜盘,我压佩古拉。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 11,
+        "speech_s": 2.417,
+        "cps": 4.55,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "再 ｜ 打 ｜ 到 ｜ 决胜 ｜ 盘 ｜ 我 ｜ 押 ｜ 佩古拉"
+      }
+    },
+    {
+      "id": "bundle:0feec3eb9279d5b8a4db434ec691eee7b57ecdb265a54b8d8e744250b249c607",
+      "text": "第四区，我看好穆霍娃和安德烈耶娃会师八强。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 19,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.053,
+        "longest_deletion": 0,
+        "transcript": "第四句,我看好穆霍娃和安德烈耶娃毁视八强。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 19,
+        "speech_s": 4.009,
+        "cps": 4.74,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "第四 ｜ 区 ｜ 我 ｜ 看好 ｜ 穆霍娃 ｜ 和 ｜ 安德烈 ｜ 耶娃 ｜ 会师 ｜ 八 ｜ 强"
+      }
+    },
+    {
+      "id": "bundle:64039c67c4978776bae315a37d57a52a158ed766f99c9b23f412d9d5a93d295c",
+      "text": "这组我最想看的是，穆霍娃能不能冲到网前。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "这足我最想看的是,穆霍娃能不能冲到往前。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 3.632,
+        "cps": 4.96,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "这 ｜ 组 ｜ 我 ｜ 最 ｜ 想 ｜ 看 ｜ 的 ｜ 是 ｜ 穆霍 ｜ 娃 ｜ 能 ｜ 不能 ｜ 冲 ｜ 到 ｜ 网 ｜ 前"
+      }
+    },
+    {
+      "id": "bundle:cb237f8b08b45b45471c3e4f8462e52cc49aeb3acce528e2a89172767b646ec2",
+      "text": "我更看好安德烈耶娃。她的回球够深，能把穆霍娃压在底线。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 24,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "我更看好安德烈耶娃,他的回球够深,能把穆霍娃压在底线。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 24,
+        "speech_s": 5.127,
+        "cps": 4.68,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "我 ｜ 更 ｜ 看好 ｜ 安德烈 ｜ 耶娃 ｜ 她 ｜ 的 ｜ 回球 ｜ 够 ｜ 深 ｜ 能 ｜ 把 ｜ 穆霍娃 ｜ 压 ｜ 在 ｜ 底线"
+      }
+    },
+    {
+      "id": "bundle:9e3485c57e0c07053de734196a13f6fb4dd4579a122346ce6dde7b1125e5eca7",
+      "text": "她前三次来布里斯班，次次都进八强。这次，我选她再往前走一步。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 26,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.038,
+        "longest_deletion": 0,
+        "transcript": "他前三次来布里斯班,次子都进八墙。这次,我选他再往前走一步。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 26,
+        "speech_s": 5.787,
+        "cps": 4.49,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "她 ｜ 前 ｜ 三次 ｜ 来 ｜ 布里斯班 ｜ 次次 ｜ 都 ｜ 进 ｜ 八 ｜ 强 ｜ 这次 ｜ 我 ｜ 选 ｜ 她 ｜ 再 ｜ 往前 ｜ 走 ｜ 一 ｜ 步"
+      }
+    },
+    {
+      "id": "bundle:6dc2b65132cb0f7421ae749cef0578fecf320800d14941d673d12b19188caaad",
+      "text": "上半区，我选莱巴金娜击败萨巴伦卡。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "上版区,我选来巴金娜、基百、萨巴伦卡。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 3.208,
+        "cps": 4.68,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "上半区 ｜ 我 ｜ 选 ｜ 莱巴金娜 ｜ 击败 ｜ 萨巴伦卡"
+      }
+    },
+    {
+      "id": "bundle:9950fedcdb0c61c9723a4c3503b1933aff4873e6726ceb5f1e9c37c7d1e007be",
+      "text": "下半区，我选安德烈耶娃再赢佩古拉。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 15,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "下半区,我选安德烈耶娃,再赢佩古拉。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 15,
+        "speech_s": 3.196,
+        "cps": 4.69,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "下半区 ｜ 我 ｜ 选 ｜ 安德烈 ｜ 耶娃 ｜ 再 ｜ 赢 ｜ 佩古拉"
+      }
+    },
+    {
+      "id": "bundle:1e9a203f2d88afdc6fb44c7ad15d0ae0c3af83e9cec712575819c56c8484e50e",
+      "text": "所以，我猜决赛是莱巴金娜对阵安德烈耶娃。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 18,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 1,
+        "sub_ratio": 0.056,
+        "longest_deletion": 0,
+        "transcript": "所以,我猜决赛是来巴金娜对着安德烈耶娃。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 18,
+        "speech_s": 3.443,
+        "cps": 5.23,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "所以 ｜ 我 ｜ 猜 ｜ 决赛 ｜ 是 ｜ 莱巴金 ｜ 娜 ｜ 对阵 ｜ 安德烈 ｜ 耶娃"
+      }
+    },
+    {
+      "id": "bundle:a651fd32a5ae85ca44e2eeed40d440405475d112c77f47a675bda70f868e9612",
+      "text": "二〇二五年，迪拜和印第安维尔斯，两站硬地比赛，她都淘汰了莱巴金娜。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 28,
+        "deleted": 0,
+        "inserted": 1,
+        "substituted": 1,
+        "sub_ratio": 0.036,
+        "longest_deletion": 0,
+        "transcript": "2025年,迪拜和印第安威尔斯两战印第比赛,他都淘汰了来巴金娜。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 28,
+        "speech_s": 5.637,
+        "cps": 4.97,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "二 ｜ 〇 ｜ 二五年 ｜ 迪拜 ｜ 和 ｜ 印第安维尔斯 ｜ 两 ｜ 站 ｜ 硬地 ｜ 比赛 ｜ 她 ｜ 都 ｜ 淘汰 ｜ 了 ｜ 莱巴金娜"
+      }
+    },
+    {
+      "id": "bundle:4ff7a6c12297111b30d76380bea05ee61638e27efd5503c8caa77af4cdf3beda",
+      "text": "冠军，我选十九岁的安德烈耶娃。",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 13,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "冠军,我选19岁的安德烈耶娃。"
+      },
+      "polyphones": [],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 13,
+        "speech_s": 2.795,
+        "cps": 4.65,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "冠军 ｜ 我 ｜ 选 ｜ 十九 ｜ 岁 ｜ 的 ｜ 安德烈 ｜ 耶娃"
+      }
+    },
+    {
+      "id": "bundle:f8590daf7b5200ae9ef48a8c4c06bacbb5a1aa7d72a5a54913956363aa8ee104",
+      "text": "要是郑钦文真能走到这儿，你还会选安德烈耶娃吗？",
+      "pass": true,
+      "checks": {
+        "completeness": true,
+        "polyphones": true,
+        "pauses": true,
+        "speed": true
+      },
+      "completeness": {
+        "ok": true,
+        "ref_syllables": 21,
+        "deleted": 0,
+        "inserted": 0,
+        "substituted": 0,
+        "sub_ratio": 0.0,
+        "longest_deletion": 0,
+        "transcript": "要是郑钦文真能走到这儿,你还会选安德烈耶娃吗?"
+      },
+      "polyphones": [
+        {
+          "index": 13,
+          "char": "还",
+          "word": "还",
+          "intended": "hai2",
+          "wrong": [
+            "huan2"
+          ],
+          "tier": "B",
+          "verdict": "correct",
+          "runs": [
+            {
+              "wrong": "huan2",
+              "verdict": "correct",
+              "score": 0.387,
+              "confidence": "medium",
+              "near": null
+            }
+          ],
+          "ok_refs": "孩骸"
+        }
+      ],
+      "pauses": {
+        "inner_pauses": [],
+        "fake_tokens": [],
+        "chars": 21,
+        "speech_s": 3.715,
+        "cps": 5.65,
+        "pause_ok": true,
+        "speed_ok": true,
+        "tokens": "要是 ｜ 郑钦文 ｜ 真能 ｜ 走到 ｜ 这儿 ｜ 你 ｜ 还 ｜ 会 ｜ 选 ｜ 安德烈 ｜ 耶娃 ｜ 吗"
+      }
+    }
+  ]
+}
