@@ -1,0 +1,58 @@
+{
+  "scoreboard_qc_sha256": "5a09ccc837f48a14726a1947bb5929c5f88f74cd072ec7c867f9e123f019e6f0",
+  "source_audio_policy": "unity_no_loudness_v1",
+  "tts_bundle": {
+    "schema": "tennislive.frozen-tts-bundle.v1",
+    "bundle_sha256": "e9cf621eb15f490794fb0bba83093afa905350ae2d90fbf8257e301ca0e7c771",
+    "request_count": 8,
+    "mode": "strict_import",
+    "strict_reused": true,
+    "artifact_kind": "native_tts_inputs",
+    "quality_approval": false,
+    "audio_decoding_verified": true
+  },
+  "cover_seconds": 1.2,
+  "cover_narrated": false,
+  "outro_seconds": 4.554,
+  "layout": "full",
+  "segments_seconds": 99.44,
+  "topbar": {
+    "line1": "2027 联合杯 珀斯 E组女单",
+    "line2": "赫瓦林斯卡 7-5 6-1 本西奇",
+    "start": 1.2,
+    "end": 100.64
+  },
+  "film_seconds": 105.2,
+  "narration_voice": "zh-CN-YunjianNeural",
+  "narration_rate": "+6%",
+  "narration_backend": "edge-tts",
+  "narration_seconds": {
+    "1": 6.528,
+    "2": 12.84,
+    "3": 6.84,
+    "4": 9.072,
+    "5": 6.096,
+    "6": 8.232,
+    "8": 10.032
+  },
+  "face_checks": {
+    "cover": {
+      "status": "not_applicable",
+      "why": "封面不是抽帧"
+    },
+    "segments": {
+      "status": "unavailable",
+      "error": "人脸模型不全：缺 det_500m.onnx, w600k_mbf.onnx, 2d106det.onnx（/home/agent/.cache/tennislive/face-models/buffalo_s-v0.7）",
+      "report_only": true,
+      "warnings": [
+        "人脸模型不可用，分段画面没查：人脸模型不全：缺 det_500m.onnx, w600k_mbf.onnx, 2d106det.onnx（/home/agent/.cache/tennislive/face-models/buffalo_s-v0.7）"
+      ]
+    }
+  },
+  "render_inputs_sha256": "ec12cac1f8dc82af6ebb069a4e5fb7c99ad6e5f0a8d57ffbcd79a15e10858bf3",
+  "film_sha256": "1b3dbf8f1d6baddf5e8de694de4b1f0887b1f43c650e2154989fa9a3a6d5b969",
+  "film_bytes": 42887467,
+  "qc_attestation_sha256": "c6a7f43ed5405be0aeaa6c0fd3e44b4596382d64946cb18d156089a0f93c8246",
+  "video_url": "https://github.com/robertyang87/tennislive/releases/download/reel-chwalinska-bencic-united-cup-2027-group-e/chwalinska-bencic-united-cup-2027-group-e.mp4",
+  "video_bytes": 42887467
+}
