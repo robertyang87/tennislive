@@ -1,0 +1,71 @@
+name: WTA 1080p check
+on:
+  push:
+    branches: [media/yt-1080-check-20270101-b]
+    paths: [.github/workflows/check-wta-hd.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install media tools
+        run: |
+          python -m pip install -q "yt-dlp[default]"
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y -qq ffmpeg
+          fi
+          yt-dlp --version
+      - name: Verify two short 1920x1080 video-only samples
+        env:
+          YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          cd "$d"
+          test -n "${YT_COOKIES_TXT:-}" || { echo "::error::Cookie secret unavailable"; exit 1; }
+          printf '%s\n' "$YT_COOKIES_TXT" > original.txt
+          unset YT_COOKIES_TXT
+          echo "Cookie secret present"
+          failed=0
+          for id in Vq_UC0n5DKQ TK3kISIbmh0; do
+            cp original.txt session.txt
+            echo "Checking $id"
+            if timeout 90 yt-dlp --ignore-config --cookies session.txt --js-runtimes node --no-playlist --no-progress --retries 1 --fragment-retries 1 --socket-timeout 12 -f 'bv[width=1920][height=1080]' --download-sections '*25-29' -o "$id.%(ext)s" "https://www.youtube.com/watch?v=$id" > result.log 2>&1; then
+              file=$(find . -type f -name "$id.*" ! -name '*.part' -size +40k -print -quit)
+              if [ -n "$file" ]; then
+                dims=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$file" 2>/dev/null || true)
+                if [ "$dims" = '1920,1080' ]; then
+                  frames=$(ffmpeg -v error -xerror -i "$file" -map 0:v:0 -an -f framecrc - 2>/dev/null | grep -c '^0,' || echo 0)
+                  if [[ "$frames" =~ ^[0-9]+$ ]] && [ "$frames" -ge 36 ]; then
+                    echo "PASS $id resolution=1920x1080 decoded=$frames"
+                    continue
+                  fi
+                fi
+              fi
+              echo "FAIL $id probe or decoding"
+            else
+              echo "FAIL $id request"
+              if grep -qi 'HTTP Error 403\|403 Forbidden' result.log; then echo 'HTTP 403'; fi
+              if grep -qi 'HTTP Error 429\|429 Too Many' result.log; then echo 'HTTP 429'; fi
+              if grep -qi 'not a bot\|sign in to confirm' result.log; then echo 'YouTube sign-in challenge'; fi
+              if grep -qi 'no longer valid\|cookies have been rotated' result.log; then echo 'Invalid or rotated cookies warning'; fi
+              if grep -qi 'netscape\|failed to load cookies' result.log; then echo 'Cookie file format error'; fi
+              if grep -qi 'requested format is not available' result.log; then echo '1080 stream unavailable'; fi
+              if grep -qi 'challenge solving failed\|signature extraction failed' result.log; then echo 'Player challenge error'; fi
+              if grep -qi 'PO Token' result.log; then echo 'PO token warning'; fi
+              if grep -qi 'video unavailable\|private video' result.log; then echo 'Unavailable video'; fi
+            fi
+            failed=1
+          done
+          exit "$failed"
