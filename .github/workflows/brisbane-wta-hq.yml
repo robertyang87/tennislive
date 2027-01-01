@@ -1,0 +1,127 @@
+name: Brisbane WTA video-only HQ
+on:
+  push:
+    branches: [media/brisbane-wta-2027-hd-0101]
+    paths: [.github/workflows/brisbane-wta-hq.yml]
+permissions:
+  contents: read
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {match: rome, vid: TK3kISIbmh0}
+          - {match: tok, vid: fqgg8NBfHs8}
+          - {match: iw, vid: cWRVHNov8I4}
+          - {match: rb, vid: 7ArGLnTbWFU}
+          - {match: sb2, vid: ycgnRy1jw4Y}
+    env:
+      VIDEO_URL: https://www.youtube.com/watch?v=${{ matrix.vid }}
+      MATCH: ${{ matrix.match }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/ci_apt_install.sh
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 安装 YouTube 下载器
+        run: pip install -q "yt-dlp[default]" bgutil-ytdlp-pot-provider
+
+      - name: 恢复音视频工具 apt 缓存
+        id: apt_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: apt-pkgs-${{ runner.os }}-24.04-download-video-v1-${{ github.run_id }}
+          restore-keys: |
+            apt-pkgs-${{ runner.os }}-24.04-download-video-v1-
+      - name: 安装音视频合并工具
+        timeout-minutes: 15
+        run: |
+          source tools/ci_apt_install.sh
+          ensure_ffmpeg
+      - name: 回写实际下载的 apt 缓存
+        if: env.APT_CACHE_DIRTY == '1' && steps.apt_cache.outputs.cache-primary-key != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/apt-archives
+            ~/.cache/apt-lists
+          key: ${{ steps.apt_cache.outputs.cache-primary-key }}
+
+      # YouTube 对机房 IP 经常要求 PO token。provider 起不来时不在
+      # 这里伪造一个根因，让 yt-dlp 在下一步输出真实诊断。
+      - name: 启动 PO token provider
+        continue-on-error: true
+        run: |
+          docker run --name bgutil-pot -d -p 4416:4416 \
+            brainicism/bgutil-ytdlp-pot-provider
+          for attempt in $(seq 1 25); do
+            if curl -sf http://127.0.0.1:4416/ping >/dev/null; then
+              echo "PO token provider 已就绪"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::warning::PO token provider 50 秒内未就绪，继续尝试 cookies/client 通道"
+          docker logs bgutil-pot 2>&1 | tail -20 || true
+
+      - name: 写入 YouTube cookies（如已配置）
+        id: cookies
+        env:
+          YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
+        run: |
+          if [ -n "$YT_COOKIES_TXT" ]; then
+            printf '%s' "$YT_COOKIES_TXT" > "$RUNNER_TEMP/yt-cookies.txt"
+            echo "path=$RUNNER_TEMP/yt-cookies.txt" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::未配置 YT_COOKIES_TXT，仅使用 PO token/client 通道"
+          fi
+
+      - name: 解析并下载原片
+        id: video
+        env:
+          YT_COOKIES: ${{ steps.cookies.outputs.path }}
+        run: |
+          set -euo pipefail
+          ARGS=(--js-runtimes node)
+          if [ -n "$YT_COOKIES" ]; then
+            ARGS+=(--cookies "$YT_COOKIES")
+          fi
+
+          mkdir -p dl
+          for client in "" android_vr tv_simply web_embedded; do
+            opt=()
+            if [ -n "$client" ]; then opt+=(--extractor-args "youtube:player_client=$client"); fi
+            if timeout 110 yt-dlp "${ARGS[@]}" "${opt[@]}" --no-progress --retries 1 -S "res:1080,fps,vcodec:h264" -f 'bv[width=1920][height=1080]' -o "dl/$MATCH.%(ext)s" "$VIDEO_URL"; then break; fi
+          done
+          FILE=$(find dl -type f \( -name '*.mp4' -o -name '*.webm' \) -print -quit)
+          if [ -z "$FILE" ]; then
+            yt-dlp "${ARGS[@]}" -F "$VIDEO_URL" | tail -15
+            exit 1
+          fi
+          ffprobe -v error -show_entries stream=width,height,duration,codec_name,bit_rate "$FILE"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$FILE")" = "1920,1080"
+          test -z "$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$FILE")"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wta-${{ matrix.match }}
+          path: |
+            dl/*.mp4
+            dl/*.webm
+          compression-level: 0
+          retention-days: 1
