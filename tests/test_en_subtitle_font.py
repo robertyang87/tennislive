@@ -27,12 +27,16 @@ def test_三条线的英文字体是同一支():
     assert Path(clip._FONT_FILES["en"][0]) == E._ASS_EN_FONT_FILE
 
 
-def test_全栏目字幕不加粗且英文切回中文不恢复粗体(tmp_path):
+def test_全栏目字幕按实测字重且英文切回中文不模拟加粗(tmp_path):
     import build_interview_clip as clip
     from tennislive import design_tokens as tokens
 
-    assert tokens.SUBTITLE_WEIGHT == 330
-    assert tokens.SUBTITLE_EMPHASIS_WEIGHT == 382
+    assert tokens.SUBTITLE_WEIGHT == 440
+    assert tokens.SUBTITLE_EMPHASIS_WEIGHT == 492
+    assert tokens.UPRIGHT_WIDTH == 100
+    assert dict(tokens.UPRIGHT_FACES) == {
+        "TL Oppo Caption": 440, "TL Oppo Emphasis": 492, "TL Oppo Label": 450,
+    }
     ass = E.write_subtitles([(0, 1, "拿下第一盘"), (1, 2, "Game.\n好球")],
                             tmp_path / "subs.ass").read_text("utf-8")
 
@@ -142,15 +146,15 @@ def test_中文正体与品牌主标题分开排版(tmp_path):
     captions = E.write_subtitles([(0, 2, "Game.\n好球")], tmp_path / "sub.ass").read_text("utf-8")
     for body, head, sub in ((tags, "HEAD", "BODY"), (clip._ASS_HEAD, "HEADA", "HEADB")):
         assert font_and_scale(body, head) == ("得意黑", "100", "100")
-        assert font_and_scale(body, sub) == ("TL Oppo Label", "92", "100")
+        assert font_and_scale(body, sub) == ("TL Oppo Label", "100", "100")
     for body, name in ((captions, "TL"), (clip._ASS_HEAD, "ZH")):
-        assert font_and_scale(body, name) == ("TL Oppo Caption", "92", "100")
+        assert font_and_scale(body, name) == ("TL Oppo Caption", "100", "100")
     assert font_and_scale(clip._ASS_HEAD, "EN") == ("TL Subtitle", "100", "100")
     assert r"\fscx100" in captions.split("Game.")[0]
-    assert r"\fscx92" in captions.split("Game.")[1]
-    assert r"\fscx92\fscy100" in tags
+    assert r"\fscx100" in captions.split("Game.")[1]
+    assert r"\fscx100\fscy100" in tags
     assert r"\fscx100" in reel.TOPBAR_SCORE_FONT_ASS
-    assert r"\fscx92" in reel.TOPBAR_SCORE_FONT_RESET_ASS
+    assert r"\fscx100" in reel.TOPBAR_SCORE_FONT_RESET_ASS
 
 
 def test_不接受回退字体作为副标题():
