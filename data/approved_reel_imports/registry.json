@@ -2566,6 +2566,75 @@
    },
    "dir": "raducanu-parry-united-cup-2027-group-d",
    "request": "data/approved_reel_imports/raducanu-parry-united-cup-2027-group-d/request.json"
+  },
+  {
+   "slug": "rune-cobolli-united-cup-2027-group-c",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 123257132,
+    "sha256": "0cb5171f6155ad1e793bfd762387982dca5bd196862908554b17d748fc015fd7"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 25,
+    "duration": 196.6
+   },
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "copy.html"
+   ],
+   "copy_files": [
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "copy.html"
+   ],
+   "pins": {
+    "spec": "29f938dd306a94574ee67e06cd6277a85d8e6573a98e112e0e629f17c5fb8ebf",
+    "qc": "81e86c9268c0824bbb7d2d6801a2fd32acf8b0afeba1a84c52aaecada2f835b4",
+    "manifest": "6a8223b7b9eae7574fd8466408db7ce72bfe4503d22a826cbe7493527c1e6374"
+   },
+   "release": {
+    "title": "赛场之上 · 联合杯｜世界第322掀翻第7，鲁内回来了！",
+    "notes": "2027年1月2日，联合杯珀斯C组男单。鲁内6-4、7-6(4)击败科博利。联合杯官方本场集锦与赛场照片，源视频1280×720，输出1080×1440、25fps。技术统计来自 Flashscore 和 TNNS。",
+    "create": true,
+    "tag": "reel-rune-cobolli-united-cup-2027-group-c",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "forced"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "rune-cobolli-united-cup-2027-group-c",
+   "request": "data/approved_reel_imports/rune-cobolli-united-cup-2027-group-c/request.json"
   }
  ]
 }

@@ -1,0 +1,413 @@
+{
+  "schema": "tennislive.voice-quality.v1",
+  "identity": {
+    "render_sha256": "61535941099baef141da1f1515b0fa61af9b01b60c90490a9f4c70d2e3e95b2c",
+    "render_inputs_sha256": "6a8223b7b9eae7574fd8466408db7ce72bfe4503d22a826cbe7493527c1e6374",
+    "spec_sha256": "29f938dd306a94574ee67e06cd6277a85d8e6573a98e112e0e629f17c5fb8ebf",
+    "film_sha256": "0cb5171f6155ad1e793bfd762387982dca5bd196862908554b17d748fc015fd7",
+    "inventory_sha256": "959d34da4e8e244f507cc0f14c4e57ef7a214d54fecec0f38cf0dd4a8ce7439a"
+  },
+  "film_review": {
+    "status": "pass",
+    "method": "full_audio_listening",
+    "reviewer": "ChatGPT 音频听校（模型，非人工）",
+    "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+    "film_sha256": "0cb5171f6155ad1e793bfd762387982dca5bd196862908554b17d748fc015fd7",
+    "whole_narration_and_seams": true,
+    "observations": "按连续八段听完成片。开场英文、跟腱伤情、底线追球、破发及盘点、抢七、赛点、统计及结尾依次衔接。球场声保留，转场未截断中文解说或片尾。",
+    "human_listening_claimed": false
+  },
+  "entries": [
+    {
+      "id": "voice_battle.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "e9932fcf44f4ababc2d252212231b6deb26ab8aa45546324c0140378ad1726d2",
+        "observations": "三比二和破发点读音清楚",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "e9932fcf44f4ababc2d252212231b6deb26ab8aa45546324c0140378ad1726d2",
+        "observations": "交代比分后另起提示句",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_break.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "fb02b4992e0df2973f488591dc7db8a061f267c10afefbcdc33e422ed6b4840c",
+        "observations": "零比三十、四分及破发清晰",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "fb02b4992e0df2973f488591dc7db8a061f267c10afefbcdc33e422ed6b4840c",
+        "observations": "局势转折前停顿自然",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_end.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "2a10a28e5c808da45ca1e6910b6e4c0a0286913975b3bd0e0413eadcedc067b0",
+        "observations": "网球时差、好球归你发音清楚",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "2a10a28e5c808da45ca1e6910b6e4c0a0286913975b3bd0e0413eadcedc067b0",
+        "observations": "三句停顿自然，尾字清楚",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_fight.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "705ffc12872600ffe42efaa106dc4e8646a56512ee605aaff1a9f61d69565021",
+        "observations": "四比三及两个破发点清晰",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "705ffc12872600ffe42efaa106dc4e8646a56512ee605aaff1a9f61d69565021",
+        "observations": "局间交代和转折各有停连",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_first.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "a2fd9d8452f1821e59c42afe8211b85efda36af9de19e87c59dff492ed67948a",
+        "observations": "科博利和两分清晰",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "a2fd9d8452f1821e59c42afe8211b85efda36af9de19e87c59dff492ed67948a",
+        "observations": "开场交代后稍停再提示看球",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_half.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "df028628b8a731eb9f7c710e4a999e0300714548fbda7a3a7ad5b6b26f566ddb",
+        "observations": "贴地和捞起来的发音清晰",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "df028628b8a731eb9f7c710e4a999e0300714548fbda7a3a7ad5b6b26f566ddb",
+        "observations": "动作提示短，后句没有截尾",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_intro.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "265cdd59fc5091f5c16a562d2ae1e52c1580c862bb89336304e7c0127cb87c2f",
+        "observations": "十四个月和两个世界排名读数清楚",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "265cdd59fc5091f5c16a562d2ae1e52c1580c862bb89336304e7c0127cb87c2f",
+        "observations": "伤情、当下与排名之间分句明确",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_lasttop.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "1545dacf2b25b87163376dfe7bbd9f51ab2b0a7623b0c00ba4bce3abe17c2e6f",
+        "observations": "阿尔卡拉斯及二十多个月发音清晰",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "1545dacf2b25b87163376dfe7bbd9f51ab2b0a7623b0c00ba4bce3abe17c2e6f",
+        "observations": "人名之后稍停，强调等待时间",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_legs.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "c6838ab8ff450be57bbb3d117a0f151282c8c17021f0de8769274d49740cad20",
+        "observations": "急停和蹬回来动词清楚",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "c6838ab8ff450be57bbb3d117a0f151282c8c17021f0de8769274d49740cad20",
+        "observations": "开头短促，后面拉长回到伤情",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_long.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "74c94c472b03be10e2ec192aadb5dfbd934e8ec6ef6819f2c3091063f18e7451",
+        "observations": "二十多秒和网前清楚",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "74c94c472b03be10e2ec192aadb5dfbd934e8ec6ef6819f2c3091063f18e7451",
+        "observations": "陈述时长后语气上扬",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_net.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "115a3bf9ade6aebc02353de4ab1ac8d6a0026f162953ad5520c890b8c172d31d",
+        "observations": "场外、手一松发音清楚",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "115a3bf9ade6aebc02353de4ab1ac8d6a0026f162953ad5520c890b8c172d31d",
+        "observations": "三个短句逐步加快，末句完整",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_pair.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "74fcb8aa414a9d6e73fa2b7e810b88e40f84326613ecad147a70d5357d572e14",
+        "observations": "十二个发球局及抢七读音清晰",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "74fcb8aa414a9d6e73fa2b7e810b88e40f84326613ecad147a70d5357d572e14",
+        "observations": "较长中句连贯，结尾有强调",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_set.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "f828c0227723419b1b28f5e2c915432f6214b46b29a2e0b0c9eed3aca58086c8",
+        "observations": "五比四和盘点清晰",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "f828c0227723419b1b28f5e2c915432f6214b46b29a2e0b0c9eed3aca58086c8",
+        "observations": "比分和盘点之间略停",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_stats.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "9ffa715a255086cea1cbb1452d8dc5c3ec29c9526eb7af590be62a638d73445c",
+        "observations": "六个发球分和两个破发点清楚",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "9ffa715a255086cea1cbb1452d8dc5c3ec29c9526eb7af590be62a638d73445c",
+        "observations": "两次感叹之后转问句，尾音清楚",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_step.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "5c736f54fbba13a6d16aba2eae6e1839393efc758bb5be12171132d7890e29f9",
+        "observations": "底线和冲上去清晰",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "5c736f54fbba13a6d16aba2eae6e1839393efc758bb5be12171132d7890e29f9",
+        "observations": "两小句紧凑，结尾完整",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_tie.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "2eeea6ad0f46c8b552a530d24c5c143650dee6526b2ae6d72e510c335606ceb1",
+        "observations": "五比二到五比四清楚",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "2eeea6ad0f46c8b552a530d24c5c143650dee6526b2ae6d72e510c335606ceb1",
+        "observations": "接下来稍停，随后强调连发两球",
+        "human_listening_claimed": false
+      }
+    },
+    {
+      "id": "voice_turn.mp3",
+      "phonetics": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "27ff23be1231cc59c5ebe7f07adef20c4a037dfabe0fe97bbd7162d4027e5fe1",
+        "observations": "四比四及四分两个数字区分清楚",
+        "human_listening_claimed": false
+      },
+      "prosody": {
+        "status": "pass",
+        "method": "full_audio_listening",
+        "reviewer": "ChatGPT 音频听校（模型，非人工）",
+        "reviewed_at": "2027-01-02T10:37:07.162770+00:00",
+        "whole_audio": true,
+        "audio_sha256": "27ff23be1231cc59c5ebe7f07adef20c4a037dfabe0fe97bbd7162d4027e5fe1",
+        "observations": "各分句紧跟前句，破了回来收束有力",
+        "human_listening_claimed": false
+      }
+    }
+  ]
+}
