@@ -2497,6 +2497,75 @@
    },
    "dir": "chwalinska-bencic-united-cup-2027-group-e",
    "request": "data/approved_reel_imports/chwalinska-bencic-united-cup-2027-group-e/request.json"
+  },
+  {
+   "slug": "raducanu-parry-united-cup-2027-group-d",
+   "profile": "simple",
+   "column": "reel",
+   "qc": "preserve-original",
+   "old_tool": "tools/import_approved.py",
+   "identity": {
+    "bytes": 78388438,
+    "sha256": "2941e7fbd33cb0770fa5ce905bf7178acffef890db817ad86ea612682cb64465"
+   },
+   "probe": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 25,
+    "duration": 150.76
+   },
+   "required_files": [
+    "spec.json",
+    "copy.txt",
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "copy.html"
+   ],
+   "copy_files": [
+    "render.json",
+    "render_inputs.json",
+    "qc_attestation.json",
+    "audio_review_binding.json",
+    "subtitles.ass",
+    "topbar.ass",
+    "poster.jpg",
+    "stat_card.jpg",
+    "scoreboard_qc.json",
+    "voice_quality_inventory.json",
+    "voice_quality_review.json",
+    "copy.html"
+   ],
+   "pins": {
+    "spec": "4e6fe339fb8895c7f2a27df6a3e6cb57697c2f03a66f4a41c02b057014de7fad",
+    "qc": "a90ce04080aa3524f4f8bb75a3cb0c49c2ec9d9f995a3225640a9932acf7f7cb",
+    "manifest": "6d074d14ec5d85fe6832042f2b6fad97fa0d3cb2d6e14f0bc1e4bbfe28e3f212"
+   },
+   "release": {
+    "title": "赛场之上 · 联合杯｜阔别近7个月，拉杜卡努回来了",
+    "notes": "2027年1月2日，联合杯悉尼D组女单。拉杜卡努7-5、6-4帕里。源画面和封面照片来自WTA官方本场集锦，片源1280×720，输出1080×1440、25fps。Flashscore七项统计，不含制胜分及非受迫性失误。",
+    "create": true,
+    "tag": "reel-raducanu-parry-united-cup-2027-group-d",
+    "verify": "streaming-get",
+    "write_verification": true
+   },
+   "publish": {
+    "gate": {
+     "tool": "auto_push_gate",
+     "mode": "forced"
+    },
+    "dispatch": "match-reel"
+   },
+   "dir": "raducanu-parry-united-cup-2027-group-d",
+   "request": "data/approved_reel_imports/raducanu-parry-united-cup-2027-group-d/request.json"
   }
  ]
 }
